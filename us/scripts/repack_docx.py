@@ -579,6 +579,12 @@ _DELIVERED_REPAIRS = (
      "a side part - header, footer, comment, footnote, endnote or glossary - is untranslated or "
      "does not match its declaration: run its Step 8 script, or declare it kept as Step 8 says, "
      "and re-run the repack"),
+    (('layout',),
+     "a layout device lost its effect: width-char - the source pads with a full-width character "
+     "the entry's `en` no longer carries, so keep that padding in `en` and re-run from Step 5; "
+     "exact-clip - a run grew in a paragraph whose line height is exact, so its glyphs can be "
+     "clipped: re-run from Step 5, and if it persists it is SKILL.md rule 5b's case, the reader "
+     "told to check that line"),
 )
 
 

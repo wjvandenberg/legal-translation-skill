@@ -248,6 +248,7 @@ CODE_SWEPT = {
         ("phrase", "SLICE 4b's WRITTEN PLAN", "a quotation of the build plan's dated heading, which keeps its words"),
     ],
     "tests/test_layout_mode.py": [],
+    "tests/test_delivered_layout.py": [],
     "tests/test_parity_check.py": [],
     "tests/test_pass_conditions.py": [],
     "tests/test_pre_push_hook.py": [],

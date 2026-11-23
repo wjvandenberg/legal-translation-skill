@@ -36,9 +36,9 @@
    "sha256_now": "02101ac2b1297408327f6f0a7859b5064c2e2f4471b7d676f66b58b97244c6c9"
   },
   "uk/scripts/repack_docx.py": {
-   "changed_by": "feature/step14-9-4-claims-about-the-skill",
-   "commit_subject": "Step 14.9.4 - the claims about the skill say what its scripts do: five checks, ElementTree's guards, apply's exit codes, the broken sentences made whole (F23, F37, F36, F38)",
-   "sha256_now": "4a153638d04fbb34c0c64139ac5593bb74be86597c205b03cb84126f86d81df8"
+   "changed_by": "feature/step18-layout",
+   "commit_subject": "Step 18.3 - the delivered check's layout class: width-char and exact-clip, blocking; short-tail declared, not built; both trees",
+   "sha256_now": "20cc79349995cf852a390053f40f55c0bd957469a6b3f057454d7289ad9afa07"
   },
   "uk/scripts/source_language_markers.py": {
    "changed_by": "feature/step14-9-7-language-widenings",
@@ -61,9 +61,9 @@
    "sha256_now": "043bfc59f88175b316b112c8d62bde324b24d4d3b0824e4bd6a83df5186e75db"
   },
   "uk/scripts/validate_apply.py": {
-   "changed_by": "feature/step16-formatting-part-2",
-   "commit_subject": "Step 16.1 - the formatting comparison, report only: the delivered check sees bold, italic and eleven run properties, and finds every named register instance on the corpus",
-   "sha256_now": "4d1b0ab8e238ee34125854089e6cfd54fe33dd00cfac616c403cb84fc1c30c07"
+   "changed_by": "feature/step18-layout",
+   "commit_subject": "Step 18.3 - the delivered check's layout class: width-char and exact-clip, blocking; short-tail declared, not built; both trees",
+   "sha256_now": "cb1e056a45913097b7e03d3d1f8ca12a67f32e39a5fecc742ba6b525d82e8d01"
   },
   "uk/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",
@@ -136,9 +136,9 @@
    "sha256_now": "720d06d1e9f1ea098b7568245546e85a94e7a29fd59580991b2b13504d811b42"
   },
   "us/scripts/repack_docx.py": {
-   "changed_by": "feature/step14-9-4-claims-about-the-skill",
-   "commit_subject": "Step 14.9.4 - the claims about the skill say what its scripts do: five checks, ElementTree's guards, apply's exit codes, the broken sentences made whole (F23, F37, F36, F38)",
-   "sha256_now": "a4a89edc23a757b2860aac547cb0fcfffe0b58cee2f33a4cf43a7ab907ae7117"
+   "changed_by": "feature/step18-layout",
+   "commit_subject": "Step 18.3 - the delivered check's layout class: width-char and exact-clip, blocking; short-tail declared, not built; both trees",
+   "sha256_now": "638b1bd1e6f0858629f1ee5aec298f22591fc03ceceab495a7af911d534b1c72"
   },
   "us/scripts/source_language_markers.py": {
    "changed_by": "feature/step14-9-7-language-widenings",
@@ -161,9 +161,9 @@
    "sha256_now": "043bfc59f88175b316b112c8d62bde324b24d4d3b0824e4bd6a83df5186e75db"
   },
   "us/scripts/validate_apply.py": {
-   "changed_by": "feature/step16-formatting-part-2",
-   "commit_subject": "Step 16.1 - the formatting comparison, report only: the delivered check sees bold, italic and eleven run properties, and finds every named register instance on the corpus",
-   "sha256_now": "98bd8be26294e7aed2f232ddfde87c52ee3ddfddb53c8e08854e629eff79c4b2"
+   "changed_by": "feature/step18-layout",
+   "commit_subject": "Step 18.3 - the delivered check's layout class: width-char and exact-clip, blocking; short-tail declared, not built; both trees",
+   "sha256_now": "89fe60948e5aff312118770f06a910b31267eee06bfa285b9ccba5e33b3d8281"
   },
   "us/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",

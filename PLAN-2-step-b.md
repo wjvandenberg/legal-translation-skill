@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-11-20, WORKER 14 OF THE CHAIN OF 2026-11-20 — SESSION PURPOSE — what · how · purpose:** sub-step 18.2 as section 3.18 defines it: render_diff.py's layout mode, each device 18.1 found placed by page and position in the source's render and the delivery's, and --post-process passing --notes and --styles · tools/ only, bookmarks on a copy, LibreOffice headless, numbers by doc-id, every image deleted, a synthetic fixture per bucket first; run over the corpus and the 13 workdirs, both trees · **so that the classification table reaches Wouter as decision 4's evidence, with Gate A's render-arm question** *(written immediately after the tag `rollback-2026-11-20f-start`)* |
+| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-11-23, WORKER 15 OF THE CHAIN OF 2026-11-23 — SESSION PURPOSE — what · how · purpose:** sub-step 18.3 as section 3.18 defines it: a new finding class layout in validate_apply.py --delivered --original and repack's repair text, shapes short-tail, width-char and exact-clip · both trees edited separately, the short-tail threshold derived from 18.1's lengths, Gate B sorted on 18.1's counts and 18.2's table, invented true positives with their twins silent, the 13 workdirs per tree as at the pin · **so that the three layout changes the XML can decide reach the operator as findings to repair or name under rule 5b** *(written immediately after the tag `rollback-2026-11-23a-start`)* |
 | **purpose** | so that goals (ii) and (iv) are BUILT — the formatting-defect classes closed and install-truncation made detectable — each fix pointing at a specific observed failure, never at theory |
 | **serves** | section 3 of `CLAUDE.md` — its **phase 2**, Building. *(This project has used the house's words since 2026-10-13 — phase, step, sub-step — and text dated before that keeps the old ones, read through the mapping in that charter's section 1.3. So do this document's records, whatever their date: each option's verdict and build record after its brief, §9.3's rows, and Parts Two and Four — rename (b2), 2026-10-19.)* |
 | **produces** | steps **3–22** — the fixes for goals (ii) and (iv), each merge-sized, each with its own acceptance condition |
@@ -4248,6 +4248,44 @@ properties the candidates, 18.4's plan to read; a tab stop of its own is not pro
 silent — red at `e36b753` and against two mutants (an x tolerance of 1000 pt, a page judge that always answers same).
 **Gate A's question is Wouter's, Q43,** with these numbers: a shipped render arm would see 6 moved instances in 65,
 at LibreOffice at run time in Cowork, not measured there; here a tree took about 13 minutes for 13 workdirs.
+
+**18.3's OWN PLAN — worker 15, 2026-11-23** *(the choices `DECISIONS-LOG.md` 2026-11-23, worker 15's; written
+after the first code edit, not before it — declared there, as 18.2's was)*. **Changes:** `validate_apply.py`, both
+trees, each edited on its own — a layout arm in `--delivered --original`, class `layout`, one finding per paired
+paragraph, BLOCKING, paired as the formatting arm pairs (the text arm's partner, the source by extraction's text, an
+ambiguous text counted and never judged): `width-char`, a source paragraph holding U+3000 or U+FF3F delivered with
+fewer; `exact-clip`, a paragraph whose line rule is exact — its own spacing, else its style chain, else the
+document defaults, from the ORIGINAL's styles part — whose largest text-run size is larger delivered; and repack's
+repair text, one entry for the class. Plus a suite, `tests/test_delivered_layout.py`, invented documents only, and
+its two registrations. **`short-tail` is NOT built, its remainder declared:** measured this session
+(`temp/s1123a_d2_measure.py`), D10's failing segment is 371 source characters against 441 English on a 453.6 pt
+line of 10 pt type, and the register's render puts the source's tail at nearly a full line and the English's at four
+words; a characters-per-line model reproduces that pair only at 62 to 63 or 134 and more characters a line, neither a
+plausible measure for that line, which the operator's one-line repairs of 83 to 89 characters put near 90 — and
+between 84 and 99 the English tail swings from 0.01 to 0.96 of a line. So a threshold on lengths would be chosen,
+never derived, which the entry forbids; the decision is Wouter's, `temp/s1123-questions.md` Q1. **Must not:** an
+existing class's verdict or exit code; any repair; a shipped file. **Done when:** the suite green in both trees, red
+at the pin (`d99d696`'s scripts) and against a planted fault on every deciding line; the 13 workdirs per tree with
+every non-layout finding and exit code as at the pin, each layout finding named by doc-id; Gate B sorted.
+
+**18.3's RESULT — BUILT 2026-11-23, worker 15, both trees** *(the code commit `validate_apply.py`'s layout arm,
+repack's repair text and `tests/test_delivered_layout.py`; the choices `DECISIONS-LOG.md` 2026-11-23, worker 15's)*.
+**Two shapes shipped, both BLOCKING:** `width-char` and `exact-clip`, one finding per paired paragraph, class
+`layout`, through rule 5b's channel; a run's size is its direct `w:sz`, else the paragraph style chain's, else the
+document defaults' — widened from 18.1's direct-only reading by the code review, which showed A12's shape escaping
+it; a text box's runs are its own paragraph's. **`short-tail` NOT BUILT, its remainder declared** — the measurement
+is in the plan above, the decision Wouter's (Q1). **VERIFY:** the suite, 30 checks on invented documents, green in
+both trees — each shape found and its inherited twin silent (a source padding already ASCII; the same, a smaller
+or an unruled size) — red at the pin (`d99d696`'s scripts, 19 of 30 failing) and against 17 planted faults, 17 killed,
+one per deciding line (`temp/s1123a_mutants.py`). **FP, the 13 workdirs per tree** (`temp/s1123a_fp.py`, apply on a
+copy, the check from the pin's scripts and this tree's on the same output): **13 of 13 in each tree, every
+non-layout finding identical and every exit code as at the pin;** the new findings are D11's 3 `width-char`
+paragraphs alone — 2, 2 and 11 padding characters, 18.1's 15 in 3 paragraphs — and `exact-clip` fires nowhere,
+on 857 exact-height paragraphs read (D05, D06, D09), as 18.1's hazard count of 0 said. D11's exit was already
+1 at the pin, so no exit code moved. **GATE B:** `width-char` fires only on D11, which register D4 names;
+`exact-clip` fires on no corpus document; so nothing turns to counted, and both ship blocking. **Not done here:**
+`tools/delivered_corpus_arm.py`'s body filters, which would now see D11's three findings, are left for the next run
+of that arm (it is not in the full run).
 
 **Which register rows each sub-step works:**
 

@@ -3405,3 +3405,30 @@ pin and against a mutant.
 the fixture path builds a blocked arm, the refusing gate named: July's notes predate checks steps 4 to 17 added,
 so the first run refused 5 of 13 workdirs in one tree and 6 in the other, and a table missing them would not be
 3.18's table; layout is a property of the body, and the copy is rendered to numbers and deleted, never delivered.
+
+## 2026-11-23 — the chain of 2026-11-23, worker 15: 18.3 built; the choices the session's own
+
+**WOUTER'S WORDS OF 2026-11-23 ARE THE GO** *("continue until 15:10h today - no questions, just follow
+recommendations, merge push, do everything without me")*. **No question was asked; each choice below is THE WORKER'S, its recommended answer, for him
+to confirm or overturn** — `temp/s1123-questions.md` holds them with their options, from Q1; 18.3's plan and result are
+filed in its entry in section 3.18 of `PLAN-2-step-b.md`. **(1) `short-tail` IS NOT BUILT, ITS REMAINDER DECLARED:**
+the entry asks for a threshold derived from 18.1's lengths, never chosen, and the lengths cannot give one — on D10's
+failing segment a characters-per-line model matches the register's rendered tails only at capacities no 10 pt line
+of that width holds, and across the plausible ones the English tail swings from 0.01 to 0.96 of a line; a chosen
+number would block on noise. D2 waits for the page: Q43's render arm, or 18.4's non-blocking list (Q1).
+**(2) THE OWN PLAN WAS WRITTEN AFTER THE FIRST CODE EDIT, NOT BEFORE IT** — the second slip of this step, declared:
+it follows 3.18's entry, widens nothing, and the suite is proved red at the pin and against a fault on every
+deciding line (Q2). **(3) A RUN'S SIZE IS ITS DIRECT `w:sz`, ELSE THE PARAGRAPH STYLE CHAIN'S, ELSE THE DOCUMENT
+DEFAULTS'** — the code review's finding: direct sizes alone, as 18.1 counted, miss A12's own shape, a direct size
+written over one the source took from its style; character styles are not resolved, and a paragraph with no size
+on either side is counted, never judged (Q3). **(4) GATE B TURNS NOTHING TO COUNTED:** `width-char` fires on D11
+alone, the document register D4 names, in both trees; `exact-clip` fires on no corpus document; so both ship
+blocking (Q4). **(5) THE REVIEW, `/code-review` AT HIGH:** eight findings; six fixed — a text box's runs kept to their
+own paragraph, the inherited size, a missing named style sent to the default, the document defaults' line rule, the
+exact-clip ambiguity counted, the PASSED line naming the arm; two not — `tools/delivered_corpus_arm.py`'s body
+filters, which would now see D11's three findings, left for the next session that runs that arm (it is not in the
+full run), and the largest-size comparison, declared. **(6) THE ARM'S BLOCK IS ONE TEXT IN BOTH TREES,** placed
+into each file on its own, every line around it edited in each tree separately; `tests/test_delivered_layout.py`
+asserts the two blocks byte-identical, as the formatting arm's suite does. **(7) THE FP ARM READS APPLY'S OUTPUT,
+NOT A REPACKED DELIVERY:** July's notes fail today's repack on 5 or 6 of 13 workdirs (18.2), so the check is run
+directly from the pin's scripts and this tree's on the same output, every non-layout finding and exit code compared.
