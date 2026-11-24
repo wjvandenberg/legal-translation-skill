@@ -578,19 +578,19 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-11-23, WORKER 15 OF THE CHAIN: 18.3 BUILT, SHORT-TAIL DECLARED
+### HANDOFF — 2026-11-24, WORKER 17: 18.4 PLANNED; 18.3 COMMITTED, NOT PUSHED; LIBREOFFICE DOWN
 
-**PURPOSE: MET IN PART** — `validate_apply.py --delivered --original` gains class `layout`, blocking, both trees:
-`width-char` and `exact-clip`; `short-tail` is declared, not built — lengths cannot derive its threshold (Q1).
+**PURPOSE: MET** — 18.4's own plan is in section 3.18 before any code; worker 16's and this session's choices are in
+`DECISIONS-LOG.md`. Documents only, one local commit, nothing pushed. **Context: 24%.**
 
-**PRODUCED:** one commit on `feature/step18-layout`, PR #201 open, not merged — the arm, repack's repair text, the
-suite `test_delivered_layout.py`; seven choices in `DECISIONS-LOG.md` (2026-11-23, worker 15), Q1-Q4. **Context: 32%.**
+**STATE:** 18.3 (`1c846e0`) and this commit are LOCAL ONLY; PR #201 is at `d99d696`. LibreOffice crashes at start-up
+since 2026-11-23, most likely the machine's security agent installed that day; a full restart pending (Q5 of 11-23).
 
-**SINGLE NEXT ACTION:** 18.4 — the render-only devices named on the delivery, non-blocking (Gate A's default).
+**SINGLE NEXT ACTION:** after a full restart, prove a headless conversion (`temp/s1123b_lo_probe.py baseline`), then
+ONE full run on the branch tip, then push and squash-merge #201 (Wouter, 2026-11-23, on a green run); then build 18.4.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** D11's 3 `width-char` findings are the only corpus firings, its exit already
-1 at the pin; `exact-clip` reads sizes through styles, wider than 18.1's direct count, and still fires nowhere;
-`delivered_corpus_arm.py`'s body filters do not yet exclude `layout`; the questions file restarted at Q1.
+**WHAT A NEW SESSION WOULD GET WRONG:** 18.4's shapes are counted, never blocking, `short-tail` riding on Q1 of 11-23;
+only the full run and 18.7's rendered diff need LibreOffice; the questions restart at Q1 in `temp/s1124-questions.md`.
 
-**Open, none blocking:** 11b, decision 4 and the render arm (Q43 of 2026-11-20); D2's short-tail (Q1); L2;
-17.4's six rows (phase 3); corpus pages; F18; F30; F12.
+**Open, none blocking:** 11b, decision 4 and the render arm (Q43 of 2026-11-20); Q1 to Q5 of 2026-11-23; L2; 17.4's
+six rows (phase 3); corpus pages; F18; F30; F12.

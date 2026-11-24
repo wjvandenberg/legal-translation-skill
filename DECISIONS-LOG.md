@@ -3432,3 +3432,41 @@ into each file on its own, every line around it edited in each tree separately; 
 asserts the two blocks byte-identical, as the formatting arm's suite does. **(7) THE FP ARM READS APPLY'S OUTPUT,
 NOT A REPACKED DELIVERY:** July's notes fail today's repack on 5 or 6 of 13 workdirs (18.2), so the check is run
 directly from the pin's scripts and this tree's on the same output, every non-layout finding and exit code compared.
+
+## 2026-11-23 — the chain of 2026-11-23, worker 16: LibreOffice not repaired; the choices the session's own
+
+**Written by worker 17 on 2026-11-24, from worker 16's own words in its handover** — worker 16 left this entry
+unwritten on purpose (its decision 2). **Each choice is THE WORKER'S, for Wouter to confirm or overturn;** the
+question is `temp/s1123-questions.md` Q5. **The measurement:** LibreOffice now ends at start-up with an illegal
+instruction, `--headless --version` and a two-line text conversion alike; 27 of 27 crashes since 19:00 sit at one
+address inside the office suite's main library, two bytes into a normal function prologue on disk, so the code run
+was patched in memory; 9 of 9 per-process environment workarounds failed the same way on the synthetic fixture, a
+fresh profile each; the install's files were unchanged; the machine's security agent was installed that afternoon,
+its setup busy until 18:42, the first such crash at 19:12, a Windows restart flagged as required, the last boot 11-17. **Worker 15's notes corrected:**
+the 13:20 crashes were a different fault in a different library, and rendering worked again from 14:51.
+**(1) STOPPED AT THE BRIEF'S FIRST STEP:** no workaround restored a conversion, so nothing was committed, pushed or
+merged. **(2) THIS ENTRY WAS NOT WRITTEN THAT EVENING:** the brief's stop branch said commit nothing, and an
+uncommitted tracked edit would have changed the tree the next full run is recorded against. **(3) THE QUESTION WENT
+TO WOUTER AS Q5,** a restart recommended before any reinstall. **(4) NO RESTART WAS ATTEMPTED:** it would end every
+session on the machine, and it is Wouter's to make.
+
+## 2026-11-24 — the chain, worker 17: 18.4's own plan written before any code; the choices the session's own
+
+**THE CONDUCTOR'S BRIEF IS THE GO** — documents only while LibreOffice is down: 18.4's plan, the 2026-11-23 choices
+filed, one local commit, nothing pushed, no full run. **No question was asked; each choice below is THE WORKER'S, its
+recommended answer, for Wouter to confirm or overturn** — `temp/s1124-questions.md` holds them with their options,
+from Q1; the plan is filed in 18.4's entry in section 3.18 of `PLAN-2-step-b.md`. **(1) THE PLAN COMES BEFORE THE
+FIRST EDIT, THIS TIME:** 18.2's and 18.3's were written after it, each declared; this one is committed before any
+code exists. **(2) THE FOUR SHAPES ARE COUNTED, NEVER BLOCKING, RULING `render-only`:** Gate A's default, standing
+while Q43 of 2026-11-20 is open — the check cannot see a device's effect, so a block would be one the operator could
+not discharge without a renderer. **(3) `short-tail` RIDES ON Q1 OF 2026-11-23** — counted, one per justified
+paragraph whose break-ended segments differ, no threshold; dropped if Wouter overturns that answer (Q1). **(4) A TAB
+STOP FROM THE STYLE CHAIN COUNTS AS A STOP** — 18.1 read the paragraph's own only, and a style's stop positions the
+text all the same; any count it changes is named by doc-id (Q2). **(5) THE CONTROL'S MOVE IS READ IN THE XML FIRST,
+NEVER BUILT AS A SHAPE** — 18.2 names the moved D01 block by its order, so no render is needed; a cause found goes
+to Wouter (Q3). **(6) THE CORPUS ARM'S `body_only` KEEPS `layout` OUT, IN 18.4** — worker 15's note; the arm's pinned
+body totals mean what they meant, the layout count printed beside them. **(7) IF THE RENDERER IS STILL DOWN AFTER THE
+RESTART, NOTHING IS WEAKENED:** 18.4 is proved and committed locally on every row but the full run, and the push
+waits; `layout_mode` is neither declared red nor unregistered (Q4). **(8) A `cantSplit` TABLE IS NAMED AT THE FIRST
+DECLARED PARAGRAPH OF ITS FIRST SUCH ROW** — where 18.2 judged the page boundary (Q5). **(9) REPACK'S BLOCK IS FOR THE
+DELIVERY NOTES' ITEM 3,** as 3.18 says — a page to look at is not a defect known, which is item 4's (Q6).
