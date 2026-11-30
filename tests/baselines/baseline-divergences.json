@@ -11,9 +11,9 @@
    "sha256_now": "2cfe2eecf7221e9ccfd4265c920e8c8a12d8c899d6ed1256127da6d6c909cb18"
   },
   "uk/scripts/apply_translations_textmatch.py": {
-   "changed_by": "feature/step17-formatting-part3",
-   "commit_subject": "Step 17.4 - a source run the operator names on an en_runs span, its properties carried onto that span (16.5's (a))",
-   "sha256_now": "b4b64b7627a2fe7e70fc8138dbfc4d1fedba7081727871bf8221dbd9e566112f"
+   "changed_by": "feature/step18-5",
+   "commit_subject": "Step 18.5 - the tab the operator left out named by the per-batch check, and an authored tab given its source tab's run properties; both trees",
+   "sha256_now": "47eec2087e57630ed45de026b08d7e2317871338f71eab50833d37931c7cf7be"
   },
   "uk/scripts/clean_conversion_artifacts.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",
@@ -21,9 +21,9 @@
    "sha256_now": "c83cb1d04e5b6a3fd9952ee7331ad588f6f606b3478f719a4a3412ccd773ef3a"
   },
   "uk/scripts/extract_paragraphs.py": {
-   "changed_by": "feature/step16-formatting-part-2",
-   "commit_subject": "Step 16.3 - bold and italic written only where needed: apply's two writers drop the redundant off-flags, D06's two headings keep the bold their style gives, nothing else moves in force",
-   "sha256_now": "d60ccad6c8f71b235e3f0da90240508f4c33ea7759b1e49d249d2d255bd3a15f"
+   "changed_by": "feature/step18-5",
+   "commit_subject": "Step 18.5 - the tab the operator left out named by the per-batch check, and an authored tab given its source tab's run properties; both trees",
+   "sha256_now": "89902933923121cb93b5d28c79f91c57152e6db2f1a66d3ac482fd373f2a782f"
   },
   "uk/scripts/post_process.py": {
    "changed_by": "feature/step16-formatting-part-2",
@@ -111,9 +111,9 @@
    "sha256_now": "a77e4d5b924943486602a975fdc7bc645e07e2ffcd5a590f5077af6dd3d7306e"
   },
   "us/scripts/apply_translations_textmatch.py": {
-   "changed_by": "feature/step17-formatting-part3",
-   "commit_subject": "Step 17.4 - a source run the operator names on an en_runs span, its properties carried onto that span (16.5's (a))",
-   "sha256_now": "6c922c17c51c576f02de36519e09e242daec6abfbf7727509f26c800fdc7dd22"
+   "changed_by": "feature/step18-5",
+   "commit_subject": "Step 18.5 - the tab the operator left out named by the per-batch check, and an authored tab given its source tab's run properties; both trees",
+   "sha256_now": "2e63b2f7b6c8b5dc0d361b729c47523c624dd9d811740c310ef185ed0525f7cb"
   },
   "us/scripts/clean_conversion_artifacts.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",
@@ -121,9 +121,9 @@
    "sha256_now": "c83cb1d04e5b6a3fd9952ee7331ad588f6f606b3478f719a4a3412ccd773ef3a"
   },
   "us/scripts/extract_paragraphs.py": {
-   "changed_by": "feature/step16-formatting-part-2",
-   "commit_subject": "Step 16.3 - bold and italic written only where needed: apply's two writers drop the redundant off-flags, D06's two headings keep the bold their style gives, nothing else moves in force",
-   "sha256_now": "9595942d779f4a191b746741bcf9cb51680cdaad9c7e45e292f42905b6835f58"
+   "changed_by": "feature/step18-5",
+   "commit_subject": "Step 18.5 - the tab the operator left out named by the per-batch check, and an authored tab given its source tab's run properties; both trees",
+   "sha256_now": "26d9e6770929bd6a8c5841c16c1a5d9b7c963910f6432e52a421ed83f142cc33"
   },
   "us/scripts/post_process.py": {
    "changed_by": "feature/step16-formatting-part-2",
@@ -221,9 +221,9 @@
    "sha256_now": "3309c0c0b76aa18d5ddf36445aff7cdd57e7265651e8ece89cc7304f41976617"
   },
   "uk/scripts/validate_translations.py": {
-   "changed_by": "feature/step14-9-7-language-widenings",
-   "commit_subject": "Step 14.9.7 - the language widenings: Finnish quotes, the comma-set marker, a Japanese and Chinese word count, the words sourced from published law, and one kept-name helper (G7)",
-   "sha256_now": "49106cb031e2fa32b76cc5d80e63064e6a106be43a2273ddb2e19a1d8d36fc32"
+   "changed_by": "feature/step18-5",
+   "commit_subject": "Step 18.5 - the tab the operator left out named by the per-batch check, and an authored tab given its source tab's run properties; both trees",
+   "sha256_now": "ff22a82f58411a598820f2c0ceca561ea3ff0f47da7e50cdc4597c32f0bbb782"
   },
   "uk/skill-docs/03-lexicons-and-segments.md": {
    "changed_by": "feature/step14-9-5-read-receipt",
@@ -241,9 +241,9 @@
    "sha256_now": "36f9cef27d5f0af335fc1579845e6ff69e1a1ee17e28457483aa90b12fdd2ddd"
   },
   "us/scripts/validate_translations.py": {
-   "changed_by": "feature/step14-9-7-language-widenings",
-   "commit_subject": "Step 14.9.7 - the language widenings: Finnish quotes, the comma-set marker, a Japanese and Chinese word count, the words sourced from published law, and one kept-name helper (G7)",
-   "sha256_now": "49106cb031e2fa32b76cc5d80e63064e6a106be43a2273ddb2e19a1d8d36fc32"
+   "changed_by": "feature/step18-5",
+   "commit_subject": "Step 18.5 - the tab the operator left out named by the per-batch check, and an authored tab given its source tab's run properties; both trees",
+   "sha256_now": "ff22a82f58411a598820f2c0ceca561ea3ff0f47da7e50cdc4597c32f0bbb782"
   },
   "us/skill-docs/03-lexicons-and-segments.md": {
    "changed_by": "feature/step14-9-5-read-receipt",

@@ -3514,3 +3514,36 @@ outputs predated the proved-hash record, so the binding check refused them; the 
 **(3) SECTION 7's HEADING, STATE AND NEXT ACTION CORRECTED IN THIS COMMIT** — they said LibreOffice was down and
 #201 waited on a restart, both false since 2026-11-25; worker 18's other lines stand. **(4) THE PURPOSE LINE REPLACED**
 worker 18's, after the tag `rollback-2026-11-30a-start`; nothing else in the build plan moved.
+
+## 2026-11-30 — the chain, worker 20: 18.5's own plan written before any code; the choices the session's own
+
+*(Wouter's words of 2026-11-30 the go — "continue with building. until 18h today, unattended, auto hop" — every
+choice below his to overturn; the questions `temp/s1130-questions.md`.)* **(1) THE WARNING'S HOME IS
+`validate_translations.py`, FED BY ONE NEW EXTRACTION KEY** — neither per-batch check reads the document, and
+extraction drops a tab from `text` by design, so `tabs_between` is the only road; a table-of-contents-shaped paragraph
+gets none, step 6's to place. Measured: 39 named, 16.7's 39 (Q2). **(2) (b) CARRIES THE WHOLE RUN PROPERTIES**, as
+3.18 words it and as a salvaged tab's are carried — so 24 authored tab runs on D01, D07 and D08 gain a font or a size,
+none an underline or shading; 3.18's *byte-quiet* was a prediction from 16.7's visible count, and the FP row is
+re-stated to bound the change to those runs (Q1). **(3) Q11 NOT WIDENED** — no `en` in the corpus opens on a tab, so
+carrying onto a leading authored tab would reach nothing measured; the block is read, not changed (Q3). **(4)
+`test_authored_tabs.py` CASE 9 FLIPPED ON PURPOSE** — its pin was written to be changed by this step, in its own words.
+
+## 2026-11-30 — the chain, worker 20: 18.5 built; the choices the session's own
+
+*(Under the same go as the plan's entry above; the questions `temp/s1130-questions.md`.)* **(5) A SECOND KEY,
+`toc_ends`, BEYOND THE PLAN'S ONE** — the suite's first run showed the plan's rule (no key on a paragraph shaped like a
+contents entry) silencing a three-part line ending in a number, a cost line, which step 6 declines when its English
+starts differently and which then ships glued. So extraction writes `tabs_between` wherever there are such tabs, and a
+contents entry ending in a page number also gets its first and last text; the per-batch check stays silent only where
+the English keeps both, which is step 6's own test. The corpus count is unchanged, 39 (Q4). **(6) THE PAGE-NUMBER TEST
+IS COPIED INTO EXTRACTION**, apply importing extraction and not the reverse; the suite holds the two to 22 vectors.
+**(7) THE CODE REVIEW (high), 6 FINDINGS, 3 FIXED** — the contents test now strips `en` as apply does (a closing line
+break makes step 6 decline); a carried run's tracked formatting change (`w:rPrChange`) is dropped, its revision id
+being the source run's; the validator's docstring names `toc_ends`. **3 declared:** an `en` whose only tab sits at
+one end is not named, though the source's between-text tab is then lost too (Q5); the copied test (6); the plan's key
+count, corrected by its RESULT. **(8) ONE PLANTED FAULT NOT PLANTED, EQUIVALENT** — a tab stop read as a tab: the
+schema puts a paragraph's own stops before all its text, so it can never sit between two pieces; only a text-box
+paragraph nested mid-paragraph could, which no fixture builds. A first full pass left one survivor in apply, a blank
+piece after a tab read as text, and the suite gained the case that kills it; another was killed by the suite's report
+crashing on a non-ASCII vector, so the suite now writes UTF-8 — both passes re-run in full on the final suite. **(9) `test_authored_tabs.py` CASE 9 FLIPPED**, as
+planned.

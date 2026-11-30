@@ -25,9 +25,9 @@ apply, and pins the two declared remainders at their current outcome so a later 
      span, where clause 2's limit drops the source tab whatever clause 3 does)
   8  DECLARED REMAINDER, pinned: the party grid with no authored tab - delivered glued, as today (A3/A6 close
      when skill Step 4 tells the operator to author the tab: step 17's rewrite, step 18's rule)
-  9  DECLARED REMAINDER, pinned: a source tab carrying underline - the authored tab run carries no run properties
-     (measured: 12 underlined and 17 shaded tab runs in the corpus's between-text paragraphs, 0 of them under an
-     authored entry; placed at step 18's plan)
+  9  CLOSED BY SUB-STEP 18.5 (b), pin flipped on purpose: a source tab carrying underline - the authored tab run
+     now carries it (until 18.5 it carried no run properties; measured then: 12 underlined and 17 shaded tab runs
+     in the corpus's between-text paragraphs, 0 of them under an authored entry)
 
 A21 (ruby) is pinned in tests/test_container_inventory.py and declared there; no corpus document holds one.
 
@@ -198,14 +198,14 @@ if by:
     ok("the English itself delivered, so the pin is not passing on a lost paragraph",
        "".join(t.text or "" for t in by["unauthored"][1].iter(f"{{{W}}}t")) == "party epsilon 50%", "text differs")
 
-    print("\n9  DECLARED REMAINDER, pinned - the authored tab run carries no run properties")
+    print("\n9  CLOSED BY SUB-STEP 18.5 (b), the pin flipped on purpose - the authored tab carries the source tab's line")
     tab_runs = [t.getparent() for t in by["underline"][1].iter(f"{{{W}}}tab")
                 if etree.QName(t.getparent()).localname == "r"]
     ok("one tab run, between the text", between(got("underline")[0]) == 1 and len(tab_runs) == 1)
     ok("the English either side delivered",
        "".join(t.text or "" for t in by["underline"][1].iter(f"{{{W}}}t")) == "namedate", "text differs")
-    ok("its underline not carried (step 18's plan carries it on purpose)",
-       all(tr.find(f"{{{W}}}rPr/{{{W}}}u") is None for tr in tab_runs))
+    ok("its underline carried (until 18.5 it was not: the pin this case held, closed on purpose)",
+       len(tab_runs) == 1 and tab_runs[0].find(f"{{{W}}}rPr/{{{W}}}u") is not None)
 
 shutil.rmtree(TMP, ignore_errors=True)
 print("\n" + "=" * 96)
