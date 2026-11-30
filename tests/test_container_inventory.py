@@ -27,8 +27,9 @@ to is this project's most frequent failure:
         the block shapes as the POSITIVE CONTROLS they always were
   N1    w:smartTag mixed, and nested
   --    w:customXml, w:dir and w:bdo, which strand text identically and are named in NO row
-  --    w:ruby, DESTROYED outright (ruby/rubyBase/rt 1->0), asserted as the CURRENT outcome
-        so a later branch must change it deliberately
+  --    w:ruby, DESTROYED outright (ruby/rubyBase/rt 1->0), asserted as the CURRENT outcome;
+        sub-step 18.6 changed this pin deliberately, its verdict kept: the repair is declared, and
+        the loss is named instead - tests/test_ruby_named.py owns that (register A21)
 
 WHAT IT DOES NOT COVER, each a declared N/A with its reason rather than an omission:
 
@@ -521,8 +522,9 @@ for lbl, i in _order_rows:
 print("\n3. PINNED, NOT FIXED — the current outcome asserted so it cannot move in silence")
 _ruby = next(i for lbl, _, _, idxs in SHAPE_AT if lbl == "ruby-in-run" for i in idxs)
 _rv, _rd = VERDICTS["ruby-in-run"]
-ok("ruby-in-run: apply still DESTROYS the annotation (ruby/rubyBase/rt), pinned for a "
-   "later branch", _rv == "LOST" and "ruby" in _rd, f"measured {_rv}: {_rd}")
+ok("ruby-in-run: apply still DESTROYS the annotation (ruby/rubyBase/rt) - the repair DECLARED at "
+   "sub-step 18.6, the loss named by extraction and blocked by validate_apply as layout/ruby "
+   "(tests/test_ruby_named.py)", _rv == "LOST" and "ruby" in _rd, f"measured {_rv}: {_rd}")
 ok("ruby-in-run: and no text is lost with it — extraction glued the reading to its base, "
    "so the words are in the English",
    "yomi" in (FIXTURE_NOTES[_ruby]["text"]) and "kanji" in FIXTURE_NOTES[_ruby]["text"])

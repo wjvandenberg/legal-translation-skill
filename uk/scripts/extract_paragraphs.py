@@ -887,6 +887,28 @@ def extract_paragraphs(input_path, output_json):
     if not seen and not unlisted:
         print("  CONTAINERS carrying text: none — the inventory had nothing to reach")
 
+    # A RUBY ANNOTATION, NAMED (step 18, sub-step 18.6; register A21). A reading set over its base
+    # is folded into `text` beside it, glued, and apply cannot put the annotation back: one `en`
+    # string says nothing of which characters were the reading. The repair is declared, not built;
+    # the operator is told here, and validate_apply --delivered names the loss as layout/ruby.
+    # Printed only, by the idx of the paragraph that owns it; paragraphs.json is unchanged.
+    p_tag = f'{{{W}}}p'
+    p_all = list(root.iter(p_tag))
+    p_at = {el: i for i, el in enumerate(p_all)}
+    ruby_at = {}
+    for rb in root.iter(f'{{{W}}}ruby'):
+        owner = next(rb.iterancestors(p_tag), None)
+        if owner is not None:
+            ruby_at[p_at[owner]] = ruby_at.get(p_at[owner], 0) + 1
+    if ruby_at:
+        shown = sorted(ruby_at.items())
+        print(f"  RUBY ANNOTATION (register A21): {sum(ruby_at.values())} in {len(ruby_at)} paragraph(s) - "
+              + ", ".join(f"idx={i} ({n})" for i, n in shown[:20])
+              + (f", ... {len(shown) - 20} more" if len(shown) > 20 else ""))
+        print("    Each reading arrives GLUED to its base, side by side, in `text`: translate the base. "
+              "Apply cannot rebuild the annotation, so validate_apply --delivered names its loss as "
+              "layout/ruby, blocking - SKILL.md rule 5b's case, the reader told.")
+
     # Highlight consecutive-same-type TC clusters so the translator sees
     # them BEFORE burning cycles on the translation pass. Each entry lists
     # the paragraph idx and the type+count of the merged XML-element cluster.

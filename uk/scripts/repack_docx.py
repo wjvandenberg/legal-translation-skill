@@ -584,7 +584,9 @@ _DELIVERED_REPAIRS = (
      "the entry's `en` no longer carries, so keep that padding in `en` and re-run from Step 5; "
      "exact-clip - a run grew in a paragraph whose line height is exact, so its glyphs can be "
      "clipped: re-run from Step 5, and if it persists it is SKILL.md rule 5b's case, the reader "
-     "told to check that line"),
+     "told to check that line; ruby - a ruby annotation, a reading set over its base, that apply "
+     "cannot rebuild: the reading now sits beside its base, so it is SKILL.md rule 5b's case, "
+     "the reader told"),
 )
 
 

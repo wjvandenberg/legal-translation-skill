@@ -3547,3 +3547,32 @@ paragraph nested mid-paragraph could, which no fixture builds. A first full pass
 piece after a tab read as text, and the suite gained the case that kills it; another was killed by the suite's report
 crashing on a non-ASCII vector, so the suite now writes UTF-8 — both passes re-run in full on the final suite. **(9) `test_authored_tabs.py` CASE 9 FLIPPED**, as
 planned.
+
+## 2026-11-30 — the chain, worker 21: 18.6's own plan written before any code; the choices the session's own
+
+*(Wouter's words of 2026-11-30 the go — "continue with building. until 18h today, unattended, auto hop" — every
+choice below his to overturn; the questions `temp/s1130-questions.md`, worker 21's.)* **(1) EXTRACTION PRINTS, IT
+WRITES NO KEY** — the delivered check reads the source document itself, so nothing downstream needs the count in
+paragraphs.json, and an unchanged notes file keeps every per-batch check and every frozen intermediate as it was
+(Q1). **(2) THE DELIVERED CHECK PAIRS PER PARAGRAPH, AND COUNTS THE BODY'S TOTALS BESIDE IT** — a paired loss is named
+by idx, as `width-char` is; a loss the pairing cannot reach is still a loss, so where the body's delivered total falls
+further than the paired findings account for, one document-level finding covers the remainder (Q2). **(3) BODY ONLY**
+— headers, footers, notes and comments go back at Step 8, by its scripts or by text substitution, never through apply, and a ruby there has not
+been measured through them; 0 corpus instances in any of 163 parts read (Q3). **(4) BLOCKING, BUCKET 3, AS 3.18
+SAYS** — the loss is decided by the XML of both documents, so the reader can be told, and rule 5b is the only way
+past it, the repair being declared impossible in the pipeline. **(5) `test_container_inventory.py`'S RUBY PIN
+RE-WORDED, ITS VERDICT KEPT** — LOST at apply, as before; its own words asked a later step to change it on purpose.
+
+## 2026-11-30 — the chain, worker 21: 18.6 built; the choices the session's own
+
+*(Under the same go as the plan's entry above; no new question.)* **(6) THE TOTALS PRINT ON THEIR OWN LINE** — not
+appended to 18.3's layout line, so every line a pin-era report printed is printed unchanged, which the FP arm
+asserts. **(7) THE CODE REVIEW (high), 6 FINDINGS, 2 FIXED** — the printed count was the findings' and read as the
+annotations', so it is labelled `ruby findings`; the suite asserted that line by its prefix only, a planted fault
+showed it, and it now asserts the line whole. **4 declared:** a text box written twice under `mc:AlternateContent`
+is counted twice, as by the other layout shapes; a ruby inside a tracked deletion is named as if live; the
+remainder compares net totals, so a gain could hide an unpaired loss, apply writing no ruby; repack's text is read by
+the suite from source, the refusal printing it being `test_delivered_layout`'s. **(8) TWO PLANTED FAULTS SURVIVED A
+FIRST PASS, AND THE SUITE GREW** — the line's tail, and counting every nested ruby rather than the paragraph's own:
+the text-box case had not paired its outer paragraph (the text arm reports it missing when `en` carries the box's
+text), so the suite now pairs it; the pass was re-run in full on the final code, 20 of 20 killed.
