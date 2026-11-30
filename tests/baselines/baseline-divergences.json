@@ -21,9 +21,9 @@
    "sha256_now": "c83cb1d04e5b6a3fd9952ee7331ad588f6f606b3478f719a4a3412ccd773ef3a"
   },
   "uk/scripts/extract_paragraphs.py": {
-   "changed_by": "feature/step18-5",
-   "commit_subject": "Step 18.5 - the tab the operator left out named by the per-batch check, and an authored tab given its source tab's run properties; both trees",
-   "sha256_now": "89902933923121cb93b5d28c79f91c57152e6db2f1a66d3ac482fd373f2a782f"
+   "changed_by": "feature/step18-6",
+   "commit_subject": "Step 18.6 - a ruby annotation named by extraction and its loss blocked by the delivered check as layout/ruby, the repair declared; both trees",
+   "sha256_now": "57ffd0a9e1fd53db6e17b20fdc3e59bf952e946c196f1a09294c45869861e9f0"
   },
   "uk/scripts/post_process.py": {
    "changed_by": "feature/step16-formatting-part-2",
@@ -36,9 +36,9 @@
    "sha256_now": "02101ac2b1297408327f6f0a7859b5064c2e2f4471b7d676f66b58b97244c6c9"
   },
   "uk/scripts/repack_docx.py": {
-   "changed_by": "feature/step18-layout",
-   "commit_subject": "Step 18.4 - the render-only layout shapes named on the delivery, counted and never blocking; repack's look-at block; the corpus arm's body filter; both trees",
-   "sha256_now": "b7da5f68d8900e79a47ddcb1b2e138e877a8627431fa37106590246127585e9d"
+   "changed_by": "feature/step18-6",
+   "commit_subject": "Step 18.6 - a ruby annotation named by extraction and its loss blocked by the delivered check as layout/ruby, the repair declared; both trees",
+   "sha256_now": "98f48f06e2eb493206aeb161f76cd53b5d663ae63439a33d2c332f3eb6a4adac"
   },
   "uk/scripts/source_language_markers.py": {
    "changed_by": "feature/step14-9-7-language-widenings",
@@ -61,9 +61,9 @@
    "sha256_now": "043bfc59f88175b316b112c8d62bde324b24d4d3b0824e4bd6a83df5186e75db"
   },
   "uk/scripts/validate_apply.py": {
-   "changed_by": "feature/step18-layout",
-   "commit_subject": "Step 18.4 - the render-only layout shapes named on the delivery, counted and never blocking; repack's look-at block; the corpus arm's body filter; both trees",
-   "sha256_now": "d7c0fbee75aa5d70904a212ea14339ef16fe2abbe330557cff2c3a1096d0ada2"
+   "changed_by": "feature/step18-6",
+   "commit_subject": "Step 18.6 - a ruby annotation named by extraction and its loss blocked by the delivered check as layout/ruby, the repair declared; both trees",
+   "sha256_now": "818d0c75ba6e63c327bfaf18ca168eb19e1458e29a281bdc5f497e12d4318289"
   },
   "uk/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",
@@ -121,9 +121,9 @@
    "sha256_now": "c83cb1d04e5b6a3fd9952ee7331ad588f6f606b3478f719a4a3412ccd773ef3a"
   },
   "us/scripts/extract_paragraphs.py": {
-   "changed_by": "feature/step18-5",
-   "commit_subject": "Step 18.5 - the tab the operator left out named by the per-batch check, and an authored tab given its source tab's run properties; both trees",
-   "sha256_now": "26d9e6770929bd6a8c5841c16c1a5d9b7c963910f6432e52a421ed83f142cc33"
+   "changed_by": "feature/step18-6",
+   "commit_subject": "Step 18.6 - a ruby annotation named by extraction and its loss blocked by the delivered check as layout/ruby, the repair declared; both trees",
+   "sha256_now": "0cda5d1a577c80ae60c344f745f6f698c52e0bce99c7a496df4c08769b1133d2"
   },
   "us/scripts/post_process.py": {
    "changed_by": "feature/step16-formatting-part-2",
@@ -136,9 +136,9 @@
    "sha256_now": "720d06d1e9f1ea098b7568245546e85a94e7a29fd59580991b2b13504d811b42"
   },
   "us/scripts/repack_docx.py": {
-   "changed_by": "feature/step18-layout",
-   "commit_subject": "Step 18.4 - the render-only layout shapes named on the delivery, counted and never blocking; repack's look-at block; the corpus arm's body filter; both trees",
-   "sha256_now": "f122142ab70eaa45907fdd26852a1f608e453fe315be14aae2d7259aa46a738c"
+   "changed_by": "feature/step18-6",
+   "commit_subject": "Step 18.6 - a ruby annotation named by extraction and its loss blocked by the delivered check as layout/ruby, the repair declared; both trees",
+   "sha256_now": "27a3ce3a152fb6389b7d9d3d70e5f3dde9745a70ed03522dfad57e4da983033f"
   },
   "us/scripts/source_language_markers.py": {
    "changed_by": "feature/step14-9-7-language-widenings",
@@ -161,9 +161,9 @@
    "sha256_now": "043bfc59f88175b316b112c8d62bde324b24d4d3b0824e4bd6a83df5186e75db"
   },
   "us/scripts/validate_apply.py": {
-   "changed_by": "feature/step18-layout",
-   "commit_subject": "Step 18.4 - the render-only layout shapes named on the delivery, counted and never blocking; repack's look-at block; the corpus arm's body filter; both trees",
-   "sha256_now": "5879cfa7111d33373f0a710d870484acc45b2c2160d09a520727fe386242d001"
+   "changed_by": "feature/step18-6",
+   "commit_subject": "Step 18.6 - a ruby annotation named by extraction and its loss blocked by the delivered check as layout/ruby, the repair declared; both trees",
+   "sha256_now": "a7838c4c08516630a411bb4cc7df6d6c883c1b5afa1748adf7fe67b0ccd158a2"
   },
   "us/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",

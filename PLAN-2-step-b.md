@@ -4537,6 +4537,30 @@ totals, 0 and 0.
 | T2 | the tree's integrity suites | `test_runner_names_every_suite`, `test_no_bytecode_in_tree`, `test_sibling_import_integrity` | no |
 | T3 | the full run, once, on the pull request's exact commit, before the push — the NEXT session's | `tools/cycle_evidence.py full --` the house runner | **YES** |
 
+**18.6's RESULT — BUILT 2026-11-30, worker 21, both trees, LOCAL ONLY** *(the code commit: extraction's ruby block,
+the delivered check's `ruby` shape, repack's repair text, `tests/test_ruby_named.py` and its two registrations,
+`test_container_inventory.py`'s pin re-worded; the choices `DECISIONS-LOG.md` 2026-11-30, worker 21's, (1) to (8))*.
+**Built as planned, no repair:** extraction prints `RUBY ANNOTATION (register A21)` with each owning paragraph's idx
+and count — a table cell's and a text box's at their own paragraph — and the fixed sentence, writing no key; the
+layout arm finds `layout`/`ruby`, blocking, per paired paragraph whose delivery holds fewer, and one document-level
+finding where the body's totals fall further than the paired findings account for, which rule 5b names as
+`"part": "document"`; the totals print on a line of their own, so no earlier line moved. **VERIFY:** the suite, 39
+checks on invented documents, green in both trees, red at the pin (`df99602`'s whole trees, 25 of 39 failing in
+each, the 14 passing being the twins and what did not change; `temp/s1130c_red.py`); 20 planted faults on uk, one
+per deciding line, all killed (`temp/s1130c_mutants.py`) — a first pass left two survivors, the line's tail and the
+nearest-paragraph rule, and the suite gained the whole-line check and a text-box case the text arm pairs; **the FP
+arm, 13 of 13 workdirs per tree, both trees line for line identical** (`temp/s1130c_fp.py`): extraction's notes and
+output byte-identical to the pin's, no ruby block; the delivered check's every finding (200 in all), report and exit
+code the pin's, the one new line `source 0, delivered 0`. The real apply's output on an invented ruby paragraph
+lost the annotation, every character kept, and the check blocks it. **The code review** (high): 6 findings, 2 fixed
+— the line's count relabelled `ruby findings`, the line asserted whole — and 4 declared: a text box written twice
+under `mc:AlternateContent` is counted twice (the other layout shapes read so too); a ruby inside a tracked deletion
+is named as if live; net totals would let a gain hide an unpaired loss, apply writing none; repack's text read by
+the suite from source, a refusal printing it being `test_delivered_layout`'s arm 7. **TEST:** the suites driving
+extraction, the delivered check and repack in both trees, the smoke suite, parity and the integrity suites, through
+`cycle_evidence` (`temp/s1130c_run.py`). **Not done here:** the full run, the push and the merge (the next session's);
+18.7, which tells the operator about the warning and the ruby in skill Steps 10 and 11.
+
 **Which register rows each sub-step works:**
 
 | sub-step | rows | kind |

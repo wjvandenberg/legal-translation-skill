@@ -2413,7 +2413,7 @@ def check_formatting(paired, got, root, oroot, delivered, original):
 # THE LAYOUT ARM -- step 18, sub-step 18.3 (PLAN-2-step-b.md section 3.18).
 # ==========================================================================
 # Every comparison above reads text or run properties; a layout device whose
-# effect is width or height passes all of them. This arm reads the two shapes
+# effect is width or height passes all of them. This arm reads the three shapes
 # the XML of both documents decides, one finding per paragraph, class `layout`,
 # BLOCKING -- the operator repairs it or names it under SKILL.md rule 5b:
 #   width-char -- the SOURCE paragraph holds a full-width padding character
@@ -2428,6 +2428,14 @@ def check_formatting(paired, got, root, oroot, delivered, original):
 #     w:sz, else the paragraph style chain's, else the document defaults';
 #     character styles are not resolved. No size on either side: not judged,
 #     counted.
+#   ruby -- (sub-step 18.6, register A21) the SOURCE paragraph holds a ruby
+#     annotation, a reading set over its base, and the delivered paragraph
+#     holds fewer. Apply cannot rebuild one -- a single `en` string says
+#     nothing of which characters were the reading -- so every character
+#     arrives and the annotation does not: the repair is declared, and this
+#     names it, so the reader is told under rule 5b. Body only. A loss the
+#     pairing did not reach (the body's totals fall further than the paired
+#     findings) is one finding more, at document level.
 # NOT HERE: section 3.18's third shape, `short-tail` (register D2), is NOT
 # built -- a tail's place on its line is not decidable from lengths alone
 # (sub-step 18.3's entry holds the measurement); its remainder is declared.
@@ -2511,6 +2519,11 @@ def _lay_owned(p, tag):
 
 def _lay_pads(p):
     return sum((t.text or '').count(ch) for t in _lay_owned(p, 't') for ch in _LAY_PAD)
+
+
+def _lay_ruby(p):
+    """SUB-STEP 18.6: the ruby annotations p owns (register A21)."""
+    return len(_lay_owned(p, 'ruby'))
 
 
 def _lay_max_sz(p, styles):
@@ -2741,6 +2754,17 @@ def check_layout(paired, got, root, oroot, original):
                 findings.append({'idx': idx, 'class': 'layout', 'shape': 'width-char',
                                  'declared_len': sp, 'delivered_len': dp, 'blocking': True,
                                  'ruling': None, 'note': f'full-width padding {sp} -> {dp}'})
+        sr, dr = one(opars, at_o, _lay_ruby), one(dpars, at_d, _lay_ruby)
+        if sr is Ellipsis or dr is Ellipsis:
+            seen['ambiguous ruby'] += 1
+        elif sr > 0:
+            seen['ruby'] += 1
+            if dr < sr:
+                seen['ruby lost'] += sr - dr
+                findings.append({'idx': idx, 'class': 'layout', 'shape': 'ruby',
+                                 'declared_len': sr, 'delivered_len': dr, 'blocking': True,
+                                 'ruling': None, 'note': f'ruby annotation {sr} -> {dr}: its reading '
+                                 'now sits beside its base'})
         rule = one(opars, at_o, lambda p: _lay_line_rule(p, styles))
         if rule is Ellipsis:
             seen['ambiguous exact'] += 1
@@ -2760,6 +2784,14 @@ def check_layout(paired, got, root, oroot, original):
             findings.append({'idx': idx, 'class': 'layout', 'shape': 'exact-clip',
                              'declared_len': ss, 'delivered_len': ds, 'blocking': True,
                              'ruling': None, 'note': f'largest run {ss} -> {ds} half-points, line exact'})
+    # SUB-STEP 18.6: the body's ruby totals; a loss the pairing did not reach is one finding more.
+    ruby_src = sum(1 for _ in oroot.iter(f'{{{W}}}ruby'))
+    ruby_del = sum(1 for _ in root.iter(f'{{{W}}}ruby'))
+    if ruby_src - ruby_del > seen['ruby lost']:
+        findings.append({'idx': None, 'class': 'layout', 'shape': 'ruby', 'declared_len': ruby_src,
+                         'delivered_len': ruby_del, 'blocking': True, 'ruling': None,
+                         'note': f"ruby annotations lost where no paragraph was paired: "
+                                 f"{ruby_src - ruby_del - seen['ruby lost']}"})
     # THE RENDER-ONLY SHAPES (sub-step 18.4) -- counted, never blocking.
     texts = dict(_completeness_para_texts(oroot))
     claims = {}
@@ -2806,6 +2838,8 @@ def check_layout(paired, got, root, oroot, original):
              'ambiguous_exact': seen['ambiguous exact'], 'exact_no_size': seen['exact no size'],
              'padded': seen['padded'], 'exact': seen['exact'],
              'width_char': shapes['width-char'], 'exact_clip': shapes['exact-clip'],
+             'ruby': {'source': ruby_src, 'delivered': ruby_del, 'paired_holding': seen['ruby'],
+                      'ambiguous': seen['ambiguous ruby'], 'findings': shapes['ruby']},
              'short_tail': 'counted, never blocking - sub-step 18.4',
              'render_only': render_only}, findings)
 
@@ -3114,6 +3148,10 @@ def check_delivered(paragraphs_json, delivered, original=None, journal=None,
               f"no size {lay_summary['exact_no_size']}; not found {lay_summary['not_found']}, "
               f"ambiguous {lay_summary['ambiguous']} and {lay_summary['ambiguous_exact']}; "
               f"styles {lay_summary['styles']}")
+        rb = lay_summary['ruby']
+        print(f"  layout, ruby (sub-step 18.6) - annotations in the body: source {rb['source']}, delivered "
+              f"{rb['delivered']}; paired paragraphs holding one {rb['paired_holding']}, ambiguous "
+              f"{rb['ambiguous']}; ruby findings={rb['findings']}")
         print('  layout, render-only (sub-step 18.4) - counted, never blocking; per shape devices / named / not '
               'found / ambiguous / kept: ' + '; '.join(
                   f"{s} {c['devices']}/{c['named']}/{c['not found']}/{c['ambiguous']}/{c['kept']}"
@@ -3206,7 +3244,9 @@ def main():
                          'ONLY, never blocking (sub-step 16.1); and finds '
                          'full-width padding whose width was lost and a '
                          'larger run under an exact line height - class '
-                         'layout, blocking (sub-step 18.3); and names the '
+                         'layout, blocking (sub-step 18.3) - and a ruby '
+                         'annotation the delivery lost, the same (sub-step '
+                         '18.6); and names the '
                          'paragraphs only a render can judge - leading tabs '
                          'with no stop, empty paragraphs for a page break, '
                          'an unsplittable table row, a justified line ended '

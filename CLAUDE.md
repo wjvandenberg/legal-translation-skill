@@ -175,7 +175,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | phase | what | status | blocked on |
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live with `enforce_admins` | — |
-| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEP 15 CLOSED #196 · STEP 16 CLOSED #199 · STEP 17 CLOSED #200 · STEP 18: 18.1 to 18.5 merged, #201 and #202, 18.6 in 3.18 · 19–22 not begun** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
+| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEP 15 CLOSED #196 · STEP 16 CLOSED #199 · STEP 17 CLOSED #200 · STEP 18: 18.1 to 18.5 merged, #201 and #202, 18.6 built in 3.18, not pushed · 19–22 not begun** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
 | **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here | **NOT STARTED**; its plan written when it starts | phase 2 |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED** | phase 3 |
 | **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 22 | phase 4 — **built only after both skills publish** |
@@ -578,19 +578,19 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-11-30, WORKER 20: 18.5 PLANNED, BUILT AND COMMITTED; LANDING AS ITS OWN PULL REQUEST
+### HANDOFF — 2026-11-30, WORKER 21: 18.6 PLANNED, BUILT AND COMMITTED LOCALLY; NOT PUSHED
 
-**PURPOSE: MET** — 18.5 planned before code, built to that plan in both trees, proved; its plan and RESULT in section
-3.18, the choices in `DECISIONS-LOG.md`. Two commits on `feature/step18-5`: the plan, then code and documents.
+**PURPOSE: MET** — 18.6 planned before code, built to that plan in both trees, proved; its plan and RESULT in section
+3.18, the choices in `DECISIONS-LOG.md`. Two commits on `feature/step18-6`, from main `df99602`: plan, then code.
 
-**STATE:** the planted faults and the FP arm ran on the committed code; one full run on this commit lands it as a
-squash-merge (Wouter, 2026-11-23 and 2026-11-30). LibreOffice converts. **Context: 45% at the record runs.**
+**STATE:** nothing pushed, no pull request; the planted faults and the FP arm ran on the committed code; no full run
+(about 55 minutes, no time before 18:00). LibreOffice not needed. **Context: 32% at the record runs.**
 
-**SINGLE NEXT ACTION:** confirm the 18.5 pull request is MERGED (if not: one full run on the branch tip, then push and
-squash-merge); then 18.6 on a new branch from main, its own plan in section 3.18 written before any code.
+**SINGLE NEXT ACTION:** one full run on `feature/step18-6`'s tip, then push, open "Step 18 - layout, part 3 (18.6)"
+and squash-merge; then 18.7 on a new branch from main, its own plan in section 3.18 written before any code.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** the warning needs notes extracted after 18.5 (two new keys; older notes warn
-nothing); the carry is between-text tabs only, never a leading one (Q3); a cost line has a contents entry's shape (Q4).
+**WHAT A NEW SESSION WOULD GET WRONG:** the ruby is NAMED, never rebuilt (A21's repair stays declared); a loss no
+paragraph pairs is one finding at `"part": "document"`; the corpus holds 0 ruby, so every proof is invented.
 
 **Open, none blocking:** 11b, decision 4 and the render arm (Q43 of 2026-11-20); Q1 to Q5 of 2026-11-23; Q1 to Q11
-of 2026-11-24; Q1 to Q5 of 2026-11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30; F12.
+of 2026-11-24; Q1-Q5 and Q1-Q3 of 2026-11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30; F12.

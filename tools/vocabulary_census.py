@@ -250,6 +250,7 @@ CODE_SWEPT = {
     "tests/test_layout_mode.py": [],
     "tests/test_delivered_layout.py": [],
     "tests/test_tab_authoring.py": [],
+    "tests/test_ruby_named.py": [],
     "tests/test_parity_check.py": [],
     "tests/test_pass_conditions.py": [],
     "tests/test_pre_push_hook.py": [],

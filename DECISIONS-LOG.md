@@ -3562,3 +3562,17 @@ been measured through them; 0 corpus instances in any of 163 parts read (Q3). **
 SAYS** — the loss is decided by the XML of both documents, so the reader can be told, and rule 5b is the only way
 past it, the repair being declared impossible in the pipeline. **(5) `test_container_inventory.py`'S RUBY PIN
 RE-WORDED, ITS VERDICT KEPT** — LOST at apply, as before; its own words asked a later step to change it on purpose.
+
+## 2026-11-30 — the chain, worker 21: 18.6 built; the choices the session's own
+
+*(Under the same go as the plan's entry above; no new question.)* **(6) THE TOTALS PRINT ON THEIR OWN LINE** — not
+appended to 18.3's layout line, so every line a pin-era report printed is printed unchanged, which the FP arm
+asserts. **(7) THE CODE REVIEW (high), 6 FINDINGS, 2 FIXED** — the printed count was the findings' and read as the
+annotations', so it is labelled `ruby findings`; the suite asserted that line by its prefix only, a planted fault
+showed it, and it now asserts the line whole. **4 declared:** a text box written twice under `mc:AlternateContent`
+is counted twice, as by the other layout shapes; a ruby inside a tracked deletion is named as if live; the
+remainder compares net totals, so a gain could hide an unpaired loss, apply writing no ruby; repack's text is read by
+the suite from source, the refusal printing it being `test_delivered_layout`'s. **(8) TWO PLANTED FAULTS SURVIVED A
+FIRST PASS, AND THE SUITE GREW** — the line's tail, and counting every nested ruby rather than the paragraph's own:
+the text-box case had not paired its outer paragraph (the text arm reports it missing when `en` carries the box's
+text), so the suite now pairs it; the pass was re-run in full on the final code, 20 of 20 killed.
