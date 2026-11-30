@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-11-30, WORKER 20 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** sub-step 18.5 planned, built in both trees and landed · its own plan written into section 3.18 before any code, the tab warning and the tab run properties built to it, proved red first, one full run, push and squash-merge · **so that a tab the operator left out is named, and an underlined tab, a line to sign on, keeps its line** *(written immediately after the tag `rollback-2026-11-30b-start`)* |
+| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-11-30, WORKER 21 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** sub-step 18.6 planned, built in both trees and committed locally · its own plan written into section 3.18 before any code, extraction's ruby notice and the delivered check's ruby count built to it, proved red first, no full run and no push · **so that a ruby annotation the pipeline cannot rebuild is named to the operator and blocks the delivery until accepted** *(written immediately after the tag `rollback-2026-11-30c-start`)* |
 | **purpose** | so that goals (ii) and (iv) are BUILT — the formatting-defect classes closed and install-truncation made detectable — each fix pointing at a specific observed failure, never at theory |
 | **serves** | section 3 of `CLAUDE.md` — its **phase 2**, Building. *(This project has used the house's words since 2026-10-13 — phase, step, sub-step — and text dated before that keeps the old ones, read through the mapping in that charter's section 1.3. So do this document's records, whatever their date: each option's verdict and build record after its brief, §9.3's rows, and Parts Two and Four — rename (b2), 2026-10-19.)* |
 | **produces** | steps **3–22** — the fixes for goals (ii) and (iv), each merge-sized, each with its own acceptance condition |
@@ -4479,6 +4479,63 @@ named (Q5); the page-number test copied into extraction, apply importing extract
 apply's by 22 vectors; this plan's key count, corrected above. **TEST:** the suites driving extraction, the validator
 and apply in both trees, the smoke suite, parity and the integrity suites, through `cycle_evidence`
 (`temp/s1130b_run.py`). **Not done here:** 18.6 and 18.7 — 18.7 tells the operator about the warning.
+
+**18.6's OWN PLAN — worker 21, 2026-11-30, WRITTEN BEFORE ANY CODE** *(the choices `DECISIONS-LOG.md` 2026-11-30,
+worker 21's; the questions `temp/s1130-questions.md`)*. **THE PIN IS `df99602`**, main after #202. **Measured first,
+read-only** (`temp/s1130c_probe.py`, the 13 frozen workdirs, a planted control firing first; counts only): **0
+`w:ruby`, 0 `w:rubyBase`, 0 `w:rt`** in the 13 sources' bodies, and 0 in any of their other XML parts — 163 parts read
+in 13 of 13 workdirs, 0 void — 18.1's 0 re-derived, and wider. So everything below rests on invented documents, and
+the FP arm proves only that a corpus with no ruby is left as it was.
+
+**The repair stays declared, as 18.6's entry says:** apply puts the English back as runs with no notion of which
+characters were the reading and which the base, and one unbroken `en` carries no such boundary — so the annotation
+is destroyed, every character kept (register A21). This step makes that loss **seen**, twice, and changes no output.
+
+**Changes, both trees, each edited on its own** (spelling the only difference between them):
+- `extract_paragraphs.py` — after the container inventory it prints, only where the body holds one, a block naming
+  each paragraph holding a ruby annotation by idx, with its count, and a fixed sentence: the reading and its base
+  arrive glued, side by side, in `text`; apply cannot rebuild the annotation; translate the base, and expect the
+  delivered check to name it. **No new key, and paragraphs.json unchanged** (Q1); a ruby in a text box is named at
+  its own paragraph.
+- `validate_apply.py` — the layout arm (`--delivered --original`) gains a third blocking shape, **`ruby`**, bucket 3:
+  per paired paragraph, the source's `w:ruby` count against the delivered partner's, a finding where the delivery
+  holds fewer, paired as `width-char` pairs (ambiguous counted, never judged). And the body's two totals, source
+  and delivered, printed in the layout line; where the delivery has lost more than the paired findings account for
+  (a paragraph the pairing did not reach), one finding more at document level, `idx` none, for the remainder (Q2).
+  Body only: a header's or a note's ruby is not counted (Q3).
+- `repack_docx.py` — the `layout` class's repair text names `ruby`: it cannot be repaired in the pipeline, so it is
+  SKILL.md rule 5b's case, the reader told the reading now sits beside its base.
+- `tests/test_ruby_named.py`, new, invented documents only, and its two registrations;
+  `tests/test_container_inventory.py`'s ruby pin **changed deliberately, its verdict unchanged**: the annotation
+  still LOST at apply, its wording no longer "pinned for a later branch" but declared at 18.6, named by extraction
+  and blocked by the delivered check.
+
+**Must not:** rebuild a ruby, or write any XML apply did not write before; move any existing finding, count or exit
+code (a ruby-free document's report the pin's in every line but the new totals); add a shipped file (198 of 199);
+edit `SKILL.md`, a step document or `README.md` (18.7's); put a corpus-derived example anywhere; look at a rendered
+page of a real document.
+
+**Done when:** the suite, invented only, green in both trees — extraction naming the ruby paragraph's idx and its
+count, silent on a ruby-free twin; the delivered check finding `layout`/`ruby`, blocking (`--strict` exit 1), on a
+delivery that lost the annotation, given idx and counts, and silent where the delivery keeps it or the source has
+none; the document-level remainder found where the pairing misses; the real apply's output on an invented ruby
+paragraph found; repack's repair text naming it — red at the pin and against a planted fault on every deciding line;
+`test_container_inventory` (its pin re-worded) and `test_delivered_layout` green; over the 13 workdirs per tree,
+extraction's output and the delivered check's every finding and exit code the pin's, the only new lines the ruby
+totals, 0 and 0.
+
+**Its VERIFY and TEST, each row's command (`uv run --with lxml python` before every script):**
+
+| row | what it proves | command | LibreOffice? |
+| --- | --- | --- | --- |
+| V1 | the suite red at the pin | `tests/test_ruby_named.py --scripts` the pin's scripts, from `git archive df99602` into `temp/` | no |
+| V2 | the suite green, both trees | `tests/test_ruby_named.py`, then `--variant us` | no |
+| V3 | a planted fault on every deciding line, each killed | `temp/s1130c_mutants.py --variant uk` | no |
+| V4 | the 13 workdirs per tree: extraction and the delivered check against the pin | `temp/s1130c_fp.py --variant uk`, then `us` | no |
+| V5 | parity, the divergence baseline from the index, §5.6's three controls | `tools/parity_check.py`; `tools/leakage_scan.py`, `tools/descriptor_shape_sweep.py`, `tools/publication_check.py` | no |
+| T1 | the suites driving extraction, the delivered check and repack, both trees | `tests/test_container_inventory.py`, `_delivered_layout`, `_extraction_completeness`, `_tab_authoring`, `_delivered_check`, each then `--variant us` | no |
+| T2 | the tree's integrity suites | `test_runner_names_every_suite`, `test_no_bytecode_in_tree`, `test_sibling_import_integrity` | no |
+| T3 | the full run, once, on the pull request's exact commit, before the push — the NEXT session's | `tools/cycle_evidence.py full --` the house runner | **YES** |
 
 **Which register rows each sub-step works:**
 
