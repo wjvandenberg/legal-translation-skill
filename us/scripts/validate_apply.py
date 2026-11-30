@@ -2409,6 +2409,407 @@ def check_formatting(paired, got, root, oroot, delivered, original):
     return summary, findings, lines
 
 
+# ==========================================================================
+# THE LAYOUT ARM -- step 18, sub-step 18.3 (PLAN-2-step-b.md section 3.18).
+# ==========================================================================
+# Every comparison above reads text or run properties; a layout device whose
+# effect is width or height passes all of them. This arm reads the two shapes
+# the XML of both documents decides, one finding per paragraph, class `layout`,
+# BLOCKING -- the operator repairs it or names it under SKILL.md rule 5b:
+#   width-char -- the SOURCE paragraph holds a full-width padding character
+#     (U+3000 ideographic space, U+FF3F full-width low line) and the delivered
+#     paragraph holds fewer: its width was lost, whatever the count (register
+#     D4). A source whose padding is already ASCII is silent.
+#   exact-clip -- the paragraph's line height is EXACT (its own spacing, else
+#     its style chain - the default paragraph style where it names none - else
+#     the document defaults, as the ORIGINAL's styles part says) and its
+#     largest text-run size is larger delivered than in the source: a fixed
+#     line clips the taller glyphs (register D6). A run's size is its direct
+#     w:sz, else the paragraph style chain's, else the document defaults';
+#     character styles are not resolved. No size on either side: not judged,
+#     counted.
+# NOT HERE: section 3.18's third shape, `short-tail` (register D2), is NOT
+# built -- a tail's place on its line is not decidable from lengths alone
+# (sub-step 18.3's entry holds the measurement); its remainder is declared.
+# PAIRED AS THE FORMATTING ARM PAIRS: the delivered partner the text arm
+# claimed, the source by extraction's text; where one text names several
+# paragraphs that measure differently, AMBIGUOUS -- counted, never judged.
+# It prints indices, shapes and counts -- never a word of document text.
+
+_LAY_PAD = (chr(0x3000), chr(0xFF3F))
+
+
+def _lay_styles(original):
+    """{'by': {style id: element}, 'default': default paragraph style id,
+    'rule': the document defaults' line rule, 'sz': their run size} from the
+    ORIGINAL's styles part, and 'ppr' the document defaults' paragraph
+    properties -- empty where it has none or is not a .docx."""
+    import zipfile
+    out = {'by': {}, 'default': None, 'rule': None, 'sz': None, 'ppr': None}
+    if not original or original.lower().endswith('.xml'):
+        return out
+    with zipfile.ZipFile(original) as zf:
+        if 'word/styles.xml' not in zf.namelist():
+            return out
+        sroot = etree.fromstring(zf.read('word/styles.xml'))
+    for s in sroot.iter(f'{{{W}}}style'):
+        sid = s.get(f'{{{W}}}styleId')
+        out['by'][sid] = s
+        if s.get(f'{{{W}}}type') == 'paragraph' and s.get(f'{{{W}}}default') in ('1', 'true'):
+            out['default'] = sid
+    dd = sroot.find(f'{{{W}}}docDefaults')
+    if dd is not None:
+        out['ppr'] = dd.find(f'{{{W}}}pPrDefault/{{{W}}}pPr')
+        sp = dd.find(f'{{{W}}}pPrDefault/{{{W}}}pPr/{{{W}}}spacing')
+        out['rule'] = sp.get(f'{{{W}}}lineRule') if sp is not None else None
+        sz = dd.find(f'{{{W}}}rPrDefault/{{{W}}}rPr/{{{W}}}sz')
+        out['sz'] = _lay_int(_fmt_val(sz, 'val'))
+    return out
+
+
+def _lay_int(v):
+    return int(v) if (v or '').isdigit() else None
+
+
+def _lay_chain(p, styles):
+    """The paragraph's style chain, nearest first: its pStyle, or the default
+    paragraph style where it names none or names one the part lacks, then each
+    basedOn parent."""
+    by = styles['by']
+    ppr = p.find(f'{{{W}}}pPr')
+    sid = _fmt_val(ppr.find(f'{{{W}}}pStyle') if ppr is not None else None, 'val')
+    if sid not in by:
+        sid = styles['default']
+    chain, seen = [], set()
+    while sid and sid in by and sid not in seen:
+        seen.add(sid)
+        chain.append(by[sid])
+        sid = _fmt_val(by[sid].find(f'{{{W}}}basedOn'), 'val')
+    return chain
+
+
+def _lay_line_rule(p, styles):
+    """The paragraph's line rule: its own pPr/spacing, else its style chain's,
+    else the document defaults' -- None where none says."""
+    ppr = p.find(f'{{{W}}}pPr')
+    sp = ppr.find(f'{{{W}}}spacing') if ppr is not None else None
+    if sp is not None and sp.get(f'{{{W}}}lineRule') is not None:
+        return sp.get(f'{{{W}}}lineRule')
+    for s in _lay_chain(p, styles):
+        sp = s.find(f'{{{W}}}pPr/{{{W}}}spacing')
+        if sp is not None and sp.get(f'{{{W}}}lineRule') is not None:
+            return sp.get(f'{{{W}}}lineRule')
+    return styles['rule']
+
+
+def _lay_owned(p, tag):
+    """Every `tag` element whose NEAREST paragraph is p -- a text box's runs
+    are the text box paragraph's, as the journal's text contract says."""
+    p_tag = f'{{{W}}}p'
+    return [el for el in p.iter(f'{{{W}}}{tag}') if next(el.iterancestors(p_tag), None) is p]
+
+
+def _lay_pads(p):
+    return sum((t.text or '').count(ch) for t in _lay_owned(p, 't') for ch in _LAY_PAD)
+
+
+def _lay_max_sz(p, styles):
+    """The largest size, in half-points, of a text run p owns: its DIRECT w:sz,
+    else the paragraph style chain's, else the document defaults' -- None where
+    no run says and no style does. Character styles are not resolved."""
+    style_sz = None
+    for s in _lay_chain(p, styles):
+        style_sz = _lay_int(_fmt_val(s.find(f'{{{W}}}rPr/{{{W}}}sz'), 'val'))
+        if style_sz is not None:
+            break
+    if style_sz is None:
+        style_sz = styles['sz']
+    sizes = []
+    for r in _lay_owned(p, 'r'):
+        if not ''.join(t.text or '' for t in r.findall(f'{{{W}}}t')):
+            continue
+        direct = _lay_int(_fmt_val(r.find(f'{{{W}}}rPr/{{{W}}}sz'), 'val'))
+        size = direct if direct is not None else style_sz
+        if size is not None:
+            sizes.append(size)
+    return max(sizes) if sizes else None
+
+
+# THE RENDER-ONLY SHAPES -- sub-step 18.4. A device whose effect only a render
+# shows: the ORIGINAL's XML finds it, and the check NAMES the paragraph a
+# reader must look at, COUNTED and NEVER BLOCKING (ruling `render-only`, Gate
+# A's default in section 3.18): no exit code moves, and repack prints each one
+# for the delivery notes' item 3. One finding per device, paired as above; a
+# device paragraph not found, or ambiguous, is counted and never named.
+#   tab-position (D1) -- the paragraph's first text follows a rendered tab and
+#     no tab stop is set, by its own pPr/tabs or its style chain (a `clear`
+#     stop removing one); a stop of its own or a style's is silent.
+#   empty-run (D5) -- two or more consecutive empty body paragraphs before one
+#     with text, no page or section break in the run, the paragraph before it
+#     or the one after; named at the paragraph after the run.
+#   cantsplit-table (D3) -- a table holding a row whose cantSplit is on;
+#     named at the first declared paragraph across such rows, in row order,
+#     whose text names it alone.
+#   short-tail (D2) -- a justified paragraph holding a manual line break whose
+#     break-ended segments changed in number or in length; no threshold.
+
+_LAY_JUST = ('both', 'distribute', 'thaiDistribute', 'lowKashida', 'mediumKashida', 'highKashida')
+_LAY_SEEN = {
+    'tab-position': 'text placed by leading tabs with no tab stop: check it still lines up',
+    'empty-run': 'empty paragraphs stand in for a page break: check this paragraph starts where the source\'s does',
+    'cantsplit-table': 'a table row that may not split across pages: check where the page breaks around it',
+    'short-tail': 'a justified line ended by a manual break: check its last line is not stretched across the page',
+}
+
+
+def _lay_on(el):
+    return el is not None and _fmt_val(el, 'val') not in ('0', 'false', 'off')
+
+
+def _lay_jc(p, styles):
+    """The paragraph's alignment: its own pPr/jc, else its style chain's, else
+    the document defaults' -- None where none says."""
+    for ppr in [p.find(f'{{{W}}}pPr')] + [s.find(f'{{{W}}}pPr') for s in _lay_chain(p, styles)] \
+            + [styles.get('ppr')]:
+        jc = ppr.find(f'{{{W}}}jc') if ppr is not None else None
+        if jc is not None and _fmt_val(jc, 'val') is not None:
+            return _fmt_val(jc, 'val')
+    return None
+
+
+def _lay_stops(p, styles):
+    """The tab stops in force: the style chain's, farthest first, then the
+    paragraph's own -- a `clear` stop removing the one at its position."""
+    stops = set()
+    for ppr in [s.find(f'{{{W}}}pPr') for s in reversed(_lay_chain(p, styles))] + [p.find(f'{{{W}}}pPr')]:
+        for t in (ppr.findall(f'{{{W}}}tabs/{{{W}}}tab') if ppr is not None else ()):
+            if _fmt_val(t, 'val') == 'clear':
+                stops.discard(t.get(f'{{{W}}}pos'))
+            else:
+                stops.add(t.get(f'{{{W}}}pos'))
+    return stops
+
+
+def _lay_atoms(p):
+    """What p owns, in order: ('t', text), ('tab', '') for a rendered tab --
+    never a stop -- and ('br', '') for a manual line break."""
+    out, t_, tab_, br_ = [], f'{{{W}}}t', f'{{{W}}}tab', f'{{{W}}}br'
+    for el in _lay_owned(p, '*'):
+        if el.tag == t_ and el.text:
+            out.append(('t', el.text))
+        elif el.tag == tab_ and el.getparent().tag == f'{{{W}}}r':
+            out.append(('tab', ''))
+        elif el.tag == br_ and el.get(f'{{{W}}}type', 'textWrapping') == 'textWrapping':
+            out.append(('br', ''))
+    return out
+
+
+def _lay_lead_tabs(p):
+    """The rendered tabs before p's first non-blank text."""
+    n = 0
+    for kind, s in _lay_atoms(p):
+        if kind == 'tab':
+            n += 1
+        elif kind == 't' and s.strip():
+            break
+    return n
+
+
+def _lay_segments(p):
+    """The lengths of p's segments each ended by a manual line break."""
+    segs, cur = [], []
+    for kind, s in _lay_atoms(p):
+        if kind == 'br':
+            segs.append(len(''.join(cur).strip()))
+            cur = []
+        else:
+            cur.append(s if kind == 't' else ' ')
+    return tuple(segs)
+
+
+def _lay_empty(p):
+    return (not ''.join(t.text or '' for t in p.iter(f'{{{W}}}t')).strip()
+            and not any(next(p.iter(f'{{{W}}}{tag}'), None) is not None for tag in ('drawing', 'pict', 'object')))
+
+
+def _lay_break(p):
+    if p is None or p.tag != f'{{{W}}}p':
+        return False
+    if any(br.get(f'{{{W}}}type') == 'page' for br in p.iter(f'{{{W}}}br')):
+        return True
+    ppr = p.find(f'{{{W}}}pPr')
+    return ppr is not None and (_lay_on(ppr.find(f'{{{W}}}pageBreakBefore'))
+                                or ppr.find(f'{{{W}}}sectPr') is not None)
+
+
+def _lay_empty_runs(root):
+    """{the paragraph after the run: how many empty paragraphs the run holds}."""
+    body = root.find(f'{{{W}}}body')
+    kids = [k for k in (body if body is not None else ()) if k.tag in (f'{{{W}}}p', f'{{{W}}}tbl')]
+    out, i = {}, 0
+    while i < len(kids):
+        if kids[i].tag != f'{{{W}}}p' or not _lay_empty(kids[i]):
+            i += 1
+            continue
+        j = i
+        while j < len(kids) and kids[j].tag == f'{{{W}}}p' and _lay_empty(kids[j]):
+            j += 1
+        nxt = kids[j] if j < len(kids) else None
+        if (j - i >= 2 and nxt is not None and nxt.tag == f'{{{W}}}p'
+                and not any(_lay_break(x) for x in kids[i:j])
+                and not (i > 0 and _lay_break(kids[i - 1])) and not _lay_break(nxt)):
+            out[nxt] = j - i
+        i = j
+    return out
+
+
+def _lay_cantsplit(tbl):
+    """The rows of tbl -- its own, not a nested table's -- whose cantSplit is on."""
+    return [tr for tr in tbl.findall(f'{{{W}}}tr') if _lay_on(tr.find(f'{{{W}}}trPr/{{{W}}}cantSplit'))]
+
+
+def _lay_devices(oroot, opars, styles, texts, claimed):
+    """[(shape, source paragraph index, source measure)] -- every render-only
+    device in the ORIGINAL, in document order per shape. A cantSplit table's
+    paragraph is the first one across its unsplittable rows, in row order,
+    whose text is DECLARED and names that paragraph alone (`claimed`) --
+    None, so counted, where there is none."""
+    at = {el: i for i, el in enumerate(opars)}
+    out = []
+    for i, p in enumerate(opars):
+        lead = _lay_lead_tabs(p)
+        if lead and not _lay_stops(p, styles):
+            out.append(('tab-position', i, lead))
+    for p, n in _lay_empty_runs(oroot).items():
+        out.append(('empty-run', at[p], n))
+    for tbl in oroot.iter(f'{{{W}}}tbl'):
+        rows = _lay_cantsplit(tbl)
+        if rows:
+            first = next((at[p] for tr in rows for p in tr.iter(f'{{{W}}}p')
+                          if texts.get(at[p]) in claimed), None)
+            out.append(('cantsplit-table', first, len(rows)))
+    for i, p in enumerate(opars):
+        segs = _lay_segments(p)
+        if segs and _lay_jc(p, styles) in _LAY_JUST:
+            out.append(('short-tail', i, segs))
+    return out
+
+
+def _lay_measure(shape, p, empties):
+    """The device's measure on any paragraph, source or delivered."""
+    if shape == 'tab-position':
+        return _lay_lead_tabs(p)
+    if shape == 'empty-run':
+        return empties.get(p, 0)
+    if shape == 'cantsplit-table':
+        tbl = next(p.iterancestors(f'{{{W}}}tbl'), None)
+        return len(_lay_cantsplit(tbl)) if tbl is not None else 0
+    return _lay_segments(p)
+
+
+def check_layout(paired, got, root, oroot, original):
+    """The layout arm: (summary, findings). Findings are BLOCKING, class
+    `layout` -- see the block comment above. `paired` and `got` are the text
+    arm's own."""
+    from collections import Counter
+    if oroot is None:
+        return {'ran': False, 'why': 'no original given'}, []
+    styles = _lay_styles(original)
+    opars, dpars = list(oroot.iter(f'{{{W}}}p')), list(root.iter(f'{{{W}}}p'))
+    src_at, deliv_at = {}, {}
+    for i, text in _completeness_para_texts(oroot):
+        src_at.setdefault(text, []).append(i)
+    for i, m, a, r in got:
+        deliv_at.setdefault((m, a, r), []).append(i)
+
+    def one(pars, at, measure):
+        vals = {measure(pars[i]) for i in at}
+        return vals.pop() if len(vals) == 1 else Ellipsis
+
+    seen, findings = Counter(), []
+    for idx, _decl, source, key, _cmp in paired:
+        at_o, at_d = src_at.get((source or '').strip()), deliv_at.get(tuple(key))
+        if not at_o or not at_d:
+            seen['not found'] += 1
+            continue
+        sp, dp = one(opars, at_o, _lay_pads), one(dpars, at_d, _lay_pads)
+        if sp is Ellipsis or dp is Ellipsis:
+            seen['ambiguous'] += 1
+        elif sp > 0:
+            seen['padded'] += 1
+            if dp < sp:
+                findings.append({'idx': idx, 'class': 'layout', 'shape': 'width-char',
+                                 'declared_len': sp, 'delivered_len': dp, 'blocking': True,
+                                 'ruling': None, 'note': f'full-width padding {sp} -> {dp}'})
+        rule = one(opars, at_o, lambda p: _lay_line_rule(p, styles))
+        if rule is Ellipsis:
+            seen['ambiguous exact'] += 1
+            continue
+        if rule != 'exact':
+            continue
+        seen['exact'] += 1
+        ss = one(opars, at_o, lambda p: _lay_max_sz(p, styles))
+        ds = one(dpars, at_d, lambda p: _lay_max_sz(p, styles))
+        if ss is Ellipsis or ds is Ellipsis:
+            seen['ambiguous exact'] += 1
+            continue
+        if ss is None or ds is None:
+            seen['exact no size'] += 1
+            continue
+        if ds > ss:
+            findings.append({'idx': idx, 'class': 'layout', 'shape': 'exact-clip',
+                             'declared_len': ss, 'delivered_len': ds, 'blocking': True,
+                             'ruling': None, 'note': f'largest run {ss} -> {ds} half-points, line exact'})
+    # THE RENDER-ONLY SHAPES (sub-step 18.4) -- counted, never blocking.
+    texts = dict(_completeness_para_texts(oroot))
+    claims = {}
+    for idx, _decl, source, key, _cmp in paired:
+        claims.setdefault((source or '').strip(), []).append((idx, tuple(key)))
+    empties = (_lay_empty_runs(oroot), _lay_empty_runs(root))
+    devices = _lay_devices(oroot, opars, styles, texts,
+                           {t for t in claims if len(src_at.get(t) or ()) == 1})
+    dev_at = {}
+    for shape, i, measure in devices:
+        dev_at.setdefault(shape, {})[i] = measure
+    taken, render, seen_rows = Counter(), Counter(), []
+    size = (lambda m: len(m) if isinstance(m, tuple) else m)
+    for shape, i, measure in devices:
+        render[(shape, 'devices')] += 1
+        text = texts.get(i)
+        claim = claims.get(text, [])
+        if taken[(shape, text)] >= len(claim):
+            render[(shape, 'not found')] += 1
+            continue
+        if len({dev_at[shape].get(j) for j in src_at[text]}) != 1:
+            render[(shape, 'ambiguous')] += 1
+            continue
+        idx, key = claim[taken[(shape, text)]]
+        taken[(shape, text)] += 1
+        dm = one(dpars, deliv_at.get(key) or [], lambda p: _lay_measure(shape, p, empties[1]))
+        if shape == 'short-tail':
+            if dm is Ellipsis:
+                render[(shape, 'ambiguous')] += 1
+                continue
+            if dm == measure:
+                render[(shape, 'kept')] += 1
+                continue
+        render[(shape, 'named')] += 1
+        seen_rows.append({'idx': idx, 'class': 'layout', 'shape': shape, 'declared_len': size(measure),
+                          'delivered_len': None if dm is Ellipsis else size(dm), 'blocking': False,
+                          'ruling': 'render-only', 'note': _LAY_SEEN[shape]})
+    findings.extend(seen_rows)
+    render_only = {s: {k: render[(s, k)] for k in ('devices', 'named', 'not found', 'ambiguous', 'kept')}
+                   for s in _LAY_SEEN}
+    shapes = Counter(f['shape'] for f in findings)
+    return ({'ran': True, 'styles': 'the original\'s' if styles['by'] else 'NONE - own spacing only',
+             'paired': len(paired), 'not_found': seen['not found'], 'ambiguous': seen['ambiguous'],
+             'ambiguous_exact': seen['ambiguous exact'], 'exact_no_size': seen['exact no size'],
+             'padded': seen['padded'], 'exact': seen['exact'],
+             'width_char': shapes['width-char'], 'exact_clip': shapes['exact-clip'],
+             'short_tail': 'counted, never blocking - sub-step 18.4',
+             'render_only': render_only}, findings)
+
+
 def check_delivered(paragraphs_json, delivered, original=None, journal=None,
                     strict=False, report_json=None):
     """Compare the DELIVERED document against what was declared, and its
@@ -2668,6 +3069,9 @@ def check_delivered(paragraphs_json, delivered, original=None, journal=None,
     side_summary, side_findings, side_lines = check_sides(
         delivered, original, os.path.dirname(os.path.abspath(paragraphs_json)))
     findings.extend(side_findings)
+    # THE LAYOUT ARM (sub-step 18.3) -- blocking, class `layout`.
+    lay_summary, lay_findings = check_layout(paired, got, root, oroot, original)
+    findings.extend(lay_findings)
     # THE FORMATTING ARM (sub-step 16.1) -- report only, and kept out of `findings`.
     fmt_summary, _fmt_found, fmt_lines = check_formatting(paired, got, root, oroot, delivered, original)
     examined = sum(counts[c] for c in counts if not c.startswith('anchor'))
@@ -2695,13 +3099,27 @@ def check_delivered(paragraphs_json, delivered, original=None, journal=None,
           + (' (' + '  '.join(f'{k}={v}' for k, v in sorted(by_ruling.items())) + ')'
              if counted else '')
           + '  - Wouter\'s rulings: edge whitespace 2026-09-24, A15\'s signature 2026-09-25, '
-          'flattened comments 2026-09-25 (4), an added space 2026-09-30')
+          'flattened comments 2026-09-25 (4), an added space 2026-09-30; render-only is Gate A\'s '
+          'default (sub-step 18.4), no ruling')
     for a in anchors:
         mark = '' if a['original'] == a['delivered'] else '   <- differs'
         print(f"  anchor {a['anchor']:<18} original {a['original']:>4}  "
               f"delivered {a['delivered']:>4}{mark}")
     for line in side_lines:
         print(line)
+    if lay_summary['ran']:
+        print(f"  layout (sub-step 18.3) - paired {lay_summary['paired']}: full-width padding in "
+              f"{lay_summary['padded']}, width lost width-char={lay_summary['width_char']}; exact line "
+              f"height in {lay_summary['exact']}, a larger run exact-clip={lay_summary['exact_clip']}; "
+              f"no size {lay_summary['exact_no_size']}; not found {lay_summary['not_found']}, "
+              f"ambiguous {lay_summary['ambiguous']} and {lay_summary['ambiguous_exact']}; "
+              f"styles {lay_summary['styles']}")
+        print('  layout, render-only (sub-step 18.4) - counted, never blocking; per shape devices / named / not '
+              'found / ambiguous / kept: ' + '; '.join(
+                  f"{s} {c['devices']}/{c['named']}/{c['not found']}/{c['ambiguous']}/{c['kept']}"
+                  for s, c in lay_summary['render_only'].items()))
+    else:
+        print(f"  layout (sub-step 18.3) - NOT RUN, {lay_summary['why']}")
     for f in findings:
         where = (f"idx={f['idx']}" if f['idx'] is not None else
                  f"{f.get('part') or ''}#{f['id']}" if f.get('id') is not None else
@@ -2725,6 +3143,7 @@ def check_delivered(paragraphs_json, delivered, original=None, journal=None,
                                                    source_relative=oroot is not None),
                                   'blocking': len(blockers), 'counted': counted,
                                   'sides': side_summary, 'findings': findings,
+                                  'layout': lay_summary,
                                   'formatting': fmt_summary}, indent=1) + '\n').encode('utf-8'))
     if examined == 0 or not got:
         print('  VOID - nothing was examined, which is never the same as clean')
@@ -2737,6 +3156,7 @@ def check_delivered(paragraphs_json, delivered, original=None, journal=None,
     print('  PASSED: every declared paragraph is in the delivered document, '
           'and every anchor the original has'
           + (', and every side part it has' if side_summary['read'] else '')
+          + (', and no layout device lost' if lay_summary['ran'] else '')
           + (f' - {counted} difference(s) counted, not blocking' if counted else ''))
     return 0
 
@@ -2783,7 +3203,15 @@ def main():
                          'against the delivery and the declarations beside '
                          'the notes (C6). Also compares each paired '
                          "paragraph's formatting with its source's - REPORT "
-                         'ONLY, never blocking (sub-step 16.1).')
+                         'ONLY, never blocking (sub-step 16.1); and finds '
+                         'full-width padding whose width was lost and a '
+                         'larger run under an exact line height - class '
+                         'layout, blocking (sub-step 18.3); and names the '
+                         'paragraphs only a render can judge - leading tabs '
+                         'with no stop, empty paragraphs for a page break, '
+                         'an unsplittable table row, a justified line ended '
+                         'by a manual break - counted, never blocking '
+                         '(sub-step 18.4).')
     ap.add_argument('--journal', metavar='JOURNAL_JSON', default=None,
                     help='With --delivered: the change journal to apply. '
                          'Default: post_process_journal.json beside the notes.')

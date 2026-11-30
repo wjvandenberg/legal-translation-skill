@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-11-20, WORKER 11 OF THE CHAIN OF 2026-11-20 — SESSION PURPOSE — what · how · purpose:** 17.6, the close of step 17: its register rows filed, the rendered diff of 17.2 to 17.4's code on a synthetic fixture, section 2's row noted as corrected, 17.2's three declared review points taken or left · byte-exact splices on the CRLF documents, audit_register before and after with its FAIL rows diffed, render_diff headless, one full run on the pushed commit, then PR #200 squash-merged on green · **so that step 17 is closed in section 3.1 and step 18 starts from main** *(written immediately after the tag `rollback-2026-11-20c-start`)* |
+| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-11-30, WORKER 19 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** sub-step 18.4 committed on complete proofs, then 18.1 to 18.4 landed on main · the planted faults, the FP arm, the TEST and VERIFY records re-run in full, one full run at the new tip, push and squash-merge of #201 · **so that the layout devices only a render can judge are named on the delivery for a reviewing lawyer, on main** *(written immediately after the tag `rollback-2026-11-30a-start`)* |
 | **purpose** | so that goals (ii) and (iv) are BUILT — the formatting-defect classes closed and install-truncation made detectable — each fix pointing at a specific observed failure, never at theory |
 | **serves** | section 3 of `CLAUDE.md` — its **phase 2**, Building. *(This project has used the house's words since 2026-10-13 — phase, step, sub-step — and text dated before that keeps the old ones, read through the mapping in that charter's section 1.3. So do this document's records, whatever their date: each option's verdict and build record after its brief, §9.3's rows, and Parts Two and Four — rename (b2), 2026-10-19.)* |
 | **produces** | steps **3–22** — the fixes for goals (ii) and (iv), each merge-sized, each with its own acceptance condition |
@@ -4035,6 +4035,394 @@ the pin first; mutants on every deciding line; the corpus arm (b) with `--ref` o
 check and the divergence baseline; the three confidentiality controls. **TEST:** the suites that drive
 `quality_check`, `reorder_definitions`, apply, `validate_en_runs` and the tracked-change path, both trees; the
 smoke suite; the full run once per pull request, before the push.
+
+### 3.18 Layout — step 18 · *option 11, 11a only* · **PLANNED 2026-11-20, unattended — the session's answers, Wouter's to overturn**
+
+> **FOR THE BUILD — THE PLAN, 2026-11-20** *(worker 12 of the chain of 2026-11-20; Wouter's words of 2026-11-20 the
+> go; every choice below `DECISIONS-LOG.md` 2026-11-20, worker 12's, his to overturn)*. Section 3.10 owns WHAT step
+> 18 is — 11a, see it and say so, every flagged instance classified into one of its three buckets — option 11 in
+> section 6 owns why, and section 2's row adds the tab-authoring rule and the justified-short-tail check. This owns
+> HOW and the order. **Needs first:** step 4's disclosure channel (rule 5b, and repack's `accepted_consequences.json`);
+> step 11's delivered-document check, `validate_apply.py --delivered --original`, the road a delivered finding takes
+> to that channel; step 17, closed with #200 (e36b753), whose rewrite already tells the operator to author the tab.
+> **Unblocks:** the deferred 11b decision — 3.10's revisit trigger is this step's classification run, so 18.2's table
+> goes to Wouter as decision 4's evidence; step 21's claims; phase 3, whose Cowork runs meet the new findings first.
+> **Done when:** 18.1 to 18.7 each meet their own *Done when* below, and together 3.10's: the check fires on the
+> four documents the register records — D11, D10, D03 with D03B, D04 — stays silent on D01, the positive control,
+> and classifies every instance it flags.
+
+**What step 18 is not.** It repairs nothing: no paragraph property, tab stop, page break, table property or settings
+part is written, and the golden rule stays unopened (3.10). Wouter's signature-block complaint stays on the page,
+disclosed. L2's definitions-block walk, 17.6's rendered finding, is not layout: it stays L2's, open for phase 3.
+
+**Read 2026-11-20, read-only — no corpus count taken yet; 18.1 takes them:**
+
+| what | read |
+|---|---|
+| the rows section 9.3 maps here | D1 to D5; and two placed here by steps 16 and 17 — A3's remainder (the tab rule's detection, and a source tab's run properties carried onto an authored tab: 12 underlined and 17 shaded tab runs in between-text paragraphs, 0 under an authored entry, 16.7) and A21 (ruby, 0 corpus instances) |
+| D6, the exact line height | 3.10's (d) places its fix in option 3, and steps 15 to 17 closed without touching it — so its detection is taken here, the session's answer |
+| the channel | a finding of `validate_apply.py --delivered` blocks unless marked otherwise; repack refuses the archive until each blocking finding passes or is named in `accepted_consequences.json`, then prints the ACCEPTED CONSEQUENCE block for the delivery notes; a non-blocking finding is counted and never blocks, as step 11's count-it ruling set |
+| a renderer inside the skill | LibreOffice is reached at skill Step 1b only, through the docx skill's `soffice.py`, for a legacy `.doc`; no shipped script reads a PDF, and `lxml` is the only third-party import |
+| the tree | 198 of 199 files, the last slot step 22's (§6.3) — so **every shipped change lands in an existing script** |
+| `tools/render_diff.py` | compares an OLD against a NEW deliverable, and source against target by page count only; `--post-process` calls the reorder with neither `--notes` nor `--styles`, so it no longer mirrors skill Step 7 (17.5) |
+
+**Two splits shape the plan.** (1) **What needs a render and what does not.** D2's short tail, D4's width-bearing
+padding and D6's clipping hazard are decided by the XML of the two documents, so they can run on every delivery;
+D1's tab-positioned block, D5's hand-made page break and D3's table that moves are decided only where the page is
+drawn. (2) **Where the render lives.** A rendered comparison inside the shipped skill needs a renderer at run time
+and a PDF read with the standard library and `lxml` alone; neither is proved. **The session's answer, gated at
+18.1:** the render is a development instrument in `tools/` — it produces the classification, which is the
+deliverable — and the shipped check names each render-dependent device on the delivery as a page a reader must look
+at; whether a render arm ships goes to Wouter with 18.2's numbers.
+
+**The sub-steps,** in this order — measure, classify, then the shipped checks, the instruction last. **THE PIN IS
+`e36b753`**, main at step 17's close:
+
+- **18.1 — the inventory and the render probe, measured first.** LIGHT, read-only, no shipped byte. **(a)** Over the
+  13 frozen workdirs, both trees, counts by mechanism and doc-id only, a planted control firing on every count
+  first: paragraphs positioned by leading tab runs with no tab stop in their properties (D1, bucket 1), and the same
+  shape with stops (the positive control's); runs of two or more empty paragraphs before a non-empty one, with no
+  page break in or before it (D5, bucket 2); full-width padding characters, source against apply's output on a copy
+  (D4); justified paragraphs with a segment ended by a manual break, each segment's length in the source and in the
+  English (D2); `cantSplit` tables (D3); paragraphs whose line height is exact and whose delivered run is larger than
+  its source run (D6); between-text source tabs with no tab authored in `en`, re-deriving 16.7's 39, and the
+  underlined and shaded tab runs, re-deriving its 12 and 17; ruby, re-deriving 0. **(b)** On SYNTHETIC fixtures
+  only: whether a bookmark set on a device paragraph of a copy — never the delivered file — survives LibreOffice's
+  headless PDF export as a destination carrying its page and position, and whether that reads back with the
+  standard library alone. **(c)** On a synthetic justified paragraph: the word gap LibreOffice draws with and
+  without Word's `doNotExpandShiftReturn` setting — D2's untested lead, measured and not used, a settings part being
+  11b's kind of lever. *Done when:* the table filed in this entry, every count with its doc-ids; (b) and (c) each
+  answered yes or no with its measurement. **Checked against:** apply's output on a copy, never a delivered client
+  file; no rendered page of a real document looked at (§5.6). **MEASURED 2026-11-20 — its result follows this list.**
+  **GATE A — the render's home, decided on (b).** If a destination's page and position read back with the standard
+  library on every synthetic shape, a shipped render arm becomes a question for Wouter at 18.2's close, with its
+  cost; **if not, or if unclear, the render stays in `tools/` and 18.4's findings are non-blocking** — the default,
+  taken without asking.
+- **18.2 — the classification run, the deliverable.** MEDIUM, `tools/` only, no shipped byte. `render_diff.py` gains
+  a layout mode: for each device 18.1's inventory finds, its page and position in the source's render and in the
+  delivery's, read mechanically — from the bookmark destinations if 18.1 (b) says yes, otherwise from the page on
+  which the device's paragraph starts — every image deleted, as `--doc` does today; and `--post-process` passes
+  `--notes` and `--styles`, so it mirrors skill Step 7 again. Run over the corpus and the 13 workdirs, both
+  variants, the positive control included. *Done when:* a table of every flagged instance — its mechanism, its
+  bucket, whether its rendered position moved — by doc-id, firing on D11, D10, D03 with D03B and D04, silent on
+  D01's tab-stop blocks; the share in buckets 1 and 2 stated in instances, not mechanisms (3.10). **3.10's revisit
+  trigger is then met:** the table goes to Wouter as decision 4's evidence, 11b his; nothing in this step waits on
+  it. *VERIFY:* a synthetic fixture per bucket, the moved device found and the unmoved one not; the positive
+  control's shape silent. *TEST:* `render_diff`'s own suite; the smoke suite. **MUST NOT:** show, keep or commit a
+  page of a real document; render without `--headless`.
+- **18.3 — the three checks that need no render.** MEDIUM, both trees, `validate_apply.py --delivered --original`
+  and repack's repair text only. A new finding class, `layout`, with three shapes, each bucket 3 and each
+  blocking, so the operator repairs it or names it under rule 5b: `short-tail` (D2 — a segment ended by a manual
+  break in a justified paragraph whose last line the English leaves short where the source's was not, the
+  threshold derived from 18.1's lengths, never chosen); `width-char` (D4 — a full-width padding character in the
+  source whose width the delivery lost, whatever its count); `exact-clip` (D6 — a run larger than its source in a
+  paragraph whose line height is exact). **GATE B — on 18.1's counts and 18.2's table:** a shape that fires on a
+  corpus document the register does not name, where 18.2 shows nothing moved on the page, ships non-blocking,
+  counted, its reason in this entry. *TP, invented:* each shape, and its inherited twin silent — a source tail
+  already short, a source padding already ASCII. *FP:* the 13 workdirs per tree, every verdict as at the pin but
+  the instances 18.1 counted, each named by doc-id. **MUST NOT:** an existing class's verdict or exit code; any
+  repair.
+- **18.4 — the devices only a render can judge, named on the delivery.** MEDIUM, both trees, the same two scripts.
+  Shapes `tab-position` (bucket 1, leading tab runs with no tab stop), `empty-run` (bucket 2, two or more empty
+  paragraphs standing in for a page break) and `cantsplit-table` (bucket 3), each finding naming the paragraph to
+  look at and why. **Under Gate A's default they are non-blocking:** printed and counted, and skill Step 11 carries
+  each into the delivery notes' third item — never a block the operator cannot discharge without a renderer.
+  *TP, invented:* each shape; D01's shape, tab stops present, silent. *FP:* the 13 workdirs, each new line one 18.1
+  counted. **MUST NOT:** block on a device whose effect the check cannot see. *Its own plan and RESULT follow 18.3's RESULT.*
+- **18.5 — the tab-authoring rule's detection, and the tab's run properties.** MEDIUM, both trees. **(a)** The
+  per-batch check names every entry whose source separates two pieces of text with a tab while its `en` authors
+  none — leaving out what step 6 places and an `en` equal to its source — as a warning by idx, never an exit code;
+  its home, `validate_translations.py` or `validate_en_runs.py`, settled in the sub-step's own plan. **(b)** Apply
+  carries a source between-text tab's run properties onto the authored tab in the same order where the two counts
+  agree, so an underlined tab — a line to sign on — keeps its line; where they differ, as today. *TP, invented:* an
+  authored tab under an underlined source tab keeps the underline; a missing tab named. *FP:*
+  `tests/test_authored_tabs.py` and `tests/test_toc_shapes.py` unchanged; the corpus byte-quiet, 0 authored entries
+  sitting on a property-bearing tab (16.7). **MUST NOT:** the table-of-contents placement step 6 built; clause 3's
+  drop of the source's own tabs from the runs it rebuilds.
+- **18.6 — A21: the ruby named, not rebuilt.** LIGHT, both trees. Extraction prints each paragraph holding a ruby
+  annotation, telling the operator its reading and its base arrive glued in `text`; the delivered check counts ruby
+  in the source against the delivery and names a loss as `layout`/`ruby`, bucket 3, blocking, so it reaches the
+  reader. **The repair stays declared:** a boundary between reading and base that no notes can carry.
+  `tests/test_container_inventory.py`'s pin is changed deliberately, its verdict — the annotation removed —
+  unchanged. *TP:* the sweep's invented ruby. *FP:* 0 corpus instances, re-derived at 18.1.
+- **18.7 — the instruction and the close.** LIGHT. Skill Steps 10 and 11, both trees, each tree edited on its own:
+  what a `layout` finding means, which shapes rule 5b may accept and which are carried as third-item lines; skill
+  Step 4's tab sentence names 18.5's warning; `README.md` and both `SKILL.md` files in the same commit wherever a
+  feature claim moves (§2.4 item 6) — layout changes are detected and disclosed, not repaired. The register rows
+  filed; the rendered diff on a synthetic fixture for 18.3 to 18.6's code; the full run once, on the pull
+  request's exact commit. **Size, the house's rule for what the model reads:** each passage measured before and
+  after, every added sentence naming a finding the code prints. *Done when:* step 18 closed in §3.1, each sub-step
+  met or its remainder declared. **MUST NOT:** the anti-drift safeguards, the 35-paragraph batch cap, the step
+  numbers; a corpus-derived example — every example invented (§5.6).
+
+**18.1's RESULT — MEASURED 2026-11-20, worker 13, read-only, no shipped byte** *(`temp/s1120e_inventory.py`,
+`temp/s1120e_probe.py`; the choices `DECISIONS-LOG.md` 2026-11-20, worker 13's)*. **(a)** Over the 13 frozen
+workdirs, apply run from each tree on a copy; a planted synthetic document carrying every shape once fired all twelve
+counts before a corpus count was read; 13 of 13 workdirs matched a source, 0 void, 0 whose paragraph count moved
+through apply; **both trees identical, count for count.** Counts by mechanism and doc-id only:
+
+| row | mechanism | count | doc-ids |
+|---|---|---|---|
+| D1 | a paragraph whose first text follows a tab, no tab stop in its own properties (bucket 1) | 11 | D11 5, D03 2, D03B 2, D10 1, D05 1 |
+| D1, the positive control | the same shape with a stop of its own | 8 | D01 4 and its repeat 4 |
+| D5 | two or more empty body paragraphs before a non-empty one, no page break in, before or after them | 29 | D02 8, D09 4, D04 3, D07 3, D11 3, D06 2, D08 2, D10 1, D05 1, D01 1 and 1 — 11 of 13 workdirs |
+| D4 | a full-width padding character (U+3000, U+FF3F), source against apply's output | 15 against 0 | D11 |
+| D2 | a justified paragraph (alignment read through the style chain) holding a manual break | 8 paragraphs, 13 segments ended by a break | D10 7 and 11, D11 1 and 2 |
+| D2, the lengths | English against source, per segment ended by a break, the 12 not blank | min 0.58, quartiles 0.89 · 1.05 · 1.15, max 1.19 | 0 below 0.5 |
+| D3 | a table with a `cantSplit` row | 2 tables, 22 rows | D03 1 and 11, D03B 1 and 11 |
+| D6 | a paragraph whose line rule (read through the style chain) is exact | 898 | D06 601, D05 240, D09 57 |
+| D6, the hazard | of them, the largest direct run size larger in apply's output than in the source | 0 | — |
+| A3 | a between-text source tab with no tab authored in `en` — 16.7's 39 | 39 | D06 15, D02 11, D11 5, D04 3, D05 3, D09 2 |
+| A3 | underlined and shaded tab runs in between-text paragraphs — 16.7's 12 and 17 | 12 and 17 | D09 12, D11 17 |
+| A21 | a ruby element in the source | 0 | — |
+
+**What the counts say to the later sub-steps, no more:** the D1 shape also fires on D05, which 3.18's *Done when*
+does not name; D5's shape fires on 11 of 13 workdirs, D01 among them, so it is a candidate count for 18.2's table to
+sort; D6's hazard has no corpus instance, so 18.3's `exact-clip` rests on invented fixtures; no English segment is
+under half its source. **Read and not read:** D1's stop is the paragraph's own `pPr/tabs`, a stop inherited from a
+style left to 18.2's render; D6 compares direct run sizes only; alignment and line rule follow `basedOn` and the
+default paragraph style, never document defaults.
+
+**(b) YES.** Three synthetic device shapes — a leading-tab paragraph, a paragraph after a run of empty ones, a cell
+in a `cantSplit` row — each bookmarked. A plain `--convert-to pdf` carries 0 destinations; with the
+`writer_pdf_Export` option `ExportBookmarksToPDFDestination` all 3 come back as named destinations, and a reader on
+`re` and `zlib` alone read each one's page and position, equal on 3 of 3 to the reference reader's (PyMuPDF, the
+control) and on the page where the text sits — over a PDF of 18 objects in compressed object streams, the plain
+export's 58 read too. **(c) YES, LibreOffice honours `doNotExpandShiftReturn`:** the gap between the break-ended
+segment's words is 186.31 pt without it and 2.51 pt with it, the segment spanning 451.29 against 83.69 pt; placed
+outside `w:compat`, as a first attempt did, it changes nothing — a negative control. Measured, not used (Q27).
+
+**GATE A — ANSWERED 2026-11-20 on (b): page and position read back with the standard library on every synthetic
+shape, so a shipped render arm becomes a question for Wouter at 18.2's close, with its cost** — LibreOffice at run
+time in Cowork, reached today only at skill Step 1b for a legacy `.doc` and not measured there, and the export
+option. **Until he answers, 18.4's findings stay non-blocking, the default; and 18.2 reads positions from the
+bookmark destinations**, as its entry provides when (b) says yes.
+
+**18.2's OWN PLAN — worker 14, 2026-11-20** *(the choices `DECISIONS-LOG.md` 2026-11-20, worker 14's; written
+after the first code edit, not before it — declared there)*. **Changes:** `tools/render_diff.py` only, plus its new
+suite `tests/test_layout_mode.py` and the suite's two registrations — `--layout` with `--doc`: per workdir, repeats
+included, the delivery built as skill Steps 6 to 10 build it (apply, post_process, the reorder, repack; where repack refuses July's notes, the body
+as applied), each device
+found in the SOURCE's XML as 18.1 reads it, a bookmark set on it in a COPY of the source and of the delivery, both
+exported headless with `ExportBookmarksToPDFDestination`, the destinations read with `re` and `zlib` alone, every PDF
+deleted; and `--post-process` passes `--notes` and `--styles` to the reorder wherever that arm's reorder accepts them.
+**Moved, per mechanism:** D1 and its control — the x where the text starts, more than 1 pt apart; D5 — whether a page
+boundary falls before the run's last empty paragraph and before the device paragraph; D3 — whether one falls before
+the first `cantSplit` row; D2 and D4 placed, never judged; D6 counted in the XML; a device on a paragraph the reorder
+moved is *unpaired*, never judged. **Must not:** a shipped byte; the `--doc` and `--fixture` paths' verdicts; a page
+of a real document shown or kept; a render without `--headless`. **Done when:** 3.18's *Done when* for 18.2, and the
+suite red at the pin (`e36b753`) and against an x-tolerance mutant, green on this tree.
+
+**18.2's RESULT — BUILT AND RUN 2026-11-20, worker 14, `tools/` only, no shipped byte** *(the code commit
+`render_diff.py --layout` and `tests/test_layout_mode.py`; the choices `DECISIONS-LOG.md` 2026-11-20, worker 14's)*.
+Run over the 13 frozen workdirs, repeats included, from each tree: **13 of 13 classified in both, the two tables
+identical line for line**, every count equal to 18.1's. July's notes no longer pass today's repack on 5 workdirs in
+one tree and 6 in the other — the remnant, `validate_apply` and delivered gates, each named — so those are classified
+on the body as applied (Q41). Every bookmark set came back as a destination on every workdir; 0 devices sat on a
+paragraph the reorder moved; every PDF deleted, no page shown or kept. By doc-id, every flagged instance:
+
+| doc-id | mechanism | bucket | instances | moved |
+|---|---|---|---|---|
+| D01 and its repeat | D1 with a stop of its own (the positive control) | control | 4 and 4 | 1 and 1 — x 185.4 to 162.9 pt, leading tabs 1 to 1, blanks 0 to 0 |
+| D01 and its repeat | D5 | 2 | 1 and 1 | 0 |
+| D02 | D5 | 2 | 8 | 2 — pages 4 and 9 |
+| D03 and D03B | D1 | 1 | 2 and 2 | 0 |
+| D03 and D03B | D3 | 3 | 1 and 1 | 1 and 1 — the row from page 5 to 6 |
+| D04 | D5 | 2 | 3 | 1 — page 4 to 3 |
+| D05 | D1; D5 | 1; 2 | 1; 1 | 0; 0 |
+| D06 | D5 | 2 | 2 | 0 |
+| D07 | D5 | 2 | 3 | 0 |
+| D08 | D5 | 2 | 2 | 1 — page 4 to 5 |
+| D09 | D5 | 2 | 4 | 0 |
+| D10 | D1; D2; D5 | 1; 3; 2 | 1; 7; 1 | 0; placed, not judged; 0 |
+| D11 | D1; D2; D4; D5 | 1; 3; 3; 2 | 5; 1; 15 in 3 paragraphs; 3 | 0; placed, not judged; placed, not judged; 0 |
+
+**INSTANCES, NOT MECHANISMS (3.10):** 65 flagged, the control excluded — bucket 1 11, bucket 2 29, bucket 3 25 (D2 8,
+D3 2, D4 15) — so **buckets 1 and 2 hold 40 of 65, 62%**. **Moved:** bucket 1 0 of 11 — every leading tab kept and
+every x equal; bucket 2 4 of 29; bucket 3's D3 2 of 2; D2 and D4 are decided by the XML, 18.3's. D6's hazard: 0 on
+13 of 13. **3.18's *Done when*:** fires on D11, D10, D03 with D03B and D04; the bucket-1 shape is silent on D01, whose
+8 blocks are found as the control. **What the control shows:** 2 of the 8 moved 22.5 pt with their tab count and
+blanks unchanged, so the cause is outside what this instrument reads — a numbering label or the tab run's own
+properties the candidates, 18.4's plan to read; a tab stop of its own is not proof a block holds its place.
+**VERIFY:** the suite, synthetic only, a fixture per bucket — the moved device found, the unmoved one not, the control
+silent — red at `e36b753` and against two mutants (an x tolerance of 1000 pt, a page judge that always answers same).
+**Gate A's question is Wouter's, Q43,** with these numbers: a shipped render arm would see 6 moved instances in 65,
+at LibreOffice at run time in Cowork, not measured there; here a tree took about 13 minutes for 13 workdirs.
+
+**18.3's OWN PLAN — worker 15, 2026-11-23** *(the choices `DECISIONS-LOG.md` 2026-11-23, worker 15's; written
+after the first code edit, not before it — declared there, as 18.2's was)*. **Changes:** `validate_apply.py`, both
+trees, each edited on its own — a layout arm in `--delivered --original`, class `layout`, one finding per paired
+paragraph, BLOCKING, paired as the formatting arm pairs (the text arm's partner, the source by extraction's text, an
+ambiguous text counted and never judged): `width-char`, a source paragraph holding U+3000 or U+FF3F delivered with
+fewer; `exact-clip`, a paragraph whose line rule is exact — its own spacing, else its style chain, else the
+document defaults, from the ORIGINAL's styles part — whose largest text-run size is larger delivered; and repack's
+repair text, one entry for the class. Plus a suite, `tests/test_delivered_layout.py`, invented documents only, and
+its two registrations. **`short-tail` is NOT built, its remainder declared:** measured this session
+(`temp/s1123a_d2_measure.py`), D10's failing segment is 371 source characters against 441 English on a 453.6 pt
+line of 10 pt type, and the register's render puts the source's tail at nearly a full line and the English's at four
+words; a characters-per-line model reproduces that pair only at 62 to 63 or 134 and more characters a line, neither a
+plausible measure for that line, which the operator's one-line repairs of 83 to 89 characters put near 90 — and
+between 84 and 99 the English tail swings from 0.01 to 0.96 of a line. So a threshold on lengths would be chosen,
+never derived, which the entry forbids; the decision is Wouter's, `temp/s1123-questions.md` Q1. **Must not:** an
+existing class's verdict or exit code; any repair; a shipped file. **Done when:** the suite green in both trees, red
+at the pin (`d99d696`'s scripts) and against a planted fault on every deciding line; the 13 workdirs per tree with
+every non-layout finding and exit code as at the pin, each layout finding named by doc-id; Gate B sorted.
+
+**18.3's RESULT — BUILT 2026-11-23, worker 15, both trees** *(the code commit `validate_apply.py`'s layout arm,
+repack's repair text and `tests/test_delivered_layout.py`; the choices `DECISIONS-LOG.md` 2026-11-23, worker 15's)*.
+**Two shapes shipped, both BLOCKING:** `width-char` and `exact-clip`, one finding per paired paragraph, class
+`layout`, through rule 5b's channel; a run's size is its direct `w:sz`, else the paragraph style chain's, else the
+document defaults' — widened from 18.1's direct-only reading by the code review, which showed A12's shape escaping
+it; a text box's runs are its own paragraph's. **`short-tail` NOT BUILT, its remainder declared** — the measurement
+is in the plan above, the decision Wouter's (Q1). **VERIFY:** the suite, 30 checks on invented documents, green in
+both trees — each shape found and its inherited twin silent (a source padding already ASCII; the same, a smaller
+or an unruled size) — red at the pin (`d99d696`'s scripts, 19 of 30 failing) and against 17 planted faults, 17 killed,
+one per deciding line (`temp/s1123a_mutants.py`). **FP, the 13 workdirs per tree** (`temp/s1123a_fp.py`, apply on a
+copy, the check from the pin's scripts and this tree's on the same output): **13 of 13 in each tree, every
+non-layout finding identical and every exit code as at the pin;** the new findings are D11's 3 `width-char`
+paragraphs alone — 2, 2 and 11 padding characters, 18.1's 15 in 3 paragraphs — and `exact-clip` fires nowhere,
+on 857 exact-height paragraphs read (D05, D06, D09), as 18.1's hazard count of 0 said. D11's exit was already
+1 at the pin, so no exit code moved. **GATE B:** `width-char` fires only on D11, which register D4 names;
+`exact-clip` fires on no corpus document; so nothing turns to counted, and both ship blocking. **Not done here:**
+`tools/delivered_corpus_arm.py`'s body filters, which would now see D11's three findings, are left for the next run
+of that arm (it is not in the full run).
+
+**18.4's OWN PLAN — worker 17, 2026-11-24, WRITTEN BEFORE ANY CODE** *(documents only: the renderer is down and the
+build is the next session's; the choices `DECISIONS-LOG.md` 2026-11-24, worker 17's; the questions
+`temp/s1124-questions.md`)*. **THE PIN IS `1c846e0`**, 18.3's commit. **Changes:** `validate_apply.py` and
+`repack_docx.py`, both trees, each edited on its own; `tests/test_delivered_layout.py` extended, invented documents
+only, its two registrations as they are; `tools/delivered_corpus_arm.py`'s body filter. Nothing else.
+
+**What it builds — the layout arm's render-only shapes, each COUNTED, NEVER BLOCKING:** `blocking` false, the ruling
+`render-only` (Gate A's default, Q43 of 2026-11-20 still Wouter's), so no exit code moves; the ORIGINAL's XML decides
+each device as 18.1 read it (`temp/s1120e_inventory.py`), one finding per device, named by the idx of the paragraph a
+reader must look at, paired as 18.3 pairs — a device paragraph not found, or ambiguous, counted in the summary and
+never named; each note a fixed sentence per shape, never document text.
+- `tab-position` (D1, bucket 1) — a paragraph whose first text follows a rendered tab, with no tab stop in its own
+  `pPr/tabs` nor in its style chain, read as `_lay_chain` reads it, a `clear` stop being none. 18.1 read the
+  paragraph's own stops only; a style's stop is a stop all the same (Q2).
+- `empty-run` (D5, bucket 2) — two or more consecutive empty body paragraphs (no text, drawing, picture or object)
+  before one with text, and no page or section break in the run, in the paragraph before it or in the one after;
+  named at the paragraph after the run.
+- `cantsplit-table` (D3, bucket 3) — a table holding a row whose `trPr/cantSplit` is on; named at the first declared
+  paragraph of its first such row, a table with none counted, never named (Q5).
+- `short-tail` (D2) — **ONLY AS Q1 OF 2026-11-23 WAS ANSWERED, worker 15's recommended option, Wouter's to
+  overturn:** a justified paragraph (alignment through the style chain) holding a segment ended by a manual line
+  break, whose segment count or any segment's length differs source to delivery; one per paragraph, no threshold.
+  **Overturned before the build, the shape is dropped and 18.3's declared remainder stands** (Q1).
+
+**Repack**, wherever the delivery is written — clean, or with every blocking finding accepted under rule 5b — prints
+one block headed for the delivery notes' item 3, *anything a reviewing lawyer should look at*: each counted `layout`
+finding by idx, shape and sentence; nothing where there is none, and nothing new on a refusal. `_DELIVERED_REPAIRS`
+is unchanged, a counted finding asking no repair, and a rule 5b entry naming one is still refused as stale; the
+instruction to copy the block is 18.7's (Q6).
+
+**The corpus arm** — worker 15's note: `body_only` in `tools/delivered_corpus_arm.py` keeps out the `side-` classes,
+not `layout`, so 18.3's three D11 findings and 18.4's counted ones would enter 11.1's and 11.2's pinned body totals.
+18.4 keeps `layout` out of `body_only` and prints a layout count beside it, as sub-step 3a did for the side classes.
+
+**18.4.1 — the positive control's move, read first, XML only.** 18.2 found 1 of D01's 4 control blocks moved 22.5 pt
+in each run, the fourth in document order, tab count and blanks unchanged (`temp/s1120f_corpus3_uk.txt`). Its
+numbering, its tab run's properties and its stops are read source against delivery, counts and positions only, the
+result filed here; no render is needed, the block being named by its order. **It cannot change what 18.4 builds:**
+the shape stays silent on a stop, as the entry says; a cause the XML can see goes to Wouter, never a fifth shape (Q3).
+
+**Must not:** block on any shape here; move an exit code or an existing finding's verdict, 18.3's two shapes
+included; repair anything — no paragraph property, tab stop, page break, table property or settings part written;
+touch `render_diff.py` or its suite; add a shipped file (198 of 199); edit `SKILL.md` or a step document (18.7's);
+put a corpus-derived example in a fixture, comment or docstring; reach LibreOffice from a shipped script; look at a
+rendered page of a real document.
+
+**Done when:** the suite, invented documents only, finds each shape and keeps its twin silent — a leading tab under a
+stop of its own or a style's (D01's shape), one empty paragraph or a run beside a page break, a table with no
+`cantSplit` row, a justified paragraph with no manual break — green in both trees, red at the pin and against a
+planted fault on every deciding line; over
+the 13 workdirs per tree, every exit code, every non-layout finding and 18.3's two shapes as at the pin, and the
+counted lines CONSERVED against 18.1 — per shape and doc-id, named plus not found plus ambiguous equal to its 11
+`tab-position` (a difference the style chain makes named by doc-id), 29 `empty-run` and 2 `cantsplit-table`, and
+`short-tail` within its 8 paragraphs (D10 7, D11 1) — firing on D11, D10, D03 with D03B and D04, silent on D01's 8
+control blocks (`empty-run` fires once on D01 and once on its repeat, as 18.1 counted: 3.18's *silent on D01* is the
+tab shape's, as 18.2 read it); the corpus arm's body rows as at the pin, its layout row new; 18.4.1's read filed.
+
+**Its VERIFY and TEST, each row's command (`uv run --with lxml python` before every script) and whether it needs
+LibreOffice:**
+
+| row | what it proves | command | LibreOffice? |
+|---|---|---|---|
+| V1 | the suite red at the pin | `tests/test_delivered_layout.py` against `1c846e0`'s two scripts, a pinned copy as `temp/s1123a_mutants.py` loads one | no |
+| V2 | the suite green, both trees | `tests/test_delivered_layout.py`, then `--variant us` | no |
+| V3 | a planted fault on every deciding line, each killed | the build's mutant list, modelled on `temp/s1123a_mutants.py` | no |
+| V4 | the 13 workdirs per tree: verdicts, acceptance, conservation | the build's FP arm, modelled on `temp/s1123a_fp.py`, `--variant uk`, then `us` | no |
+| V5 | repack's block printed with counted findings, absent with none; a rule 5b entry naming one refused | in the suite: an invented delivery through repack | no |
+| V6 | the corpus arm's body rows as at the pin | `tools/delivered_corpus_arm.py`, then `--variant us`, at the pin's copy and this tree's | no |
+| V7 | parity, the divergence baseline re-recorded from the index, §5.6's three controls | `tools/parity_check.py`; `tools/leakage_scan.py`, `tools/descriptor_shape_sweep.py`, `tools/publication_check.py` | no |
+| T1 | the suites driving `validate_apply` and repack, both trees | `tests/test_delivered_check.py`, `_formatting`, `_sides`, `_layout`, `tests/test_repack_scrub_and_block.py`, each then `--variant us` | no |
+| T2 | the smoke suite and the tree's integrity suites | `tests/run_tests.py` both variants; `test_runner_names_every_suite`, `test_no_bytecode_in_tree`, `test_no_delivered_byte_moves`, `test_sibling_import_integrity` | no |
+| T3 | the full run, once, on the pull request's exact commit, before the push | `tools/cycle_evidence.py full --` the house runner | **YES** — 18.2's `tests/test_layout_mode.py` renders |
+| — | the rendered diff of both documents (§5.2) | 18.7's, on a synthetic fixture, as the entry places it | **YES** |
+
+**IF THE RENDERER IS STILL DOWN AFTER THE RESTART:** every row but T3 and 18.7's diff runs without it, so 18.4 is
+built, proved and committed locally and the push waits, as 18.3's does. **Nothing is weakened to fit:** the full run
+is not trimmed, `layout_mode` is neither declared red nor unregistered, and no workaround enters `uk/` or `us/`; the
+repair is Wouter's, Q5 of 2026-11-23 (Q4).
+
+**18.4's RESULT — BUILT 2026-11-24, worker 18, both trees, LOCAL ONLY** *(the code commit, the render-only shapes in
+`validate_apply.py`, repack's look-at block, the suite's sections 10 to 14 and the corpus arm's body filter; the
+choices `DECISIONS-LOG.md` 2026-11-24, worker 18's; the questions Q7 to Q11 of `temp/s1124-questions.md`)*. **Four
+shapes, each COUNTED, NEVER BLOCKING, ruling `render-only`:** `tab-position`, `empty-run`, `cantsplit-table` and
+`short-tail`, one finding per device, named by idx with a fixed sentence and the source's and the delivered partner's
+measure; a device paragraph not found or ambiguous is counted and never named, and `short-tail` counts a paragraph
+whose break-ended pieces kept their lengths as `kept`. **Two readings settled on the evidence:** a `cantSplit` table
+is named at the first declared paragraph across its unsplittable rows whose text names it alone — the first such row
+holds only empty paragraphs in both corpus tables (Q7); `short-tail` compares the pieces a break ends, never the last
+(Q8). **Repack** returns the block from its delivered gate and prints it after the write, headed for the notes' item
+3; nothing with none or on a refusal; `_DELIVERED_REPAIRS` unchanged, a rule 5b entry naming a counted finding stale.
+**The corpus arm** keeps `layout` out of `body_only` and prints it beside the body totals. **VERIFY:** the suite, 61
+checks on invented documents, green in both trees and red at the pin (`1c846e0`'s scripts, `temp/s1124b_red.py`, both trees); 39
+planted faults on uk, one per deciding line, every one killed (`temp/s1124b_mutants.py`) - a first pass found one
+survivor, a drawing read as empty, whose twin a page break beside it masked, and the test was mended; 18.3's 17 not
+re-run, its lines unchanged but for a new key, its suite checks green; the 13 workdirs per tree (`temp/s1124b_fp.py`): **13 of 13 in each, every exit
+code, every non-layout finding and 18.3's three D11 findings as at the pin**, the counts conserved per shape —
+`tab-position` 7 devices (D11 5, D10 1, D05 1), 5 named, 1 not found, 1 ambiguous, **18.1's 11 less D03's 2 and
+D03B's 2, whose stop comes from their style (Q2)**, silent on D01's 8 control blocks; `empty-run` 29, 26 named, 3
+ambiguous (D07 2, D05 1), 18.1's count; `cantsplit-table` 2, both named (D03, D03B); `short-tail` 8 paragraphs, all
+named (D10 7, D11 1). So it fires on D11, D10, D03 with D03B and D04. **The corpus arm, uk** (`tools/delivered_corpus_arm.py` here and
+the pin's own copy from a scratch worktree, `temp/s1124b_v6_check.py`): 64 verdict rows identical, the body classes
+equal once the pin's 3 `layout/width-char` are taken out, the totals differing by exactly those, the layout row new;
+its 2 failing rows are the pin's too — D11 refused by 18.3's blocking `width-char`, a D06 bold count — so not 18.4's
+(Q12). **Reading limits, declared** (the code
+review at high, 6 findings, 2 fixed): a numbering level's tab stop, a body-level content control and a tab in a
+tracked deletion are not read — 0, 1 (D06) and 0 on the corpus (Q10). **18.4.1, XML only:** of D01's 4 control
+blocks per run, numbering (none), paragraph properties, indents and stops are identical source to apply's output on
+all 8; the moved 4th block's leading tab, in both runs, sits in a run with a font and sizes in the source and none
+delivered — but the second run's 1st block lost the same and did not move, so a candidate cause, carried to 18.5's
+plan (Q11). **TEST:** T1 and T2 in both trees, plus `test_step10_wiring` and `test_check_scoping`, which drive repack's gate,
+and the document suites, through `cycle_evidence` against this commit's tree (`temp/s1124b_run.py`). **Not done here:** the full run and the push (the renderer), 18.5 to 18.7.
+
+**Which register rows each sub-step works:**
+
+| sub-step | rows | kind |
+|---|---|---|
+| 18.1 | D1 to D6, A3's remainder, A21 | measured |
+| 18.2 | D1, D3, D5, and D2 and D4 on the page | instrument — the classification |
+| 18.3 | D2, D4, D6 | code |
+| 18.4 | D1, D3, D5 | code |
+| 18.5 | A3's remainder | code |
+| 18.6 | A21 | code, the repair declared |
+| 18.7 | every row above | instructions, the close |
+| left open | 11b, decision 4, Wouter's on 18.2's table; L2; 17.4's six rows (phase 3); Wouter's corpus pages; F18, F30, F12 | declared, unchanged |
+
+**What every sub-step must NOT touch:** a repair of any layout device — paragraph properties, tab stops, page breaks,
+table properties and the settings part stay as the source has them (the golden rule, unopened); a new shipped file
+— the tree stays at 198 of 199; the July frozen intermediates, read and never written; a re-translation; an
+existing finding's verdict or exit code; the anti-drift safeguards; a rendered page of a real document looked at.
+
+**Size:** no HEAVY sub-step — four MEDIUM, three LIGHT, about three sessions, 18.2's corpus render the longest
+single run. **One pull request,** `feature/step18-layout`, opened by this plan's commit. **VERIFY:** each code
+sub-step's controls red at the pin first; mutants on every deciding line; the corpus arm against the sub-step
+before; the parity check and the divergence baseline; the three confidentiality controls. **TEST:** the suites
+driving `validate_apply`, repack, apply, extraction and the per-batch check, both trees; `render_diff`'s for 18.2;
+the smoke suite; the full run once per pull request, before the push.
 
 ## 4. How each step is tested — THE METHOD
 

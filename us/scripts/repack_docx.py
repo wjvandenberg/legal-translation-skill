@@ -579,7 +579,29 @@ _DELIVERED_REPAIRS = (
      "a side part - header, footer, comment, footnote, endnote or glossary - is untranslated or "
      "does not match its declaration: run its Step 8 script, or declare it kept as Step 8 says, "
      "and re-run the repack"),
+    (('layout',),
+     "a layout device lost its effect: width-char - the source pads with a full-width character "
+     "the entry's `en` no longer carries, so keep that padding in `en` and re-run from Step 5; "
+     "exact-clip - a run grew in a paragraph whose line height is exact, so its glyphs can be "
+     "clipped: re-run from Step 5, and if it persists it is SKILL.md rule 5b's case, the reader "
+     "told to check that line"),
 )
+
+
+def _look_at(rep):
+    """SUB-STEP 18.4: the delivered check's COUNTED `layout` findings -- devices only a render can
+    judge -- as one block for the delivery notes, item 3; [] where there is none. Printed only where
+    the delivery is written, after the write: a refusal prints nothing new. A counted finding asks no
+    repair, so `_DELIVERED_REPAIRS` never names one, and a rule 5b entry naming one is stale."""
+    rows = [f for f in (rep or {}).get('findings') or []
+            if f.get('class') == 'layout' and not f.get('blocking', True)]
+    if not rows:
+        return []
+    return ([f"\n[repack] PAGES TO LOOK AT - {len(rows)} layout device(s) only a render can judge, counted "
+             "and never blocking (sub-step 18.4). Copy this block into the delivery notes, item 3 "
+             "(Anything a reviewing lawyer should look at):"]
+            + [f"  idx={f.get('idx')}  {f.get('shape')}: {f.get('note')}" for f in rows]
+            + [f'[repack] pages to look at: {len(rows)}'])
 
 
 _ACCEPTED_FILE = 'accepted_consequences.json'
@@ -727,7 +749,7 @@ def _delivered_gate(orig_docx, archive, paragraphs_json, scripts_dir):
         shutil.rmtree(tmpdir, ignore_errors=True)
     apath, problems, entries = _read_accepted(paragraphs_json)
     if res.returncode == 0 and rep is not None and apath is None:
-        return
+        return _look_at(rep)
     blocking = [f for f in (rep or {}).get('findings', []) if f.get('blocking', True)]
     accepted = []
     if apath is not None and res.returncode in (0, 1) and rep is not None:
@@ -755,7 +777,7 @@ def _delivered_gate(orig_docx, archive, paragraphs_json, scripts_dir):
                 print('\nACCEPTED CONSEQUENCE (SKILL.md rule 5b)\n' + ''.join(
                     f"  {k + ':':<14}{e[k]}\n" for k in _ACCEPTED_LINES), end='')
             print(f'\n[repack] ACCEPTED under rule 5b: {len(accepted)}')
-            return
+            return _look_at(rep)
         blocking = left
     by_class = Counter(f"{f['class']}/{f['shape']}" if f.get('shape') else f['class']
                        for f in blocking)
@@ -1327,12 +1349,14 @@ def repack(orig_docx, translated_doc_xml, output_docx,
                   _resolve(paragraphs_json, guess=lambda: _guess_from_original(orig_docx)))
 
     # --- THE DELIVERED-DOCUMENT CHECK (branch 11), on a CHECK COPY, BEFORE the write ---
-    _delivered_gate(orig_docx, archive, paragraphs_json, scripts_dir)
+    look_at = _delivered_gate(orig_docx, archive, paragraphs_json, scripts_dir)
 
     # WRITTEN ONCE, after every check: a create-and-write, never a rename.
     with open(output_docx, 'wb') as fh:
         fh.write(archive.getvalue())
     print(f"Repacked: {output_docx}")
+    for line in look_at or ():
+        print(line)
 
 if __name__ == '__main__':
     # C29: a character the console cannot show prints as an escape, never as a crash.

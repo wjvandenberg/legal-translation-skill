@@ -491,8 +491,15 @@ def edge_vs_source(rep, notes):
 
 def body_only(rep):
     """The body's findings. Sub-step 3a's side findings are reported by --sides and kept out of every
-    body total here, so sub-step 11.1's and 11.2's numbers mean what they meant."""
-    return [f for f in rep["findings"] if not str(f["class"]).startswith("side-")]
+    body total here, so sub-step 11.1's and 11.2's numbers mean what they meant -- and so, since
+    sub-step 18.4, are step 18's `layout` findings, printed beside them by layout_only."""
+    return [f for f in rep["findings"] if not str(f["class"]).startswith("side-") and f["class"] != "layout"]
+
+
+def layout_only(rep, blocking=None):
+    """Step 18's `layout` findings (sub-steps 18.3 and 18.4), kept out of every body total."""
+    return [f for f in rep["findings"] if f["class"] == "layout"
+            and (blocking is None or f.get("blocking", True) == blocking)]
 
 
 def side_only(rep, blocking=None):
@@ -511,10 +518,14 @@ def summarise(did, rep, rc):
     # hide which documents carry anything that still blocks. A report written by a check that
     # predates the ruling has no such field, and says so rather than reading as zero.
     sb, sc = len(side_only(rep, True)), len(side_only(rep, False))
-    print(f"        blocking {rep['blocking'] - sb if 'blocking' in rep else 'n/a — pre-ruling report'}  "
-          f"counted {rep['counted'] - sc if 'counted' in rep else 'n/a — pre-ruling report'}"
+    lb, lc = len(layout_only(rep, True)), len(layout_only(rep, False))
+    print(f"        blocking {rep['blocking'] - sb - lb if 'blocking' in rep else 'n/a — pre-ruling report'}  "
+          f"counted {rep['counted'] - sc - lc if 'counted' in rep else 'n/a — pre-ruling report'}"
           + (f"  · side parts, kept apart: {sb} blocking, {sc} counted (sub-step 3a; --sides reports them)"
              if sb or sc else ""))
+    lay = Counter(f["shape"] for f in layout_only(rep))
+    print(f"        layout, kept apart (step 18): {lb} blocking, {lc} counted"
+          + (" — " + "  ".join(f"{k}={v}" for k, v in sorted(lay.items())) if lay else ""))
     z, b = rep.get("zwsp"), rep.get("brackets")
     print(f"        U+200B accept {z['accept']} reject {z['reject']} in {z['paragraphs']} paragraph(s) · "
           f"brackets declared {b['declared']} unbalanced {b['unbalanced']} a15 {b['a15']} other {b['other']} "
@@ -2242,6 +2253,10 @@ if args.arm in ("b", "both"):
         edges.update(rep["_edges"])
     print("\n  ALL FINDINGS BY CLASS: " + "  ".join(f"{k}={v}" for k, v in sorted(classes.items())))
     print("  EDGE WHITESPACE AGAINST THE SOURCE: " + "  ".join(f"{k}={v}" for k, v in sorted(edges.items())))
+    lay_all = Counter(f"{f['shape']} ({'blocking' if f.get('blocking', True) else 'counted'})"
+                      for rep, _ in reports_b.values() for f in layout_only(rep))
+    print("  LAYOUT, KEPT APART FROM THE BODY TOTALS (step 18): "
+          + ("  ".join(f"{k}={v}" for k, v in sorted(lay_all.items())) or "none"))
     total = sum(len(body_only(rep)) for rep, _ in reports_b.values())
     blk = [(key, f) for key, (rep, _) in reports_b.items() for f in body_only(rep)
            if f.get("blocking", True)]

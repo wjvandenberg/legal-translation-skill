@@ -36,9 +36,9 @@
    "sha256_now": "02101ac2b1297408327f6f0a7859b5064c2e2f4471b7d676f66b58b97244c6c9"
   },
   "uk/scripts/repack_docx.py": {
-   "changed_by": "feature/step14-9-4-claims-about-the-skill",
-   "commit_subject": "Step 14.9.4 - the claims about the skill say what its scripts do: five checks, ElementTree's guards, apply's exit codes, the broken sentences made whole (F23, F37, F36, F38)",
-   "sha256_now": "4a153638d04fbb34c0c64139ac5593bb74be86597c205b03cb84126f86d81df8"
+   "changed_by": "feature/step18-layout",
+   "commit_subject": "Step 18.4 - the render-only layout shapes named on the delivery, counted and never blocking; repack's look-at block; the corpus arm's body filter; both trees",
+   "sha256_now": "b7da5f68d8900e79a47ddcb1b2e138e877a8627431fa37106590246127585e9d"
   },
   "uk/scripts/source_language_markers.py": {
    "changed_by": "feature/step14-9-7-language-widenings",
@@ -61,9 +61,9 @@
    "sha256_now": "043bfc59f88175b316b112c8d62bde324b24d4d3b0824e4bd6a83df5186e75db"
   },
   "uk/scripts/validate_apply.py": {
-   "changed_by": "feature/step16-formatting-part-2",
-   "commit_subject": "Step 16.1 - the formatting comparison, report only: the delivered check sees bold, italic and eleven run properties, and finds every named register instance on the corpus",
-   "sha256_now": "4d1b0ab8e238ee34125854089e6cfd54fe33dd00cfac616c403cb84fc1c30c07"
+   "changed_by": "feature/step18-layout",
+   "commit_subject": "Step 18.4 - the render-only layout shapes named on the delivery, counted and never blocking; repack's look-at block; the corpus arm's body filter; both trees",
+   "sha256_now": "d7c0fbee75aa5d70904a212ea14339ef16fe2abbe330557cff2c3a1096d0ada2"
   },
   "uk/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",
@@ -136,9 +136,9 @@
    "sha256_now": "720d06d1e9f1ea098b7568245546e85a94e7a29fd59580991b2b13504d811b42"
   },
   "us/scripts/repack_docx.py": {
-   "changed_by": "feature/step14-9-4-claims-about-the-skill",
-   "commit_subject": "Step 14.9.4 - the claims about the skill say what its scripts do: five checks, ElementTree's guards, apply's exit codes, the broken sentences made whole (F23, F37, F36, F38)",
-   "sha256_now": "a4a89edc23a757b2860aac547cb0fcfffe0b58cee2f33a4cf43a7ab907ae7117"
+   "changed_by": "feature/step18-layout",
+   "commit_subject": "Step 18.4 - the render-only layout shapes named on the delivery, counted and never blocking; repack's look-at block; the corpus arm's body filter; both trees",
+   "sha256_now": "f122142ab70eaa45907fdd26852a1f608e453fe315be14aae2d7259aa46a738c"
   },
   "us/scripts/source_language_markers.py": {
    "changed_by": "feature/step14-9-7-language-widenings",
@@ -161,9 +161,9 @@
    "sha256_now": "043bfc59f88175b316b112c8d62bde324b24d4d3b0824e4bd6a83df5186e75db"
   },
   "us/scripts/validate_apply.py": {
-   "changed_by": "feature/step16-formatting-part-2",
-   "commit_subject": "Step 16.1 - the formatting comparison, report only: the delivered check sees bold, italic and eleven run properties, and finds every named register instance on the corpus",
-   "sha256_now": "98bd8be26294e7aed2f232ddfde87c52ee3ddfddb53c8e08854e629eff79c4b2"
+   "changed_by": "feature/step18-layout",
+   "commit_subject": "Step 18.4 - the render-only layout shapes named on the delivery, counted and never blocking; repack's look-at block; the corpus arm's body filter; both trees",
+   "sha256_now": "5879cfa7111d33373f0a710d870484acc45b2c2160d09a520727fe386242d001"
   },
   "us/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",
