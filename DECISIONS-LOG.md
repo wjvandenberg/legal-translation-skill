@@ -3514,3 +3514,16 @@ outputs predated the proved-hash record, so the binding check refused them; the 
 **(3) SECTION 7's HEADING, STATE AND NEXT ACTION CORRECTED IN THIS COMMIT** — they said LibreOffice was down and
 #201 waited on a restart, both false since 2026-11-25; worker 18's other lines stand. **(4) THE PURPOSE LINE REPLACED**
 worker 18's, after the tag `rollback-2026-11-30a-start`; nothing else in the build plan moved.
+
+## 2026-11-30 — the chain, worker 20: 18.5's own plan written before any code; the choices the session's own
+
+*(Wouter's words of 2026-11-30 the go — "continue with building. until 18h today, unattended, auto hop" — every
+choice below his to overturn; the questions `temp/s1130-questions.md`.)* **(1) THE WARNING'S HOME IS
+`validate_translations.py`, FED BY ONE NEW EXTRACTION KEY** — neither per-batch check reads the document, and
+extraction drops a tab from `text` by design, so `tabs_between` is the only road; a table-of-contents-shaped paragraph
+gets none, step 6's to place. Measured: 39 named, 16.7's 39 (Q2). **(2) (b) CARRIES THE WHOLE RUN PROPERTIES**, as
+3.18 words it and as a salvaged tab's are carried — so 24 authored tab runs on D01, D07 and D08 gain a font or a size,
+none an underline or shading; 3.18's *byte-quiet* was a prediction from 16.7's visible count, and the FP row is
+re-stated to bound the change to those runs (Q1). **(3) Q11 NOT WIDENED** — no `en` in the corpus opens on a tab, so
+carrying onto a leading authored tab would reach nothing measured; the block is read, not changed (Q3). **(4)
+`test_authored_tabs.py` CASE 9 FLIPPED ON PURPOSE** — its pin was written to be changed by this step, in its own words.
