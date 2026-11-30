@@ -25,6 +25,15 @@ has ``en``: apply writes whatever it finds, so a placeholder left in place
 ships as literal text. A paragraph not yet translated keeps its scaffold —
 apply skips it, and a later batch fills it.
 
+And it names, by idx, every paragraph whose source separates two pieces of
+text with a tab (extraction's ``tabs_between``) while its ``en`` authors no
+tab, so apply would deliver the pieces glued (step 18, sub-step 18.5) - but
+not a table-of-contents entry (extraction's ``toc_ends``) whose ``en`` keeps
+its first and last text, whose tabs apply places itself. A warning only: it
+moves no exit code. A paragraphs.json extracted before those keys existed
+carries none and is never warned. Not named either: an ``en`` whose only tab
+sits at one end, though the source's between-text tab is then lost too.
+
 Usage:
     python validate_translations.py <paragraphs.json> [--accept-large-batch]
 
@@ -492,6 +501,24 @@ def _check_quoted_phrase_retention(p, language=None):
                 findings.append((style, phrase_stripped))
     return findings
 
+def _toc_placed(ends, en):
+    """Sub-step 18.5 (a): True where apply's table-of-contents rule will place the entry's two tabs itself - `en`
+    starts with the source's first text and ends with its last, without overlap. `ends` is extraction's
+    "toc_ends"; anything else is no table-of-contents entry. `en` is stripped as apply strips it: whitespace
+    goes, but a tab or a newline at either end stays, so a trailing line break makes apply decline here too."""
+    if not (isinstance(ends, list) and len(ends) == 2 and all(isinstance(s, str) for s in ends)):
+        return False
+    i, j = 0, len(en)
+    while i < j and en[i].isspace() and en[i] not in '\t\n':
+        i += 1
+    while j > i and en[j - 1].isspace() and en[j - 1] not in '\t\n':
+        j -= 1
+    en_text = en[i:j]
+    pre, post = ends[0].lstrip(), ends[1].rstrip()
+    return (bool(pre) and en_text.startswith(pre) and en_text.endswith(post)
+            and len(pre) < len(en_text) - len(post))
+
+
 def _state_path(json_path):
     """State file lives next to paragraphs.json as
     ``.validate-state.json`` so it sits in the same workdir."""
@@ -626,6 +653,7 @@ def validate(json_path, accept_large_batch=False):
     blocks = []
     missing = []
     quoted_phrase_warnings = []  # rev41: quoted-phrase retention
+    unauthored_tabs = []  # sub-step 18.5 (a): a warning by idx, never an exit code
     total = 0
     translated = 0
 
@@ -646,6 +674,17 @@ def validate(json_path, accept_large_batch=False):
 
         if it_text == en_text:
             continue
+
+        # SUB-STEP 18.5 (a): the source separates two pieces of text with a tab (extraction's "tabs_between") and
+        # `en` authors no tab, so apply delivers the pieces glued - unless the paragraph is a table-of-contents entry
+        # ("toc_ends") whose English keeps both ends, where apply's step-6 rule places the two tabs itself: its test,
+        # the first text's leading and the last text's trailing whitespace trimmed. Read from the UNSTRIPPED `en`
+        # for the tab: an authored tab at either end is still authored. A notes file extracted before the keys
+        # existed carries none, so it is never warned here.
+        n_tabs = p.get('tabs_between')
+        if (isinstance(n_tabs, int) and not isinstance(n_tabs, bool) and n_tabs > 0
+                and '\t' not in (p.get('en') or '') and not _toc_placed(p.get('toc_ends'), p.get('en') or '')):
+            unauthored_tabs.append((p.get('idx', '?'), n_tabs))
 
         # rev41: quoted-phrase retention check. Catches missing-content
         # defects where source quoted phrases (project names, place
@@ -752,8 +791,20 @@ def validate(json_path, accept_large_batch=False):
             print(f"      EN: {w['en_preview']}...")
             print()
 
+    if unauthored_tabs:
+        print(f"\n  WARN — a tab in the source that `en` does not author (sub-step 18.5):")
+        print(f"  The source separates two pieces of text with a tab; this `en` holds none, so the")
+        print(f"  pieces are delivered glued. Author the tab where it belongs, as skill Step 4 says.")
+        print(f"  A warning only: it changes no exit code.\n")
+        for idx, n in unauthored_tabs:
+            print(f"    idx {idx}: {n} tab(s) between text in the source, none in en")
+        print()
+
     # Verdict
     print("=" * 60)
+    if unauthored_tabs:
+        print(f"  NOTE: {len(unauthored_tabs)} paragraph(s) with a source tab `en` does not author "
+              f"(listed above) - a warning, never a block.")
     if blocks:
         print(f"  *** BLOCK: {len(blocks)} critically short translations. "
               f"Do NOT apply until re-translated. ***")

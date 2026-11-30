@@ -32,6 +32,11 @@ also carries "resolved", holding only the differing properties, e.g. {"bold": tr
 STYLE CASCADE below. Apply reads it where an entry declares no "en_runs" (step 16, sub-step
 16.3).
 
+A paragraph whose source separates two pieces of text with a tab carries "tabs_between", their
+count - `text` itself holds no tab - and a table-of-contents entry also "toc_ends", its first and
+last text. `validate_translations.py` names the entry where "en" authors none and apply's
+table-of-contents rule will not place them (step 18, sub-step 18.5).
+
 The "en" field should be filled with the full translated paragraph text.
 The "en_runs" field should be filled with formatting instructions for the English text:
 [
@@ -44,6 +49,7 @@ If en_runs is null, the script will try to auto-detect defined terms and apply b
 import os
 import sys
 import json
+import re
 import zipfile
 from lxml import etree
 
@@ -126,6 +132,68 @@ def get_color(rpr):
         return None
     c = rpr.find(f'{{{W}}}color')
     return c.get(f'{{{W}}}val') if c is not None else None
+
+
+# SUB-STEP 18.5 (a) - THE TABS THE OPERATOR MUST AUTHOR, COUNTED HERE BECAUSE NOTHING LATER CAN SEE THEM.
+# `text` leaves a tab out on purpose (see the run loop below), so the per-batch check cannot tell that the source
+# separated two pieces of text with one. This counts the rendered tabs (never a stop: `pPr` is not entered) with
+# non-blank text on both sides - the shape that arrives glued unless `en` authors the tab. A table-of-contents
+# entry - shaped text, tab, text, tab, text AND ending in a page number, the source-side half of apply's step-6
+# rule (`_toc_tab_offsets`) - also carries "toc_ends", its first and last text: step 6 places its tabs itself
+# where `en` keeps both ends, and only there, so the per-batch check needs both to know whether it will. A cost
+# line ending in an amount has the same shape and is declined by step 6 when its English starts differently.
+# `validate_translations.py` names each entry whose `en` holds no tab and that step 6 will not place. Deleted text
+# counts as text, as apply's own reading does.
+_TOC_SHAPE = ('text', 'tab', 'text', 'tab', 'text')
+# THE PAGE-NUMBER TEST IS APPLY'S `_is_page_number`, COPIED BECAUSE APPLY IMPORTS THIS FILE AND NOT THE REVERSE:
+# arabic digits; a WELL-FORMED roman numeral in one case (a character class would admit `civil`); or one or two
+# letters, a separator (hyphen, full stop, hyphen, non-breaking hyphen, en dash) and digits. Apply's own docstring
+# owns the reasons; `tests/test_tab_authoring.py` holds the two to the same vectors.
+_PAGE_ARABIC = re.compile(r'\d+\Z')
+_PAGE_ROMAN = re.compile(
+    r'(?i:(?=[mdclxvi])m{0,3}(?:cm|cd|d?c{0,3})(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3}))\Z')
+_PAGE_PREFIXED = re.compile('[A-Za-z]{1,2}[' + re.escape('-.' + chr(0x2010) + chr(0x2011) + chr(0x2013))
+                            + r']\d+\Z')
+
+
+def is_page_number(s):
+    """True if `s` is a page number a table of contents could carry - apply's `_is_page_number`, the same test."""
+    if _PAGE_ARABIC.match(s):
+        return True
+    if _PAGE_ROMAN.match(s):
+        return s == s.lower() or s == s.upper()
+    return bool(_PAGE_PREFIXED.match(s))
+
+
+def tabs_between(p):
+    """(n, ends): how many rendered tabs in paragraph `p` sit between two pieces of non-blank text, and - for a
+    table-of-contents entry only - its first and last text, step 6's two boundaries, else None."""
+    atoms = []
+
+    def walk(el):
+        for child in el:
+            tag = child.tag
+            if tag == f'{{{W}}}pPr':
+                continue
+            if tag in (f'{{{W}}}t', f'{{{W}}}delText'):
+                if child.text:
+                    atoms.append(('text', child.text))
+            elif tag == f'{{{W}}}tab':
+                atoms.append(('tab', ''))
+            elif tag == f'{{{W}}}br':
+                atoms.append(('br', ''))
+            else:
+                walk(child)
+
+    walk(p)
+    ends = None
+    if tuple(k for k, _ in atoms) == _TOC_SHAPE and is_page_number(atoms[4][1].strip()):
+        ends = [atoms[0][1], atoms[4][1]]
+    texts = [i for i, (k, s) in enumerate(atoms) if k == 'text' and s.strip()]
+    if len(texts) < 2:
+        return 0, None
+    n = sum(1 for i, (k, _) in enumerate(atoms) if k == 'tab' and texts[0] < i < texts[-1])
+    return n, (ends if n else None)
 
 # =========================================================================================
 # THE STYLE CASCADE - STEP 15, sub-step 15.1 (option 3's first part; PLAN-2-step-b.md 3.9, 3.15).
@@ -767,6 +835,13 @@ def extract_paragraphs(input_path, output_json):
             entry["p_rpr_b"] = p_rpr_b
         if p_rpr_i is not None:
             entry["p_rpr_i"] = p_rpr_i
+        # SUB-STEP 18.5 (a): the LAST keys, and only where non-zero - so a reader that drops them reads exactly the
+        # notes written before they existed.
+        n_tabs, toc_ends = tabs_between(p)
+        if n_tabs:
+            entry["tabs_between"] = n_tabs
+        if toc_ends:
+            entry["toc_ends"] = toc_ends
 
         paragraphs.append(entry)
 

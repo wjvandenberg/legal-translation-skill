@@ -1823,6 +1823,46 @@ def _toc_tab_offsets(orig_p, en_text):
     return (a, b) if a < b else None
 
 
+def _source_between_tab_rprs(orig_p):
+    """SUB-STEP 18.5 (b): the run properties (an rPr element, or None) of each rendered tab in the SOURCE paragraph
+    that sits between two pieces of non-blank text, in document order.
+
+    Read as `_atoms_with_text` reads - `pPr` not entered, so a tab STOP is never counted, and deleted text counts as
+    text - with each tab's own run remembered, because the property that matters (an underline drawing a line to
+    sign on) is on the tab's run, not on the paragraph.
+    """
+    seq = []
+
+    def walk(el, rpr):
+        for child in el:
+            tag = child.tag
+            if tag in (f'{W}pPr', f'{W}rPr'):
+                continue
+            if tag == f'{W}r':
+                walk(child, child.find(f'{W}rPr'))
+            elif tag in (f'{W}t', f'{W}delText'):
+                if child.text:
+                    seq.append(('text', child.text))
+            elif tag == f'{W}tab':
+                seq.append(('tab', rpr))
+            elif tag == f'{W}br':
+                seq.append(('br', None))
+            else:
+                walk(child, rpr)
+
+    walk(orig_p, None)
+    texts = [i for i, (k, s) in enumerate(seq) if k == 'text' and s.strip()]
+    if len(texts) < 2:
+        return []
+    return [v for i, (k, v) in enumerate(seq) if k == 'tab' and texts[0] < i < texts[-1]]
+
+
+def _en_between_tab_offsets(en_text):
+    """SUB-STEP 18.5 (b): the offset in `en_text` of each authored tab with non-blank text on both sides."""
+    return [i for i, ch in enumerate(en_text)
+            if ch == '\t' and en_text[:i].strip() and en_text[i + 1:].strip()]
+
+
 def _insert_separators(en_text, segments, offsets):
     """Put a literal tab at each offset in `en_text`, and move `segments` with it.
 
@@ -2385,6 +2425,8 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
     # a fallback nobody can see is indistinguishable from a rule that never ran.
     toc_placed = 0
     toc_declined = 0
+    tab_props_carried = 0
+    tab_counts_differ = 0
 
     # Sort entries by idx to process in order (helps with duplicate disambiguation)
     entries_sorted = sorted(translations, key=lambda e: e.get('idx', 0))
@@ -2562,6 +2604,19 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
         elif _is_toc_shaped(orig_p):
             toc_declined += 1
 
+        # SUB-STEP 18.5 (b): an authored tab takes its source tab's run properties - in order, between-text tab for
+        # between-text tab, and only where the two counts agree, so an underlined tab (a line to sign on) keeps its
+        # line. Never on step 6's placement above, and never a leading or trailing tab (Q3 of 2026-11-30).
+        tab_carry = {}
+        if toc_at is None:
+            en_between = _en_between_tab_offsets(en_text)
+            if en_between:
+                src_between = _source_between_tab_rprs(orig_p)
+                if len(src_between) == len(en_between):
+                    tab_carry = {off: rpr for off, rpr in zip(en_between, src_between) if rpr is not None}
+                else:
+                    tab_counts_differ += 1
+
         # =====================================================================
         # BRANCH 6 (option 1) — THE THREE CLAUSES:
         #
@@ -2660,9 +2715,17 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
             # \t in en → <w:tab/>; \n → <w:br/>.
             if '\t' in seg_text or '\n' in seg_text:
                 parts = re.split(r'([\t\n])', seg_text)
+                pos = start  # each part's offset in en_text, which `tab_carry` is keyed by
                 for part in parts:
                     if part == '\t':
                         tab_run = ET.Element(f'{W}r')
+                        if pos in tab_carry:
+                            carried = copy.deepcopy(tab_carry[pos])
+                            # never a tracked formatting change: its revision id belongs to the source run
+                            for change in carried.findall(f'{W}rPrChange'):
+                                carried.remove(change)
+                            tab_run.append(carried)
+                            tab_props_carried += 1
                         ET.SubElement(tab_run, f'{W}tab')
                         new_runs.append(tab_run)
                         authored_tab = True
@@ -2673,6 +2736,7 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
                     elif part:
                         new_runs.append(make_run_et(
                             part, seg_rpr, bold=bold, italic=italic, given=seg_given))
+                    pos += len(part)
             else:
                 new_runs.append(make_run_et(
                     seg_text, seg_rpr, bold=bold, italic=italic, given=seg_given))
@@ -2891,6 +2955,11 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
     if toc_placed or toc_declined:
         print(f"  TOC tab placement: {toc_placed} placed, {toc_declined} declined "
               f"(a decline drops the tabs, as before)")
+    # SUB-STEP 18.5 (b): how many authored tabs took their source tab's run properties, and on how many
+    # paragraphs the between-text counts differed, so the authored tabs were built bare, as before.
+    if tab_props_carried or tab_counts_differ:
+        print(f"  Authored tabs: {tab_props_carried} given their source tab's run properties; "
+              f"{tab_counts_differ} paragraph(s) where the tab counts differ, built as before")
 
     # Serialize
     buf = io.BytesIO()

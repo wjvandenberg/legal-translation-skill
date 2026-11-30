@@ -4455,6 +4455,31 @@ against the pin's differing ONLY in the run properties of the 24 authored tab ru
 | T2 | the smoke suite and the tree's integrity suites | `tests/run_tests.py` both variants; `test_runner_names_every_suite`, `test_no_bytecode_in_tree`, `test_sibling_import_integrity` | no |
 | T3 | the full run, once, on the pull request's exact commit, before the push | `tools/cycle_evidence.py full --` the house runner | **YES** |
 
+**18.5's RESULT — BUILT 2026-11-30, worker 20, both trees** *(the code commit: extraction's two keys, the per-batch
+warning, apply's carry, `tests/test_tab_authoring.py` and its two registrations, `test_authored_tabs.py` case 9
+flipped; the choices `DECISIONS-LOG.md` 2026-11-30, worker 20's, (5) to (9); questions Q4 and Q5)*. **(a)** Extraction
+writes `tabs_between` and, on a contents entry ending in a page number, `toc_ends`; `validate_translations.py` names by
+idx every entry whose `en` holds no tab where step 6 will not place one, never moving an exit code. **The plan's one
+key became two (Q4):** a cost line ending in a number has a contents entry's shape, and step 6 declines it unless its
+English keeps both ends. **(b)** Apply gives the k-th authored between-text tab a copy of the k-th source between-text
+tab's run properties where the counts agree, a tracked formatting change left out; a bare source tab, differing counts
+and step 6's entries as before; both counts printed. **Q11, not widened (Q3):** on D01's 8 control blocks the pin and
+this tree agree on every one — 5 deliver a leading tab whose run has properties, and in 3 no tab precedes the text in
+either output, as `temp/s1130b_fp.py` reads it; 18.4.1 read the same blocks another way. **VERIFY:** the suite, 79
+checks on invented documents, green in both trees, red at the pin (`668d4ea`'s scripts, 38 of 79 failing in each, and
+`test_authored_tabs` failing case 9 alone; `temp/s1130b_red.py`); 29 planted faults on uk, one per deciding line, all
+killed (`temp/s1130b_mutants.py`) — a tab stop read as a tab not planted, being equivalent (DECISIONS (8)); **the FP
+arm, 13 of 13 workdirs per tree, both trees line for line identical** (`temp/s1130b_fp.py`): every extraction the
+pin's but for the two keys; every validator exit code as at the pin; the warning naming **39 — D06 15, D02 11, D11 5,
+D04 3, D05 3, D09 2**, the probe's count by doc-id; apply's output the pin's in every paragraph but 17 (D01 5 and 5,
+D07 5, D08 2), whose only difference is **24 authored tab runs gaining their source tab's run properties** (D01 16, D07
+5, D08 3), none losing any. **The code review** (high): 6 findings, 3 fixed — the contents test strips `en` as apply
+does, a carried tracked change dropped, the docstring — and 3 declared: an `en` whose only tab sits at one end is not
+named (Q5); the page-number test copied into extraction, apply importing extraction and not the reverse, held to
+apply's by 22 vectors; this plan's key count, corrected above. **TEST:** the suites driving extraction, the validator
+and apply in both trees, the smoke suite, parity and the integrity suites, through `cycle_evidence`
+(`temp/s1130b_run.py`). **Not done here:** 18.6 and 18.7 — 18.7 tells the operator about the warning.
+
 **Which register rows each sub-step works:**
 
 | sub-step | rows | kind |

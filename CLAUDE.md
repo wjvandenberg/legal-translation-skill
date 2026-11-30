@@ -578,19 +578,19 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-11-24, WORKER 18, FINISHED 2026-11-30 BY WORKER 19: 18.4 BUILT AND COMMITTED; #201 LANDING
+### HANDOFF — 2026-11-30, WORKER 20: 18.5 PLANNED, BUILT AND COMMITTED; LANDING AS ITS OWN PULL REQUEST
 
-**PURPOSE: MET** — 18.4 built to its own plan, both trees, proved without LibreOffice; its RESULT in section 3.18, the
-choices in `DECISIONS-LOG.md`. One local commit, code and documents, nothing pushed. **Context: 43% before the record runs.**
+**PURPOSE: MET** — 18.5 planned before code, built to that plan in both trees, proved; its plan and RESULT in section
+3.18, the choices in `DECISIONS-LOG.md`. Two commits on `feature/step18-5`: the plan, then code and documents.
 
-**STATE:** a shutdown stopped 18.4's proofs; worker 19 re-ran all of them in full on 2026-11-30 before this commit.
-LibreOffice converts again since the restart of 2026-11-25. #201 lands 18.1 to 18.4 on main only on a green full run.
+**STATE:** the planted faults and the FP arm ran on the committed code; one full run on this commit lands it as a
+squash-merge (Wouter, 2026-11-23 and 2026-11-30). LibreOffice converts. **Context: 45% at the record runs.**
 
-**SINGLE NEXT ACTION:** confirm #201 is MERGED (if not: one full run on the branch tip, then push and squash-merge,
-Wouter, 2026-11-23); then 18.5 on a new branch from main, to its own plan in section 3.18 of the build plan.
+**SINGLE NEXT ACTION:** confirm the 18.5 pull request is MERGED (if not: one full run on the branch tip, then push and
+squash-merge); then 18.6 on a new branch from main, its own plan in section 3.18 written before any code.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** 18.4's four shapes never block; a `cantSplit` table is named past an empty
-first row (Q7); D01's moved block is Q11, for 18.5's plan; the corpus arm's D11 refusal is 18.3's; questions from Q12.
+**WHAT A NEW SESSION WOULD GET WRONG:** the warning needs notes extracted after 18.5 (two new keys; older notes warn
+nothing); the carry is between-text tabs only, never a leading one (Q3); a cost line has a contents entry's shape (Q4).
 
 **Open, none blocking:** 11b, decision 4 and the render arm (Q43 of 2026-11-20); Q1 to Q5 of 2026-11-23; Q1 to Q11
-of 2026-11-24; L2; 17.4's six rows (phase 3); corpus pages; F18; F30; F12.
+of 2026-11-24; Q1 to Q5 of 2026-11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30; F12.
