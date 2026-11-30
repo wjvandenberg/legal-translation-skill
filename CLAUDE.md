@@ -175,7 +175,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | phase | what | status | blocked on |
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live with `enforce_admins` | — |
-| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEP 15 CLOSED #196 · STEP 16 CLOSED #199 · STEP 17 CLOSED #200 · STEP 18: 18.1 to 18.3 DONE, 3.18, short-tail declared · 19–22 not begun** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
+| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEP 15 CLOSED #196 · STEP 16 CLOSED #199 · STEP 17 CLOSED #200 · STEP 18: 18.1 to 18.4 DONE, 3.18, 18.3+ not pushed · 19–22 not begun** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
 | **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here | **NOT STARTED**; its plan written when it starts | phase 2 |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED** | phase 3 |
 | **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 22 | phase 4 — **built only after both skills publish** |
@@ -578,19 +578,19 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-11-24, WORKER 17: 18.4 PLANNED; 18.3 COMMITTED, NOT PUSHED; LIBREOFFICE DOWN
+### HANDOFF — 2026-11-24, WORKER 18, FINISHED 2026-11-30 BY WORKER 19: 18.4 BUILT AND COMMITTED; #201 LANDING
 
-**PURPOSE: MET** — 18.4's own plan is in section 3.18 before any code; worker 16's and this session's choices are in
-`DECISIONS-LOG.md`. Documents only, one local commit, nothing pushed. **Context: 24%.**
+**PURPOSE: MET** — 18.4 built to its own plan, both trees, proved without LibreOffice; its RESULT in section 3.18, the
+choices in `DECISIONS-LOG.md`. One local commit, code and documents, nothing pushed. **Context: 43% before the record runs.**
 
-**STATE:** 18.3 (`1c846e0`) and this commit are LOCAL ONLY; PR #201 is at `d99d696`. LibreOffice crashes at start-up
-since 2026-11-23, most likely the machine's security agent installed that day; a full restart pending (Q5 of 11-23).
+**STATE:** a shutdown stopped 18.4's proofs; worker 19 re-ran all of them in full on 2026-11-30 before this commit.
+LibreOffice converts again since the restart of 2026-11-25. #201 lands 18.1 to 18.4 on main only on a green full run.
 
-**SINGLE NEXT ACTION:** after a full restart, prove a headless conversion (`temp/s1123b_lo_probe.py baseline`), then
-ONE full run on the branch tip, then push and squash-merge #201 (Wouter, 2026-11-23, on a green run); then build 18.4.
+**SINGLE NEXT ACTION:** confirm #201 is MERGED (if not: one full run on the branch tip, then push and squash-merge,
+Wouter, 2026-11-23); then 18.5 on a new branch from main, to its own plan in section 3.18 of the build plan.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** 18.4's shapes are counted, never blocking, `short-tail` riding on Q1 of 11-23;
-only the full run and 18.7's rendered diff need LibreOffice; the questions restart at Q1 in `temp/s1124-questions.md`.
+**WHAT A NEW SESSION WOULD GET WRONG:** 18.4's four shapes never block; a `cantSplit` table is named past an empty
+first row (Q7); D01's moved block is Q11, for 18.5's plan; the corpus arm's D11 refusal is 18.3's; questions from Q12.
 
-**Open, none blocking:** 11b, decision 4 and the render arm (Q43 of 2026-11-20); Q1 to Q5 of 2026-11-23; L2; 17.4's
-six rows (phase 3); corpus pages; F18; F30; F12.
+**Open, none blocking:** 11b, decision 4 and the render arm (Q43 of 2026-11-20); Q1 to Q5 of 2026-11-23; Q1 to Q11
+of 2026-11-24; L2; 17.4's six rows (phase 3); corpus pages; F18; F30; F12.

@@ -37,8 +37,8 @@
   },
   "uk/scripts/repack_docx.py": {
    "changed_by": "feature/step18-layout",
-   "commit_subject": "Step 18.3 - the delivered check's layout class: width-char and exact-clip, blocking; short-tail declared, not built; both trees",
-   "sha256_now": "20cc79349995cf852a390053f40f55c0bd957469a6b3f057454d7289ad9afa07"
+   "commit_subject": "Step 18.4 - the render-only layout shapes named on the delivery, counted and never blocking; repack's look-at block; the corpus arm's body filter; both trees",
+   "sha256_now": "b7da5f68d8900e79a47ddcb1b2e138e877a8627431fa37106590246127585e9d"
   },
   "uk/scripts/source_language_markers.py": {
    "changed_by": "feature/step14-9-7-language-widenings",
@@ -62,8 +62,8 @@
   },
   "uk/scripts/validate_apply.py": {
    "changed_by": "feature/step18-layout",
-   "commit_subject": "Step 18.3 - the delivered check's layout class: width-char and exact-clip, blocking; short-tail declared, not built; both trees",
-   "sha256_now": "cb1e056a45913097b7e03d3d1f8ca12a67f32e39a5fecc742ba6b525d82e8d01"
+   "commit_subject": "Step 18.4 - the render-only layout shapes named on the delivery, counted and never blocking; repack's look-at block; the corpus arm's body filter; both trees",
+   "sha256_now": "d7c0fbee75aa5d70904a212ea14339ef16fe2abbe330557cff2c3a1096d0ada2"
   },
   "uk/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",
@@ -137,8 +137,8 @@
   },
   "us/scripts/repack_docx.py": {
    "changed_by": "feature/step18-layout",
-   "commit_subject": "Step 18.3 - the delivered check's layout class: width-char and exact-clip, blocking; short-tail declared, not built; both trees",
-   "sha256_now": "638b1bd1e6f0858629f1ee5aec298f22591fc03ceceab495a7af911d534b1c72"
+   "commit_subject": "Step 18.4 - the render-only layout shapes named on the delivery, counted and never blocking; repack's look-at block; the corpus arm's body filter; both trees",
+   "sha256_now": "f122142ab70eaa45907fdd26852a1f608e453fe315be14aae2d7259aa46a738c"
   },
   "us/scripts/source_language_markers.py": {
    "changed_by": "feature/step14-9-7-language-widenings",
@@ -162,8 +162,8 @@
   },
   "us/scripts/validate_apply.py": {
    "changed_by": "feature/step18-layout",
-   "commit_subject": "Step 18.3 - the delivered check's layout class: width-char and exact-clip, blocking; short-tail declared, not built; both trees",
-   "sha256_now": "89fe60948e5aff312118770f06a910b31267eee06bfa285b9ccba5e33b3d8281"
+   "commit_subject": "Step 18.4 - the render-only layout shapes named on the delivery, counted and never blocking; repack's look-at block; the corpus arm's body filter; both trees",
+   "sha256_now": "5879cfa7111d33373f0a710d870484acc45b2c2160d09a520727fe386242d001"
   },
   "us/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",

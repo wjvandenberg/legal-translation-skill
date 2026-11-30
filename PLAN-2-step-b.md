@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-11-24, WORKER 17 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** sub-step 18.4's own plan, written into section 3.18 before any code, and the 2026-11-23 choices filed · documents only, no code, no full run, no LibreOffice, committed locally and never pushed while the renderer is down · **so that 18.4 is built from a plan agreed before its first edit, and the next session starts from a true handoff** *(written immediately after the tag `rollback-2026-11-24a-start`)* |
+| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-11-30, WORKER 19 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** sub-step 18.4 committed on complete proofs, then 18.1 to 18.4 landed on main · the planted faults, the FP arm, the TEST and VERIFY records re-run in full, one full run at the new tip, push and squash-merge of #201 · **so that the layout devices only a render can judge are named on the delivery for a reviewing lawyer, on main** *(written immediately after the tag `rollback-2026-11-30a-start`)* |
 | **purpose** | so that goals (ii) and (iv) are BUILT — the formatting-defect classes closed and install-truncation made detectable — each fix pointing at a specific observed failure, never at theory |
 | **serves** | section 3 of `CLAUDE.md` — its **phase 2**, Building. *(This project has used the house's words since 2026-10-13 — phase, step, sub-step — and text dated before that keeps the old ones, read through the mapping in that charter's section 1.3. So do this document's records, whatever their date: each option's verdict and build record after its brief, §9.3's rows, and Parts Two and Four — rename (b2), 2026-10-19.)* |
 | **produces** | steps **3–22** — the fixes for goals (ii) and (iv), each merge-sized, each with its own acceptance condition |
@@ -4128,7 +4128,7 @@ at; whether a render arm ships goes to Wouter with 18.2's numbers.
   look at and why. **Under Gate A's default they are non-blocking:** printed and counted, and skill Step 11 carries
   each into the delivery notes' third item — never a block the operator cannot discharge without a renderer.
   *TP, invented:* each shape; D01's shape, tab stops present, silent. *FP:* the 13 workdirs, each new line one 18.1
-  counted. **MUST NOT:** block on a device whose effect the check cannot see. *Its own plan follows 18.3's RESULT.*
+  counted. **MUST NOT:** block on a device whose effect the check cannot see. *Its own plan and RESULT follow 18.3's RESULT.*
 - **18.5 — the tab-authoring rule's detection, and the tab's run properties.** MEDIUM, both trees. **(a)** The
   per-batch check names every entry whose source separates two pieces of text with a tab while its `en` authors
   none — leaving out what step 6 places and an `en` equal to its source — as a warning by idx, never an exit code;
@@ -4365,6 +4365,39 @@ LibreOffice:**
 built, proved and committed locally and the push waits, as 18.3's does. **Nothing is weakened to fit:** the full run
 is not trimmed, `layout_mode` is neither declared red nor unregistered, and no workaround enters `uk/` or `us/`; the
 repair is Wouter's, Q5 of 2026-11-23 (Q4).
+
+**18.4's RESULT — BUILT 2026-11-24, worker 18, both trees, LOCAL ONLY** *(the code commit, the render-only shapes in
+`validate_apply.py`, repack's look-at block, the suite's sections 10 to 14 and the corpus arm's body filter; the
+choices `DECISIONS-LOG.md` 2026-11-24, worker 18's; the questions Q7 to Q11 of `temp/s1124-questions.md`)*. **Four
+shapes, each COUNTED, NEVER BLOCKING, ruling `render-only`:** `tab-position`, `empty-run`, `cantsplit-table` and
+`short-tail`, one finding per device, named by idx with a fixed sentence and the source's and the delivered partner's
+measure; a device paragraph not found or ambiguous is counted and never named, and `short-tail` counts a paragraph
+whose break-ended pieces kept their lengths as `kept`. **Two readings settled on the evidence:** a `cantSplit` table
+is named at the first declared paragraph across its unsplittable rows whose text names it alone — the first such row
+holds only empty paragraphs in both corpus tables (Q7); `short-tail` compares the pieces a break ends, never the last
+(Q8). **Repack** returns the block from its delivered gate and prints it after the write, headed for the notes' item
+3; nothing with none or on a refusal; `_DELIVERED_REPAIRS` unchanged, a rule 5b entry naming a counted finding stale.
+**The corpus arm** keeps `layout` out of `body_only` and prints it beside the body totals. **VERIFY:** the suite, 61
+checks on invented documents, green in both trees and red at the pin (`1c846e0`'s scripts, `temp/s1124b_red.py`, both trees); 39
+planted faults on uk, one per deciding line, every one killed (`temp/s1124b_mutants.py`) - a first pass found one
+survivor, a drawing read as empty, whose twin a page break beside it masked, and the test was mended; 18.3's 17 not
+re-run, its lines unchanged but for a new key, its suite checks green; the 13 workdirs per tree (`temp/s1124b_fp.py`): **13 of 13 in each, every exit
+code, every non-layout finding and 18.3's three D11 findings as at the pin**, the counts conserved per shape —
+`tab-position` 7 devices (D11 5, D10 1, D05 1), 5 named, 1 not found, 1 ambiguous, **18.1's 11 less D03's 2 and
+D03B's 2, whose stop comes from their style (Q2)**, silent on D01's 8 control blocks; `empty-run` 29, 26 named, 3
+ambiguous (D07 2, D05 1), 18.1's count; `cantsplit-table` 2, both named (D03, D03B); `short-tail` 8 paragraphs, all
+named (D10 7, D11 1). So it fires on D11, D10, D03 with D03B and D04. **The corpus arm, uk** (`tools/delivered_corpus_arm.py` here and
+the pin's own copy from a scratch worktree, `temp/s1124b_v6_check.py`): 64 verdict rows identical, the body classes
+equal once the pin's 3 `layout/width-char` are taken out, the totals differing by exactly those, the layout row new;
+its 2 failing rows are the pin's too — D11 refused by 18.3's blocking `width-char`, a D06 bold count — so not 18.4's
+(Q12). **Reading limits, declared** (the code
+review at high, 6 findings, 2 fixed): a numbering level's tab stop, a body-level content control and a tab in a
+tracked deletion are not read — 0, 1 (D06) and 0 on the corpus (Q10). **18.4.1, XML only:** of D01's 4 control
+blocks per run, numbering (none), paragraph properties, indents and stops are identical source to apply's output on
+all 8; the moved 4th block's leading tab, in both runs, sits in a run with a font and sizes in the source and none
+delivered — but the second run's 1st block lost the same and did not move, so a candidate cause, carried to 18.5's
+plan (Q11). **TEST:** T1 and T2 in both trees, plus `test_step10_wiring` and `test_check_scoping`, which drive repack's gate,
+and the document suites, through `cycle_evidence` against this commit's tree (`temp/s1124b_run.py`). **Not done here:** the full run and the push (the renderer), 18.5 to 18.7.
 
 **Which register rows each sub-step works:**
 

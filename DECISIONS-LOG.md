@@ -3470,3 +3470,47 @@ RESTART, NOTHING IS WEAKENED:** 18.4 is proved and committed locally on every ro
 waits; `layout_mode` is neither declared red nor unregistered (Q4). **(8) A `cantSplit` TABLE IS NAMED AT THE FIRST
 DECLARED PARAGRAPH OF ITS FIRST SUCH ROW** — where 18.2 judged the page boundary (Q5). **(9) REPACK'S BLOCK IS FOR THE
 DELIVERY NOTES' ITEM 3,** as 3.18 says — a page to look at is not a defect known, which is item 4's (Q6).
+
+## 2026-11-24 — the chain, worker 18: 18.4 built; the choices the session's own
+
+**THE CONDUCTOR'S BRIEF IS THE GO** — 18.4 built to its own plan in section 3.18, proved without LibreOffice, one
+local commit, nothing pushed, no full run. **No question was asked; each choice below is THE WORKER'S, its
+recommended answer, for Wouter to confirm or overturn** — `temp/s1124-questions.md` holds them, Q7 to Q10; the result
+is filed in 18.4's entry. **(1) A `cantSplit` TABLE IS NAMED AT THE FIRST DECLARED PARAGRAPH ACROSS ITS UNSPLITTABLE
+ROWS, IN ROW ORDER, WHOSE TEXT NAMES IT ALONE** — Q5's *first such row* named nothing on the corpus: in both tables
+that row holds only empty paragraphs, 4 of 4, and the next declared paragraph's text repeats elsewhere, so it could
+not be paired; read literally, the plan's own *fires on D03 with D03B* failed. Measured after: both named (Q7).
+**(2) `short-tail` COMPARES THE PIECES A MANUAL BREAK ENDS, NEVER THE LAST** — a justified paragraph's last line is
+never stretched; equal pieces are counted `kept`, a delivered partner that cannot be read is counted ambiguous; all
+8 corpus paragraphs named (Q8). **(3) EACH COUNTED FINDING CARRIES THE SOURCE'S MEASURE AND ITS DELIVERED PARTNER'S**
+— leading tabs, empty paragraphs before it, unsplittable rows, break-ended pieces — for the reader; only `short-tail`
+judges them. **(4) REPACK PRINTS THE BLOCK AFTER THE WRITE, ITS HEADING NAMING ITEM 3 AND SAYING COPY IT**, as rule
+5b's block says for item 4; skill Step 11's instruction is still 18.7's (Q9). **(5) THE CODE REVIEW'S SIX, AT HIGH:**
+two fixed — a sort on `idx` that a null `idx` would have crashed, and the counted line, which named every counted
+finding a ruling of Wouter's, now saying `render-only` is Gate A's default and no ruling; three declared as reading
+limits, measured on the 13 workdirs — a numbering level's tab stop (0 of 7 named tab paragraphs numbered), a
+body-level content control (1, in D06, whose count equals the inventory's), a tab inside a tracked deletion (0) (Q10);
+and `test_check_scoping`, which drives repack's gate, added to TEST. **(6) THE SUITE'S CHECKS RUN ON ITS OWN
+INTERPRETER** — 63 seconds a run, the suite itself started with `uv run --with lxml`; under load a fresh `uv run` per
+case made one planted-fault pass cost hours. **(7) THE PLANTED FAULTS RAN ON THE UK TREE ONLY, AS 18.3's DID** — the us
+change is the uk change byte for byte (equal diff hashes) and the suite asserts both blocks equal; the VERIFY record
+checks the proved bytes' hashes against the committed ones rather than re-running the pass. **(8) RUNS SHARED THE MACHINE,
+DECLARED:** the first FP pass ran beside a planted-fault pass, and the recorded TEST beside the final planted-fault
+pass - each in its own temporary folder, no output shared - because Wouter had to close the machine within the hour;
+the FP passes were re-run on the final code, and 18.3's 17 planted faults were not re-run, its lines unchanged. **(9) THE CONTROL'S MOVE, 18.4.1, IS FILED, NOT BUILT** — the
+moved block's leading tab lost its run's font and sizes through apply, in both runs, but a block that lost the same
+did not move; so a candidate cause, carried into 18.5's own plan, never a fifth shape (Q11). **(10) V6 RAN THE PIN's OWN CORPUS ARM FROM A SCRATCH WORKTREE**
+outside the repository, removed after; the arm's two failing rows are identical at the pin, so they are left as they
+stand and named for 18.7's close (Q12). **(11) WORKER 16's DECISIONS, FILED BY
+WORKER 17,** stand; the pre-existing `stepb_audit3` red, cluster F stated 44 and listed 45, is untouched — 18.4 files
+no register row.
+
+## 2026-11-30 — the chain, worker 19: 18.4's proofs re-run in full and committed; the choices the session's own
+
+**(1) EVERY LONG PROOF RE-RUN IN FULL, ALONE, IN ONE SEQUENTIAL CHAIN** — the 39 planted faults, the FP arm in
+both trees, the 26-row TEST record and the 15-row VERIFY record; the shutdown of 2026-11-24 left 31 of 39 and 10 of 26,
+and a partial run proves nothing. **(2) THE FP ARM WAS RE-RUN TOO, THOUGH THE HANDOVER DID NOT LIST IT** — its two
+outputs predated the proved-hash record, so the binding check refused them; the code's hashes were unchanged.
+**(3) SECTION 7's HEADING, STATE AND NEXT ACTION CORRECTED IN THIS COMMIT** — they said LibreOffice was down and
+#201 waited on a restart, both false since 2026-11-25; worker 18's other lines stand. **(4) THE PURPOSE LINE REPLACED**
+worker 18's, after the tag `rollback-2026-11-30a-start`; nothing else in the build plan moved.
