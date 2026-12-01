@@ -3612,3 +3612,8 @@ from this session, from PowerShell and from a Terminal tab, the install unchange
 software installed or repaired unattended. **(10) TWO REGISTER CROSS-REFERENCES REWORDED** — `Q43` and `Q1` in the
 notes read as register ids (one dangling, one a real and unrelated row Q1), so they say *question 43* and *question
 1*; `audit_register` caught the first.
+**(11) A RESTART CURED LIBREOFFICE, AND THE RENDER RAN** — the conductor measured the cause at about 12:00: the
+copy of one LibreOffice library that Windows held in memory carried damaged bytes in its export table, shared with
+every new process until a restart; Wouter restarted at about 12:35, and at 12:39 a headless conversion of an
+invented fixture wrote its PDF. The render then ran as 18.7's plan says, and the full run follows on the committed
+tip; nothing was worked around while it was down.
