@@ -26,13 +26,13 @@ ships as literal text. A paragraph not yet translated keeps its scaffold —
 apply skips it, and a later batch fills it.
 
 And it names, by idx, every paragraph whose source separates two pieces of
-text with a tab (extraction's ``tabs_between``) while its ``en`` authors no
-tab, so apply would deliver the pieces glued (step 18, sub-step 18.5) - but
-not a table-of-contents entry (extraction's ``toc_ends``) whose ``en`` keeps
+text with a tab (extraction's ``tabs_between``) while its ``en`` authors
+fewer tabs between its own text, so apply would deliver pieces glued (step 18,
+sub-steps 18.5 and 18.7) - an ``en`` whose only tab sits at one end included -
+but not a table-of-contents entry (extraction's ``toc_ends``) whose ``en`` keeps
 its first and last text, whose tabs apply places itself. A warning only: it
 moves no exit code. A paragraphs.json extracted before those keys existed
-carries none and is never warned. Not named either: an ``en`` whose only tab
-sits at one end, though the source's between-text tab is then lost too.
+carries none and is never warned.
 
 Usage:
     python validate_translations.py <paragraphs.json> [--accept-large-batch]
@@ -519,6 +519,13 @@ def _toc_placed(ends, en):
             and len(pre) < len(en_text) - len(post))
 
 
+def _between_tabs(en):
+    """Sub-step 18.7: how many tabs in `en` have non-blank text before and after them - extraction's
+    "tabs_between", read on the English. A tab only at either end separates nothing, so it counts none."""
+    filled = [i for i, s in enumerate(en.split('\t')) if s.strip()]
+    return filled[-1] - filled[0] if len(filled) > 1 else 0
+
+
 def _state_path(json_path):
     """State file lives next to paragraphs.json as
     ``.validate-state.json`` so it sits in the same workdir."""
@@ -675,16 +682,17 @@ def validate(json_path, accept_large_batch=False):
         if it_text == en_text:
             continue
 
-        # SUB-STEP 18.5 (a): the source separates two pieces of text with a tab (extraction's "tabs_between") and
-        # `en` authors no tab, so apply delivers the pieces glued - unless the paragraph is a table-of-contents entry
-        # ("toc_ends") whose English keeps both ends, where apply's step-6 rule places the two tabs itself: its test,
-        # the first text's leading and the last text's trailing whitespace trimmed. Read from the UNSTRIPPED `en`
-        # for the tab: an authored tab at either end is still authored. A notes file extracted before the keys
-        # existed carries none, so it is never warned here.
+        # SUB-STEP 18.5 (a), WIDENED AT 18.7: the source separates pieces of text with tabs (extraction's
+        # "tabs_between") and `en` authors fewer tabs between its own text, so apply delivers pieces glued - unless
+        # the paragraph is a table-of-contents entry ("toc_ends") whose English keeps both ends, where apply's step-6
+        # rule places the two tabs itself: its test, the first text's leading and the last text's trailing
+        # whitespace trimmed. A tab only at either end of `en` separates nothing, so it counts none. A notes file
+        # extracted before the keys existed carries none, so it is never warned here.
         n_tabs = p.get('tabs_between')
         if (isinstance(n_tabs, int) and not isinstance(n_tabs, bool) and n_tabs > 0
-                and '\t' not in (p.get('en') or '') and not _toc_placed(p.get('toc_ends'), p.get('en') or '')):
-            unauthored_tabs.append((p.get('idx', '?'), n_tabs))
+                and _between_tabs(p.get('en') or '') < n_tabs
+                and not _toc_placed(p.get('toc_ends'), p.get('en') or '')):
+            unauthored_tabs.append((p.get('idx', '?'), n_tabs, _between_tabs(p.get('en') or '')))
 
         # rev41: quoted-phrase retention check. Catches missing-content
         # defects where source quoted phrases (project names, place
@@ -792,12 +800,13 @@ def validate(json_path, accept_large_batch=False):
             print()
 
     if unauthored_tabs:
-        print(f"\n  WARN — a tab in the source that `en` does not author (sub-step 18.5):")
-        print(f"  The source separates two pieces of text with a tab; this `en` holds none, so the")
-        print(f"  pieces are delivered glued. Author the tab where it belongs, as skill Step 4 says.")
+        print(f"\n  WARN — a tab in the source that `en` does not author (sub-steps 18.5 and 18.7):")
+        print(f"  The source separates pieces of text with tabs; this `en` authors fewer between its own")
+        print(f"  text, so pieces are delivered glued or out of column. Author each tab where it belongs, as")
+        print(f"  skill Step 4 says.")
         print(f"  A warning only: it changes no exit code.\n")
-        for idx, n in unauthored_tabs:
-            print(f"    idx {idx}: {n} tab(s) between text in the source, none in en")
+        for idx, n, k in unauthored_tabs:
+            print(f"    idx {idx}: {n} tab(s) between text in the source, {k or 'none'} in en")
         print()
 
     # Verdict

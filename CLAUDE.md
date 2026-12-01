@@ -175,7 +175,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | phase | what | status | blocked on |
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live with `enforce_admins` | — |
-| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEP 15 CLOSED #196 · STEP 16 CLOSED #199 · STEP 17 CLOSED #200 · STEP 18: 18.1 to 18.6 merged, #201, #202 and #203, 18.7 in 3.18 · 19–22 not begun** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
+| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEP 15 CLOSED #196 · STEP 16 CLOSED #199 · STEP 17 CLOSED #200 · STEP 18: 18.1 to 18.6 merged, #201, #202 and #203, 18.7 built in 3.18, not pushed (LibreOffice down) · 19–22 not begun** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
 | **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here | **NOT STARTED**; its plan written when it starts | phase 2 |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED** | phase 3 |
 | **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 22 | phase 4 — **built only after both skills publish** |
@@ -578,17 +578,20 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-01, WORKER 22: 18.7 PLANNED; ITS BUILD IN PROGRESS ON `feature/step18-7`
+### HANDOFF — 2026-12-01, WORKER 22: 18.7 PLANNED, BUILT AND COMMITTED LOCALLY; NOT PUSHED (LIBREOFFICE DOWN)
 
-**PURPOSE: IN PROGRESS** — 18.7's own plan in section 3.18, written before any code; the build follows it on this
-branch, from main `6518808`. **18.6 is MERGED** as #203, 2026-11-30, on a full run of its exact commit (OVERALL PASS).
+**PURPOSE: PARTLY MET** — 18.7 planned before code, built and proved, both trees; step 18 NOT closed, the PDFs and
+the full run waiting for LibreOffice, which refuses every conversion today (*no suitable windowing system found*).
 
-**SINGLE NEXT ACTION:** build 18.7 to its plan in section 3.18, then one full run on the branch tip, push, open
-"Step 18 - layout, part 4 (18.7)" and squash-merge; step 18 then closes in section 3.1.
+**STATE:** two commits on `feature/step18-7`, from main `6518808`: plan, then code. Nothing pushed, no pull request.
+18.6 merged as #203. **Context: 45% when the code was committed.**
 
-**WHAT A NEW SESSION WOULD GET WRONG:** Wouter answered on 2026-12-01 — no feature claim changes, so `README.md` and
-both `SKILL.md` files stay untouched; the tab warning is widened; the item-3 instruction sits in the Step 10/11
-document only.
+**SINGLE NEXT ACTION:** once a headless conversion of an invented fixture works again, the render
+(`--fixture layout-counted --fixture layout-blocked --expect-block layout-blocked`, old arm `e36b753`), one full run
+on the tip, push, open "Step 18 - layout, part 4 (18.7)", squash-merge, and mark step 18 CLOSED in section 3.1.
+
+**WHAT A NEW SESSION WOULD GET WRONG:** Wouter ruled no feature claim change; `short-tail` is not paired on the
+fixture, by design (its docstring); the render's old arm is `e36b753`, since `d99d696` is no ancestor of main.
 
 **Open, none blocking:** 11b, decision 4 and the render arm (Q43 of 2026-11-20); Q1 to Q5 of 2026-11-23; Q1 to Q11
 of 2026-11-24; Q1-Q5 and Q1-Q3 of 2026-11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30; F12.

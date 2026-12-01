@@ -3594,3 +3594,21 @@ block already says where it goes, and `SKILL.md` loads in full on every run. **(
 line, so it is no ancestor of the tree under test. **(5) TWO COMMITTED FIXTURES, NOT A SCRATCH SCRIPT** (the
 session's) — `render_diff --fixture` reads `tests/fixtures/`, and a fixture with its notes beside it is one input the
 suite and the render share, so the diff can be re-run by anyone.
+
+## 2026-12-01 — the chain, worker 22: 18.7 built; the choices the session's own
+
+*(Under Wouter's three answers above; no new question.)* **(6) `render_diff --expect-block` ACCEPTS A REFUSAL BY THE
+DELIVERED CHECK** — its help says *refused by a gate*, but only apply's refusal was read as one, so a fixture whose
+new arm the delivered check refuses reported a failure for the gate working; the code review then narrowed it to the
+delivered check's refusal alone, so another gate's cannot pass for it. **(7) SHORT-TAIL ON THE PAGE, NOT IN THE
+BLOCK, DECLARED** — the shared fixture-notes helper holds `text` to the `w:t` characters while extraction writes a
+manual break as a newline, so the check cannot pair that paragraph; changing a helper every notes fixture shares was
+not this light step's, and `test_delivered_layout` proves the shape. **(8) THE CODE REVIEW (high), 3 FINDINGS, 3
+FIXED** — the refusal narrowed as (6); the warning says *glued or out of column*, two source tabs authored as one
+gluing nothing; the fixture's short-tail claim corrected as (7). **(9) THE RENDERER DOWN: BUILT, PROVED AND
+COMMITTED LOCALLY, THE PUSH WAITING** — LibreOffice refused every conversion, *no suitable windowing system found*,
+from this session, from PowerShell and from a Terminal tab, the install unchanged and yesterday's full run rendering;
+18.4's plan set the rule for this: nothing weakened to fit, the full run not trimmed, no suite declared red, no
+software installed or repaired unattended. **(10) TWO REGISTER CROSS-REFERENCES REWORDED** — `Q43` and `Q1` in the
+notes read as register ids (one dangling, one a real and unrelated row Q1), so they say *question 43* and *question
+1*; `audit_register` caught the first.

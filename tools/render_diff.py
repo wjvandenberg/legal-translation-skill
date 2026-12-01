@@ -1157,6 +1157,21 @@ for stem in args.fixture:
             if deliv is None:
                 ok(f"{stem}: old arm assembled for rendering", False)
                 continue
+        elif (deliv is None and expect_block and arm == "new"
+              and "DELIVERED-DOCUMENT CHECK REFUSED" in (rp.stdout or "") + (rp.stderr or "")):
+            # Only the delivered-document check's refusal is accepted: a refusal by any other gate (a remnant, a
+            # notes defect) falls through to the failure below, so the row cannot pass for the wrong reason.
+            # SUB-STEP 18.7: A REPACK REFUSAL IS THE DECLARED BLOCK TOO. `--expect-block` says "refused by a gate",
+            # and until 18.7 only apply's refusal was read as one -- so a fixture whose NEW arm repack's delivered
+            # check refuses (layout/ruby, layout/width-char) reported a failure for the gate working. The old arm
+            # still renders, so the page shows what the block now guards.
+            ok(f"{stem}: the NEW arm is REFUSED by repack's gate, as this fixture declares", True)
+            print(f"       rc={rp.returncode}; gate said: {_gate_line(rp)}")
+            # The finding lines only: a line merely mentioning "layout" can carry a local path (the lexicon scan's).
+            for ln in [x.strip() for x in ((rp.stdout or "") + (rp.stderr or "")).splitlines()
+                       if x.strip().startswith(("FINDING", "layout/"))][:8]:
+                print(f"         {ln[:160]}")
+            continue
         elif deliv is None:
             # A SYNTHETIC fixture holds no client text, so its refusal also shows the line that names it --
             # for a crash rather than a gate, the only diagnostic there is. Never on the --doc path.

@@ -101,9 +101,9 @@
    "sha256_now": "50ee40f69617f6974b6ee03356ef32c89d3bd13380244873c82c2a86a2c99d78"
   },
   "uk/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "feature/step14-9-5-read-receipt",
-   "commit_subject": "Step 14.9.5 - skill Step 3's lexicon read leaves a receipt, and skill Step 5 refuses without one (C26)",
-   "sha256_now": "25bd1a3fbed4f6750293301a921b955b2f3522e64901eff636ae90773131f06f"
+   "changed_by": "feature/step18-7",
+   "commit_subject": "Step 18.7 - the operator told what each layout finding asks, the tab warning widened, the register notes filed, two invented fixtures rendered; both trees",
+   "sha256_now": "55567b07c2d783f04fdaeddd0e3ff893eabf6982b0cc72497fdafabfd4823912"
   },
   "us/SKILL.md": {
    "changed_by": "feature/step17-formatting-part3",
@@ -201,9 +201,9 @@
    "sha256_now": "ad68a203306a2ac04fd36205e666dd2977eac7751721af0028bf9620505a0fc6"
   },
   "us/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "feature/step14-9-5-read-receipt",
-   "commit_subject": "Step 14.9.5 - skill Step 3's lexicon read leaves a receipt, and skill Step 5 refuses without one (C26)",
-   "sha256_now": "f3a9193ddc47a48c637e6c3ec40c16beea2fecbf0ca7ac7adbce9080268ce43e"
+   "changed_by": "feature/step18-7",
+   "commit_subject": "Step 18.7 - the operator told what each layout finding asks, the tab warning widened, the register notes filed, two invented fixtures rendered; both trees",
+   "sha256_now": "068263dbef93e854ca257312139a925bd19cf11a96009a40fe288069dd715558"
   },
   "uk/scripts/validate_en_runs.py": {
    "changed_by": "feature/step17-formatting-part3",
@@ -221,9 +221,9 @@
    "sha256_now": "3309c0c0b76aa18d5ddf36445aff7cdd57e7265651e8ece89cc7304f41976617"
   },
   "uk/scripts/validate_translations.py": {
-   "changed_by": "feature/step18-5",
-   "commit_subject": "Step 18.5 - the tab the operator left out named by the per-batch check, and an authored tab given its source tab's run properties; both trees",
-   "sha256_now": "ff22a82f58411a598820f2c0ceca561ea3ff0f47da7e50cdc4597c32f0bbb782"
+   "changed_by": "feature/step18-7",
+   "commit_subject": "Step 18.7 - the operator told what each layout finding asks, the tab warning widened, the register notes filed, two invented fixtures rendered; both trees",
+   "sha256_now": "72d9b6afb3ed5ba3288a3bc085f04e813b8b61ecd991c375555b42bdf67f26bf"
   },
   "uk/skill-docs/03-lexicons-and-segments.md": {
    "changed_by": "feature/step14-9-5-read-receipt",
@@ -231,9 +231,9 @@
    "sha256_now": "ba28811b417fda2bc84a40f9de46b47605b99da05c12399852b5f19bad532851"
   },
   "uk/skill-docs/04-translate.md": {
-   "changed_by": "feature/step17-formatting-part3",
-   "commit_subject": "Step 17.5 - rule 3 of skill Step 4 rewritten once over the finished code, and the passages that restate it, both trees",
-   "sha256_now": "11afe65e25d40da8fee4fe0a74875d256137a495b112d9c08a87d17155e447ec"
+   "changed_by": "feature/step18-7",
+   "commit_subject": "Step 18.7 - the operator told what each layout finding asks, the tab warning widened, the register notes filed, two invented fixtures rendered; both trees",
+   "sha256_now": "c37c9d5c764cb5d5f51ae52348d2fea14756167b42d553eed9c0cc8d9991aeb3"
   },
   "us/scripts/coalesce_fragmented_tcs.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",
@@ -241,9 +241,9 @@
    "sha256_now": "36f9cef27d5f0af335fc1579845e6ff69e1a1ee17e28457483aa90b12fdd2ddd"
   },
   "us/scripts/validate_translations.py": {
-   "changed_by": "feature/step18-5",
-   "commit_subject": "Step 18.5 - the tab the operator left out named by the per-batch check, and an authored tab given its source tab's run properties; both trees",
-   "sha256_now": "ff22a82f58411a598820f2c0ceca561ea3ff0f47da7e50cdc4597c32f0bbb782"
+   "changed_by": "feature/step18-7",
+   "commit_subject": "Step 18.7 - the operator told what each layout finding asks, the tab warning widened, the register notes filed, two invented fixtures rendered; both trees",
+   "sha256_now": "72d9b6afb3ed5ba3288a3bc085f04e813b8b61ecd991c375555b42bdf67f26bf"
   },
   "us/skill-docs/03-lexicons-and-segments.md": {
    "changed_by": "feature/step14-9-5-read-receipt",
@@ -251,9 +251,9 @@
    "sha256_now": "d9be5b530d53d59604f8f590f648486cb7bdc33a94f2e1795841bb83404a45d0"
   },
   "us/skill-docs/04-translate.md": {
-   "changed_by": "feature/step17-formatting-part3",
-   "commit_subject": "Step 17.5 - rule 3 of skill Step 4 rewritten once over the finished code, and the passages that restate it, both trees",
-   "sha256_now": "091fe7dffcfd5e71d0b2349f4d2c900a811ed0f79fe03ea4bd2b0db4c2aeb48a"
+   "changed_by": "feature/step18-7",
+   "commit_subject": "Step 18.7 - the operator told what each layout finding asks, the tab warning widened, the register notes filed, two invented fixtures rendered; both trees",
+   "sha256_now": "500c42c3a3bcfdea611da2171d274d76e5e828bc4feba41d8a6882b9e7871e02"
   },
   "uk/scripts/translate_comments.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",

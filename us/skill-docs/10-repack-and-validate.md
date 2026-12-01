@@ -214,6 +214,19 @@ The script also automatically:
   blocking finding is stale and refused, on a clean delivery too; a finding no entry
   names still blocks; a malformed entry, or a check that examined nothing, refuses; and
   no flag switches the check off.
+- **What a `layout` finding asks of you.** The check's class `layout` names a device on
+  the page that the English may have lost. **Three shapes BLOCK:** `width-char`, full-width
+  padding the source has and `en` dropped — keep it in `en` and re-run from Step 5;
+  `exact-clip`, a run grown in a line of exact height, so its glyphs can be cut off —
+  re-run from Step 5, and if it stays, rule 5b; `ruby`, a reading set over its base, which
+  apply cannot rebuild (extraction names it under RUBY ANNOTATION) — rule 5b always, the
+  reader told the reading now sits beside its base; a loss no paragraph accounts for is
+  named with `"part": "document"`. These three are the only `layout` shapes an entry may
+  name. **Four shapes are COUNTED and never block:** `tab-position`, `empty-run`,
+  `cantsplit-table` and `short-tail`, devices only a rendered page can judge. Repack prints
+  them after the write as PAGES TO LOOK AT — copy that block into the delivery notes, item
+  3; an entry naming one is stale and refused. Nothing in this skill repairs a layout
+  device: tab stops, page breaks and table properties stay as the source has them.
 
 > **Do not append aux files to the .docx after repacking with a hand-rolled `zipfile.writestr`.**
 > Earlier versions of the skill recommended doing that. It works *only* if the source XML was
@@ -272,6 +285,8 @@ Verify:
 - No source-language text in substantive content (including table cells, signature blocks, form fields)
 - **No source-language text in page headers or footers** — check signature blocks, draft watermarks, and role labels in footers (these appear on every page and are highly visible)
 - Each Schedule/Annex starts on a new page
+- **Each paragraph under repack's PAGES TO LOOK AT** — look at its page where you can
+  render the document; the block goes into the delivery notes, item 3, either way
 
 ## Internal compliance check — 10-repack-and-validate
 
@@ -281,6 +296,7 @@ Confirm each item once the step it names has run, one naming no step at the firs
 - [ ] You ran `repack_docx.py` and let it auto-invoke validate_apply --strict and the delivered-document check
 - [ ] You ran `verify_diligence.py` at Step 11a and it reported OVERALL: PASS (or WARN with all warnings reviewed and intentional)
 - [ ] You ran Step 11b visual validation and reviewed any token-mismatch findings
+- [ ] You copied repack's PAGES TO LOOK AT block, where it printed one, into the delivery notes, item 3
 - [ ] No remnant scan, no validate_apply drift, was suppressed by overriding flags
 
 If any check is uncertain, STOP. Re-read this file. Do not proceed.

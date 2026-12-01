@@ -4634,6 +4634,37 @@ open, named.
 | T2 | the tree's integrity suites | `test_runner_names_every_suite`, `test_no_bytecode_in_tree`, `test_sibling_import_integrity` | no |
 | T3 | the full run, once, on the pull request's exact commit, before the push | `tools/cycle_evidence.py full --` the house runner | **YES** |
 
+**18.7's RESULT — BUILT 2026-12-01, worker 22, both trees, LOCAL ONLY: THE RENDERER IS DOWN** *(the code commit:
+skill Steps 4, 10 and 11, the widened warning, the two fixtures, the register notes; the choices `DECISIONS-LOG.md`
+2026-12-01, worker 22's, (1) to (10))*. **Built as planned, `SKILL.md` and `README.md` untouched (Wouter):** skill
+Step 10 says what a `layout` finding asks — `width-char` repaired in `en`, `exact-clip` re-run then rule 5b, `ruby`
+rule 5b always, the only three an entry may name; the four counted shapes never block, never accepted, and repack's
+PAGES TO LOOK AT block goes into the notes' item 3 — Step 11b and the compliance check name the block, and Step 4's
+*Author the tab* names the warning. **Size, what the model reads, both trees:** the Step 10/11 document 20,835 to
+22,258 bytes (+1,423, +16 lines), the Step 4 document +162 bytes (+2 lines), `SKILL.md` +0. **The warning widened:**
+named where `en` authors fewer between-text tabs than its source, its count printed, `none` as before. **VERIFY:**
+`test_instruction_rules` green, its 8 new rows red at the pin's documents (`temp/s1201_red.py`; a ninth row VOID
+there, the logs folder out of the export's reach); `test_tab_authoring`, 86 checks, green in both trees, red at the
+pin on exactly the 7 widened checks in each; 8 planted faults, all killed (`temp/s1201_mutants.py`) — a first pass
+left one, a blank piece read as text, and the suite gained the case; **the FP arm, 13 of 13 workdirs per tree, pin
+and tree identical in every exit code and named line, 39 named — D06 15, D02 11, D11 5, D04 3, D05 3, D09 2**
+(`temp/s1201_fp.py`, both reports line for line identical). **The register:** notes on D1 to D6, A3 and A21;
+`audit_register` and the Step-B instruments as before by content, `stepb_audit`'s standing red the same 10 rows.
+**The rendered diff (V5), its mechanical half only:** on `layout-counted` the new arm's repack delivers and prints
+PAGES TO LOOK AT naming `tab-position`, `empty-run` and `cantsplit-table` by idx, and the authored tab carries its
+source tab's underline, the arm at `e36b753` not (the delivered XML read); `short-tail` is on the page but not paired
+— extraction writes the break into `text`, the fixture helper does not (declared in the fixture); on
+`layout-blocked` the new arm is REFUSED by the delivered check, `layout`/`ruby` and `layout`/`width-char`, and the arm
+at `e36b753` delivered the ruby 1 to 0 and the padding 6 to 0, silently. `tools/render_diff.py`'s `--expect-block`
+now accepts a refusal by the delivered check as the declared block, and nothing else. **NOT DONE: every PDF** —
+LibreOffice refuses every conversion today, *no suitable windowing system found*, from this session, from PowerShell
+and from a Terminal tab, the install unchanged since 2026-11-11 and yesterday's full run rendering; so the pages, and
+the full run whose `layout_mode` suite renders, wait for it, and the push with them. **The code review** (high): 3
+findings, 3 fixed — the block accepted only from the delivered check; the warning's *glued or out of column*; the
+fixture's `short-tail` claim. **TEST:** the suites driving the validator, extraction, apply, the layout checks and
+the fixtures, both trees, the integrity and document suites, through `cycle_evidence` (`temp/s1201_run.py`).
+**Not done here:** the PDFs and the full run (LibreOffice), the push, the merge, and step 18's closing in §3.1.
+
 **Which register rows each sub-step works:**
 
 | sub-step | rows | kind |

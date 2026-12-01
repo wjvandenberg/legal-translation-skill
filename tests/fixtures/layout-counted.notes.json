@@ -1,0 +1,160 @@
+[
+  {
+    "idx": 0,
+    "text": "Exemplum dispositionis - fasciculus primus.",
+    "en": "Layout example - first bundle.",
+    "style": "Normal",
+    "runs": [
+      {
+        "start": 0,
+        "end": 43,
+        "text": "Exemplum dispositionis - fasciculus primus.",
+        "bold": false,
+        "italic": false
+      }
+    ],
+    "en_runs": null
+  },
+  {
+    "idx": 1,
+    "text": "SubscriptioDatum",
+    "en": "Signature\tDate",
+    "style": "Normal",
+    "runs": [
+      {
+        "start": 0,
+        "end": 11,
+        "text": "Subscriptio",
+        "bold": false,
+        "italic": false
+      },
+      {
+        "start": 11,
+        "end": 16,
+        "text": "Datum",
+        "bold": false,
+        "italic": false
+      }
+    ],
+    "en_runs": null
+  },
+  {
+    "idx": 2,
+    "text": "Pro parte prima: nomen et munus",
+    "en": "For the first party: name and office",
+    "style": "Normal",
+    "runs": [
+      {
+        "start": 0,
+        "end": 31,
+        "text": "Pro parte prima: nomen et munus",
+        "bold": false,
+        "italic": false
+      }
+    ],
+    "en_runs": null
+  },
+  {
+    "idx": 3,
+    "text": "",
+    "en": "",
+    "style": "Normal",
+    "runs": [],
+    "en_runs": null
+  },
+  {
+    "idx": 4,
+    "text": "",
+    "en": "",
+    "style": "Normal",
+    "runs": [],
+    "en_runs": null
+  },
+  {
+    "idx": 5,
+    "text": "Caput secundum",
+    "en": "Chapter two",
+    "style": "Normal",
+    "runs": [
+      {
+        "start": 0,
+        "end": 14,
+        "text": "Caput secundum",
+        "bold": false,
+        "italic": false
+      }
+    ],
+    "en_runs": null
+  },
+  {
+    "idx": 6,
+    "text": "Merces annua",
+    "en": "Annual fee",
+    "style": "Normal",
+    "runs": [
+      {
+        "start": 0,
+        "end": 12,
+        "text": "Merces annua",
+        "bold": false,
+        "italic": false
+      }
+    ],
+    "en_runs": null
+  },
+  {
+    "idx": 7,
+    "text": "Summa fixa",
+    "en": "Fixed sum",
+    "style": "Normal",
+    "runs": [
+      {
+        "start": 0,
+        "end": 10,
+        "text": "Summa fixa",
+        "bold": false,
+        "italic": false
+      }
+    ],
+    "en_runs": null
+  },
+  {
+    "idx": 8,
+    "text": "Partes conveniunt quod omnia documenta, notitiae et communicationes sub hoc instrumento datae scripto fient et ad inscriptionem in capite primo positam mittentur,nisi aliter convenerint.",
+    "en": "The parties agree that every document, notice and communication given under this instrument shall be made in writing and sent to the address set out in the first chapter,\nunless they agree otherwise.",
+    "style": "Normal",
+    "runs": [
+      {
+        "start": 0,
+        "end": 162,
+        "text": "Partes conveniunt quod omnia documenta, notitiae et communicationes sub hoc instrumento datae scripto fient et ad inscriptionem in capite primo positam mittentur,",
+        "bold": false,
+        "italic": false
+      },
+      {
+        "start": 162,
+        "end": 186,
+        "text": "nisi aliter convenerint.",
+        "bold": false,
+        "italic": false
+      }
+    ],
+    "en_runs": null
+  },
+  {
+    "idx": 9,
+    "text": "Finis exempli.",
+    "en": "End of the example.",
+    "style": "Normal",
+    "runs": [
+      {
+        "start": 0,
+        "end": 14,
+        "text": "Finis exempli.",
+        "bold": false,
+        "italic": false
+      }
+    ],
+    "en_runs": null
+  }
+]
