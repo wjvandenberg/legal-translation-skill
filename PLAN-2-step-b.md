@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-11-30, WORKER 21 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** sub-step 18.6 planned, built in both trees and committed locally · its own plan written into section 3.18 before any code, extraction's ruby notice and the delivered check's ruby count built to it, proved red first, no full run and no push · **so that a ruby annotation the pipeline cannot rebuild is named to the operator and blocks the delivery until accepted** *(written immediately after the tag `rollback-2026-11-30c-start`)* |
+| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-12-01, WORKER 22 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** sub-step 18.7 planned and built, step 18 closed in one pull request · its own plan written into section 3.18 before any code, the stale 18.6 status corrected, skill Steps 4, 10 and 11 told what the layout findings mean in each tree on its own, the register rows filed, a synthetic rendered diff, one full run, the push and the squash-merge · **so that the operator knows what every layout finding asks of them and step 18 is closed on the evidence** *(written immediately after the tag `rollback-2026-12-01-start`)* |
 | **purpose** | so that goals (ii) and (iv) are BUILT — the formatting-defect classes closed and install-truncation made detectable — each fix pointing at a specific observed failure, never at theory |
 | **serves** | section 3 of `CLAUDE.md` — its **phase 2**, Building. *(This project has used the house's words since 2026-10-13 — phase, step, sub-step — and text dated before that keeps the old ones, read through the mapping in that charter's section 1.3. So do this document's records, whatever their date: each option's verdict and build record after its brief, §9.3's rows, and Parts Two and Four — rename (b2), 2026-10-19.)* |
 | **produces** | steps **3–22** — the fixes for goals (ii) and (iv), each merge-sized, each with its own acceptance condition |
@@ -4560,6 +4560,79 @@ the suite from source, a refusal printing it being `test_delivered_layout`'s arm
 extraction, the delivered check and repack in both trees, the smoke suite, parity and the integrity suites, through
 `cycle_evidence` (`temp/s1130c_run.py`). **Not done here:** the full run, the push and the merge (the next session's);
 18.7, which tells the operator about the warning and the ruby in skill Steps 10 and 11.
+
+**18.7's OWN PLAN — worker 22, 2026-12-01, WRITTEN BEFORE ANY CODE** *(the choices `DECISIONS-LOG.md` 2026-12-01,
+worker 22's; the questions `temp/s1201-questions.md`; Wouter's three answers of 2026-12-01, through the question
+tool)*. **THE PIN IS `6518808`**, main after #203. **Measured first, read-only** (`temp/s1201_tabprobe.py`, the 13
+frozen workdirs, a planted control firing first; counts and doc-ids only): 18.5's warning as built names **39** — D06
+15, D02 11, D11 5, D04 3, D05 3, D09 2 — and the wider rule, *`en` authors fewer between-text tabs than its source*,
+names the same 39 and no other; of the 23 entries whose `en` authors a tab, 20 author as many (D01 10, D07 8, D08 2)
+and 3 more (D01). So Q5 of 2026-11-30's "D01's three" author more, not fewer, and the widening is corpus-quiet.
+
+**Wouter's answers, 2026-12-01:** (1) widen 18.5's warning now; (2) **no feature claim changes** — `README.md` and
+both `SKILL.md` files untouched, his answer to the entry's §2.4 item 6 clause; (3) the instruction to copy repack's
+block into the notes' item 3 goes in skill Step 10/11's document only, `SKILL.md` unchanged.
+
+**Changes, both trees, each edited on its own:**
+- `skill-docs/10-repack-and-validate.md` — one passage beside rule 5b's way out: what a `layout` finding is; the
+  three blocking shapes and each one's road (`width-char` repaired in `en`; `exact-clip` re-run, then rule 5b; `ruby`
+  rule 5b always), the only `layout` shapes `accepted_consequences.json` may name; the four counted shapes
+  (`tab-position`, `empty-run`, `cantsplit-table`, `short-tail`) never accepted, carried by repack's PAGES TO LOOK AT
+  block into the notes' item 3; nothing in the pipeline repairs a layout device. Step 11b gains one line and the
+  compliance check one item: the block copied into item 3.
+- `skill-docs/04-translate.md` — rule 3's *Author the tab* bullet gains one sentence naming the per-batch warning.
+- `scripts/validate_translations.py` — the warning widened: an entry is named where its `en` authors fewer
+  between-text tabs (a tab with non-blank text before and after it, as extraction counts the source's) than its
+  `tabs_between`; the line prints `none in en` where `en` authors none, as today, else the count; its heading and the
+  docstring reworded; no exit code moves.
+- `tests/test_tab_authoring.py` — the named set widened by the cases the wider rule reaches (an `en` whose only tab
+  sits at one end; two source tabs authored as one; three as two), its reader taking both line forms;
+  `tests/test_instruction_rules.py` — REQUIRED rows for the new passages, both trees.
+- `tests/make_fixtures.py` — two invented fixtures with their notes, for the rendered diff and committed so it can
+  be re-run: `layout-counted` (an underlined source tab under an authored one, a leading-tab block with no stop, two
+  empty paragraphs before a heading, a `cantSplit` table, a justified paragraph ended by a manual break) and
+  `layout-blocked` (a ruby annotation, full-width padding).
+- `evidence/REGISTER-findings.md` — a dated note on D1 to D6, A3 and A21, each saying what step 18 built and what
+  stays open; the register's instruments compared by content before and after, so no counted set moves unseen.
+- `tests/baselines/baseline-divergences.json` re-recorded from the index for each uk/us file changed.
+
+**The rendered diff (§5.2), synthetic only, LibreOffice headless through `LT_SOFFICE`:** `tools/render_diff.py
+--fixture layout-counted`, and `--fixture layout-blocked --expect-block`, the old arm `e36b753` (main before step 18,
+`LT_BASELINE_REF`; 18.3's pin `d99d696` is not on main's line since the squash), the new arm this tree. On
+`layout-counted` the new arm delivers and repack prints PAGES TO LOOK AT naming the four shapes by idx, and the page
+keeps the authored tab's underline the old arm loses; on `layout-blocked` the new arm is REFUSED by the delivered
+check (`layout`/`ruby` and `width-char`), and the old arm's page shows what the block guards — the reading beside its
+base, the padding gone. Every page looked at is invented.
+
+**Size — what the model reads, measured before and after** (bytes and lines, both trees): the Step 10/11 and Step 4
+documents, each added sentence naming a finding a script prints; `SKILL.md` unchanged.
+
+**Must not:** `SKILL.md` or `README.md`; the anti-drift safeguards, the 35-paragraph cap, the step numbers; any exit
+code; a repair of a layout device; a shipped file added (198 of 199); a corpus-derived example; a rendered page of a
+real document looked at.
+
+**Done when:** the passages in both trees, `test_instruction_rules` green and red at the pin's documents;
+`test_tab_authoring` green in both trees and red at the pin on the widened cases, a planted fault on each of the
+widened rule's deciding lines killed; the 13 workdirs per tree naming 39 by the doc-ids above, every exit code as at
+the pin; the two fixtures' rendered diff as described; the register notes filed, `audit_register` green and the Step-B
+instruments as at the baseline by content; **step 18 CLOSED in §3.1**, each sub-step met or its remainder declared —
+11b and decision 4 (Q43 of 2026-11-20), `short-tail`'s threshold, L2, 17.4's six rows and a side part's ruby stay
+open, named.
+
+**Its VERIFY and TEST, each row's command (`uv run --with lxml python` before every script):**
+
+| row | what it proves | command | LibreOffice? |
+| --- | --- | --- | --- |
+| V1 | the instruction suite red at the pin's documents, green here | `tests/test_instruction_rules.py` in `git archive 6518808` with this suite, then here | no |
+| V2 | the tab suite red at the pin, green in both trees | `tests/test_tab_authoring.py --scripts` the pin's, then here, then `--variant us` | no |
+| V3 | a planted fault on each widened deciding line, each killed | `temp/s1201_mutants.py --variant uk` | no |
+| V4 | the 13 workdirs per tree: 39 named, exit codes the pin's | `temp/s1201_fp.py --variant uk`, then `us` | no |
+| V5 | the rendered diff of both fixtures | `tools/render_diff.py --fixture layout-counted --fixture layout-blocked --expect-block layout-blocked` | **YES** |
+| V6 | the register: rows green, counted sets unmoved | `tools/audit_register.py`; the Step-B instruments, by content against the baseline | no |
+| V7 | parity, the divergence baseline from the index, §5.6's three controls, the document instruments | `tools/parity_check.py`; `tools/leakage_scan.py`, `tools/descriptor_shape_sweep.py`, `tools/publication_check.py`; §5.8 rule 5's four | no |
+| T1 | the suites touching what changed, both trees | `tests/test_tab_authoring.py`, `_instruction_rules`, `_authored_tabs`, `_toc_shapes`, `_delivered_layout`, `_ruby_named`, `_render_keep`, each then `--variant us` where it takes one; `tests/run_tests.py` (the fixtures built) | no |
+| T2 | the tree's integrity suites | `test_runner_names_every_suite`, `test_no_bytecode_in_tree`, `test_sibling_import_integrity` | no |
+| T3 | the full run, once, on the pull request's exact commit, before the push | `tools/cycle_evidence.py full --` the house runner | **YES** |
 
 **Which register rows each sub-step works:**
 

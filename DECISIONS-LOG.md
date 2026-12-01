@@ -3576,3 +3576,21 @@ the suite from source, the refusal printing it being `test_delivered_layout`'s. 
 FIRST PASS, AND THE SUITE GREW** — the line's tail, and counting every nested ruby rather than the paragraph's own:
 the text-box case had not paired its outer paragraph (the text arm reports it missing when `en` carries the box's
 text), so the suite now pairs it; the pass was re-run in full on the final code, 20 of 20 killed.
+
+## 2026-12-01 — the chain, worker 22: 18.7's plan, and Wouter's three answers
+
+*(Wouter, 2026-12-01, through the question tool, at the session's opening; the session's own choices marked so.)*
+**(1) THE TAB WARNING WIDENED NOW** (Wouter, the recommended option) — 18.5's rule named an entry only where `en`
+held no tab; the wider rule names one where `en` authors fewer between-text tabs than its source. Measured first on
+the 13 frozen workdirs (`temp/s1201_tabprobe.py`, a planted control first): 39 either way, by the same doc-ids, so it
+costs the corpus nothing and closes the gap 18.5's review declared (Q5 of 2026-11-30) — an `en` whose only tab sits
+at one end delivers the two pieces glued, unwarned. The three D01 entries that question expected to name author MORE
+tabs than the source, not fewer. **(2) NO FEATURE CLAIM CHANGES** (Wouter, not the recommended option) — `README.md`
+and both `SKILL.md` files stay as they are: 18.7's entry asked for them "wherever a feature claim moves", and his
+answer is that none moves in this step; the older "identical formatting" wording stays with the deferred claim
+audit. **(3) THE ITEM-3 INSTRUCTION IN THE STEP 10/11 DOCUMENT ONLY** (Wouter, the recommended option) — repack's own
+block already says where it goes, and `SKILL.md` loads in full on every run. **(4) THE RENDERED DIFF'S OLD ARM IS
+`e36b753`** (the session's) — main before step 18; 18.3's pin `d99d696` went into #201's squash and is not on main's
+line, so it is no ancestor of the tree under test. **(5) TWO COMMITTED FIXTURES, NOT A SCRATCH SCRIPT** (the
+session's) — `render_diff --fixture` reads `tests/fixtures/`, and a fixture with its notes beside it is one input the
+suite and the render share, so the diff can be re-run by anyone.
