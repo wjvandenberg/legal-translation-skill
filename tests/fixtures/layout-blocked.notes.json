@@ -1,0 +1,87 @@
+[
+  {
+    "idx": 0,
+    "text": "Exemplum dispositionis - fasciculus secundus.",
+    "en": "Layout example - second bundle.",
+    "style": "Normal",
+    "runs": [
+      {
+        "start": 0,
+        "end": 45,
+        "text": "Exemplum dispositionis - fasciculus secundus.",
+        "bold": false,
+        "italic": false
+      }
+    ],
+    "en_runs": null
+  },
+  {
+    "idx": 1,
+    "text": "Vocabulum: lectioBasis finis.",
+    "en": "Word: reading base end.",
+    "style": "Normal",
+    "runs": [
+      {
+        "start": 0,
+        "end": 11,
+        "text": "Vocabulum: ",
+        "bold": false,
+        "italic": false
+      },
+      {
+        "start": 11,
+        "end": 17,
+        "text": "lectio",
+        "bold": false,
+        "italic": false
+      },
+      {
+        "start": 17,
+        "end": 22,
+        "text": "Basis",
+        "bold": false,
+        "italic": false
+      },
+      {
+        "start": 22,
+        "end": 29,
+        "text": " finis.",
+        "bold": false,
+        "italic": false
+      }
+    ],
+    "en_runs": null
+  },
+  {
+    "idx": 2,
+    "text": "Nomen　　　　　　Valor",
+    "en": "Name Value",
+    "style": "Normal",
+    "runs": [
+      {
+        "start": 0,
+        "end": 16,
+        "text": "Nomen　　　　　　Valor",
+        "bold": false,
+        "italic": false
+      }
+    ],
+    "en_runs": null
+  },
+  {
+    "idx": 3,
+    "text": "Finis exempli.",
+    "en": "End of the example.",
+    "style": "Normal",
+    "runs": [
+      {
+        "start": 0,
+        "end": 14,
+        "text": "Finis exempli.",
+        "bold": false,
+        "italic": false
+      }
+    ],
+    "en_runs": null
+  }
+]

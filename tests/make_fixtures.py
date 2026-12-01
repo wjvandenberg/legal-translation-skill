@@ -2350,6 +2350,105 @@ def _source_run_key_notes():
     return out
 
 
+def _layout_notes(path, rows):
+    """SUB-STEP 18.7: the notes of a layout fixture, one per w:p in document order - `rows` is (source fragments,
+    en), the fragments being the paragraph's w:t texts in order, so `text` is what apply computes and each run's
+    offsets slice it back. `_write_notes` then asserts the notes against the document."""
+    notes = []
+    for idx, (frags, en) in enumerate(rows):
+        runs, pos = [], 0
+        for f in frags:
+            runs.append({"start": pos, "end": pos + len(f), "text": f, "bold": False, "italic": False})
+            pos += len(f)
+        notes.append({"idx": idx, "text": "".join(frags), "en": en, "style": "Normal", "runs": runs,
+                      "en_runs": None})
+    _write_notes(path, notes)
+
+
+_LAY_TAB = chr(9)
+_LAY_U_TAB = '<w:r><w:rPr><w:u w:val="single"/></w:rPr><w:tab/></w:r>'
+_LAY_STOP = '<w:pPr><w:tabs><w:tab w:val="left" w:pos="6000"/></w:tabs></w:pPr>'
+_LAY_CELL = '<w:tc><w:tcPr><w:tcW w:w="4500" w:type="dxa"/></w:tcPr>{}</w:tc>'
+
+
+@fixture("layout-counted.docx",
+         "SUB-STEP 18.7 - the rendered diff of step 18's code, the shapes that never block: an underlined source tab "
+         "under an authored one (18.5's carry - a line to sign on), a leading-tab block with no stop (tab-position), "
+         "two empty paragraphs before a heading (empty-run), a table row that may not split (cantsplit-table) and a "
+         "justified paragraph ended by a manual break (short-tail's shape, on the page only - see the docstring). "
+         "Ships its own layout-counted.notes.json")
+def _layout_counted(path):
+    """The page 18.3 to 18.6's counted findings are judged on. Every word invented. The new arm delivers, repack
+    printing PAGES TO LOOK AT; the authored tab keeps its source tab's underline, which the arm before step 18 loses.
+
+    SHORT-TAIL IS ON THE PAGE, NOT IN THE BLOCK. Extraction writes a manual break as a newline in `text`, while
+    `_write_notes` holds `text` to the w:t characters alone, so the delivered check cannot pair the justified
+    paragraph and counts it "not found" (measured 2026-12-01). The shape is proved on invented documents by
+    tests/test_delivered_layout.py; here the page shows the stretched line, and the block names the other three."""
+    seg1 = ("Partes conveniunt quod omnia documenta, notitiae et communicationes sub hoc instrumento datae scripto "
+            "fient et ad inscriptionem in capite primo positam mittentur,")
+    seg2 = "nisi aliter convenerint."
+    cell = lambda t: _LAY_CELL.format(p(r(t)))  # noqa: E731
+    body = "".join([
+        p(r("Exemplum dispositionis - fasciculus primus.")),
+        p(r("Subscriptio"), _LAY_U_TAB, r("Datum"), ppr=_LAY_STOP),
+        p('<w:r><w:tab/></w:r>', r("Pro parte prima: nomen et munus")),
+        p(), p(),
+        p(r("Caput secundum")),
+        ('<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblBorders>'
+         '<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>'
+         '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>'
+         '<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/></w:tblBorders></w:tblPr>'
+         '<w:tblGrid><w:gridCol w:w="4500"/><w:gridCol w:w="4500"/></w:tblGrid>'
+         '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + cell("Merces annua") + cell("Summa fixa") + '</w:tr>'
+         '</w:tbl>'),
+        p(r(seg1), '<w:r><w:br/></w:r>', r(seg2), ppr='<w:pPr><w:jc w:val="both"/></w:pPr>'),
+        p(r("Finis exempli.")),
+    ])
+    docx(path, body)
+    _layout_notes(path, [
+        (["Exemplum dispositionis - fasciculus primus."], "Layout example - first bundle."),
+        (["Subscriptio", "Datum"], "Signature" + _LAY_TAB + "Date"),
+        (["Pro parte prima: nomen et munus"], "For the first party: name and office"),
+        ([], ""), ([], ""),
+        (["Caput secundum"], "Chapter two"),
+        (["Merces annua"], "Annual fee"),
+        (["Summa fixa"], "Fixed sum"),
+        # The English authors the source's manual break, as an operator would, so the check can pair the paragraph.
+        ([seg1, seg2], "The parties agree that every document, notice and communication given under this "
+                       "instrument shall be made in writing and sent to the address set out in the first chapter,"
+                       + chr(10) + "unless they agree otherwise."),
+        (["Finis exempli."], "End of the example."),
+    ])
+
+
+@fixture("layout-blocked.docx",
+         "SUB-STEP 18.7 - the rendered diff of step 18's blocking shapes: a ruby annotation, a reading set over its "
+         "base (layout/ruby, 18.6), and full-width padding the English drops (layout/width-char, 18.3). The new arm "
+         "is REFUSED by repack's delivered check; the arm before step 18 shows what used to ship. Ships its own "
+         "layout-blocked.notes.json")
+def _layout_blocked(path):
+    """The page the two blocking shapes guard. Every word invented; the ruby's reading and base are Latin."""
+    rpr = ('<w:rubyPr><w:rubyAlign w:val="center"/><w:hps w:val="10"/><w:hpsRaise w:val="20"/>'
+           '<w:hpsBaseText w:val="22"/><w:lid w:val="ja-JP"/></w:rubyPr>')
+    ruby = (f'<w:r><w:ruby>{rpr}<w:rt>{r("lectio")}</w:rt>'
+            f'<w:rubyBase>{r("Basis")}</w:rubyBase></w:ruby></w:r>')
+    pad = chr(0x3000) * 6
+    body = "".join([
+        p(r("Exemplum dispositionis - fasciculus secundus.")),
+        p(r("Vocabulum: "), ruby, r(" finis.")),
+        p(r("Nomen" + pad + "Valor")),
+        p(r("Finis exempli.")),
+    ])
+    docx(path, body)
+    _layout_notes(path, [
+        (["Exemplum dispositionis - fasciculus secundus."], "Layout example - second bundle."),
+        (["Vocabulum: ", "lectio", "Basis", " finis."], "Word: reading base end."),
+        (["Nomen" + pad + "Valor"], "Name Value"),
+        (["Finis exempli."], "End of the example."),
+    ])
+
+
 def main():
     if "--list" in sys.argv:
         for name, (why, _) in FIXTURES.items():

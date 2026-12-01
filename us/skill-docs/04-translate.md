@@ -65,6 +65,8 @@ Translate **every non-empty paragraph** by filling in the `"en"` field in the JS
      quotation mark around the term goes inside the span only where the source's is bold.
    - **Author the tab.** Where the source separates text with a tab — a clause number and
      its heading, a bullet and its text, a label and its value — write `\t` in `en` there.
+     The per-batch check names by idx each entry whose `en` authors fewer such tabs than its
+     source — a warning, never a block: author them and re-run it.
    - **A property that changes within one emphasis state.** Where the source's runs agree on
      bold and italic but differ in underline, highlight, size, color, character style,
      shading or small capitals, name on each span the run whose properties it carries:

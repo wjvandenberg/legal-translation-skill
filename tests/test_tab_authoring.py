@@ -6,9 +6,10 @@ Invented paragraphs only, through the tree's OWN extraction, per-batch check and
 
   E  extraction writes `tabs_between` - the rendered tabs with non-blank text on both sides - and nothing on a
      leading or trailing tab, a tab stop, a paragraph with no text, or a table-of-contents entry (step 6's)
-  V  `validate_translations.py` names by idx every entry carrying the key whose `en` holds no tab; silent where `en`
-     authors a tab (at either end too: the unstripped `en` is read), equals its source, or carries no key; and its
-     exit code is the exit code of the same notes with the key removed - a warning, never a block
+  V  `validate_translations.py` names by idx every entry carrying the key whose `en` authors fewer tabs between its
+     own text than the key counts (18.7's widening: a tab only at one end counts none, and two source tabs authored
+     as one are named), printing `en`'s count or "none"; silent where `en` authors as many, equals its source, or
+     carries no key; and its exit code is the exit code of the same notes with the key removed - never a block
   A  apply gives the k-th authored between-text tab the k-th source between-text tab's run properties where the two
      counts agree: an underlined tab keeps its line, two tabs keep their order, a bare source tab gives a bare one,
      a tab stop is not a tab; where the counts differ, and on step 6's table-of-contents entry, as before; a leading
@@ -76,7 +77,7 @@ CASES = [
     ("two", p(r("res"), U_TAB, r("beta"), SHD_TAB, r("100")), "item" + TAB + "beta" + TAB + "100", 2, False,
      [U, SHD]),
     ("bare", p(r("nomen"), TABRUN, r("datum")), "name" + TAB + "date", 1, False, [None]),
-    ("differ", p(r("gamma"), U_TAB, U_TAB, r("delta")), "gamma en" + TAB + "delta en", 2, False, [None]),
+    ("differ", p(r("gamma"), U_TAB, U_TAB, r("delta")), "gamma en" + TAB + "delta en", 2, True, [None]),
     ("stop", p(r("pars eta"), U_TAB, r("25%"), ppr=STOP), "party eta" + TAB + "25%", 1, False, [U]),
     ("onerun", p('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">alpha</w:t><w:tab/>'
                  '<w:t xml:space="preserve">beta</w:t></w:r>'), "one" + TAB + "two", 1, False, [B]),
@@ -98,12 +99,21 @@ CASES = [
     ("glued", p(r("pars epsilon"), U_TAB, r("50%")), "party epsilon 50%", 1, True, []),
     ("glued2", p(r("unus"), TABRUN, r("duo"), TABRUN, r("tres")), "one two three", 2, True, []),
     ("same", p(r("ABC-123"), TABRUN, r("XYZ")), "ABC-123XYZ", 1, False, None),
-    ("trailen", p(r("pars zeta"), TABRUN, r("10%")), "party zeta 10%" + TAB, 1, False, None),
+    ("trailen", p(r("pars zeta"), TABRUN, r("10%")), "party zeta 10%" + TAB, 1, True, None),
     ("lead", p('<w:r><w:tab/><w:t xml:space="preserve">textus primus</w:t></w:r>'), "first text", None, False, None),
     ("trail", p('<w:r><w:t xml:space="preserve">nomen ultimum</w:t><w:tab/></w:r>'), "last name", None, False,
      None),
     ("stoponly", p(r("pars kappa"), ppr=STOP), "party kappa", None, False, None),
+    # 18.7, the warning widened: a lone leading tab separates nothing; three source tabs authored as two.
+    ("leadonly", p(r("pars rho"), TABRUN, r("sigma")), TAB + "party rho sigma", 1, True, None),
+    ("threetwo", p(r("unus"), TABRUN, r("duo"), TABRUN, r("tres"), TABRUN, r("quattuor")),
+     "one" + TAB + "two" + TAB + "three four", 3, True, None),
+    # A blank piece is no text: a tab followed only by a space still separates nothing (a planted fault survived
+    # without this case, 2026-12-01).
+    ("trailsp", p(r("pars tau"), TABRUN, r("upsilon")), "party tau upsilon" + TAB + " ", 1, True, None),
 ]
+# 18.7: what the warning prints for `en`'s own between-text tabs - "none", or the count where it authors some.
+WIDE_K = {"trailen": "none", "leadonly": "none", "differ": "1", "threetwo": "2", "glued": "none", "trailsp": "none"}
 
 
 def run(script, *a):
@@ -113,9 +123,15 @@ def run(script, *a):
     return res.returncode, res.stdout + res.stderr
 
 
+LINE = r"^\s+idx (\d+): (\d+) tab\(s\) between text in the source, (none|\d+) in en$"
+
+
 def warned(out):
-    return {int(m.group(1)): int(m.group(2))
-            for m in re.finditer(r"^\s+idx (\d+): (\d+) tab\(s\) between text in the source, none in en", out, re.M)}
+    return {int(m.group(1)): int(m.group(2)) for m in re.finditer(LINE, out, re.M)}
+
+
+def warned_k(out):
+    return {int(m.group(1)): m.group(3) for m in re.finditer(LINE, out, re.M)}
 
 
 def between_tabs(par):
@@ -200,8 +216,12 @@ rc_v, out_v = run("validate_translations.py", vdir / "paragraphs.json")
 rc_b, out_b = run("validate_translations.py", bare / "paragraphs.json")
 got = warned(out_v)
 want = {e["idx"]: e.get("tabs_between") for c, e in zip(CASES, notes) if c[4]}
-ok("the entries named are exactly the glued ones, each with its count", got == want and len(want) == 6,
-   f"named {got}, expected {want}")
+ok("the entries named are exactly those authoring fewer between-text tabs, each with its count",
+   got == want and len(want) == 11, f"named {got}, expected {want}")
+got_k = warned_k(out_v)
+for key, k in WIDE_K.items():
+    idx = next(e["idx"] for c, e in zip(CASES, notes) if c[0] == key)
+    ok(f"{key}: en's own between-text tabs printed as {k}", got_k.get(idx) == k, f"got {got_k.get(idx)}")
 for key, _x, _en, _k, w, _a in CASES:
     if not w:
         idx = next(e["idx"] for c, e in zip(CASES, notes) if c[0] == key)
@@ -237,8 +257,9 @@ else:
         ok("leadbetween: no tab before the text carries the between tab's shading",
            all(rr.find(f"{{{W}}}rPr/{{{W}}}shd") is None for rr in lead_runs))
     m = re.search(r"Authored tabs: (\d+) given their source tab's run properties; (\d+) paragraph", out_a)
-    ok("apply says how many it gave and where the counts differed: 8 carried (bare ones carry nothing), 1 differing",
-       m is not None and (int(m.group(1)), int(m.group(2))) == (8, 1), m.group(0) if m else "no line")
+    ok("apply says how many it gave and where the counts differed: 8 carried (bare ones carry nothing), 2 differing"
+       " (differ, threetwo; a lone leading tab authors none between text, so it is not counted)",
+       m is not None and (int(m.group(1)), int(m.group(2))) == (8, 2), m.group(0) if m else "no line")
 
 shutil.rmtree(TMP, ignore_errors=True)
 print("\n" + "=" * 96)
