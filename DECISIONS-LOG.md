@@ -3617,3 +3617,29 @@ copy of one LibreOffice library that Windows held in memory carried damaged byte
 every new process until a restart; Wouter restarted at about 12:35, and at 12:39 a headless conversion of an
 invented fixture wrote its PDF. The render then ran as 18.7's plan says, and the full run follows on the committed
 tip; nothing was worked around while it was down.
+
+## 2026-12-02, worker 23 — the chain: step 19's plan, unattended — the session's answers, Wouter's to overturn
+
+**Wouter away until 14:55, no questions before then; each choice below is filed in `temp/s1202-questions.md`
+with the recommended option TAKEN.** **(1) STEP 19'S PLAN IS SECTION 3.19 OF THE BUILD PLAN**, written before any
+code: seven sub-steps, each HEAVY, about three sessions, one pull request each. **Its quality instrument is declared
+there and nowhere weakened: Wouter's review at input point 2**, so every sub-step's VERIFY proves only its
+mechanical claim; *top up at each graded run* is phase 3's. **(2) EVERY FIGURE OF SECTION 3.11 RE-MEASURED**, both
+trees identical (`temp/s1202_measure.py`, control fired) — four exact, two not, 3.19's table owns them. **(3) ELEVEN
+PASSAGES, NOT FIVE (question 1)** — listing every Avoid mention found six more resting on the same falsehood; 19.1
+rewords all eleven, because leaving six leaves the instructions false. **(4) THE HARVEST BEFORE THE GENERATION
+(question 2)** — 36 of the 50 rules cite sub-lexicons with no Avoid table, so rules generated from today's rows would
+drop them, which this step may not do; 19.3's acceptance carries *50 of 50 still fire*. **(5) 19.3'S DESIGN LEFT TO
+ITS OWN PLAN (question 3)**, the generator in `tools/` writing the table into the shipped script the provisional
+answer. **(6) E13'S FILE COUNT (question 4)** — 20 and 134 of 154 reproduce under neither reading, today or at the
+first commit; the table count, 6 of 1,656, is exact and carries the finding; a dated note goes on E13. **(7) THE
+ANTI-DRIFT RULE'S RE-SCAN TARGET (question 5)** — its re-open-every-batch obligation stays word for word; the re-scan
+gains the reference Avoid columns and loses nothing. **(8) FOUR HOUSE CHECKERS ADOPTED AT THE OPENING** —
+`house_common.py` v21, `run_tests.py` v8, `verify_code.py` v13 and `install_hooks.py` v17, copied byte for byte and
+proved by `git hash-object` against the shared copies; `check_checkers.py` 18 tracked, 0 needing a decision. The
+first three carry the house's fix of 2026-12-01: a timed-out suite's whole process tree is ended, where the runner
+used to wait on children it believed stopped. **(9) WOUTER'S DECISION OF 2026-12-01, RECORDED HERE** — a house-tooling
+session plans an optional fast push check, resumable runs and combined pieces; **this project's push rule is unchanged
+until that lands** — one full run on the exact commit before a push. **(10) STEP 18'S STATUS CORRECTED** — section 3.1
+and section 7 of the charter still said 18.7 was landing; it merged as #204 on 2026-12-01 (main `daaa227`) after one
+full run of 129 suites, OVERALL PASS.

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""install_hooks.py - install the hooks, and check they actually bite.  CHECKER VERSION 16 (2026-11-18)
+"""install_hooks.py - install the hooks, and check they actually bite.  CHECKER VERSION 17 (2026-12-01)
+
+v17 - THE SELFTEST IS SIX NAMED PARTS, NOT ONE 384-LINE FUNCTION, and nothing it checks changed. Its second job is
+stated here because it was recorded only in the changelog: THIS SCRIPT PROVES hooks/pre-push END TO END, driving the
+real hook through real pushes in a scratch repository (push_arms(), the selftest's part _selftest_push).
 
 If a project's copy says a lower version than this one, it is stale - see the "Checkers"
 line for each version in ...\\Coding\\templates\\TEMPLATE-CHANGELOG.md and re-copy.
@@ -920,42 +924,80 @@ def main(argv) -> int:
 
 
 # -------------------------------------------------------------------------- selftest
+#
+# v17: SIX NAMED PARTS, ONE PER JOB, WHERE THERE WAS ONE 384-LINE FUNCTION. Every version since v8 added its
+# case to the end of that function, and two of the last five changed only its tests - the shape the monthly
+# review of 2026-11-01 asked to split, approved 2026-11-02, done 2026-12-01 as phase 10's first sub-step.
+# The cases, their numbers, their order, their printed rows and their comments are unchanged; only the walls
+# between them are new. What the parts share is _Ctx, and nothing else.
 
-def selftest() -> int:
-    """Prove the VERIFICATION can fail - the install is not the part that can lie.
+class _Ctx:
+    """What every part of the selftest shares: the scratch folder, the three guards as this copy found them,
+    the folder it was started in, and the running verdict."""
 
-    Each case plants one of the three states and asserts the verdict. A check that has
-    only ever been run against a correct installation is a check nobody has seen fail.
-    """
-    print("SELFTEST - the verification must catch each way a hook is silently absent\n")
-    tmp = Path(tempfile.mkdtemp(prefix="install_hooks_selftest_"))
+    def __init__(self, tmp: Path):
+        self.tmp = tmp
+        self.ok = True
+        self.guard, self.purpose, self.board = GUARD, PURPOSE, BOARD
+        self.cwd = Path.cwd()
+
+
+def _st_repo(ctx: _Ctx, name: str) -> Path:
+    repo = ctx.tmp / name
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q", str(repo)], capture_output=True)
+    (repo / ".git" / "hooks").mkdir(parents=True, exist_ok=True)
+    return repo
+
+
+def _st_run(ctx: _Ctx, repo: Path, args):
+    import contextlib
+    import io
+    try:
+        os.chdir(repo)
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = main(args)
+    finally:
+        os.chdir(ctx.cwd)
+    sp = settings_path(repo)
+    cfg = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
+    return code, cfg
+
+
+def _st_restore(ctx: _Ctx) -> None:
+    """Put the three guards back as this copy found them - main() and case 11 both repoint them."""
+    global GUARD, PURPOSE, BOARD
+    GUARD, PURPOSE, BOARD = ctx.guard, ctx.purpose, ctx.board
+
+
+def _selftest_states(ctx: _Ctx) -> None:
+    """Cases 1-4: the three states a git hook can be in, and the one that cannot be planted here."""
+    tmp = ctx.tmp
     src = tmp / "src"
     src.mkdir()
     hook = src / "pre-push"
     hook.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
-
-    ok = True
     dst = tmp / "hooks"
     dst.mkdir()
 
     # 1. missing
     state, problem = hook_state(hook, dst / "pre-push")
     good = state == "MISSING" and problem is not None
-    ok &= good
+    ctx.ok &= good
     print(f"    {'OK  ' if good else 'MISS'} not installed at all        -> {state}")
 
     # 2. present but different
     (dst / "pre-push").write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
     state, problem = hook_state(hook, dst / "pre-push")
     good = state.startswith("STALE") and problem is not None
-    ok &= good
+    ctx.ok &= good
     print(f"    {'OK  ' if good else 'MISS'} installed but differs       -> {state}")
 
     # 3. identical and executable - the conforming case, which a one-sided suite skips
     install_one(hook, dst)
     state, problem = hook_state(hook, dst / "pre-push")
     good = state == "installed, executable" and problem is None
-    ok &= good
+    ctx.ok &= good
     print(f"    {'OK  ' if good else 'MISS'} ...and a correct install     -> {state}")
 
     # 4. not executable. POSIX only: on Windows os.access(X_OK) is True for any existing
@@ -964,11 +1006,16 @@ def selftest() -> int:
         os.chmod(dst / "pre-push", 0o644)
         state, problem = hook_state(hook, dst / "pre-push")
         good = state == "NOT EXECUTABLE" and problem is not None
-        ok &= good
+        ctx.ok &= good
         print(f"    {'OK  ' if good else 'MISS'} installed, not executable   -> {state}")
     else:
         print("    N/A  installed, not executable   -> DECLARED SKIP: os.access(X_OK) is")
         print("         always true on this platform, so the state cannot be planted here")
+
+
+def _selftest_settings(ctx: _Ctx) -> None:
+    """Cases 5-7: the Claude Code settings entry - seen only when really there, never clobbering, never fatal."""
+    tmp = ctx.tmp
 
     # 5. THE SETTINGS ENTRY: seen when present, and NOT seen when it names something else.
     #    The second half is the one that matters - a reader that answers 'present' to any
@@ -983,7 +1030,7 @@ def selftest() -> int:
     now_there = settings_has_guard(
         json.loads(settings_path(root).read_text(encoding="utf-8")), root)
     good = empty and other and now_there
-    ok &= good
+    ctx.ok &= good
     print(f"    {'OK  ' if good else 'MISS'} settings entry seen only when it is really there"
           f" -> empty:{not empty and 'WRONG' or 'no'}, "
           f"another hook:{not other and 'WRONG' or 'no'}, after install:{now_there}")
@@ -1003,7 +1050,7 @@ def selftest() -> int:
             and any(h.get("command") == "echo keep-me"
                     for g in after["hooks"]["PreToolUse"] for h in g["hooks"]))
     good = kept and settings_has_guard(after, root2)
-    ok &= good
+    ctx.ok &= good
     print(f"    {'OK  ' if good else 'MISS'} an existing settings file survives the install"
           f" -> permissions and the other hook {'kept' if kept else 'LOST'}")
 
@@ -1015,40 +1062,22 @@ def selftest() -> int:
     narrow = GUARD_MATCHER != "*" and re.fullmatch(GUARD_MATCHER, "Edit") is None
     local = settings_path(root2).name.endswith(".local.json")
     good = absolute and narrow and local
-    ok &= good
+    ctx.ok &= good
     print(f"    {'OK  ' if good else 'MISS'} absolute path, narrow matcher, local file"
           f" -> path {'absolute' if absolute else 'RELATIVE'}, "
           f"Edit {'exempt' if narrow else 'MATCHED'}, "
           f"{'gitignored' if local else 'COMMITTED'} file")
+
+
+def _selftest_only(ctx: _Ctx) -> None:
+    """Cases 8-10: --only and --guard-dir install exactly what they name, and refuse what they do not know."""
+    tmp, saved_guard, saved_purpose = ctx.tmp, ctx.guard, ctx.purpose
 
     # 8. v4 --only: A PROJECT WITH GIT HOOKS OF ITS OWN, AND ONE GUARD DECLARED ABSENT, MUST BE
     #    ABLE TO INSTALL THE PURPOSE GUARD ALONE. Planted in a scratch git repository holding a
     #    pre-push of its OWN: after '--only purpose' that pre-push must be byte-identical, the
     #    auto guard unwired, and the purpose guard wired and biting. RED against v3, which has
     #    no --only, overwrites the pre-push and wires both guards.
-    import contextlib
-    import io
-    global GUARD, PURPOSE, BOARD
-    saved_guard, saved_purpose, saved_cwd = GUARD, PURPOSE, Path.cwd()
-    saved_board = BOARD
-
-    def _repo(name):
-        repo = tmp / name
-        repo.mkdir()
-        subprocess.run(["git", "init", "-q", str(repo)], capture_output=True)
-        (repo / ".git" / "hooks").mkdir(parents=True, exist_ok=True)
-        return repo
-
-    def _run(repo, args):
-        try:
-            os.chdir(repo)
-            with contextlib.redirect_stdout(io.StringIO()):
-                code = main(args)
-        finally:
-            os.chdir(saved_cwd)
-        sp = settings_path(repo)
-        cfg = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
-        return code, cfg
 
     # v5: cases 8 and 10 install the PURPOSE GUARD, so they need purpose_guard.py beside this copy. A
     # project that DECLARED that guard absent does not have it - and v4 then reported case 8 as a MISS
@@ -1059,14 +1088,14 @@ def selftest() -> int:
     if not saved_purpose.exists():
         print(f"    N/A  --only purpose leaves the project's own git hooks -> {no_purpose}")
     else:
-        repo = _repo("own-hooks")
+        repo = _st_repo(ctx, "own-hooks")
         own = b"#!/bin/sh\n# this project's OWN pre-push, not the house one\nexit 0\n"
         (repo / ".git" / "hooks" / "pre-push").write_bytes(own)
-        code, cfg = _run(repo, ["--only", "purpose"])
+        code, cfg = _st_run(ctx, repo, ["--only", "purpose"])
         kept = (repo / ".git" / "hooks" / "pre-push").read_bytes() == own
         good = (code == 0 and kept and settings_has_guard(cfg, repo, PURPOSE)
                 and not settings_has_guard(cfg, repo, GUARD))
-        ok &= good
+        ctx.ok &= good
         print(f"    {'OK  ' if good else 'MISS'} --only purpose leaves the project's own git hooks"
               f" and the other guard alone -> exit {code}, pre-push {'kept' if kept else 'OVERWRITTEN'}")
 
@@ -1077,11 +1106,11 @@ def selftest() -> int:
     #    repository it passed - v3 returned 2 for "not a git repository", the same code as a
     #    refusal. A check that passes for the wrong reason, caught by running it against the
     #    code it was written to reject.
-    repo9 = _repo("unknown-kind")
-    bad, cfg9 = _run(repo9, ["--only", "purpse"])
+    repo9 = _st_repo(ctx, "unknown-kind")
+    bad, cfg9 = _st_run(ctx, repo9, ["--only", "purpse"])
     untouched = not cfg9 and not (repo9 / ".git" / "hooks" / "pre-push").exists()
     good = bad == 2 and untouched
-    ok &= good
+    ctx.ok &= good
     print(f"    {'OK  ' if good else 'MISS'} an unknown --only kind is refused and installs"
           f" nothing -> exit {bad}, {'nothing installed' if untouched else 'INSTALLED ANYWAY'}")
 
@@ -1093,20 +1122,26 @@ def selftest() -> int:
         gd = tmp / "project-tools"
         gd.mkdir()
         shutil.copyfile(saved_purpose, gd / saved_purpose.name)
-        repo2 = _repo("guard-dir")
-        code2, cfg2 = _run(repo2, ["--only", "purpose", "--guard-dir", str(gd)])
+        repo2 = _st_repo(ctx, "guard-dir")
+        code2, cfg2 = _st_run(ctx, repo2, ["--only", "purpose", "--guard-dir", str(gd)])
         named = settings_has_guard(cfg2, repo2, (gd / saved_purpose.name).resolve())
-        GUARD, PURPOSE, BOARD = saved_guard, saved_purpose, saved_board
+        _st_restore(ctx)
         empty = tmp / "no-guard-here"
         empty.mkdir()
-        repo3 = _repo("guard-dir-empty")
-        code3, cfg3 = _run(repo3, ["--only", "purpose", "--guard-dir", str(empty)])
-        GUARD, PURPOSE, BOARD = saved_guard, saved_purpose, saved_board
+        repo3 = _st_repo(ctx, "guard-dir-empty")
+        code3, cfg3 = _st_run(ctx, repo3, ["--only", "purpose", "--guard-dir", str(empty)])
+        _st_restore(ctx)
         unwired = not cfg3.get("hooks")
         good = code2 == 0 and named and code3 == 1 and unwired
-        ok &= good
+        ctx.ok &= good
         print(f"    {'OK  ' if good else 'MISS'} --guard-dir wires THAT copy, and reports a missing one"
               f" -> named:{named}, empty dir exit {code3}, wired anyway:{not unwired}")
+
+
+def _selftest_bites(ctx: _Ctx) -> None:
+    """Case 11: each guard's bite FAILS a hook that reads its stdin as text - so the bite is real."""
+    global GUARD, PURPOSE, BOARD
+    tmp, saved_guard, saved_purpose, saved_board = ctx.tmp, ctx.guard, ctx.purpose, ctx.board
 
     # 11. v7: THE BITES SEND WHAT CLAUDE CODE SENDS, so they must FAIL a hook reading its stdin
     #     as text - the defect every hook in the house had until 2026-10-09. Two copies of each
@@ -1125,7 +1160,7 @@ def selftest() -> int:
             continue
         src_bytes = real.read_bytes()
         if FIXED_READ not in src_bytes:
-            ok = False
+            ctx.ok = False
             print(f"    MISS the {real.stem} bite fails a text-mode reader -> VOID: no UTF-8 read"
                   f" in it to swap")
             continue
@@ -1146,10 +1181,17 @@ def selftest() -> int:
             verdicts[kind] = bite(tmp)[0]
             GUARD, PURPOSE, BOARD = saved_guard, saved_purpose, saved_board
         good = verdicts["as-is"] and not any(verdicts[k] for k in text_modes)
-        ok &= good
+        ctx.ok &= good
         print(f"    {'OK  ' if good else 'MISS'} the {real.stem} bite fails a text-mode reader"
               f" -> as-is {'bites' if verdicts['as-is'] else 'DOES NOT BITE'}, "
               + ", ".join(f"{k} {'CAUGHT' if not verdicts[k] else 'PASSED'}" for k in text_modes))
+
+
+def _selftest_push(ctx: _Ctx) -> None:
+    """Cases 12-15: the REAL pre-push through real pushes, and the two installs that would refuse every push."""
+    import contextlib
+    import io
+    tmp = ctx.tmp
 
     # 12. v8: THE REAL pre-push, BOTH ARMS, THROUGH REAL PUSHES - push_arms() above. Every case before
     #     this one runs a one-line dummy, so nothing here had ever run the hook it installs. RED
@@ -1173,7 +1215,7 @@ def selftest() -> int:
             if good is None:                    # v11: a declared skip, with its reason
                 print(f"    N/A  pre-push ({arm}) {claim} -> {what}")
                 continue
-            ok &= good
+            ctx.ok &= good
             print(f"    {'OK  ' if good else 'MISS'} pre-push ({arm}) {claim} -> {what}")
 
     # 13. v8: AN INSTALL THAT WOULD REFUSE EVERY PUSH SAYS SO AT INSTALL TIME. The real hooks go into a scratch
@@ -1186,16 +1228,16 @@ def selftest() -> int:
         print("    N/A  an install with no checker is reported -> DECLARED SKIP: the pre-push beside this copy"
               " does not call check-push")
     else:
-        repo13 = _repo("no-checker")
+        repo13 = _st_repo(ctx, "no-checker")
         # v11: an interpreter named, so the only thing this case varies is the checker - see case 15
         subprocess.run(["git", "-C", str(repo13), "config", "house.python", Path(sys.executable).as_posix()],
                        capture_output=True)
-        bare13, _ = _run(repo13, ["--only", "git"])
+        bare13, _ = _st_run(ctx, repo13, ["--only", "git"])
         (repo13 / "tools").mkdir()
         (repo13 / "tools" / "cycle_evidence.py").write_bytes(b"# planted: its existence is what is read\n")
-        with_checker, _ = _run(repo13, ["--only", "git"])
+        with_checker, _ = _st_run(ctx, repo13, ["--only", "git"])
         good = bare13 == 1 and with_checker == 0
-        ok &= good
+        ctx.ok &= good
         print(f"    {'OK  ' if good else 'MISS'} an install with no checker is reported -> no checker exit {bare13}"
               f" (want 1), with one exit {with_checker} (want 0)")
 
@@ -1217,7 +1259,7 @@ def selftest() -> int:
             good, what = push_arms(own, work14, only=("e",)).get("e", (False, "NEVER RAN"))
         except (OSError, subprocess.SubprocessError) as e:
             good, what = False, f"could not be driven at all - {e}"
-        ok &= good
+        ctx.ok &= good
         print(f"    {'OK  ' if good else 'MISS'} pre-push (e) with a project's own main override -> {what}")
 
     # 15. v11: THE OTHER WAY AN INSTALL REFUSES EVERY PUSH - nothing to run the checker with, since the hook no longer
@@ -1228,7 +1270,7 @@ def selftest() -> int:
         print("    N/A  an install with no Python for its checker is reported -> DECLARED SKIP: no pre-push beside"
               " this copy that calls check-push")
     else:
-        repo15 = _repo("no-python")
+        repo15 = _st_repo(ctx, "no-python")
         (repo15 / "tools").mkdir()
         (repo15 / "tools" / "cycle_evidence.py").write_bytes(b"# planted: its existence is what is read\n")
         empty_cfg = tmp / "empty.gitconfig"
@@ -1251,13 +1293,13 @@ def selftest() -> int:
                     with contextlib.redirect_stdout(buf):
                         bare15 = main(["--only", "git"])
                 finally:
-                    os.chdir(saved_cwd)
+                    os.chdir(ctx.cwd)
                 named = "house.python" in buf.getvalue()
                 subprocess.run(["git", "-C", str(repo15), "config", "house.python", Path(sys.executable).as_posix()],
                                capture_output=True)
-                with_python, _ = _run(repo15, ["--only", "git"])
+                with_python, _ = _st_run(ctx, repo15, ["--only", "git"])
                 good = bare15 == 1 and named and with_python == 0
-                ok &= good
+                ctx.ok &= good
                 print(f"    {'OK  ' if good else 'MISS'} an install with no Python for its checker is reported -> none"
                       f" exit {bare15} (want 1), names house.python: {named}, with one exit {with_python} (want 0)")
         finally:
@@ -1267,6 +1309,11 @@ def selftest() -> int:
                 else:
                     os.environ[k] = v
 
+
+def _selftest_args(ctx: _Ctx) -> None:
+    """Cases 16-17: --only board wires that guard alone, and an argument it does not know installs nothing."""
+    saved_guard, saved_purpose, saved_board = ctx.guard, ctx.purpose, ctx.board
+
     # 16. v12: --only board WIRES THE BOARD GUARD AND NOTHING ELSE, on the AUTO MODE guard's matcher -
     #     so Read, Edit and Write are never matched and a board guard that cannot start can always be
     #     removed through them - and the wired guard bites both ways. RED against v11, which refuses
@@ -1275,8 +1322,8 @@ def selftest() -> int:
         print(f"    N/A  --only board wires the board guard alone -> DECLARED SKIP: {saved_board.name} is not"
               f" beside this copy (a project that declared it absent); the shared copy runs this case")
     else:
-        repo16 = _repo("board-only")
-        code16, cfg16 = _run(repo16, ["--only", "board"])
+        repo16 = _st_repo(ctx, "board-only")
+        code16, cfg16 = _st_run(ctx, repo16, ["--only", "board"])
         groups = cfg16.get("hooks", {}).get("PreToolUse", []) or []
         matchers = [g.get("matcher") for g in groups]
         open_route = all(re.fullmatch(m or "", t) is None for m in matchers for t in ("Read", "Edit", "Write"))
@@ -1284,7 +1331,7 @@ def selftest() -> int:
                 and not settings_has_guard(cfg16, repo16, saved_guard)
                 and not settings_has_guard(cfg16, repo16, saved_purpose)
                 and matchers == [GUARD_MATCHER] and open_route)
-        ok &= good
+        ctx.ok &= good
         print(f"    {'OK  ' if good else 'MISS'} --only board wires the board guard alone, Read/Edit/Write"
               f" unhooked -> exit {code16}, matchers {matchers}")
 
@@ -1293,18 +1340,34 @@ def selftest() -> int:
     #     `install_hooks.py --help` installed a project's hooks. Each arm in a fresh scratch repo.
     for label, args17, want in (("an unknown argument installs nothing", ["--bogus"], 2),
                                 ("--help installs nothing", ["--help"], 0)):
-        repo17 = _repo("args-" + args17[0].strip("-"))
-        code17, cfg17 = _run(repo17, args17)
+        repo17 = _st_repo(ctx, "args-" + args17[0].strip("-"))
+        code17, cfg17 = _st_run(ctx, repo17, args17)
         wired = bool(cfg17.get("hooks"))
         hook17 = (repo17 / ".git" / "hooks" / "pre-push").exists()
         good = code17 == want and not wired and not hook17
-        ok &= good
+        ctx.ok &= good
         print(f"    {'OK  ' if good else 'MISS'} {label} -> exit {code17} (want {want}),"
               f" Claude hooks wired: {wired}, pre-push installed: {hook17}")
 
-    shutil.rmtree(tmp, ignore_errors=True)
-    print("\nSELFTEST: " + ("PASS" if ok else "FAIL"))
-    return 0 if ok else 1
+
+#: v17. The parts, in the order the cases always ran - a new case goes in the part that owns its job.
+SELFTEST_PARTS = (_selftest_states, _selftest_settings, _selftest_only, _selftest_bites, _selftest_push,
+                  _selftest_args)
+
+
+def selftest() -> int:
+    """Prove the VERIFICATION can fail - the install is not the part that can lie.
+
+    Each case plants one of the three states and asserts the verdict. A check that has
+    only ever been run against a correct installation is a check nobody has seen fail.
+    """
+    print("SELFTEST - the verification must catch each way a hook is silently absent\n")
+    ctx = _Ctx(Path(tempfile.mkdtemp(prefix="install_hooks_selftest_")))
+    for part in SELFTEST_PARTS:
+        part(ctx)
+    shutil.rmtree(ctx.tmp, ignore_errors=True)
+    print("\nSELFTEST: " + ("PASS" if ctx.ok else "FAIL"))
+    return 0 if ctx.ok else 1
 
 
 if __name__ == "__main__":
