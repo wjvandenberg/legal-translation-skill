@@ -4759,10 +4759,10 @@ committed text (the register, the scan's rules, the reference Avoid tables) — 
 of client text into a row, a fixture or a commit. **Each addition at its least**, the model-read bytes measured before
 and after *(the house trim-1 rule; Option 4 itself is Wouter's word for the additions)*.
 
-**Size:** seven HEAVY sub-steps, two or three to a session — about three sessions, one pull request each.
+**Size:** seven HEAVY sub-steps, two or three to a session — about three sessions, **one pull request per sub-step** *(Wouter, 2026-12-02)*.
 **VERIFY:** each sub-step's census or count, control first; instruments 1 to 3 of section 4 where they apply; the
 parity check and the divergence baseline; the three confidentiality controls. **TEST:** the covering suites, both
-trees; the full run once per pull request, before the push. **README and both `SKILL.md` files change together**
+trees, and the five safety-guard suites; **the full run ONCE, on 19.7's pull request, which closes the step** *(Wouter's per-step push rule, 2026-12-02; `DECISIONS-LOG.md`)*. **README and both `SKILL.md` files change together**
 wherever a feature claim moves (19.7's report is the likeliest).
 
 **19.1's OWN PLAN — worker 23, 2026-12-02, WRITTEN BEFORE ANY CODE.** **The eleven passages, per tree:** `SKILL.md`
@@ -4810,6 +4810,29 @@ suite's fourteen conversions ran it over its 900 s limit. Now one private profil
 failed conversion. **Proved:** a fake `soffice` handed three profiles at `HEAD` and one on the fix; the layout suite
 22 of 22 in 582 s, its new check L8 included; one synthetic fixture's page image identical from the old code, the
 fix's fresh profile and its reused one (88, 105 and 36 s).
+
+**19.2's OWN PLAN — worker 24, 2026-12-02, WRITTEN BEFORE ANY CODE, ON THE RECOMMENDED ANSWERS, WOUTER'S PENDING**
+*(questions 2 and 3, worker 23's; 10 to 12, worker 24's — `temp/s1202-questions.md`)*. **Measured first**
+(`temp/s1202b_census.py`, read-only, its control fired in both trees): each rule's phrase read from its PATTERN —
+every alternative it names, an optional article or plural left out — never from its message's first quote. **UK: 14
+of the 50 rules already have their phrase in an Avoid cell of a file they cite, 31 do not, 4 are patterns no literal
+phrase states, 1 is the positive marker; US 13 / 32 / 4 / 1**, its cover-page rule blocking the UK spelling too. Of
+the 31, 3 cite `general-legal.md`, whose Avoid tables exist; 24 cite the three Dutch sub-lexicons and 4 the Spanish
+one, none with an Avoid table. **What it builds, each tree edited on its own:** (a) the 3 general phrases (US 4) added
+to the Avoid cell of the row already stating their rendering, a new row only where none fits; (b) **one new table per
+Dutch and Spanish file** *(question 10)* — `| Dutch | English | Avoid |`, headed *Calques to Avoid*, before the file's
+translator notes — one row per rule, its source term, English and blocked phrase all from the rule's own committed
+message, every alternative written out *(question 11)*; (c) a row stating each of the two Spanish heading
+conventions, and *Role* added to the signature-label row; (d) of the register's calques E12's delay half only — E11
+and E12's cap half held back and filed, F33 moved to 19.4 *(question 12)*. **Must not:** touch `lexicon_compliance.py`
+or any script (19.3's), add a file, change a row's existing rendering, take a word from anything but the rule
+messages and the register, or seed a row naming a party, place, amount, date or subject. **VERIFY:** the census
+re-run — **every literal rule PRESENT, 0 missing, both trees**, its control fired; each pattern rule's convention
+row present; the scan script byte-identical, so the scan cannot have moved; the bytes the model reads, per file,
+before and after; the three confidentiality controls on every changed file; the parity check; the divergence baseline
+re-recorded; `audit_register` before and after the register notes. **TEST:** `lexicon_choice` both trees,
+`shipped_tables`, `md_tables`, `parity_check`, `baseline_unmodified`, `gate_tree_scan`, `read_receipt`,
+`instruction_rules` and the five safety-guard suites; pushed under Wouter's per-step rule, no full run until 19.7.
 
 ## 4. How each step is tested — THE METHOD
 
