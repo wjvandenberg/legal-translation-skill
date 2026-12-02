@@ -116,11 +116,11 @@ material error. The hierarchy is: Preliminary Design → Detailed Design → Con
 | warranty bond / defects liability guarantee | A bond covering the contractor's obligations during the defects period | — |
 | bid bond / tender guarantee | A bond guaranteeing a tenderer's commitment to its bid | — |
 | parent company guarantee (PCG) | A guarantee from the contractor's parent company guaranteeing the contractor's obligations | — |
-| delay damages / liquidated damages for delay | Pre-agreed damages payable for late completion | "penalties for delay" |
+| delay damages / liquidated damages for delay | Pre-agreed damages payable for late completion; abbreviated Delay LDs, plural | "penalties for delay", "Delay LD" |
 | performance liquidated damages | Pre-agreed damages for failure to meet performance guarantees | "penalties for underperformance" |
 | liquidated damages (LDs) | Pre-agreed damages for delay or underperformance | "penalties" |
 | early completion bonus | Bonus payable for completing ahead of schedule | — |
-| aggregate cap on liquidated damages | The maximum total liquidated damages payable | — |
+| aggregate cap on liquidated damages | The maximum total liquidated damages payable; abbreviated LD Cap | "Cap LD" |
 | additional cost | Costs beyond the contract price that are reimbursable | — |
 | claim | A formal request for additional time, money, or both | — |
 

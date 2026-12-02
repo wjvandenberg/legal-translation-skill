@@ -3,7 +3,7 @@
  "_what": "Files that DELIBERATELY differ from the rev44 publication archives. Branch 0 committed both trees unmodified so that every later change would be readable against a provable original; this is the register of those changes.",
  "_why_a_list_and_not_a_switch": "Deleting the byte comparison once the trees legitimately changed would have thrown the guarantee away to avoid the paperwork. Naming each divergence keeps it: anything NOT in this list is still an unexplained change and still fails.",
  "_on_changed_by": "changed_by is the branch for a change not yet merged, and the squash-merge commit once it is. A branch author cannot know its own merge hash, and inventing one would be worse than naming the branch.",
- "count": 67,
+ "count": 75,
  "divergences": {
   "uk/SKILL.md": {
    "changed_by": "feature/step19-1",
@@ -316,29 +316,69 @@
    "sha256_now": "69767c727c806f8dfae1df97be796f7d3d9248cca13a4db0e8583343633caa8e"
   },
   "uk/references/general-legal.md": {
-   "changed_by": "feature/step14-9-3-step-4-rules",
-   "commit_subject": "Step 14.9.3 - skill Step 4's rules say what is true: a lone tracked change, seams without whitespace, tabs and breaks, the WARN, one date rule (F2, F3, F14, F18, F32, F4, F8)",
-   "sha256_now": "160d23ee39902a1db11f3261bbf794efe55824d03519c85da7fa89b93e003f58"
+   "changed_by": "feature/step19-2",
+   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
+   "sha256_now": "4d0f89eaf4f4a0bf11067cebf714fa828f6abacb3c2f01acdc7783a105c50a0d"
   },
   "uk/sub-lexicons/dutch-general-legal.md": {
-   "changed_by": "feature/step14-9-3-step-4-rules",
-   "commit_subject": "Step 14.9.3 - skill Step 4's rules say what is true: a lone tracked change, seams without whitespace, tabs and breaks, the WARN, one date rule (F2, F3, F14, F18, F32, F4, F8)",
-   "sha256_now": "4dd503bd848e5e10669cc7a03a8c845425efd6a7e0a21d9b51b6fddc779a51f9"
+   "changed_by": "feature/step19-2",
+   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
+   "sha256_now": "419ef709855e32f9b12c5f9c9a33ca381521cd1289dab67b05b67702080ab4bb"
   },
   "us/references/general-legal.md": {
-   "changed_by": "feature/step14-9-3-step-4-rules",
-   "commit_subject": "Step 14.9.3 - skill Step 4's rules say what is true: a lone tracked change, seams without whitespace, tabs and breaks, the WARN, one date rule (F2, F3, F14, F18, F32, F4, F8)",
-   "sha256_now": "59c5842e4da5675b48905398bfe2fba88a13a230c26b298444fa0b68f714d149"
+   "changed_by": "feature/step19-2",
+   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
+   "sha256_now": "a2320f5dcead71bb1e59ecb3bb0297b30838c7f26e199b78f317589cd837c340"
   },
   "us/sub-lexicons/dutch-general-legal.md": {
-   "changed_by": "feature/step14-9-3-step-4-rules",
-   "commit_subject": "Step 14.9.3 - skill Step 4's rules say what is true: a lone tracked change, seams without whitespace, tabs and breaks, the WARN, one date rule (F2, F3, F14, F18, F32, F4, F8)",
-   "sha256_now": "08ad96b9f7a74bd097fde436cf160c9d46d4c89005cc847f752344d3100f80ec"
+   "changed_by": "feature/step19-2",
+   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
+   "sha256_now": "bf753527b2f383b385de9bb10b19bc9de178021b3a84aed82a96b9e669059897"
   },
   "us/sub-lexicons/japanese-general-legal.md": {
    "changed_by": "feature/step14-9-3-step-4-rules",
    "commit_subject": "Step 14.9.3 - skill Step 4's rules say what is true: a lone tracked change, seams without whitespace, tabs and breaks, the WARN, one date rule (F2, F3, F14, F18, F32, F4, F8)",
    "sha256_now": "93854fde213094e3e4d7ecfe65d76bdd0d12b5f26ba343e93e00e1860d8549ad"
+  },
+  "uk/references/energy-infrastructure.md": {
+   "changed_by": "feature/step19-2",
+   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
+   "sha256_now": "00bbbafe0852b8071b716cfdcddea5f478b4042920b82011c948e0de018e9d3c"
+  },
+  "uk/sub-lexicons/dutch-energy-infrastructure.md": {
+   "changed_by": "feature/step19-2",
+   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
+   "sha256_now": "112bd2d724b1208866528b483cd058bf1d2fe377867c69675d92c132056d6c33"
+  },
+  "uk/sub-lexicons/dutch-corporate-ma-jv.md": {
+   "changed_by": "feature/step19-2",
+   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
+   "sha256_now": "104a537b9e54d0c1d553d0df3e5d72adb6e427b266d1dbebf772d4f6cc693622"
+  },
+  "uk/sub-lexicons/spanish-general-legal.md": {
+   "changed_by": "feature/step19-2",
+   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
+   "sha256_now": "d59dea974f4ae7689710de8b0ef477be36db6d6b4d14b348148d476693112c8e"
+  },
+  "us/references/energy-infrastructure.md": {
+   "changed_by": "feature/step19-2",
+   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
+   "sha256_now": "f86616248c2d568062c267589f75f51cdca670e5b64e2652ab9b03f4df72ef8b"
+  },
+  "us/sub-lexicons/dutch-energy-infrastructure.md": {
+   "changed_by": "feature/step19-2",
+   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
+   "sha256_now": "b03c55d6a1cfd7c23554fca631e4c3640a2fd0f7f46638320f7578118674eba5"
+  },
+  "us/sub-lexicons/dutch-corporate-ma-jv.md": {
+   "changed_by": "feature/step19-2",
+   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
+   "sha256_now": "37e2432e9704ba4b55b351e36588c29307c4454a2b06fcf4f80eeb03f34035fc"
+  },
+  "us/sub-lexicons/spanish-general-legal.md": {
+   "changed_by": "feature/step19-2",
+   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
+   "sha256_now": "ddb721f552da1d8a7f23aa3f4da093f1d1e19035e9e86b21f491c3e6957f79e6"
   }
  }
 }

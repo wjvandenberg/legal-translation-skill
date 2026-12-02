@@ -228,6 +228,19 @@ Belgian Civil Code (Burgerlijk Wetboek / Code civil) and Gerechtelijk Wetboek.
 | dwingend recht / regelend recht | mandatory law / default law | Important distinction — default rules can be contracted out; mandatory cannot |
 | dispositief | default (law) | Can be derogated from by agreement |
 
+## Calques to Avoid
+
+| Dutch | English | Avoid |
+|---|---|---|
+| randvoorwaarden | conditions / parameters | "framework condition" (Eurospeak calque) |
+| concretiseren | set out / specify / flesh out | "in more concrete terms" (calque) |
+| — | having its registered office at | "statutorily established at", "statutorily domiciled at", "legally established at", "legally domiciled at" (calque) |
+| ten deze rechtsgeldig vertegenwoordigd | duly represented | "legally validly represented" (calque) |
+| ingebrekestelling | notice of default | "putting in default" (calque) |
+| ontbindende voorwaarden | conditions subsequent | "resolutive condition" (civil-law calque) |
+| hoofdelijk aansprakelijk | jointly and severally liable | "solidarily liable" (civil-law calque) |
+| opzet of grove schuld | wilful misconduct or gross negligence | "intent or gross fault" (calque) |
+
 ## Notes for Translators
 
 - **BW citation**: Cite as "BW 6:162" (Book:Article) or "Article 6:162 BW"; never "Article 162 BW" alone. On first mention, gloss as "Article 6:162 of the Dutch Civil Code (Burgerlijk Wetboek)".

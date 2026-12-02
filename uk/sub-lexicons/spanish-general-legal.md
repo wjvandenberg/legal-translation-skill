@@ -209,3 +209,13 @@ This file grows over time as new translations are performed.
 | reestructuración preventiva | pre-insolvency restructuring (Spanish 2022 transposition of Restructuring Directive 2019/1023) |
 | planes de reestructuración | restructuring plan |
 | homologación judicial | court-sanctioned restructuring (similar to a scheme of arrangement) |
+
+## Calques to Avoid
+
+| Spanish | English | Avoid |
+|---|---|---|
+| Comunicación / Notificaciones (clause heading) | Notices | "Notification", "Communication" (as a clause heading) |
+| Ley Común Española | Spanish general law / Spanish law | "Spanish common law" (false friend: Spain is civil-law) |
+| EXPONEN (section heading) | RECITALS | "RECITE" |
+| a un solo efecto | as a single instrument / in [N] original counterparts | "for a single effect" (calque) |
+| — | the Parties shall seek to / shall endeavour to | "shall be endeavoured to be" (passive stack) |

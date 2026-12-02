@@ -4834,6 +4834,30 @@ re-recorded; `audit_register` before and after the register notes. **TEST:** `le
 `shipped_tables`, `md_tables`, `parity_check`, `baseline_unmodified`, `gate_tree_scan`, `read_receipt`,
 `instruction_rules` and the five safety-guard suites; pushed under Wouter's per-step rule, no full run until 19.7.
 
+**19.2's RESULT — BUILT 2026-12-02, worker 24, both trees, each edited on its own** *(questions 2 and 3 answered by
+Wouter as recommended; 10 to 13 taken as recommended, his to overturn)*. **The census** (`temp/s1202b_census.py`,
+its control fired in both trees): **45 of the 45 literal rules** now have every alternative they block in an Avoid
+cell of a file their message cites — from 14 (UK) and 13 (US) — and **4 of 4 pattern rules** sit beside the row
+stating their convention (a row beside the signature-label row names *Role*, the two Spanish heading rules a row); the positive
+marker has none, being no violation. **What was written:** in `general-legal.md` two Avoid cells extended, one row added and a
+three-line table under *Grammar and Style* for the word-order rule (US: the cover-page row also names the UK spelling
+its rule blocks); a *Calques to Avoid* table in each of the three Dutch sub-lexicons and the Spanish one — 8, 11, 4
+and 5 rows — before the translator notes, or at the end where a file has none (the Dutch corporate file's numbered
+as its section 24); and E12's two reversed abbreviations in the reference energy lexicon's existing delay-damages
+and aggregate-cap rows (question 12, corrected in the build: English-only rows need no source term), each English abbreviation stated in
+the usage cell, never quoted in the Avoid cell. Every source
+term is a rule's own or the file's; three rows carry a dash rather than a term no committed text gives. **No script
+touched**, so the scan's behaviour cannot have moved. **Bytes the model reads:** +6,468 across the twelve files, the
+most +875 (the Dutch general file, US). **Found, not fixed** *(question 13)*: the Dutch general file still offers
+*resolutive conditions*, which rule 32 blocks, and the Dutch energy file's own notes write *wind park*; 19.3 aligns
+them. **Register:** dated notes on E14 (the rows written) and E12 (its half (a) seeded); `audit_register` PASS
+before and after. **The divergence baseline** re-recorded from the index — four entries updated, eight added, 75
+declared, `baseline_unmodified` PASS. **For 19.3:** an Avoid phrase is a whole-word match — *Delay LD* must not fire
+on *Delay LDs*; rules 12, 13, 44 and 45 stay pattern rules, their rows stating a convention, never a bare word to
+block; and the Dutch energy file's *solar parks* row disagrees with the new *Solar Farm* row (question 13). **Code
+review (high): 4 findings** — 1 fixed (the correct abbreviations had been quoted inside the Avoid cells, so a
+generator reading those cells would have blocked them), 3 recorded above for 19.3.
+
 ## 4. How each step is tested — THE METHOD
 
 
