@@ -4858,6 +4858,34 @@ block; and the Dutch energy file's *solar parks* row disagrees with the new *Sol
 review (high): 4 findings** — 1 fixed (the correct abbreviations had been quoted inside the Avoid cells, so a
 generator reading those cells would have blocked them), 3 recorded above for 19.3.
 
+**19.3's OWN PLAN — worker 24, 2026-12-02, WRITTEN BEFORE ANY CODE, NOT BUILT** *(question 3, Wouter: "A tool writes
+them in" — a development tool in `tools/` writes the rule table into the shipped checker, each rule naming its row,
+and a committed test fails if table and rows ever disagree; one script, no new file in a tree, no run-time
+parsing)*. **What is there, measured at 19.2's close** (`temp/s1202b_census.py`, its control fired): of the 50
+rules, 45 are literal — every alternative they block sits in an Avoid cell of a file they cite, both trees — 4 are
+patterns no phrase states (the signature label, the Article N warning, the two Spanish heading rules), 1 is the
+positive marker. **But a row holds the MINIMAL form**, an optional article or plural left out, so a rule rebuilt
+from rows alone would lose variants — *duly invested with the necessary powers* among them — which this step may
+not do. **What it builds, each tree on its own:** (a) `tools/gen_lexicon_rules.py`, which reads the Avoid cells of
+the files each rule cites and writes, between two marker comments in that tree's `lexicon_compliance.py`, the
+literal rules — each pattern built from its row's phrases by ONE stated rule (a whole-word match, a space as
+`\s+`, a trailing plural optional), its message kept word for word, and a comment naming the file and the row; (b)
+the variants that rule cannot reach added to the rows FIRST, each a verbatim Avoid phrase, so the row and not the
+generator carries them; (c) the 4 pattern rules and the positive marker kept by hand in a declared block the
+generator copies untouched and lists by name — never dropped; (d) a committed test that re-runs the generator in
+memory and fails on any difference from the shipped table, both trees; (e) question 13's three disagreements
+aligned — the blocked alternative removed from the Dutch row that offers it, the note's *wind park* reworded, the
+two solar renderings made one — each removing only what the gate already refuses. **Must not:** change what a
+rule's message tells the operator, loosen a match, change a gate's exit behaviour, add a file to a tree, move the
+integrity sentinel from the last line, or let the generator run inside the skill. **VERIFY:** **50 of 50 old rules
+still fire** on every phrase their `d516f29` patterns match — that set frozen from main into the test, a control
+removing one row turning it red; the generated table byte-stable, two runs the same bytes; each tree's table from
+that tree's rows; the scan run on an invented paragraph before and after, the same findings; the three
+confidentiality controls; the divergence baseline re-recorded. **TEST:** the scan's own suites (`checks_can_fail`,
+`check_scoping`, `g12_shapes`, `instruction_rules`, `declared_language`, `sibling_import_integrity`), 19.2's
+covering suites and the five safety-guard suites; pushed under the per-step rule. **Size:** HEAVY, a session of
+its own; this plan lands with its build's pull request.
+
 ## 4. How each step is tested — THE METHOD
 
 
