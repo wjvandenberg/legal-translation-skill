@@ -3662,3 +3662,16 @@ lexicon and two the fourteen Italian files, which hold three Avoid tables. The r
 REVIEW'S OTHER FINDINGS** — rule 5 had lost *kinds of*, a narrowing of an anti-drift rule made to save nine bytes;
 restored and added to the probe; four wording points fixed. **(17) E13'S FILE COUNT NOTED IN THE REGISTER (question
 4)**, the original text kept.
+
+## 2026-12-02, Wouter — step 21's claim changes kept conservative
+
+**In his words, relayed by the conductor session the same day:** *"For step 21, I don't want to change the readme
+or skill preamble too much. We should test it, but then be very conservative in what we change, as I don't want to
+undersell an improved skill, and make the claims weaker whilst the skill got better. Please add it in the plan."*
+**What it binds:** step 21 still tests every public claim against the evidence, but `README.md` and the `SKILL.md`
+preamble, both trees, change only where the evidence shows a claim is actually wrong, and then by the smallest edit
+that makes it true — never underselling the improved skill, never weakening a claim it now meets as well as or better
+than before. **Where it is written:** section 3.5 of `PLAN-2-step-b.md`, with a pointer in section 2's row 21.
+**Three older passages read against it and are NOT overridden** — 3.5's *soften the calque claim*, option 9's two
+preamble sentences, and the charter's section 2.1 on claims without measured evidence; each is noted in 3.5 and
+filed as question 7 of 2026-12-02 (worker 23).

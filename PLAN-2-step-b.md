@@ -346,7 +346,7 @@ live.
 | # | what | why it comes last | behaviour change? |
 |---|---|---|---|
 | **20** | **Reconciling the two trees** — the marker restoration, the drifted rule tables in both the tidy-up script and the checker, the parameterisation of the three drifted scripts, and the four substantive adjudications. **Decided 2026-08-05** *(§3.3)* | **It is the only change in the plan that requires re-grading both variants of every document** — a re-grade it now runs for itself, inside phase 2, the later run it was deferred to fold into having been dropped *(Wouter, 2026-10-13 (4))*. And the drift cannot grow while it waits, because the parity check lands at **step 2** and catches every new divergence as it is introduced | **yes** — on both variants |
-| **21** | The standalone claim audit — whatever of the claims pass has not already been folded into the steps above as they landed | Most of it rides with the steps that open the same files; only the residue is standalone | **doc only** |
+| **21** | The standalone claim audit — whatever of the claims pass has not already been folded into the steps above as they landed · **Wouter's constraint of 2026-12-02 — test every claim, change `README.md` and the preamble conservatively — is in 3.5** | Most of it rides with the steps that open the same files; only the residue is standalone | **doc only** |
 | **22** | The coverage-and-manifest work, and the size discipline | It belongs with the **skill's** publication, and the manifest is a packaging change | **no** |
 
 **And one thing that is deferred but is NOT on this list, because it is a decision rather than a piece of
@@ -1178,6 +1178,20 @@ specification review rather than on the decision. Recorded against Option 2 as w
 > do this; it is prose accuracy against code.
 > **Must not:** delete the calque claim — **soften it to what the scan actually does.** Do not replace the
 > false dependency claim with nothing: describe the three real guards instead.
+
+> **BINDING ON STEP 21 — WOUTER, 2026-12-02, in his words:** *"For step 21, I don't want to change the readme or
+> skill preamble too much. We should test it, but then be very conservative in what we change, as I don't want to
+> undersell an improved skill, and make the claims weaker whilst the skill got better."* **So step 21 still TESTS
+> every public claim against the evidence, but changes `README.md` and the `SKILL.md` preamble, both trees,
+> conservatively:** a claim changes only where the evidence shows it is actually wrong, and then by the smallest
+> edit that makes it true; it never undersells the improved skill, and never weakens a claim the skill now meets as
+> well as or better than before *(`DECISIONS-LOG.md`, 2026-12-02, Wouter)*.
+> **Three older passages read against it, none overridden — question 7 of 2026-12-02:** (a) the *Must not* above,
+> *soften the calque claim*, holds only if step 21 re-measures that claim and finds it still false — 19.3 may make it
+> true — and then by the smallest edit; (b) option 9's *say which rules the gates enforce* and *not exhaustive*
+> sentences take the same test; (c) the charter's section 2.1 counts six published claims with no measured evidence
+> and says *fixing the claim is part of the build* — under this ruling no evidence is not evidence of a wrong claim,
+> so an unmeasured claim is tested and changed only if the test shows it wrong.
 
 
 **Wouter's verdict:** *"go, add the six rows."*
