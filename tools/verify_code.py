@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""verify_code.py - the code checker.  CHECKER VERSION 12 (2026-09-30)
+"""verify_code.py - the code checker.  CHECKER VERSION 13 (2026-12-01)
+
+v13 - THE TEST COMMAND RUNS THROUGH house_common.run_bounded: a time-out ends its whole process tree and the wait for
+its output, which subprocess.run on Windows did not. Needs house_common.py v21 beside it.
 
 If a project's copy says a lower version than this one, it is stale - see the "Checkers"
 line for each version in ...\\Coding\\templates\\TEMPLATE-CHANGELOG.md and re-copy.
@@ -86,7 +89,7 @@ from pathlib import Path
 # gets a reported finding rather than an import error at the worst possible moment.
 from house_common import (                                       # noqa: E402
     FAIL, JUDGE, NA, PASS, VOID, Case, Report,
-    finish, load_section, report_pairing, run_cases, selftest_config,
+    finish, load_section, report_pairing, run_bounded, run_cases, selftest_config,
     wants_report_json, write_section,
 )
 
@@ -268,10 +271,12 @@ def check_tests(rep, root, cfg, fast):
                    na_reason="no test_command configured - DECLARE why, or set one")
         return
     try:
-        r = subprocess.run(cmd, shell=True, cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                           timeout=cfg["test_timeout_seconds"])
-    except subprocess.TimeoutExpired:
-        rep.record("test command", 1, [f"timed out after {cfg['test_timeout_seconds']}s: {cmd}"])
+        # v13: run_bounded, not subprocess.run - on a time-out it ends the command's whole tree and never waits on
+        # what its children still hold (house_common v21, which says why).
+        r = run_bounded(cmd, root, cfg["test_timeout_seconds"])
+    except subprocess.TimeoutExpired as e:
+        held = " - its output still held after the tree was ended, abandoned" if getattr(e, "held", False) else ""
+        rep.record("test command", 1, [f"timed out after {cfg['test_timeout_seconds']}s{held}: {cmd}"])
         return
     rc = r.returncode
     if rc != 0:

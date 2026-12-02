@@ -3617,3 +3617,80 @@ copy of one LibreOffice library that Windows held in memory carried damaged byte
 every new process until a restart; Wouter restarted at about 12:35, and at 12:39 a headless conversion of an
 invented fixture wrote its PDF. The render then ran as 18.7's plan says, and the full run follows on the committed
 tip; nothing was worked around while it was down.
+
+## 2026-12-02, worker 23 — the chain: step 19's plan, unattended — the session's answers, Wouter's to overturn
+
+**Wouter away until 14:55, no questions before then; each choice below is filed in `temp/s1202-questions.md`
+with the recommended option TAKEN.** **(1) STEP 19'S PLAN IS SECTION 3.19 OF THE BUILD PLAN**, written before any
+code: seven sub-steps, each HEAVY, about three sessions, one pull request each. **Its quality instrument is declared
+there and nowhere weakened: Wouter's review at input point 2**, so every sub-step's VERIFY proves only its
+mechanical claim; *top up at each graded run* is phase 3's. **(2) EVERY FIGURE OF SECTION 3.11 RE-MEASURED**, both
+trees identical (`temp/s1202_measure.py`, control fired) — four exact, two not, 3.19's table owns them. **(3) ELEVEN
+PASSAGES, NOT FIVE (question 1)** — listing every Avoid mention found six more resting on the same falsehood; 19.1
+rewords all eleven, because leaving six leaves the instructions false. **(4) THE HARVEST BEFORE THE GENERATION
+(question 2)** — 36 of the 50 rules cite sub-lexicons with no Avoid table, so rules generated from today's rows would
+drop them, which this step may not do; 19.3's acceptance carries *50 of 50 still fire*. **(5) 19.3'S DESIGN LEFT TO
+ITS OWN PLAN (question 3)**, the generator in `tools/` writing the table into the shipped script the provisional
+answer. **(6) E13'S FILE COUNT (question 4)** — 20 and 134 of 154 reproduce under neither reading, today or at the
+first commit; the table count, 6 of 1,656, is exact and carries the finding; a dated note goes on E13. **(7) THE
+ANTI-DRIFT RULE'S RE-SCAN TARGET (question 5)** — its re-open-every-batch obligation stays word for word; the re-scan
+gains the reference Avoid columns and loses nothing. **(8) FOUR HOUSE CHECKERS ADOPTED AT THE OPENING** —
+`house_common.py` v21, `run_tests.py` v8, `verify_code.py` v13 and `install_hooks.py` v17, copied byte for byte and
+proved by `git hash-object` against the shared copies; `check_checkers.py` 18 tracked, 0 needing a decision. The
+first three carry the house's fix of 2026-12-01: a timed-out suite's whole process tree is ended, where the runner
+used to wait on children it believed stopped. **(9) WOUTER'S DECISION OF 2026-12-01, RECORDED HERE** — a house-tooling
+session plans an optional fast push check, resumable runs and combined pieces; **this project's push rule is unchanged
+until that lands** — one full run on the exact commit before a push. **(10) STEP 18'S STATUS CORRECTED** — section 3.1
+and section 7 of the charter still said 18.7 was landing; it merged as #204 on 2026-12-01 (main `daaa227`) after one
+full run of 129 suites, OVERALL PASS.
+
+## 2026-12-02, worker 23 — the chain: 19.1 built; the choices the session's own, Wouter's to overturn
+
+**(11) ELEVEN PASSAGES REWORDED PER TREE, EACH TREE ON ITS OWN** — what binds now reads as what is there: the
+reference lexicons' Avoid columns and the sub-lexicons' renderings; a compliance finding is read for its own
+rendering and lexicon, a reference lexicon's Avoid row the check where one is cited. **No obligation moved** — the
+probe holds 19 kept phrases, before and after. **(12) RULE 5'S RE-SCAN GAINS, LOSES NOTHING (question 5)** — *re-open
+the relevant sub-lexicon at each fresh batch* stays word for word; the re-scan now names that sub-lexicon and the
+reference Avoid columns. **(13) C11'S TWO COVERAGE CLAIMS LEFT AS THEY ARE** — *catches every documented calque by
+regex* and *will block repack if any documented Avoid-column phrase survives* overclaim the scan, which is C11's and
+the claim audit's; 19.3 makes the second nearer true by generating the rules from the rows, so neither is reworded
+twice. **(14) NO FILE LARGER** — the house trim-1 rule held: all six instruction files shrank, by 6 to 14 bytes each.
+**(15) A CORRECTION TO (4) OF THE PLAN ENTRY ABOVE, FROM THE CODE REVIEW** — it said 36 of the 50 rules cite
+sub-lexicons with no Avoid table; the first count's pattern skipped the citation `italian-*.md`. Measured again: the
+31 Dutch and Spanish rules cite four sub-lexicons with no Avoid table; of the five Italian, three cite a reference
+lexicon and two the fourteen Italian files, which hold three Avoid tables. The reorder stands on the 31. **(16) THE
+REVIEW'S OTHER FINDINGS** — rule 5 had lost *kinds of*, a narrowing of an anti-drift rule made to save nine bytes;
+restored and added to the probe; four wording points fixed. **(17) E13'S FILE COUNT NOTED IN THE REGISTER (question
+4)**, the original text kept.
+
+## 2026-12-02, Wouter — step 21's claim changes kept conservative
+
+**In his words, relayed by the conductor session the same day:** *"For step 21, I don't want to change the readme
+or skill preamble too much. We should test it, but then be very conservative in what we change, as I don't want to
+undersell an improved skill, and make the claims weaker whilst the skill got better. Please add it in the plan."*
+**What it binds:** step 21 still tests every public claim against the evidence, but `README.md` and the `SKILL.md`
+preamble, both trees, change only where the evidence shows a claim is actually wrong, and then by the smallest edit
+that makes it true — never underselling the improved skill, never weakening a claim it now meets as well as or better
+than before. **Where it is written:** section 3.5 of `PLAN-2-step-b.md`, with a pointer in section 2's row 21.
+**Three older passages read against it and are NOT overridden** — 3.5's *soften the calque claim*, option 9's two
+preamble sentences, and the charter's section 2.1 on claims without measured evidence; each is noted in 3.5 and
+filed as question 7 of 2026-12-02 (worker 23).
+
+## 2026-12-02, worker 23 — LibreOffice diagnosed, and the render tool reuses one profile per run (Wouter's word)
+
+**(18) WOUTER CHOSE "DIAGNOSE FIRST", THEN "YES, FIX AND RUN"**, in this session, after the full run could not start.
+**(19) WHAT THE DIAGNOSIS FOUND** — the crash at start (exit 0xE06D7363, ten reports, an exception from LibreOffice's XML
+reader) was a damaged CACHED copy of one LibreOffice settings file while the disk copy was valid; the conductor found
+it by comparing cache against disk and cured it without a restart by pushing the copy out of the cache — the second
+page-level cache corruption in two days, a machine-health question for Wouter (the Windows memory test). **And the
+slowness is separate and is ours to fix:** building a FRESH LibreOffice profile took 105 to 183 s that morning,
+under load, against 36.5 s reusing one, measured with a kept profile on the synthetic `style-bold.docx`; and
+`render_diff.to_pdf` built a fresh profile in every call's own output folder, so the layout suite's fourteen
+conversions each paid it — why the suite ran near its 900 s limit on a good day and over it on 2026-12-01.
+**(20) THE FIX, IN `tools/render_diff.py`, NOT THE SHIPPED SKILL** — one private profile per process, built at the
+first conversion and reused, discarded after a failed conversion so a half-built one is never reused, removed at
+exit; still private, so it cannot collide with a running Office. `tests/test_layout_mode.py` gains check L8, that
+every conversion reused one profile. Proved with a fake `soffice` first: at `HEAD` three conversions were handed
+three profiles (red), on the fix one (green), and a failed conversion gets a new one next; the layout suite 22 of 22 in 582 s; one synthetic fixture's page image identical from the old code, the fix's fresh profile and its reused one (88, 105 and 36 s). A register row was NOT filed (question 9 of 2026-12-02). **(21) THE FULL RUN ON
+`2a17a7e` WAS STOPPED 4 MINUTES IN, ON WOUTER'S WORD**, to carry the fix — one branch, one full run, one pull request
+kept. **(22) LEFT FOR WOUTER, NOTHING DELETED:** about 205,000 leftover Python scratch folders in the user temp folder.

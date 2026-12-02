@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """run_tests.py - one command that runs everything this project tests with.
-CHECKER VERSION 7 (2026-11-18)
+CHECKER VERSION 8 (2026-12-01)
+
+v8 - A TIME-OUT ENDS THE SUITE'S WHOLE PROCESS TREE, AND THE WAIT. Every suite and entry point runs through
+house_common.run_bounded (v21 - copy it with this). Until v8, subprocess.run on Windows killed only the shell a suite
+ran in, then waited with NO LIMIT for the output the suite's still-living children held: measured, a 3 s limit took
+41.4 s on a planted 40 s child, and a project's full run sat on a document render past its 900 s limit. A timed-out
+suite is FAIL as before, and its detail now says its tree was ended.
 
 v7 - AN UNKNOWN ARGUMENT IS REFUSED (exit 2, nothing run), AND --help PRINTS THE USAGE. Until
 v7 any flag it did not know fell through to the default, the whole suite: `--help` ran it.
@@ -90,7 +96,7 @@ from pathlib import Path
 
 from house_common import (                                       # noqa: E402
     FAIL, JUDGE, JUDGE_MARK, NA, PASS, RC_COULD_NOT_RUN, RC_FAILED, RC_OK, VOID, Case,
-    Report, judge_count, load_section, report_pairing, run_cases, selftest_config,
+    Report, judge_count, load_section, report_pairing, run_bounded, run_cases, selftest_config,
     write_section,
 )
 
@@ -260,6 +266,12 @@ def suite_count(stdout: str, stderr: str, pattern):
     return n, None
 
 
+def held_note(e) -> str:
+    """v8: what a timed-out command left behind - its whole tree was ended; this says if its output was still held."""
+    return (" - its process tree was ended, and its output was still held after that, so the wait was abandoned"
+            if getattr(e, "held", False) else " - its whole process tree was ended")
+
+
 def run_suite(root: Path, name, command, timeout, count=None, configured=False):
     """One suite's (status, detail lines, count examined).
 
@@ -279,10 +291,9 @@ def run_suite(root: Path, name, command, timeout, count=None, configured=False):
     unread = 0 if declared else 1
     start = time.monotonic()
     try:
-        r = subprocess.run(command, shell=True, cwd=root, capture_output=True,
-                           text=True, encoding="utf-8", errors="replace", timeout=timeout, stdin=subprocess.DEVNULL)
-    except subprocess.TimeoutExpired:
-        return FAIL, [f"timed out after {timeout}s"], unread
+        r = run_bounded(command, root, timeout)       # v8: ends the whole tree on a time-out - house_common v21
+    except subprocess.TimeoutExpired as e:
+        return FAIL, [f"timed out after {timeout}s" + held_note(e)], unread
     except OSError as e:
         return VOID, [f"could not start: {e}"], unread
     took = f"{time.monotonic() - start:.1f} s"
@@ -363,10 +374,9 @@ def run_entry_point(root: Path, name, command, timeout):
         return VOID, [f"declared script {script} is not in this project - nothing ran, so "
                       f"this is not evidence about the checker"]
     try:
-        r = subprocess.run(command, shell=True, cwd=root, capture_output=True,
-                           text=True, encoding="utf-8", errors="replace", timeout=timeout, stdin=subprocess.DEVNULL)
-    except subprocess.TimeoutExpired:
-        return FAIL, [f"timed out after {timeout}s - a hung entry point is not a pass"]
+        r = run_bounded(command, root, timeout)       # v8, as run_suite
+    except subprocess.TimeoutExpired as e:
+        return FAIL, [f"timed out after {timeout}s - a hung entry point is not a pass" + held_note(e)]
     except OSError as e:
         return VOID, [f"could not start: {e}"]
     out = (r.stdout or "") + (r.stderr or "")

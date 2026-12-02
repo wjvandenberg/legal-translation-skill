@@ -6,9 +6,9 @@
  "count": 67,
  "divergences": {
   "uk/SKILL.md": {
-   "changed_by": "feature/step17-formatting-part3",
-   "commit_subject": "Step 17.5 - rule 3 of skill Step 4 rewritten once over the finished code, and the passages that restate it, both trees",
-   "sha256_now": "2cfe2eecf7221e9ccfd4265c920e8c8a12d8c899d6ed1256127da6d6c909cb18"
+   "changed_by": "feature/step19-1",
+   "commit_subject": "Step 19.1 - the false prohibition instructions reworded: eleven passages per tree that sent the translator to sub-lexicon Avoid rows that do not exist; both trees",
+   "sha256_now": "28f6fd04d8017699b7838f3462afa7016812e093b94e8bfbf63eb7aa15465d99"
   },
   "uk/scripts/apply_translations_textmatch.py": {
    "changed_by": "feature/step18-5",
@@ -81,9 +81,9 @@
    "sha256_now": "08451e6f7592874f72e60de08d78bbd5a6a8d1516f7d3a9522d5265d6c1556ab"
   },
   "uk/skill-docs/04b-translate-gates.md": {
-   "changed_by": "feature/step14-9-5-read-receipt",
-   "commit_subject": "Step 14.9.5 - skill Step 3's lexicon read leaves a receipt, and skill Step 5 refuses without one (C26)",
-   "sha256_now": "8620163a53e40b72e68b0da018f5e036a7e96a8c3670824a5b72e0aba9418a9d"
+   "changed_by": "feature/step19-1",
+   "commit_subject": "Step 19.1 - the false prohibition instructions reworded: eleven passages per tree that sent the translator to sub-lexicon Avoid rows that do not exist; both trees",
+   "sha256_now": "94c90a54c25e559239fe8dcff39e0b9b8cb41e838478aa81fa0bf0181a262b70"
   },
   "uk/skill-docs/05-apply.md": {
    "changed_by": "feature/step14-9-6-small-loose-ends",
@@ -106,9 +106,9 @@
    "sha256_now": "55567b07c2d783f04fdaeddd0e3ff893eabf6982b0cc72497fdafabfd4823912"
   },
   "us/SKILL.md": {
-   "changed_by": "feature/step17-formatting-part3",
-   "commit_subject": "Step 17.5 - rule 3 of skill Step 4 rewritten once over the finished code, and the passages that restate it, both trees",
-   "sha256_now": "a77e4d5b924943486602a975fdc7bc645e07e2ffcd5a590f5077af6dd3d7306e"
+   "changed_by": "feature/step19-1",
+   "commit_subject": "Step 19.1 - the false prohibition instructions reworded: eleven passages per tree that sent the translator to sub-lexicon Avoid rows that do not exist; both trees",
+   "sha256_now": "86f4ae8888f55790ce9e0f4f5882e5ebbb946a0b7e9ec67d318e63e792aad5a9"
   },
   "us/scripts/apply_translations_textmatch.py": {
    "changed_by": "feature/step18-5",
@@ -181,9 +181,9 @@
    "sha256_now": "08451e6f7592874f72e60de08d78bbd5a6a8d1516f7d3a9522d5265d6c1556ab"
   },
   "us/skill-docs/04b-translate-gates.md": {
-   "changed_by": "feature/step14-9-5-read-receipt",
-   "commit_subject": "Step 14.9.5 - skill Step 3's lexicon read leaves a receipt, and skill Step 5 refuses without one (C26)",
-   "sha256_now": "f7fea286fb8576083bad583b8c7d9d5e417f06d00d5874db5d502465dee3b171"
+   "changed_by": "feature/step19-1",
+   "commit_subject": "Step 19.1 - the false prohibition instructions reworded: eleven passages per tree that sent the translator to sub-lexicon Avoid rows that do not exist; both trees",
+   "sha256_now": "4af7bb7895ad4c6cda5386846f053c0dfc64c750d11ea593455e2cabe306c64f"
   },
   "us/skill-docs/05-apply.md": {
    "changed_by": "feature/step14-9-6-small-loose-ends",
@@ -226,9 +226,9 @@
    "sha256_now": "72d9b6afb3ed5ba3288a3bc085f04e813b8b61ecd991c375555b42bdf67f26bf"
   },
   "uk/skill-docs/03-lexicons-and-segments.md": {
-   "changed_by": "feature/step14-9-5-read-receipt",
-   "commit_subject": "Step 14.9.5 - skill Step 3's lexicon read leaves a receipt, and skill Step 5 refuses without one (C26)",
-   "sha256_now": "ba28811b417fda2bc84a40f9de46b47605b99da05c12399852b5f19bad532851"
+   "changed_by": "feature/step19-1",
+   "commit_subject": "Step 19.1 - the false prohibition instructions reworded: eleven passages per tree that sent the translator to sub-lexicon Avoid rows that do not exist; both trees",
+   "sha256_now": "9a43c4fccbc59a453bd20f6bb2942830063418c9f1e4a397e69004397c501002"
   },
   "uk/skill-docs/04-translate.md": {
    "changed_by": "feature/step18-7",
@@ -246,9 +246,9 @@
    "sha256_now": "72d9b6afb3ed5ba3288a3bc085f04e813b8b61ecd991c375555b42bdf67f26bf"
   },
   "us/skill-docs/03-lexicons-and-segments.md": {
-   "changed_by": "feature/step14-9-5-read-receipt",
-   "commit_subject": "Step 14.9.5 - skill Step 3's lexicon read leaves a receipt, and skill Step 5 refuses without one (C26)",
-   "sha256_now": "d9be5b530d53d59604f8f590f648486cb7bdc33a94f2e1795841bb83404a45d0"
+   "changed_by": "feature/step19-1",
+   "commit_subject": "Step 19.1 - the false prohibition instructions reworded: eleven passages per tree that sent the translator to sub-lexicon Avoid rows that do not exist; both trees",
+   "sha256_now": "b294132cc160f78bea6b01dd64e43462c9edbd49c2b5cbb2aa5ee4ac2fd87731"
   },
   "us/skill-docs/04-translate.md": {
    "changed_by": "feature/step18-7",

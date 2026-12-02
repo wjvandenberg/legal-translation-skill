@@ -66,7 +66,7 @@ If you translate **more than one document in the same Claude session**, treat ea
 1. **Complete all 11 steps for Document 1 before starting Document 2.** Do NOT batch the translations across documents (translate Doc 1 + Doc 2 in interleaved batches), do NOT defer the repack of Document 1 to "do them together later," and do NOT split verification or the final delivery between documents. Each document is its own sequential run from Step 1 (setup) through Step 11 (validate). Only after Document 1 is delivered as a finished .docx does Step 1 of Document 2 begin.
 2. **Re-`Read('SKILL.md')`** at the start of each new document, in full. Do not assume the previous document's reading is still active in your working memory.
 3. **Re-`Read()` every step file** when arriving at the corresponding step of the new document. Pre-flight banners apply per-document.
-4. **Re-`Read()` every applicable per-language sub-lexicon and English reference lexicon** at Step 3 of each new document. Sub-lexicon Avoid-column entries that were the right answer for Document 1 may not be the right answer for Document 2 if the domain shifts. Calque drift is the predictable failure mode here.
+4. **Re-`Read()` every applicable per-language sub-lexicon and English reference lexicon** at Step 3 of each new document. Lexicon entries that were the right answer for Document 1 may not be the right answer for Document 2 if the domain shifts. Calque drift is the predictable failure mode here.
 5. **Treat the per-batch validator state file (`.validate-state.json`) as document-scoped.** Each document gets its own workdir; the state file lives there.
 
 Sub-lexicon and step-file rereads are part of the **document setup**, not the **session setup**. Skipping them because "I just read this for the previous document" is exactly the drift this skill is designed to prevent.
@@ -390,7 +390,7 @@ as English rather than against the source language's dictionary.
 | `validate_translations.py` | Check translation completeness (character ratios). **Per-batch invocation in Step 4 is manual; the final pre-apply pass auto-runs from inside `apply_translations_textmatch.py`.** |
 | `validate_segment_shapes.py` | **MANDATORY if source has TCs** — Pre-apply shape linter: scans `en_segments` pair-wise for XML-boundary risk shapes (article collision, alpha-collision across a boundary with no whitespace — a seam without whitespace, in any script, digit-at-TC-boundary, double space straddling a boundary, bare-article TC segment, internal camelCase collision). **Auto-runs from `apply_translations_textmatch.py` on TC documents.** |
 | `validate_reject_all.py` | **MANDATORY if source has TCs** — Reconstruct accept-all and reject-all views from `en_segments` and scan for readability defects (double article, repeated word, stranded preposition, run-together words, double space, empty brackets, forbidden collocations). **Auto-runs from `apply_translations_textmatch.py` on TC documents.** |
-| `lexicon_compliance.py` | **MANDATORY (pre-apply AND pre-repack)** — Scan JSON or document.xml for calques and hard-rule violations drawn from lexicon Avoid columns. Pre-apply run is manual (Step 4d); pre-repack run **auto-fires from inside `repack_docx.py`** before bundling. Reads the source language declared at Step 1c; a language the skill does not support runs every language's rules, none written for it, and says NOT SUPPORTED, never PASSED. At Step 3, `--read-receipt` names the lines the operator quotes into `lexicon_read_receipt.json`; apply checks it first, `--check-read-receipt`. |
+| `lexicon_compliance.py` | **MANDATORY (pre-apply AND pre-repack)** — Scan JSON or document.xml for calques and hard-rule violations against its own rule table. Pre-apply run is manual (Step 4d); pre-repack run **auto-fires from inside `repack_docx.py`** before bundling. Reads the source language declared at Step 1c; a language the skill does not support runs every language's rules, none written for it, and says NOT SUPPORTED, never PASSED. At Step 3, `--read-receipt` names the lines the operator quotes into `lexicon_read_receipt.json`; apply checks it first, `--check-read-receipt`. |
 | `source_language_markers.py` | **MANDATORY at Step 1c** — `--declare <language> <workdir>` writes `source_language.json`, the one source language every language-dependent check reads; also holds the remnant marker lists and their verdict. |
 | `apply_translations_textmatch.py` | **PRIMARY** — Apply translations by text matching onto original. Auto-runs `lexicon_compliance.py --check-read-receipt` first, then `validate_en_runs.py` and `validate_translations.py` (each BLOCK code 2 only), plus `validate_segment_shapes.py` and `validate_reject_all.py` on TC docs, all pre-apply, plus `validate_apply.py --strict` post-apply. |
 | `repack_docx.py` | **MANDATORY** — Repack translated XML back into .docx (replaces shell zip). Auto-runs `lexicon_compliance.py --stage pre-repack` and (when `--paragraphs` supplied) `validate_apply.py --strict` before bundling. Scrubs every U+200B from every prose part, then reads the archive back BEFORE delivery and REFUSES if one survives or if a prose part carries a source-language remnant — in the language declared at Step 1c, cross-checked against the original, a mismatch warned — and the classes declared advisory in `source_language_markers.py` only warn. Last, still before the write, it runs `validate_apply.py --delivered` on a check copy of the finished archive against the notes and the original, and REFUSES on a blocking finding or a check that examined nothing. |
@@ -437,18 +437,19 @@ Real examples that have slipped through this way (all from a single Dutch SOK):
   by the local community"
 
 **Why reading the lexicon "once" is not enough.** Memory of a 250-line terminology table
-decays within a few translation batches. The Avoid column is a blocklist — the only
-reliable way to enforce it is to (a) re-open the sub-lexicon at each fresh batch and
-re-scan the relevant sections for the phrases you're about to translate, and (b) run
+decays within a few translation batches. Reference Avoid columns are blocklists — the only
+reliable way to enforce them is to (a) re-open the sub-lexicon and the Avoid tables at
+each fresh batch and re-scan the relevant sections for the phrases you're about to
+translate, and (b) run
 `scripts/lexicon_compliance.py` at Step 4d (pre-apply) — the pre-repack run auto-fires
 inside Step 10 (`repack_docx.py`). The compliance script is cheap (< 1 s) and catches
 every documented calque by regex. There is no excuse for letting a listed Avoid-column
 phrase reach a final output.
 
-**How to respond when the compliance scan flags a calque.** Do not fight the finding. The
-Avoid column is authoritative. Open the cited sub-lexicon, go to the row, pick the
-preferred rendering, patch `paragraphs.json`, re-apply, re-scan, repeat until exit 0 —
-**bounded at five attempts, per rule 5b.** If the row offers no rendering that is both
+**How to respond when the compliance scan flags a calque.** Do not fight the finding. Its
+message is authoritative: it names its lexicon and the preferred rendering. Use it,
+patch `paragraphs.json`, re-apply, re-scan, repeat until exit 0 —
+**bounded at five attempts, per rule 5b.** If the lexicon offers no rendering that is both
 correct and permitted, a sixth attempt cannot succeed either: stop and use the channel.
 
 ### Sub-lexicon over-applied where cross-language reference governs (lexicon priority misread)

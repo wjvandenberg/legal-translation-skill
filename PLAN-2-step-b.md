@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-12-01, WORKER 22 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** sub-step 18.7 planned and built, step 18 closed in one pull request · its own plan written into section 3.18 before any code, the stale 18.6 status corrected, skill Steps 4, 10 and 11 told what the layout findings mean in each tree on its own, the register rows filed, a synthetic rendered diff, one full run, the push and the squash-merge · **so that the operator knows what every layout finding asks of them and step 18 is closed on the evidence** *(written immediately after the tag `rollback-2026-12-01-start`)* |
+| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-12-02, WORKER 23 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** step 19 opened, its plan written and its first sub-step built in one pull request · its own plan written into a new section 3.19 before any code, every figure of section 3.11 re-measured, the stale 18.7 status corrected, the five false prohibition instructions reworded in each tree on its own, one full run, the push and the squash-merge · **so that no shipped instruction tells the translator a blocklist binds that nothing enforces, and step 19 is built on measured figures** *(written immediately after the tag `rollback-2026-12-02-start`)* |
 | **purpose** | so that goals (ii) and (iv) are BUILT — the formatting-defect classes closed and install-truncation made detectable — each fix pointing at a specific observed failure, never at theory |
 | **serves** | section 3 of `CLAUDE.md` — its **phase 2**, Building. *(This project has used the house's words since 2026-10-13 — phase, step, sub-step — and text dated before that keeps the old ones, read through the mapping in that charter's section 1.3. So do this document's records, whatever their date: each option's verdict and build record after its brief, §9.3's rows, and Parts Two and Four — rename (b2), 2026-10-19.)* |
 | **produces** | steps **3–22** — the fixes for goals (ii) and (iv), each merge-sized, each with its own acceptance condition |
@@ -346,7 +346,7 @@ live.
 | # | what | why it comes last | behaviour change? |
 |---|---|---|---|
 | **20** | **Reconciling the two trees** — the marker restoration, the drifted rule tables in both the tidy-up script and the checker, the parameterisation of the three drifted scripts, and the four substantive adjudications. **Decided 2026-08-05** *(§3.3)* | **It is the only change in the plan that requires re-grading both variants of every document** — a re-grade it now runs for itself, inside phase 2, the later run it was deferred to fold into having been dropped *(Wouter, 2026-10-13 (4))*. And the drift cannot grow while it waits, because the parity check lands at **step 2** and catches every new divergence as it is introduced | **yes** — on both variants |
-| **21** | The standalone claim audit — whatever of the claims pass has not already been folded into the steps above as they landed | Most of it rides with the steps that open the same files; only the residue is standalone | **doc only** |
+| **21** | The standalone claim audit — whatever of the claims pass has not already been folded into the steps above as they landed · **Wouter's constraint of 2026-12-02 — test every claim, change `README.md` and the preamble conservatively — is in 3.5** | Most of it rides with the steps that open the same files; only the residue is standalone | **doc only** |
 | **22** | The coverage-and-manifest work, and the size discipline | It belongs with the **skill's** publication, and the manifest is a packaging change | **no** |
 
 **And one thing that is deferred but is NOT on this list, because it is a decision rather than a piece of
@@ -1178,6 +1178,20 @@ specification review rather than on the decision. Recorded against Option 2 as w
 > do this; it is prose accuracy against code.
 > **Must not:** delete the calque claim — **soften it to what the scan actually does.** Do not replace the
 > false dependency claim with nothing: describe the three real guards instead.
+
+> **BINDING ON STEP 21 — WOUTER, 2026-12-02, in his words:** *"For step 21, I don't want to change the readme or
+> skill preamble too much. We should test it, but then be very conservative in what we change, as I don't want to
+> undersell an improved skill, and make the claims weaker whilst the skill got better."* **So step 21 still TESTS
+> every public claim against the evidence, but changes `README.md` and the `SKILL.md` preamble, both trees,
+> conservatively:** a claim changes only where the evidence shows it is actually wrong, and then by the smallest
+> edit that makes it true; it never undersells the improved skill, and never weakens a claim the skill now meets as
+> well as or better than before *(`DECISIONS-LOG.md`, 2026-12-02, Wouter)*.
+> **Three older passages read against it, none overridden — question 7 of 2026-12-02:** (a) the *Must not* above,
+> *soften the calque claim*, holds only if step 21 re-measures that claim and finds it still false — 19.3 may make it
+> true — and then by the smallest edit; (b) option 9's *say which rules the gates enforce* and *not exhaustive*
+> sentences take the same test; (c) the charter's section 2.1 counts six published claims with no measured evidence
+> and says *fixing the claim is part of the build* — under this ruling no evidence is not evidence of a wrong claim,
+> so an unmeasured claim is tested and changed only if the test shows it wrong.
 
 
 **Wouter's verdict:** *"go, add the six rows."*
@@ -4694,6 +4708,108 @@ sub-step's controls red at the pin first; mutants on every deciding line; the co
 before; the parity check and the divergence baseline; the three confidentiality controls. **TEST:** the suites
 driving `validate_apply`, repack, apply, extraction and the per-batch check, both trees; `render_diff`'s for 18.2;
 the smoke suite; the full run once per pull request, before the push.
+
+### 3.19 Furniture and prohibition — step 19 · *option 4, decision 1 = 1c restated* · **PLANNED 2026-12-02, unattended — the session's answers, Wouter's to overturn**
+
+> **FOR THE BUILD — THE PLAN, 2026-12-02** *(worker 23 of the chain; every choice `DECISIONS-LOG.md` 2026-12-02,
+> worker 23's, his to overturn; the questions `temp/s1202-questions.md`)*. Section 3.11 owns WHAT step 19 is and
+> option 4 in section 6 owns why, its amendment box the three furniture parts; this owns HOW and the order.
+> **Needs first:** decision 1, answered 1c restated (3.11). **Unblocks:** phase 3, whose documents carry this step's
+> only quality instrument. **Done when:** 19.1 to 19.7 each meet their own *Done when* below, and 3.11's.
+
+**THE QUALITY INSTRUMENT, DECLARED.** Whether step 19's English is right is settled by one instrument only: **Wouter's
+review at input point 2, on phase 3's documents** (3.11's *Done when*). No byte comparison reaches it and the grader,
+being differential, cannot ask whether the English suits the instrument class. **So every sub-step's VERIFY below
+proves its MECHANICAL claim only** — a sentence now true, a row present, a rule traceable to it — never that a
+translation improved. 3.11's third part, *top up at each graded run*, is phase 3's, not this step's.
+
+**Re-measured 2026-12-02, both trees identical** *(`temp/s1202_measure.py`, its planted control fired)*:
+
+| 3.11's figure | measured today |
+| --- | --- |
+| five false prohibition instructions | **eleven passages per tree** rest on the same falsehood — E13's five, E14's remedy and five more, found by listing every Avoid mention in `SKILL.md` and the eight step docs (19 lines per tree); two more overclaim the scan's coverage, which is C11's |
+| Avoid in 6 of 1,656 sub-lexicon tables | **6 of 1,656**, exact |
+| 180 of 184 populated reference tables | **180 of 184**, every one of the 15 files, exact |
+| 134 of 154 files with no Avoid | **NOT reproduced**: the whole word in **8 of 154** files, "avoid" in any case in **48**; the same at the first commit `81f68d6` — E13's 20 and 134 rest on neither reading; the table count, which does reproduce, carries the argument |
+| the 50 hand-transcribed per-language rules | **50 rules in all — 14 language-agnostic, 36 per-language** (Dutch 25, Spanish 6, Italian 5); **the 31 Dutch and Spanish rules cite four sub-lexicons, none with an Avoid table**; of the Italian five, three cite a reference lexicon and two the fourteen Italian files, which hold three Avoid tables *(corrected the same day: the first count's pattern skipped a citation holding `*`)* |
+| step doc 03's four example calques, *"explicitly listed in the Avoid column"* | **one is**, in `general-legal.md`; **three are in no lexicon at all**, only in the scan's rules |
+| the 221-entry phrase map | **221 entries in nine maps**, `translate_headers_footers.py`, exact |
+
+**THE SPLIT, ADJUSTED BY MEASUREMENT** *(question 2)*. 3.11 generates the rules before seeding the rows. Measured,
+**at least 31 of the 50 rules** and three of step doc 03's four calques have no Avoid row to be generated from, so rules
+generated from today's rows would drop them — removing a binding rule, which this step may not do. **So the harvest
+comes before the generation**, and the generator's acceptance includes *no existing rule lost*. 3.11's coverage half
+(option 4's (b)) and the numeric report (its (a)) are sub-steps of their own, since 9.3 places their rows here.
+
+| sub-step | purpose | serves | deliverable | class | *Done when* — its MECHANICAL claim |
+| --- | --- | --- | --- | --- | --- |
+| **19.1** | so that no shipped instruction sends the translator to a blocklist that is not there | step 19; E13's instruction half, E14's route | **the false prohibition instructions reworded** — the eleven passages per tree made true, every obligation around them kept | HEAVY, small | a census finds **0 of the 11** still false, control fired; every anti-drift and loop-bound phrase still present; no instruction file larger |
+| **19.2** | so that every calque the skill blocks is written where a translator reads | step 19; E11 E12, E14's data half | **the harvest** — every phrase the 50 rules block written as an Avoid row in the lexicon its message cites (an Avoid table in that file where it has none, never a new file), then the calques the register names (E11, E12, F33 among them) | HEAVY | every rule's phrase has a row in the file it cites; every seeded row a general term pair — no party, place, amount, date or subject qualifier; a doubtful row held back and filed, counts only |
+| **19.3** | so that the scan enforces the rows rather than a hand-kept copy of them | step 19; E13's data half, E14, C11's coverage | **the rules generated from the rows** — the direction inverted, the design chosen at its own plan *(question 3)* | HEAVY | every rule cites a row that exists; **50 of 50** old rules still fire on their planted phrases; a row the generator cannot express is listed, never dropped |
+| **19.4** | so that the furniture of an instrument has one home and one checklist | step 19; E7 E8 E9 E10, F17's rule, F33 | **the furniture conventions** — the nine statements in `general-legal.md`'s *Cover Pages and Administrative Phrasing* section, each a rule about a class of text with its English convention, its Avoid and why, and the source-side formulas; and a named furniture checklist in skill Step 4's doc | HEAVY | nine statements, each with its three parts; E7's and E9's renderings as Wouter ruled them; the checklist readable where the translator decides (instrument 1) |
+| **19.5** | so that the header script and the conventions never render one label two ways | step 19; E7's script half, F31 | **the 221-entry map reconciled** to those statements, the step docs pointed at it — never promoted | HEAVY | an entry-by-entry list: agrees, changed or not furniture; 0 disagreeing; the header script's suites green |
+| **19.6** | so that a term no domain file holds is still found, and two files in one layer never leave a tie | step 19; E1 E2 E3 E5 E6, E10's precedence | **the coverage half** — an instructed whole-tree search for a document's prominent terms at skill Step 3, and one same-layer precedence rule beside the lexicon priority rule | HEAVY | the instruction readable at Step 3; every same-layer collision has one governing rule (instrument 2) |
+| **19.7** | so that a number left in its source locale is seen before delivery | step 19; F17's report | **the numeric-token report** — source against output, counted by locale shape, printed; **never a transform** | HEAVY | a planted unconverted comma decimal is reported; every output byte-identical with and without it |
+
+**What every sub-step must NOT do:** create a separate furniture file (3.11); convert a number in a script; add a
+file to a skill tree (198 of 199, the last slot step 22's); touch the anti-drift safeguards or the 35-paragraph cap;
+weaken a gate or remove a binding rule — rewording a false instruction to say what is true is allowed; renumber the
+skill's eleven steps; copy one tree's prose over the other — each tree is edited on its own; harvest from anything but
+committed text (the register, the scan's rules, the reference Avoid tables) — never the sibling folders; type a word
+of client text into a row, a fixture or a commit. **Each addition at its least**, the model-read bytes measured before
+and after *(the house trim-1 rule; Option 4 itself is Wouter's word for the additions)*.
+
+**Size:** seven HEAVY sub-steps, two or three to a session — about three sessions, one pull request each.
+**VERIFY:** each sub-step's census or count, control first; instruments 1 to 3 of section 4 where they apply; the
+parity check and the divergence baseline; the three confidentiality controls. **TEST:** the covering suites, both
+trees; the full run once per pull request, before the push. **README and both `SKILL.md` files change together**
+wherever a feature claim moves (19.7's report is the likeliest).
+
+**19.1's OWN PLAN — worker 23, 2026-12-02, WRITTEN BEFORE ANY CODE.** **The eleven passages, per tree:** `SKILL.md`
+— rule 4 of the opening list (*sub-lexicon Avoid-column entries*), the script table's `lexicon_compliance.py` row
+(*drawn from lexicon Avoid columns*), *Why reading the lexicon once is not enough* (*the Avoid column is a blocklist —
+re-open the sub-lexicon*), and *How to respond when the compliance scan flags a calque* (*open the cited sub-lexicon,
+go to the row*); step doc 03 — the MANDATORY paragraph (*the language sub-lexicons contain Avoid columns*), its
+examples (*each explicitly listed in the Avoid column*), rule 5, the anti-drift rule (*re-scan the Avoid columns* of
+the sub-lexicon), the unsupported-language paragraph (*the sub-lexicons' Avoid columns*) and the checklist line;
+step doc 04b — Step 4d's opening (*enforces the Avoid columns of … the language sub-lexicons*) and its three repair
+steps (*Locate the Avoid row*). **What is true, and what each says after:** the binding Avoid columns are the
+reference lexicons'; a sub-lexicon's binding content is its preferred rendering; a finding's message names the
+rendering and the file. **Must not:** loosen one obligation — re-reading every batch, the read receipt, the mandatory
+scan, *do not proceed to Step 5*, the five-attempt bound all stay word for word, and rule 5's re-scan gains the
+reference Avoid columns rather than losing anything; touch C11's two coverage claims (the scan *catches every
+documented calque*, *will block repack if any documented Avoid-column phrase survives*) — the claim audit's and 19.3's;
+touch a script. **VERIFY:** `temp/s1202_census.py` — 0 of 11 false per tree with a planted false sentence caught; the
+obligation probe — every kept phrase present, a planted deletion caught; sizes before and after
+(`temp/s1202_size_before.txt`, `_after.txt`); the scan run on an invented Dutch calque, its message naming the
+rendering the new route sends the operator to (instrument 3); the parity check; the divergence baseline re-recorded.
+**TEST:** `parity_check`, `instruction_rules`, `md_tables`, `gate_tree_scan`, `baseline_unmodified`, the project's own
+suite in both trees; the full run before the push.
+
+**19.1's RESULT — BUILT 2026-12-02, worker 23, both trees, each edited on its own** *(the diffs' changed lines hash
+equal between the trees)*. **The census** (`temp/s1202_census.py`, its planted false sentence caught): each of the
+eleven passages found once at `daaa227` and **0 times now**, per tree. **The obligation probe**, its planted deletion
+caught: **19 of 19** kept phrases present before and after — the re-open-every-batch rule, the read receipt, *do not
+proceed to Step 5*, the five-attempt bound, *do not fight the finding*, and C11's two coverage claims, left for 19.3
+and the claim audit. **Sizes, what the model reads:** all six files smaller — `SKILL.md` 72,615 to 72,606 bytes (uk)
+and 72,878 to 72,869 (us), step doc 03 down 6, step doc 04b down 14, each tree. **Instrument 3:** the real scan, fired
+in both trees on an invented paragraph holding two Dutch calques, blocked both and printed each finding's rendering
+and lexicon — the route the reworded text gives; the old route sent the operator to a Dutch file with no Avoid table.
+On the rule table, every rule but the one positive marker names its rendering, two of them a file family rather than
+one file. **The divergence baseline** re-recorded from the index for the six files, 67 declared, `baseline_unmodified`
+PASS. **Register:** dated notes on E13 (instruction half closed; the file count re-measured) and E14 (the route
+reworded); `audit_register` PASS before and after, 265 rows. **The code review (high): 6 findings, 6 fixed** — the
+plan's first count of the per-language rules was wrong (36 *"none with an Avoid table"*; it is the 31 Dutch and
+Spanish, the pattern having skipped `italian-*.md`), and rule 5's *kinds of constructions* had been shortened to
+*the constructions*, a narrowing of an anti-drift rule, restored and now in the probe; four wording points.
+
+**OUT OF STEP, IN THE SAME PULL REQUEST — NOT OPTION 4'S: the render tool reuses one LibreOffice profile per run**
+*(Wouter, 2026-12-02: "Yes, fix and run"; `DECISIONS-LOG.md` 2026-12-02, worker 23, items 18 to 22)*. A fresh profile
+cost 105 to 183 s that day against 36.5 s reused, and `render_diff.to_pdf` built one per conversion, so the layout
+suite's fourteen conversions ran it over its 900 s limit. Now one private profile per process, discarded after a
+failed conversion. **Proved:** a fake `soffice` handed three profiles at `HEAD` and one on the fix; the layout suite
+22 of 22 in 582 s, its new check L8 included; one synthetic fixture's page image identical from the old code, the
+fix's fresh profile and its reused one (88, 105 and 36 s).
 
 ## 4. How each step is tested — THE METHOD
 

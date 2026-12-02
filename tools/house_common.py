@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""house_common.py - the plumbing every house checker shares.  CHECKER VERSION 20 (2026-10-14)
+"""house_common.py - the plumbing every house checker shares.  CHECKER VERSION 21 (2026-12-01)
+
+v21 (2026-12-01) adds run_bounded: a configured command run with a time-out that ends the command's WHOLE process
+tree and never waits past it - subprocess.run on Windows waited for a timed-out suite's children with no limit.
 
 WHAT IS HERE AND WHY IT IS HERE. The result model (PASS / FAIL / VOID / N-A / JUDGE, the
 denominator rule, the exit-code convention), reading verify.config.json, and the selftest that
@@ -1119,6 +1122,69 @@ def git_bytes(root: Path, args, payload: bytes = b""):
                           capture_output=True)
 
 
+#: v21. How long a timed-out command's output may still be waited for after its tree is ended.
+BOUNDED_GRACE = 30
+
+
+class BoundedTimeout(subprocess.TimeoutExpired):
+    """A TimeoutExpired that also says whether the output was STILL HELD after the tree was ended - a subclass, so
+    every caller already catching TimeoutExpired keeps working unchanged."""
+
+    def __init__(self, cmd, timeout, held: bool):
+        super().__init__(cmd, timeout)
+        self.held = held
+
+
+def _end_tree(p: subprocess.Popen) -> None:
+    """End the process AND EVERYTHING IT STARTED. Windows: taskkill /T walks the tree by parent. POSIX: the process
+    was started as a session leader, so its group is the tree."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True,
+                       stdin=subprocess.DEVNULL, timeout=60)
+    else:
+        import signal
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+    try:
+        p.kill()
+    except OSError:
+        pass
+
+
+def run_bounded(command, cwd, timeout, *, shell=True, grace=BOUNDED_GRACE):
+    """subprocess.run(command, shell, cwd, capture_output, text, stdin=DEVNULL, timeout) - EXCEPT THAT IT CAN NEVER
+    WAIT LONGER THAN timeout + grace, which subprocess.run on Windows can. v21, 2026-12-01.
+
+    WHAT subprocess.run DOES ON A TIME-OUT, READ IN THE INSTALLED PYTHON'S OWN SOURCE: it kills the process it
+    started - with shell=True that is only the SHELL - and then, on Windows, calls communicate() with NO time-out to
+    collect the output. Every process the command started is still alive and still holds the output pipe, so that
+    second wait lasts as long as they do. MEASURED: a planted suite whose child slept 40 s, run with a 3 s limit, took
+    41.4 s. A real one held a project's full run on a document render with no end in sight. A time-out that cannot
+    end the wait is no time-out.
+
+    SO: the whole tree is ended (_end_tree), and the output is then waited for at most `grace` seconds. If something
+    the tree-kill could not reach still holds it, the wait is ABANDONED - BoundedTimeout.held says so - and the caller
+    moves on. Either way it raises BoundedTimeout, a TimeoutExpired: a timed-out command is a failure, never a pass.
+    """
+    kw = ({"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt"
+          else {"start_new_session": True})
+    p = subprocess.Popen(command, shell=shell, cwd=cwd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                         stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", **kw)
+    try:
+        out, err = p.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        _end_tree(p)
+        held = False
+        try:
+            p.communicate(timeout=grace)
+        except subprocess.TimeoutExpired:
+            held = True
+        raise BoundedTimeout(command, timeout, held) from None
+    return subprocess.CompletedProcess(command, p.returncode, out, err)
+
+
 def resolve_revision(root: Path, spec: str):
     """A revision spec -> (full 40-character sha, error). Exactly one of the two is set.
 
@@ -1723,6 +1789,64 @@ def _selftest_write_section():
     return ok
 
 
+def _selftest_run_bounded():
+    """v21: A TIME-OUT ENDS THE WHOLE TREE AND THE WAIT. The plant is the measured fault: a command whose own child
+    outlives the limit, holding the output pipe. RED against subprocess.run, which took 41.4 s on a 3 s limit with a
+    40 s child (2026-12-01); here the call must return inside limit + 15 s and the child must be gone. And the plain
+    case: a quick command still hands back its output and exit code."""
+    import time
+    ok = True
+    sleep, limit = 40, 2
+    tmp = Path(tempfile.mkdtemp(prefix="run_bounded_"))
+    try:
+        pidfile, suite = tmp / "grandchild.pid", tmp / "suite.py"
+        suite.write_text("import subprocess, sys, time, pathlib\n"
+                         f"gc = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep({sleep})'])\n"
+                         "pathlib.Path(sys.argv[1]).write_text(str(gc.pid))\n"
+                         f"time.sleep({sleep})\n", encoding="utf-8")
+        cmd = f'"{Path(sys.executable).as_posix()}" "{suite.as_posix()}" "{pidfile.as_posix()}"'
+        start = time.monotonic()
+        raised, held = None, None
+        try:
+            run_bounded(cmd, str(tmp), limit)
+        except subprocess.TimeoutExpired as e:
+            raised, held = type(e).__name__, getattr(e, "held", None)
+        took = time.monotonic() - start
+        pid = int(pidfile.read_text()) if pidfile.exists() else None
+
+        def alive(n):
+            if os.name == "nt":
+                r = subprocess.run(["tasklist", "/FI", f"PID eq {n}", "/NH"], capture_output=True, text=True,
+                                   stdin=subprocess.DEVNULL)
+                return str(n) in r.stdout
+            try:
+                os.kill(n, 0)
+                return True
+            except OSError:
+                return False
+        gone = False
+        if pid is not None:
+            for _ in range(10):
+                if not alive(pid):
+                    gone = True
+                    break
+                time.sleep(0.5)
+        good = raised == "BoundedTimeout" and took < limit + 15 and gone and held is False
+        ok &= good
+        print(f"  {'OK  ' if good else 'MISS'} a timed-out command's whole tree ends -> {raised}, {took:.1f} s on a"
+              f" {limit} s limit, child {'gone' if gone else 'STILL ALIVE' if pid else 'never started'}, output held:"
+              f" {held}")
+        r = run_bounded(f'"{Path(sys.executable).as_posix()}" -c "print(41 + 1); raise SystemExit(3)"',
+                        str(tmp), 60)
+        good = r.returncode == 3 and r.stdout.strip() == "42"
+        ok &= good
+        print(f"  {'OK  ' if good else 'MISS'} a quick command keeps its output and exit code -> exit"
+              f" {r.returncode}, stdout {r.stdout.strip()!r}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return ok
+
+
 # THE ORDER IS THE ORDER THE ROWS WERE PRINTED IN BEFORE THE SPLIT. A part that is written
 # and never added here would be silently absent, so the count is PRINTED - the same reason
 # report_pairing prints a number instead of letting a reader assume the suite is two-sided.
@@ -1731,7 +1855,7 @@ SELFTEST_PARTS = (_selftest_status_model, _selftest_loaded_lines, _selftest_wrap
                   _selftest_exit_codes, _selftest_judge_mark, _selftest_blank_reasons,
                   _selftest_doc_grouping, _selftest_case_harness, _selftest_mask_phrases,
                   _selftest_list_fingerprint, _selftest_isolated_env,
-                  _selftest_write_section)
+                  _selftest_write_section, _selftest_run_bounded)
 
 
 def selftest() -> int:

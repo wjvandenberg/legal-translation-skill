@@ -90,8 +90,8 @@ equivalent). For each occurrence:
 ### Step 4d: Lexicon compliance scan (pre-apply) — MANDATORY
 
 Run the automated lexicon-compliance scan against `paragraphs.json` before
-applying translations onto the document XML. The scan enforces the "Avoid"
-columns of the reference lexicons and the language sub-lexicons, flagging any
+applying translations onto the document XML. The scan enforces its own rule
+table, each rule citing a lexicon, flagging any
 calques or hard-rule violations that slipped into the `en` / `en_deleted` /
 `en_segments` fields during drafting.
 
@@ -110,16 +110,15 @@ violations, 2 = I/O error.
 **Do not proceed to Step 5 while the script exits 1.** For every blocking
 finding:
 
-1. Re-open the sub-lexicon file cited in the finding.
-2. Locate the Avoid row.
-3. Pick the correct rendering from the same row and patch the `en` (and
-   `en_segments` if applicable) in `paragraphs.json`.
+1. Read the finding: it names its lexicon and the correct rendering.
+2. If it cites a reference lexicon, check the rendering against its Avoid row.
+3. Patch the `en` (and `en_segments` if applicable) in `paragraphs.json`.
 4. Re-run the compliance scan until it exits 0, **but at most five times — see the
    bound below.**
 
 **THE REPAIR LOOP IS BOUNDED AT FIVE ATTEMPTS.** "Until it exits 0" is not a
 licence to loop for ever, and some findings have no compliant repair at all: the
-Avoid row may offer no rendering that is both correct and permitted, in which case
+lexicon may offer no rendering that is both correct and permitted, in which case
 patching `en` again cannot succeed however many times you try. **An attempt is one
 change followed by one re-run; re-running without changing anything is the same
 attempt.** If the scan still exits 1 after the fifth attempt, do not make a sixth —

@@ -178,6 +178,7 @@ def main():
     work = Path(tempfile.mkdtemp(prefix="l18-test-"))
     try:
         devs, j, back, want = classify(ns, soffice, work, "b1", bucket1(False), bucket1(True))
+        first_profile = getattr(ns["to_pdf"], "_profile", None)
         ok("L1 rendered, every bookmark back", j is not None and back == want, f"{back} of {want}")
         if j:
             ok("L1 the lost-tab device is D1 and MOVED, the kept one same", verdicts(devs, j, "D1") == [True, False],
@@ -203,6 +204,10 @@ def main():
            sorted((dv["mech"], dv["n"]) for dv in devs) == [("D2", 1), ("D4", 3)], str(devs))
         ok("L4 both judged n/a, every bookmark back", bool(j) and [m for _, m in j] == ["n/a", "n/a"]
            and back == want, str(j))
+        last_profile = getattr(ns["to_pdf"], "_profile", None)
+        ok("L8 every conversion reused one private profile, built once and outside every outdir",
+           first_profile is not None and last_profile == first_profile and not any(work.rglob("loprofile")),
+           f"first {first_profile is not None}, same {last_profile == first_profile}")
     finally:
         shutil.rmtree(work, ignore_errors=True)
     lr = ns.get("lay_reordered")

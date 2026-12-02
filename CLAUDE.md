@@ -175,7 +175,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | phase | what | status | blocked on |
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live with `enforce_admins` | — |
-| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEP 15 CLOSED #196 · STEP 16 CLOSED #199 · STEP 17 CLOSED #200 · STEP 18 CLOSED: 18.1 to 18.6 merged, #201, #202 and #203, 18.7 in the pull request after them · 19–22 not begun** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
+| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEP 15 CLOSED #196 · STEP 16 CLOSED #199 · STEP 17 CLOSED #200 · STEP 18 CLOSED: 18.1 to 18.7 merged, #201 to #204, 2026-12-01 · STEP 19 OPEN, its plan section 3.19 of the build plan, 19.1 merged in the pull request after #204, 19.2 next · 20–22 not begun** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
 | **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here | **NOT STARTED**; its plan written when it starts | phase 2 |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED** | phase 3 |
 | **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 22 | phase 4 — **built only after both skills publish** |
@@ -578,18 +578,18 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-01, WORKER 22: 18.7 BUILT, RENDERED AND PROVED; STEP 18 CLOSED BY ITS PULL REQUEST
+### HANDOFF — 2026-12-02, WORKER 23: STEP 19 PLANNED (SECTION 3.19); 19.1 BUILT AND LANDED BY ITS PULL REQUEST
 
-**PURPOSE: MET** — 18.7 planned before code, built and proved in both trees, its synthetic pages rendered after a
-Windows restart cured LibreOffice; the full run on this commit, the push and the squash-merge close step 18.
+**PURPOSE: MET** — step 19's plan written before any code, every figure of 3.11 re-measured; 19.1 built in each tree
+on its own: eleven false Avoid-column passages per tree made true, every obligation kept, no file larger.
 
-**STATE:** branch `feature/step18-7` from main `6518808`, three commits — plan, code, this record — landing as one
-pull request, "Step 18 - layout, part 4 (18.7)". **Context: 47% before the full run.**
+**STATE:** `feature/step19-1` from `daaa227`: the plan, 19.1, the step 21 ruling and the renderer reusing one
+LibreOffice profile (Wouter's word; layout suite 582 s) as one pull request, after one full run on its tip.
 
-**SINGLE NEXT ACTION:** step 19, per section 2 of `PLAN-2-step-b.md` — its own plan written before any code.
+**SINGLE NEXT ACTION:** 19.2, the harvest, once Wouter answers Q2, Q3 and Q6 of 2026-12-02 — its plan in 3.19 first.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** Wouter ruled no feature claim change; `short-tail` is not paired on the
-fixture, by design (its docstring); the render's old arm is `e36b753`, since `d99d696` is no ancestor of main.
+**WHAT A NEW SESSION WOULD GET WRONG:** 3.11's order is changed (harvest first); the 31 Dutch and Spanish rules, not
+36, lack an Avoid row; C11's two claims are left on purpose; time one LibreOffice conversion before a full run.
 
-**Open, none blocking:** 11b, decision 4 and the render arm (Q43 of 2026-11-20); Q1 to Q5 of 2026-11-23; Q1 to Q11
-of 2026-11-24; Q1-Q5 and Q1-Q3 of 2026-11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30; F12.
+**Open, none blocking:** Q1 to Q6 of 2026-12-02; 11b, decision 4 and the render arm (Q43 of 2026-11-20); Q1 to Q5 of
+2026-11-23; Q1 to Q11 of 2026-11-24; Q1-Q5 and Q1-Q3 of 2026-11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30; F12.
