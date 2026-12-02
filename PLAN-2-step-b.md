@@ -4803,6 +4803,14 @@ plan's first count of the per-language rules was wrong (36 *"none with an Avoid 
 Spanish, the pattern having skipped `italian-*.md`), and rule 5's *kinds of constructions* had been shortened to
 *the constructions*, a narrowing of an anti-drift rule, restored and now in the probe; four wording points.
 
+**OUT OF STEP, IN THE SAME PULL REQUEST — NOT OPTION 4'S: the render tool reuses one LibreOffice profile per run**
+*(Wouter, 2026-12-02: "Yes, fix and run"; `DECISIONS-LOG.md` 2026-12-02, worker 23, items 18 to 22)*. A fresh profile
+cost 105 to 183 s that day against 36.5 s reused, and `render_diff.to_pdf` built one per conversion, so the layout
+suite's fourteen conversions ran it over its 900 s limit. Now one private profile per process, discarded after a
+failed conversion. **Proved:** a fake `soffice` handed three profiles at `HEAD` and one on the fix; the layout suite
+22 of 22 in 582 s, its new check L8 included; one synthetic fixture's page image identical from the old code, the
+fix's fresh profile and its reused one (88, 105 and 36 s).
+
 ## 4. How each step is tested — THE METHOD
 
 

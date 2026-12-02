@@ -197,14 +197,33 @@ def pick_source_docx(wd, notes, extra_dirs):
 
 
 def to_pdf(soffice, docx_path, outdir, flt="pdf"):
-    """Convert with a PRIVATE user profile, so this cannot collide with a running Office. flt is the
+    """Convert with a PRIVATE user profile, so this cannot collide with a running Office - ONE profile per process,
+    built at the first call and reused by every later one. Building a fresh profile is LibreOffice's slow part:
+    measured 2026-12-02 at 105 to 183 s fresh against 36.5 s reused, and a profile per call (it used to sit in each
+    call's outdir) put the layout mode's fourteen conversions near or over its suite's 900 s limit. A failed
+    conversion discards the profile, so a half-built one is never reused; the profile is removed when the process
+    ends. Self-contained, because tests/test_layout_mode.py compiles this function on its own. flt is the
     --convert-to argument: the layout mode passes LAY_PDF_FILTER, which keeps bookmark destinations (18.2)."""
-    prof = (outdir / "loprofile").as_uri()
-    r = subprocess.run(
-        [soffice, f"-env:UserInstallation={prof}", "--headless", "--norestore",
-         "--convert-to", flt, "--outdir", str(outdir), str(docx_path)],
-        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
+    import atexit
+    import shutil
+    import tempfile
+    home = getattr(to_pdf, "_profile", None)
+    if home is None:
+        home = Path(tempfile.mkdtemp(prefix="lt-loprofile-"))
+        atexit.register(shutil.rmtree, home, True)
+        to_pdf._profile = home
+    prof = (home / "loprofile").as_uri()
+    try:
+        r = subprocess.run(
+            [soffice, f"-env:UserInstallation={prof}", "--headless", "--norestore",
+             "--convert-to", flt, "--outdir", str(outdir), str(docx_path)],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
+    except BaseException:
+        to_pdf._profile = None      # a time-out can leave LibreOffice holding the profile: never hand it on
+        raise
     pdf = outdir / (docx_path.stem + ".pdf")
+    if not pdf.is_file():
+        to_pdf._profile = None
     return (pdf if pdf.is_file() else None), r
 
 

@@ -583,8 +583,8 @@ Wouter's explicit OK.)*
 **PURPOSE: MET** — step 19's plan written before any code, every figure of 3.11 re-measured; 19.1 built in each tree
 on its own: eleven false Avoid-column passages per tree made true, every obligation kept, no file larger.
 
-**STATE:** branch `feature/step19-1` from main `daaa227`, the plan, 19.1, its record and the step 21 ruling as one
-pull request, "Step 19 - furniture and prohibition, part 1 (19.1)", after one full run on its tip.
+**STATE:** `feature/step19-1` from `daaa227`: the plan, 19.1, the step 21 ruling and the renderer reusing one
+LibreOffice profile (Wouter's word; layout suite 582 s) as one pull request, after one full run on its tip.
 
 **SINGLE NEXT ACTION:** 19.2, the harvest, once Wouter answers Q2, Q3 and Q6 of 2026-12-02 — its plan in 3.19 first.
 

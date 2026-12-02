@@ -3675,3 +3675,22 @@ than before. **Where it is written:** section 3.5 of `PLAN-2-step-b.md`, with a 
 **Three older passages read against it and are NOT overridden** — 3.5's *soften the calque claim*, option 9's two
 preamble sentences, and the charter's section 2.1 on claims without measured evidence; each is noted in 3.5 and
 filed as question 7 of 2026-12-02 (worker 23).
+
+## 2026-12-02, worker 23 — LibreOffice diagnosed, and the render tool reuses one profile per run (Wouter's word)
+
+**(18) WOUTER CHOSE "DIAGNOSE FIRST", THEN "YES, FIX AND RUN"**, in this session, after the full run could not start.
+**(19) WHAT THE DIAGNOSIS FOUND** — the crash at start (exit 0xE06D7363, ten reports, an exception from LibreOffice's XML
+reader) was a damaged CACHED copy of one LibreOffice settings file while the disk copy was valid; the conductor found
+it by comparing cache against disk and cured it without a restart by pushing the copy out of the cache — the second
+page-level cache corruption in two days, a machine-health question for Wouter (the Windows memory test). **And the
+slowness is separate and is ours to fix:** building a FRESH LibreOffice profile took 105 to 183 s that morning,
+under load, against 36.5 s reusing one, measured with a kept profile on the synthetic `style-bold.docx`; and
+`render_diff.to_pdf` built a fresh profile in every call's own output folder, so the layout suite's fourteen
+conversions each paid it — why the suite ran near its 900 s limit on a good day and over it on 2026-12-01.
+**(20) THE FIX, IN `tools/render_diff.py`, NOT THE SHIPPED SKILL** — one private profile per process, built at the
+first conversion and reused, discarded after a failed conversion so a half-built one is never reused, removed at
+exit; still private, so it cannot collide with a running Office. `tests/test_layout_mode.py` gains check L8, that
+every conversion reused one profile. Proved with a fake `soffice` first: at `HEAD` three conversions were handed
+three profiles (red), on the fix one (green), and a failed conversion gets a new one next; the layout suite 22 of 22 in 582 s; one synthetic fixture's page image identical from the old code, the fix's fresh profile and its reused one (88, 105 and 36 s). A register row was NOT filed (question 9 of 2026-12-02). **(21) THE FULL RUN ON
+`2a17a7e` WAS STOPPED 4 MINUTES IN, ON WOUTER'S WORD**, to carry the fix — one branch, one full run, one pull request
+kept. **(22) LEFT FOR WOUTER, NOTHING DELETED:** about 205,000 leftover Python scratch folders in the user temp folder.
