@@ -4717,12 +4717,12 @@ translation improved. 3.11's third part, *top up at each graded run*, is phase 3
 | Avoid in 6 of 1,656 sub-lexicon tables | **6 of 1,656**, exact |
 | 180 of 184 populated reference tables | **180 of 184**, every one of the 15 files, exact |
 | 134 of 154 files with no Avoid | **NOT reproduced**: the whole word in **8 of 154** files, "avoid" in any case in **48**; the same at the first commit `81f68d6` — E13's 20 and 134 rest on neither reading; the table count, which does reproduce, carries the argument |
-| the 50 hand-transcribed per-language rules | **50 rules in all — 14 language-agnostic, 36 per-language** (Dutch 25, Spanish 6, Italian 5); the 36 cite four sub-lexicons, **none with an Avoid table** |
+| the 50 hand-transcribed per-language rules | **50 rules in all — 14 language-agnostic, 36 per-language** (Dutch 25, Spanish 6, Italian 5); **the 31 Dutch and Spanish rules cite four sub-lexicons, none with an Avoid table**; of the Italian five, three cite a reference lexicon and two the fourteen Italian files, which hold three Avoid tables *(corrected the same day: the first count's pattern skipped a citation holding `*`)* |
 | step doc 03's four example calques, *"explicitly listed in the Avoid column"* | **one is**, in `general-legal.md`; **three are in no lexicon at all**, only in the scan's rules |
 | the 221-entry phrase map | **221 entries in nine maps**, `translate_headers_footers.py`, exact |
 
 **THE SPLIT, ADJUSTED BY MEASUREMENT** *(question 2)*. 3.11 generates the rules before seeding the rows. Measured,
-**36 of the 50 rules** and three of step doc 03's four calques have no Avoid row to be generated from, so rules
+**at least 31 of the 50 rules** and three of step doc 03's four calques have no Avoid row to be generated from, so rules
 generated from today's rows would drop them — removing a binding rule, which this step may not do. **So the harvest
 comes before the generation**, and the generator's acceptance includes *no existing rule lost*. 3.11's coverage half
 (option 4's (b)) and the numeric report (its (a)) are sub-steps of their own, since 9.3 places their rows here.
@@ -4771,6 +4771,23 @@ obligation probe — every kept phrase present, a planted deletion caught; sizes
 rendering the new route sends the operator to (instrument 3); the parity check; the divergence baseline re-recorded.
 **TEST:** `parity_check`, `instruction_rules`, `md_tables`, `gate_tree_scan`, `baseline_unmodified`, the project's own
 suite in both trees; the full run before the push.
+
+**19.1's RESULT — BUILT 2026-12-02, worker 23, both trees, each edited on its own** *(the diffs' changed lines hash
+equal between the trees)*. **The census** (`temp/s1202_census.py`, its planted false sentence caught): each of the
+eleven passages found once at `daaa227` and **0 times now**, per tree. **The obligation probe**, its planted deletion
+caught: **19 of 19** kept phrases present before and after — the re-open-every-batch rule, the read receipt, *do not
+proceed to Step 5*, the five-attempt bound, *do not fight the finding*, and C11's two coverage claims, left for 19.3
+and the claim audit. **Sizes, what the model reads:** all six files smaller — `SKILL.md` 72,615 to 72,606 bytes (uk)
+and 72,878 to 72,869 (us), step doc 03 down 6, step doc 04b down 14, each tree. **Instrument 3:** the real scan, fired
+in both trees on an invented paragraph holding two Dutch calques, blocked both and printed each finding's rendering
+and lexicon — the route the reworded text gives; the old route sent the operator to a Dutch file with no Avoid table.
+On the rule table, every rule but the one positive marker names its rendering, two of them a file family rather than
+one file. **The divergence baseline** re-recorded from the index for the six files, 67 declared, `baseline_unmodified`
+PASS. **Register:** dated notes on E13 (instruction half closed; the file count re-measured) and E14 (the route
+reworded); `audit_register` PASS before and after, 265 rows. **The code review (high): 6 findings, 6 fixed** — the
+plan's first count of the per-language rules was wrong (36 *"none with an Avoid table"*; it is the 31 Dutch and
+Spanish, the pattern having skipped `italian-*.md`), and rule 5's *kinds of constructions* had been shortened to
+*the constructions*, a narrowing of an anti-drift rule, restored and now in the probe; four wording points.
 
 ## 4. How each step is tested — THE METHOD
 

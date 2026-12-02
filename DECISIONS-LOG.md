@@ -3643,3 +3643,22 @@ session plans an optional fast push check, resumable runs and combined pieces; *
 until that lands** — one full run on the exact commit before a push. **(10) STEP 18'S STATUS CORRECTED** — section 3.1
 and section 7 of the charter still said 18.7 was landing; it merged as #204 on 2026-12-01 (main `daaa227`) after one
 full run of 129 suites, OVERALL PASS.
+
+## 2026-12-02, worker 23 — the chain: 19.1 built; the choices the session's own, Wouter's to overturn
+
+**(11) ELEVEN PASSAGES REWORDED PER TREE, EACH TREE ON ITS OWN** — what binds now reads as what is there: the
+reference lexicons' Avoid columns and the sub-lexicons' renderings; a compliance finding is read for its own
+rendering and lexicon, a reference lexicon's Avoid row the check where one is cited. **No obligation moved** — the
+probe holds 19 kept phrases, before and after. **(12) RULE 5'S RE-SCAN GAINS, LOSES NOTHING (question 5)** — *re-open
+the relevant sub-lexicon at each fresh batch* stays word for word; the re-scan now names that sub-lexicon and the
+reference Avoid columns. **(13) C11'S TWO COVERAGE CLAIMS LEFT AS THEY ARE** — *catches every documented calque by
+regex* and *will block repack if any documented Avoid-column phrase survives* overclaim the scan, which is C11's and
+the claim audit's; 19.3 makes the second nearer true by generating the rules from the rows, so neither is reworded
+twice. **(14) NO FILE LARGER** — the house trim-1 rule held: all six instruction files shrank, by 6 to 14 bytes each.
+**(15) A CORRECTION TO (4) OF THE PLAN ENTRY ABOVE, FROM THE CODE REVIEW** — it said 36 of the 50 rules cite
+sub-lexicons with no Avoid table; the first count's pattern skipped the citation `italian-*.md`. Measured again: the
+31 Dutch and Spanish rules cite four sub-lexicons with no Avoid table; of the five Italian, three cite a reference
+lexicon and two the fourteen Italian files, which hold three Avoid tables. The reorder stands on the 31. **(16) THE
+REVIEW'S OTHER FINDINGS** — rule 5 had lost *kinds of*, a narrowing of an anti-drift rule made to save nine bytes;
+restored and added to the probe; four wording points fixed. **(17) E13'S FILE COUNT NOTED IN THE REGISTER (question
+4)**, the original text kept.

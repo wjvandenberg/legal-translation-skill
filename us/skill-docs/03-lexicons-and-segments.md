@@ -12,13 +12,13 @@ Read the first ~20 paragraphs to identify:
 #### MANDATORY: read the lexicons end-to-end before drafting the first paragraph
 
 The single most common failure mode of this skill is **partial lexicon reading
-followed by calque drift**. The reference lexicons and the language sub-lexicons
-contain "Avoid" columns that are **binding rules, not suggestions**. Skimming the
+followed by calque drift**. The reference lexicons' "Avoid" columns and the
+sub-lexicons' renderings are **binding rules, not suggestions**. Skimming the
 first half of a lexicon and starting to translate is how calques like
 *"this present agreement"* (NL *deze onderhavige overeenkomst*), *"framework
 conditions"* (NL *randvoorwaarden*), *"environs fund"* (NL *omgevingsfonds*),
 or *"in more concrete terms"* (NL *concretiseren*) end up in a final output —
-each of these is explicitly listed in the Avoid column of a lexicon that the
+each is a documented calque, the first in the Avoid column of a lexicon the
 drafter technically "read". Do not rely on memory of the lexicon — open it,
 scroll to the end, and treat the Avoid columns as a blocklist.
 
@@ -39,7 +39,7 @@ Rules for this step:
 5. **Anti-drift rule.** Reading a lexicon once at the top of the task and then
    relying on memory for the rest of the translation has repeatedly produced
    calque drift (see the failure examples above). Re-open the relevant sub-lexicon
-   at each fresh batch and re-scan the Avoid columns for the kinds of constructions
+   at each fresh batch and re-scan it and the reference Avoid columns for the kinds of constructions
    you know the upcoming paragraphs will contain (e.g. termination clauses before
    Batch 5, dispute-resolution clause before Batch 6). This repetition is cheap
    and it is the only reliable way to stop the drift.
@@ -118,7 +118,7 @@ equivalents and are the single best source of terminology consistency for this s
 If the document is in a language not covered by the bundled sub-lexicons, proceed with
 translation using the English reference lexicons alone — no sub-lexicon is required to
 complete the translation. **But know what that costs.** The calque defences this skill
-describes — the sub-lexicons' Avoid columns, the lexicon scan's language rules, the remnant
+describes — the sub-lexicons' renderings, the lexicon scan's language rules, the remnant
 checks — exist only for the eleven supported languages. For any other, Step 1c reported NOT
 SUPPORTED: the lexicon scan runs every language's rules, none of them written for this one,
 every language-dependent check says NOT SUPPORTED, and nothing but your own reading stands
@@ -234,7 +234,7 @@ simulation is the correct way to confirm TC coverage, not marker arithmetic.
 Before moving to the next step, confirm:
 
 - [ ] You read all relevant English reference lexicons in full **in this document's session** (do not rely on lexicon reads from a previous document)
-- [ ] You read every applicable per-language sub-lexicon in full **in this document's session** (sub-lexicon Avoid-column entries that fit Document N-1 may not fit Document N — re-Read or you will drift)
+- [ ] You read every applicable per-language sub-lexicon in full **in this document's session** (sub-lexicon renderings that fit Document N-1 may not fit Document N — re-Read or you will drift)
 - [ ] In the variant-conversion mode (Step 1c) none applies: you read no sub-lexicon, and every English reference above in full
 - [ ] You filed the read receipt (rule 7) after the read, each named line copied from its file
 - [ ] For TC documents, you scaffolded `en_segments` (Step 3b) before translating
