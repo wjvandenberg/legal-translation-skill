@@ -3694,3 +3694,38 @@ every conversion reused one profile. Proved with a fake `soffice` first: at `HEA
 three profiles (red), on the fix one (green), and a failed conversion gets a new one next; the layout suite 22 of 22 in 582 s; one synthetic fixture's page image identical from the old code, the fix's fresh profile and its reused one (88, 105 and 36 s). A register row was NOT filed (question 9 of 2026-12-02). **(21) THE FULL RUN ON
 `2a17a7e` WAS STOPPED 4 MINUTES IN, ON WOUTER'S WORD**, to carry the fix — one branch, one full run, one pull request
 kept. **(22) LEFT FOR WOUTER, NOTHING DELETED:** about 205,000 leftover Python scratch folders in the user temp folder.
+
+## 2026-12-02, Wouter — sub-steps pushed on their own checks, one full run per step
+
+**The question, put by the conductor session:** *"Push sub-steps with a stated reason, and do the full run only when
+a step closes?"* **His answer:** *"Yes, adopt it."* **It replaces** the standing rule of 2026-10-23 — one branch, one
+full run, one pull request per session. **What it binds, from sub-step 19.2:** each sub-step lands as its own pull
+request, its own checks run before the push — VERIFY against its *Done when*; TEST with its covering suites; the three
+confidentiality controls of the charter's section 5.6; the parity check; and ALWAYS the suites that test this
+project's safety guards: `tests/test_evidence_guard.py` (the evidence-folder hook), `tests/test_precommit_gate.py`
+(the commit hook), `tests/test_pre_push_hook.py` (the push hook), `tests/test_cycle_gate.py` (`cycle_evidence`'s
+gate) and `tests/test_no_document_moves.py` (no move of a Word, email or PDF file). It is pushed with the house
+hook's documented override, never `--no-verify` —
+`HOUSE_PUSH_WITHOUT_FULL_RUN="step 19, sub-step 19.2; full run at step 19's close (Wouter 2026-12-02)" git push -u
+origin <branch>`, the reason naming the step and sub-step — then squash-merged on green. **ONE full run, with no
+override, on the exact commit of the pull request that CLOSES the step** — 19.7 for step 19 — and anything it finds
+is fixed in that pull request. **It gives way:** when the house tooling's per-step mode (its fast push check, phase 10
+of the house plan, mid-release on 2026-12-02) is released, it is adopted at the next opening and this rule yields.
+**Where it is written:** the charter's section 5.2, its first bullet, replacing the per-branch wording in the same
+number of lines (the branch-protection bullet below it tightened by one line to pay for it).
+
+## 2026-12-02, Wouter — phase 3 also tests the Chat-Cowork integration
+
+**In his words, relayed by the conductor session the same day:** *"We should add to the next phase to see how the
+integration between claude chat and cowork (since yesterday) works out for our skill. Maybe the first tests with
+documents we do to see also if that works well."* **What it binds:** phase 3 gains one item — Anthropic's integration
+of Claude Chat with Cowork, released on 2026-12-01 as Wouter reports it, tested with this skill: phase 3's FIRST test
+documents also run through that route, recording whether the skill loads, runs and delivers correctly there and how
+its Chat-mode warning behaves; phase 3's plan starts by finding out what the integration actually does. **It may
+revisit the decision of 2026-07-28** — *Cowork only for testing, the skill's Chat-mode warning kept for users* — but
+changes nothing now: phase 3 reports, Wouter decides, and nothing changes before then. **Any change to a public claim
+about Chat** — the warning, `README.md`, the `SKILL.md` preamble — falls under his step-21 ruling of the same day
+(section 3.5 of `PLAN-2-step-b.md`): only where the evidence shows a claim wrong, by the smallest edit. **Where it is
+written:** one sentence in the charter's section 3.2, Phase 3 block, tightened to hold it in the same number of lines
+(the superseded Opus 5 plan's mention dropped there, section 1.3 already saying so; phase 1's row in section 3.1 one
+word shorter, to pay the line).
