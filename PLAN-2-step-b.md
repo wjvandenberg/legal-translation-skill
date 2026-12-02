@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-12-02, WORKER 23 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** step 19 opened, its plan written and its first sub-step built in one pull request · its own plan written into a new section 3.19 before any code, every figure of section 3.11 re-measured, the stale 18.7 status corrected, the five false prohibition instructions reworded in each tree on its own, one full run, the push and the squash-merge · **so that no shipped instruction tells the translator a blocklist binds that nothing enforces, and step 19 is built on measured figures** *(written immediately after the tag `rollback-2026-12-02-start`)* |
+| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-12-02, WORKER 24 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** Wouter's three rulings of 2026-12-02 recorded, then sub-step 19.2, the harvest, planned and built as its own pull request · the rulings in the decisions log, the charter's 5.2 and phase 3 block, replacing and never growing; 19.2's plan written into section 3.19 before any code, from the rule-by-rule probe, on the recommended answers until Wouter's arrive; each tree edited on its own, pushed under the per-step rule · **so that every phrase the compliance scan blocks has a row in the lexicon it cites, and 19.3 can generate the rules from rows without losing one** *(written immediately after the tag `rollback-2026-12-02b-start`)* |
 | **purpose** | so that goals (ii) and (iv) are BUILT — the formatting-defect classes closed and install-truncation made detectable — each fix pointing at a specific observed failure, never at theory |
 | **serves** | section 3 of `CLAUDE.md` — its **phase 2**, Building. *(This project has used the house's words since 2026-10-13 — phase, step, sub-step — and text dated before that keeps the old ones, read through the mapping in that charter's section 1.3. So do this document's records, whatever their date: each option's verdict and build record after its brief, §9.3's rows, and Parts Two and Four — rename (b2), 2026-10-19.)* |
 | **produces** | steps **3–22** — the fixes for goals (ii) and (iv), each merge-sized, each with its own acceptance condition |
@@ -4759,10 +4759,10 @@ committed text (the register, the scan's rules, the reference Avoid tables) — 
 of client text into a row, a fixture or a commit. **Each addition at its least**, the model-read bytes measured before
 and after *(the house trim-1 rule; Option 4 itself is Wouter's word for the additions)*.
 
-**Size:** seven HEAVY sub-steps, two or three to a session — about three sessions, one pull request each.
+**Size:** seven HEAVY sub-steps, two or three to a session — about three sessions, **one pull request per sub-step** *(Wouter, 2026-12-02)*.
 **VERIFY:** each sub-step's census or count, control first; instruments 1 to 3 of section 4 where they apply; the
 parity check and the divergence baseline; the three confidentiality controls. **TEST:** the covering suites, both
-trees; the full run once per pull request, before the push. **README and both `SKILL.md` files change together**
+trees, and the five safety-guard suites; **the full run ONCE, on 19.7's pull request, which closes the step** *(Wouter's per-step push rule, 2026-12-02; `DECISIONS-LOG.md`)*. **README and both `SKILL.md` files change together**
 wherever a feature claim moves (19.7's report is the likeliest).
 
 **19.1's OWN PLAN — worker 23, 2026-12-02, WRITTEN BEFORE ANY CODE.** **The eleven passages, per tree:** `SKILL.md`
@@ -4810,6 +4810,53 @@ suite's fourteen conversions ran it over its 900 s limit. Now one private profil
 failed conversion. **Proved:** a fake `soffice` handed three profiles at `HEAD` and one on the fix; the layout suite
 22 of 22 in 582 s, its new check L8 included; one synthetic fixture's page image identical from the old code, the
 fix's fresh profile and its reused one (88, 105 and 36 s).
+
+**19.2's OWN PLAN — worker 24, 2026-12-02, WRITTEN BEFORE ANY CODE, ON THE RECOMMENDED ANSWERS, WOUTER'S PENDING**
+*(questions 2 and 3, worker 23's; 10 to 12, worker 24's — `temp/s1202-questions.md`)*. **Measured first**
+(`temp/s1202b_census.py`, read-only, its control fired in both trees): each rule's phrase read from its PATTERN —
+every alternative it names, an optional article or plural left out — never from its message's first quote. **UK: 14
+of the 50 rules already have their phrase in an Avoid cell of a file they cite, 31 do not, 4 are patterns no literal
+phrase states, 1 is the positive marker; US 13 / 32 / 4 / 1**, its cover-page rule blocking the UK spelling too. Of
+the 31, 3 cite `general-legal.md`, whose Avoid tables exist; 24 cite the three Dutch sub-lexicons and 4 the Spanish
+one, none with an Avoid table. **What it builds, each tree edited on its own:** (a) the 3 general phrases (US 4) added
+to the Avoid cell of the row already stating their rendering, a new row only where none fits; (b) **one new table per
+Dutch and Spanish file** *(question 10)* — `| Dutch | English | Avoid |`, headed *Calques to Avoid*, before the file's
+translator notes — one row per rule, its source term, English and blocked phrase all from the rule's own committed
+message, every alternative written out *(question 11)*; (c) a row stating each of the two Spanish heading
+conventions, and *Role* added to the signature-label row; (d) of the register's calques E12's delay half only — E11
+and E12's cap half held back and filed, F33 moved to 19.4 *(question 12)*. **Must not:** touch `lexicon_compliance.py`
+or any script (19.3's), add a file, change a row's existing rendering, take a word from anything but the rule
+messages and the register, or seed a row naming a party, place, amount, date or subject. **VERIFY:** the census
+re-run — **every literal rule PRESENT, 0 missing, both trees**, its control fired; each pattern rule's convention
+row present; the scan script byte-identical, so the scan cannot have moved; the bytes the model reads, per file,
+before and after; the three confidentiality controls on every changed file; the parity check; the divergence baseline
+re-recorded; `audit_register` before and after the register notes. **TEST:** `lexicon_choice` both trees,
+`shipped_tables`, `md_tables`, `parity_check`, `baseline_unmodified`, `gate_tree_scan`, `read_receipt`,
+`instruction_rules` and the five safety-guard suites; pushed under Wouter's per-step rule, no full run until 19.7.
+
+**19.2's RESULT — BUILT 2026-12-02, worker 24, both trees, each edited on its own** *(questions 2 and 3 answered by
+Wouter as recommended; 10 to 13 taken as recommended, his to overturn)*. **The census** (`temp/s1202b_census.py`,
+its control fired in both trees): **45 of the 45 literal rules** now have every alternative they block in an Avoid
+cell of a file their message cites — from 14 (UK) and 13 (US) — and **4 of 4 pattern rules** sit beside the row
+stating their convention (a row beside the signature-label row names *Role*, the two Spanish heading rules a row); the positive
+marker has none, being no violation. **What was written:** in `general-legal.md` two Avoid cells extended, one row added and a
+three-line table under *Grammar and Style* for the word-order rule (US: the cover-page row also names the UK spelling
+its rule blocks); a *Calques to Avoid* table in each of the three Dutch sub-lexicons and the Spanish one — 8, 11, 4
+and 5 rows — before the translator notes, or at the end where a file has none (the Dutch corporate file's numbered
+as its section 24); and E12's two reversed abbreviations in the reference energy lexicon's existing delay-damages
+and aggregate-cap rows (question 12, corrected in the build: English-only rows need no source term), each English abbreviation stated in
+the usage cell, never quoted in the Avoid cell. Every source
+term is a rule's own or the file's; three rows carry a dash rather than a term no committed text gives. **No script
+touched**, so the scan's behaviour cannot have moved. **Bytes the model reads:** +6,468 across the twelve files, the
+most +875 (the Dutch general file, US). **Found, not fixed** *(question 13)*: the Dutch general file still offers
+*resolutive conditions*, which rule 32 blocks, and the Dutch energy file's own notes write *wind park*; 19.3 aligns
+them. **Register:** dated notes on E14 (the rows written) and E12 (its half (a) seeded); `audit_register` PASS
+before and after. **The divergence baseline** re-recorded from the index — four entries updated, eight added, 75
+declared, `baseline_unmodified` PASS. **For 19.3:** an Avoid phrase is a whole-word match — *Delay LD* must not fire
+on *Delay LDs*; rules 12, 13, 44 and 45 stay pattern rules, their rows stating a convention, never a bare word to
+block; and the Dutch energy file's *solar parks* row disagrees with the new *Solar Farm* row (question 13). **Code
+review (high): 4 findings** — 1 fixed (the correct abbreviations had been quoted inside the Avoid cells, so a
+generator reading those cells would have blocked them), 3 recorded above for 19.3.
 
 ## 4. How each step is tested — THE METHOD
 

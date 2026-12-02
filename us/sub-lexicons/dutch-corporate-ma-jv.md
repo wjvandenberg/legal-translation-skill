@@ -561,3 +561,12 @@ tax-related terminology (tax indemnities, tax warranties, tax authorities), see
   under the Belgian Code of Companies and Associations (WVV/CSA). Belgian BV
   (previously BVBA) is distinct from Dutch BV; no Enterprise Chamber equivalent. Always
   flag Belgian provenance for cross-check.
+
+## 24. Calques to Avoid
+
+| Dutch | English | Avoid |
+|---|---|---|
+| groepsmaatschappij | group company | "group society" (calque) |
+| gelijkwaardige partner | equal partner | "equivalent partner" (calque) |
+| concurrerende activiteiten | competing activities | "concurrent activities" (false friend) |
+| Plan van Aanpak | Plan of Action / Action Plan | "approach plan" (calque) |

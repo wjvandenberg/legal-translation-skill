@@ -152,7 +152,7 @@ that are not in the source text.
 | Attachments | Schedule (UK) or Annex (EU/international) | — | Match the source document's convention; Appendix also acceptable |
 | Introductory statements | Recital | Preamble, Whereas clause | — |
 | Earlier/later in document | above / below | "that precedes" / "that follows" | — |
-| Self-reference | this Deed / this Agreement | "the present deed", "the present agreement" | — |
+| Self-reference | this Deed / this Agreement | "the present deed", "the present agreement", "the present contract", "this present agreement", "this present contract", "this present deed" | — |
 
 ## Party References
 
@@ -192,6 +192,10 @@ When translating into English legal register from any source language, apply the
 - **Double negatives**: Simplify in English ("cannot not" → "must" / "shall necessarily").
 - **Word order in enumerations**: Ensure natural English order ("all existing and future
   receivables", not "receivables existing and future").
+
+| Correct English | Avoid | Notes |
+|---|---|---|
+| existing and future assets / receivables / plants | "assets existing and future", "receivables existing and future", "plants existing and future" | Adjective before the noun |
 
 ## Dates and Calendar Conventions — MANDATORY (all source languages)
 
@@ -263,8 +267,9 @@ not write.
 | Correct English | Avoid | Notes |
 |---|---|---|
 | authorised representative | "representative acting on behalf of the organisation" | Civil law languages use verbose constructions; English is concise |
-| Authorised signatory: [name] | "Authorised representative and signature: [name]" | A person is a **signatory** (noun: the person who signs); "signature" is the mark on paper. On cover pages and signature blocks, always use **signatory** when referring to the person. Never write "authorised representative and signature" — this is a direct calque from Hungarian ("jogosult képviselő és aláírás") and Italian ("rappresentante autorizzato e firma"). Correct forms: "Authorised signatory", "Signatory", "Signed by" |
+| Authorised signatory: [name] | "Authorised representative and signature: [name]" / "authenticating signature" | A person is a **signatory** (noun: the person who signs); "signature" is the mark on paper. On cover pages and signature blocks, always use **signatory** when referring to the person. Never write "authorised representative and signature" — this is a direct calque from Hungarian ("jogosult képviselő és aláírás") and Italian ("rappresentante autorizzato e firma"). Correct forms: "Authorised signatory", "Signatory", "Signed by" |
 | Title: [Managing Director] | "Position: …" / "Function: …" / "Capacity: …" | In English signature blocks, the label over the signatory's role is always **"Title"** — never "Position", "Function", "Capacity", or "Role". This applies no matter what the source uses: Dutch *Functie*, Italian *Qualifica*, French *Fonction*, German *Funktion* / *Stellung*, Spanish *Cargo*, Portuguese *Cargo*, Polish *Stanowisko*, Hungarian *Beosztás*. Translate all of these as "Title". The value under "Title:" is the officer's corporate title — "Managing Director", "Director", "Chief Executive Officer", "Authorised Signatory", etc. Do not invent a title if the source gives a generic word like *Directeur* — render it as "Managing Director" for Dutch/French-style *directeur* when the signatory is a company director, "Director" when plainly a board member. |
+| Title: | "Role: …" | As the row above: the label is never "Role" either |
 | Application under Call [reference] | "for the grant application under the above Call" / "Application under the 'Call'..." / "for the grant application entitled" | **Be direct and concise.** Put the call reference number right next to "Call" — do not use vague relative clauses like "under the above Call" or "for the grant application under...". The reader must immediately see which call this is. If the source also names the programme, append it: "Application under Call [reference] — [Programme name]". Never truncate, never use indirect phrasing. |
 | Applicant: [name] | "Applicant organisation: [name]" | Drop "organisation" when the entity name makes it obvious |
 | signed by | "signed and authenticated by" | "Authenticated" is redundant in English unless a specific authentication process applies |

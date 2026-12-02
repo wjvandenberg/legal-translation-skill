@@ -174,8 +174,8 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 
 | phase | what | status | blocked on |
 |---|---|---|---|
-| **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live with `enforce_admins` | — |
-| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEP 15 CLOSED #196 · STEP 16 CLOSED #199 · STEP 17 CLOSED #200 · STEP 18 CLOSED: 18.1 to 18.7 merged, #201 to #204, 2026-12-01 · STEP 19 OPEN, its plan section 3.19 of the build plan, 19.1 merged in the pull request after #204, 19.2 next · 20–22 not begun** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
+| **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
+| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEP 15 CLOSED #196 · STEP 16 CLOSED #199 · STEP 17 CLOSED #200 · STEP 18 CLOSED: 18.1 to 18.7 merged, #201 to #204, 2026-12-01 · STEP 19 OPEN, its plan section 3.19 of the build plan, 19.1 merged as #205, 19.2 in the pull request after it, 19.3 next · 20–22 not begun** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
 | **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here | **NOT STARTED**; its plan written when it starts | phase 2 |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED** | phase 3 |
 | **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 22 | phase 4 — **built only after both skills publish** |
@@ -195,8 +195,8 @@ delivered-document check cannot be built before the tidy-up script journals its 
 work's second sub-step cannot begin before that check exists, and carries the off-flag removal in the same step.
 
 #### Phase 3 — the full Cowork test, and its repairs
-**Opus 5 is DROPPED** *(Wouter, 2026-10-13; `DECISIONS-LOG.md` owns it)*; `PLAN-3-opus5-migration.md` is
-superseded. **After every step of phase 2:** every document through Cowork, all recorded, each failure repaired here; and one short document timed with no harness notes, the gear designed on it *(Wouter, 2026-10-19 (2))*.
+**Opus 5 is DROPPED** *(Wouter, 2026-10-13; `DECISIONS-LOG.md` owns it)*. **After every step of phase 2:** every
+document through Cowork, all recorded, each failure repaired here; one short document timed with no harness notes, the gear designed on it *(Wouter, 2026-10-19 (2))*; and **the first documents also through the Chat-Cowork integration** — load, run, delivery and the Chat-mode warning recorded, the plan first finding out what it does *(Wouter, 2026-12-02)*.
 
 #### Phase 4 — Polish, then publish
 The skill's steps renumbered, as §6.3 allows, and smaller repairs; step 22 and the publish step are the build
@@ -269,15 +269,15 @@ safeguards are not on the table.
 
 #### Branches, pull requests and commits
 
-- **The house commit-flow rule governs, but NOT while branch protection stands**, which rejects a direct push
-  to `main` with `GH006` even for an admin. **So: a PR per branch, the diff and the `/code-review` findings
-  shown, and Claude squash-merges once VERIFY, TEST and the review are green** *(Wouter, 2026-10-14 (2))*.
+- **Branch protection (`GH006`) overrides the house commit flow: a PR per SUB-STEP, its diff and `/code-review` findings
+  shown, its own checks green** — VERIFY, the covering suites, the three confidentiality controls, parity and the
+  safety-guard suites `DECISIONS-LOG.md` names — **pushed with `HOUSE_PUSH_WITHOUT_FULL_RUN` and a reason, never
+  `--no-verify`, then squash-merged; ONE full run, on the PR closing the step** *(Wouter, 2026-10-14 (2), 2026-12-02)*.
 - **Stacked branches: merge bottom-up, and never delete a base branch while anything sits on it**
   *(2026-08-07, cost a PR)* — deleting base A CLOSES branch B, and a closed PR cannot be retargeted. Prefer
   branching from `main`; a rebuilt branch carries no old evidence, so re-run the full check set.
-- **Branch protection on `main` is LIVE, `enforce_admins` TRUE, required approvals 0** (0 or GitHub refuses
-  to let Wouter merge his own PR). It stops the accident, not the decision — **no GitHub setting can make
-  Claude ask permission**, because it runs under Wouter's own account.
+- **Branch protection on `main` is LIVE, `enforce_admins` TRUE, required approvals 0** (else Wouter cannot merge
+  his own PR) — it stops the accident, not the decision: **no GitHub setting can make Claude ask permission**.
 - **`README.md` is the public front door on two public repos** — update it in the same PR as any change to
   behaviour, the feature list or installation.
 - **Debug a regression with `git bisect`**, against the smoke suite or the fixture byte-comparison, never
@@ -578,18 +578,19 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-02, WORKER 23: STEP 19 PLANNED (SECTION 3.19); 19.1 BUILT AND LANDED BY ITS PULL REQUEST
+### HANDOFF — 2026-12-02, WORKER 24: THE PUSH RULE AND PHASE 3'S CHAT-COWORK ITEM RECORDED; 19.2 BUILT AND LANDED
 
-**PURPOSE: MET** — step 19's plan written before any code, every figure of 3.11 re-measured; 19.1 built in each tree
-on its own: eleven false Avoid-column passages per tree made true, every obligation kept, no file larger.
+**PURPOSE: MET** — Wouter's two rulings recorded first; 19.2 planned, then built in each tree on its own: every
+phrase the 45 literal compliance rules block has an Avoid row in a file it cites.
 
-**STATE:** `feature/step19-1` from `daaa227`: the plan, 19.1, the step 21 ruling and the renderer reusing one
-LibreOffice profile (Wouter's word; layout suite 582 s) as one pull request, after one full run on its tip.
+**STATE:** `feature/step19-2` from `d516f29` as one pull request, pushed under the per-step rule, no full run (19.7's).
 
-**SINGLE NEXT ACTION:** 19.2, the harvest, once Wouter answers Q2, Q3 and Q6 of 2026-12-02 — its plan in 3.19 first.
+**SINGLE NEXT ACTION:** 19.3, the rules generated from the rows by a `tools/` writer, all 50 old rules still firing
+(question 3, Wouter) — its own plan in 3.19 first.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** 3.11's order is changed (harvest first); the 31 Dutch and Spanish rules, not
-36, lack an Avoid row; C11's two claims are left on purpose; time one LibreOffice conversion before a full run.
+**WHAT A NEW SESSION WOULD GET WRONG:** the push rule changed (5.2): a pull request per sub-step, one full run per
+step; the house's checker release is mid-flight — declare its rows by content; time LibreOffice before 19.7.
 
-**Open, none blocking:** Q1 to Q6 of 2026-12-02; 11b, decision 4 and the render arm (Q43 of 2026-11-20); Q1 to Q5 of
-2026-11-23; Q1 to Q11 of 2026-11-24; Q1-Q5 and Q1-Q3 of 2026-11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30; F12.
+**Open, none blocking:** Q10 to Q13 of 2026-12-02 (worker 24's, taken); Q1 to Q9 of 2026-12-02; 11b, decision 4 and
+the render arm (Q43 of 2026-11-20); Q1 to Q5 of 2026-11-23; Q1 to Q11 of 2026-11-24; Q1-Q5 and Q1-Q3 of
+2026-11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30; F12.

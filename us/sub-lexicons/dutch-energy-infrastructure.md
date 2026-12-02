@@ -282,6 +282,22 @@ grid code, offshore wind, heating networks, and broader infrastructure concessio
 | opstalrecht | right of superficies | BW 5:101 — ownership of structures above/below land owned by another |
 | mandeligheid | co-ownership of boundary walls | |
 
+## Calques to Avoid
+
+| Dutch | English | Avoid |
+|---|---|---|
+| omgevingsfonds | community fund / local-impact fund | "environs fund" (calque) |
+| acceptatie door de omgeving | acceptance by the local community | "acceptance by the environs" (calque) |
+| windpark | Wind Farm | "Wind Park" (calque) |
+| — | Solar Farm / PV plant | "sun park" (literal calque) |
+| grondrechten (project context) | land rights | "ground rights" (calque) |
+| grondeigenaren | landowners | "ground owner" (calque) |
+| netaansluiting | grid connection | "net connection" (calque) |
+| gedragscode | code of conduct | "behavior code", "behaviour code" (calque) |
+| slagschaduw | shadow flicker / flicker | "striking shadow" (calque) |
+| draagvlak | support / public support | "support base" (calque) |
+| landschappelijke inpassing | landscape integration | "landscape insertion" (calque) |
+
 ## Notes for Translators
 
 - **Aanneming van werk (BW 7:750)**: The Dutch-law name for a construction/works contract. Translate as "contract for works" or in EPC context "EPC contract". Distinguish from "opdracht" (services, BW 7:400).
