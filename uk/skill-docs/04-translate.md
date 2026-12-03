@@ -133,11 +133,21 @@ The three-stage design hierarchy must be translated correctly:
 
 Getting these wrong (especially confusing Stage 2 with Stage 1) is a material error.
 
+#### Furniture checklist
+
+No gate can help here: every check compares source against English, so none can ask whether English should do
+something the source did not. For every element below that the batch holds, apply its statement in
+`references/general-legal.md`, *Cover Pages and Administrative Phrasing*, *Furniture conventions*: title block ·
+execution line · attestation · signature-block labels · section symbols · numbering words · cross-references and
+statute names · editorial notices · numeric locale. An element the source marks by grammar alone — a place with a
+case ending and no label — is still the element.
+
 #### Formatting rules for en_runs
 
 - **Defined terms** (text between quotes in a definition paragraph): `bold: true`
 - **Section headings**: inherit formatting from the paragraph style (usually bold via pPr)
 - **Everything else**: `bold: false, italic: false`
+- **A non-operative editorial notice you author** (the *Editorial notices* furniture convention): `italic: true` — the one exception to the line above
 
 If you don't provide `en_runs`, the apply script keeps the source's formatting in force wherever
 its runs agree and a styles part was read, and bolds a defined term in the classic `"X" means …` shape; it may miss
@@ -791,6 +801,7 @@ Before moving to the next step, confirm:
 - [ ] In the variant-conversion mode (Step 1c): each `en` is its source in the delivered variant and nothing else
 - [ ] You ran `validate_translations.py` after each batch (Step 4b)
 - [ ] You populated `en_runs` for every definitions-section paragraph
+- [ ] You applied the furniture checklist to every furniture element the batch holds
 - [ ] You produced `en_segments` for every TC paragraph (no shortcuts)
 
 If any check is uncertain, STOP. Re-read this file. Do not proceed.

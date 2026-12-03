@@ -231,9 +231,9 @@
    "sha256_now": "9a43c4fccbc59a453bd20f6bb2942830063418c9f1e4a397e69004397c501002"
   },
   "uk/skill-docs/04-translate.md": {
-   "changed_by": "feature/step18-7",
-   "commit_subject": "Step 18.7 - the operator told what each layout finding asks, the tab warning widened, the register notes filed, two invented fixtures rendered; both trees",
-   "sha256_now": "c37c9d5c764cb5d5f51ae52348d2fea14756167b42d553eed9c0cc8d9991aeb3"
+   "changed_by": "feature/step19-4",
+   "commit_subject": "Step 19.4 - the furniture conventions: nine statements in the general lexicon's cover-page section and a furniture checklist in skill Step 4's doc; both trees",
+   "sha256_now": "ae45e15c4a378967506e1a91fd159fdb8c2bff23ff0ceab9f3b42ce8e1ab201e"
   },
   "us/scripts/coalesce_fragmented_tcs.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",
@@ -251,9 +251,9 @@
    "sha256_now": "b294132cc160f78bea6b01dd64e43462c9edbd49c2b5cbb2aa5ee4ac2fd87731"
   },
   "us/skill-docs/04-translate.md": {
-   "changed_by": "feature/step18-7",
-   "commit_subject": "Step 18.7 - the operator told what each layout finding asks, the tab warning widened, the register notes filed, two invented fixtures rendered; both trees",
-   "sha256_now": "500c42c3a3bcfdea611da2171d274d76e5e828bc4feba41d8a6882b9e7871e02"
+   "changed_by": "feature/step19-4",
+   "commit_subject": "Step 19.4 - the furniture conventions: nine statements in the general lexicon's cover-page section and a furniture checklist in skill Step 4's doc; both trees",
+   "sha256_now": "9247d9b582ef926ef83e388c98dc031579af769fdc57108913a8806af6718e5a"
   },
   "uk/scripts/translate_comments.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",
@@ -316,9 +316,9 @@
    "sha256_now": "69767c727c806f8dfae1df97be796f7d3d9248cca13a4db0e8583343633caa8e"
   },
   "uk/references/general-legal.md": {
-   "changed_by": "feature/step19-3",
-   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
-   "sha256_now": "6397bdead24530a19f78ded55a030656d352fe43ccd051b726665311dfe41255"
+   "changed_by": "feature/step19-4",
+   "commit_subject": "Step 19.4 - the furniture conventions: nine statements in the general lexicon's cover-page section and a furniture checklist in skill Step 4's doc; both trees",
+   "sha256_now": "f1684cf7595aa848cde83aad1984922987d01f71b57d29fb5698b6d688ddef4e"
   },
   "uk/sub-lexicons/dutch-general-legal.md": {
    "changed_by": "feature/step19-3",
@@ -326,9 +326,9 @@
    "sha256_now": "a830933b29b9c532ab4c82ed9b88f068100fef240b3a87b5ad50655d79c76d78"
   },
   "us/references/general-legal.md": {
-   "changed_by": "feature/step19-3",
-   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
-   "sha256_now": "8edcce0a3f5c0d777eab2aec8f7848952e7281afdd6794e9501bcd9c46b9fc7b"
+   "changed_by": "feature/step19-4",
+   "commit_subject": "Step 19.4 - the furniture conventions: nine statements in the general lexicon's cover-page section and a furniture checklist in skill Step 4's doc; both trees",
+   "sha256_now": "105ffff4d26f89cac9a43321a4e17cb6017b34600b76273d476fa8125d63c13d"
   },
   "us/sub-lexicons/dutch-general-legal.md": {
    "changed_by": "feature/step19-3",
