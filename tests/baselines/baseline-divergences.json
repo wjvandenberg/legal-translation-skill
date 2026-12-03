@@ -6,9 +6,9 @@
  "count": 77,
  "divergences": {
   "uk/SKILL.md": {
-   "changed_by": "feature/step19-6",
-   "commit_subject": "Step 19.6 - the coverage half: a whole-language search for a document's prominent terms at skill Step 3, and one same-layer precedence rule beside the lexicon priority rule; both trees",
-   "sha256_now": "8945ae4af672345a24c1b36991cf0b42b2f60a4c9a90fbadf4100635b2edb0ac"
+   "changed_by": "feature/step19-7",
+   "commit_subject": "Step 19.7 - the numeric-token report: source against output, counted by locale shape, printed, never a transform; step 19 closed; both trees",
+   "sha256_now": "da8924de426708b4cee99abb9ee3c1cf00c313f3c5db2abbbaa1993750785a1a"
   },
   "uk/scripts/apply_translations_textmatch.py": {
    "changed_by": "feature/step18-5",
@@ -31,9 +31,9 @@
    "sha256_now": "638606208254fdf48d3e0c5dd0cfb031a862dfc3f5ea9510c68bcbc0b9a1d0b3"
   },
   "uk/scripts/quality_check.py": {
-   "changed_by": "feature/step17-formatting-part3",
-   "commit_subject": "Step 17.2 - the two bold readers reach a styles part: --styles on quality_check and reorder_definitions, and check 15 reads w:val",
-   "sha256_now": "02101ac2b1297408327f6f0a7859b5064c2e2f4471b7d676f66b58b97244c6c9"
+   "changed_by": "feature/step19-7",
+   "commit_subject": "Step 19.7 - the numeric-token report: source against output, counted by locale shape, printed, never a transform; step 19 closed; both trees",
+   "sha256_now": "8d4f1bd1b52d8f1148cd45a03282bcea53e1c0729ee63e42c807aeb383104abb"
   },
   "uk/scripts/repack_docx.py": {
    "changed_by": "feature/step18-6",
@@ -96,9 +96,9 @@
    "sha256_now": "05fd59f54e1ef9175f72eb5f330b62f04e56bdbabe5318af2785e68fcba47e8d"
   },
   "uk/skill-docs/08-aux-and-quality.md": {
-   "changed_by": "feature/step19-5",
-   "commit_subject": "Step 19.5 - the header script's phrase map reconciled with the furniture conventions: the dating label rendered Signed at, a test holding the map to the conventions; both trees",
-   "sha256_now": "da95bf9a1b369312728f053614982d8ab79af4bb29ec533f7c6f7ff434ec32c2"
+   "changed_by": "feature/step19-7",
+   "commit_subject": "Step 19.7 - the numeric-token report: source against output, counted by locale shape, printed, never a transform; step 19 closed; both trees",
+   "sha256_now": "f5ddb991206d2e71252e29cb293ab16f6de9f10a9ad2e3f0a6735194d0ff2f43"
   },
   "uk/skill-docs/10-repack-and-validate.md": {
    "changed_by": "feature/step18-7",
@@ -106,9 +106,9 @@
    "sha256_now": "55567b07c2d783f04fdaeddd0e3ff893eabf6982b0cc72497fdafabfd4823912"
   },
   "us/SKILL.md": {
-   "changed_by": "feature/step19-6",
-   "commit_subject": "Step 19.6 - the coverage half: a whole-language search for a document's prominent terms at skill Step 3, and one same-layer precedence rule beside the lexicon priority rule; both trees",
-   "sha256_now": "37cec67179771a8bc67ac3c49fc5456976ca8434a267ce7120064be231ef3e95"
+   "changed_by": "feature/step19-7",
+   "commit_subject": "Step 19.7 - the numeric-token report: source against output, counted by locale shape, printed, never a transform; step 19 closed; both trees",
+   "sha256_now": "787092f859752cbe03732bae6351623d8e3653e86bc3cf44f912a139d0611e26"
   },
   "us/scripts/apply_translations_textmatch.py": {
    "changed_by": "feature/step18-5",
@@ -131,9 +131,9 @@
    "sha256_now": "ce76aabf5861b285d9502b87c9b4563b6627b6b389621b01836e0c37cc4e2a62"
   },
   "us/scripts/quality_check.py": {
-   "changed_by": "feature/step17-formatting-part3",
-   "commit_subject": "Step 17.2 - the two bold readers reach a styles part: --styles on quality_check and reorder_definitions, and check 15 reads w:val",
-   "sha256_now": "720d06d1e9f1ea098b7568245546e85a94e7a29fd59580991b2b13504d811b42"
+   "changed_by": "feature/step19-7",
+   "commit_subject": "Step 19.7 - the numeric-token report: source against output, counted by locale shape, printed, never a transform; step 19 closed; both trees",
+   "sha256_now": "4d14eae18046ab168db6188ffc2ae3d17c56679fbfcbb1a60b2d731f12881ac2"
   },
   "us/scripts/repack_docx.py": {
    "changed_by": "feature/step18-6",
@@ -196,9 +196,9 @@
    "sha256_now": "e4e09181a89d02aad247f5289541ed12cf4fcc70cc34630a8c98c808e622e330"
   },
   "us/skill-docs/08-aux-and-quality.md": {
-   "changed_by": "feature/step19-5",
-   "commit_subject": "Step 19.5 - the header script's phrase map reconciled with the furniture conventions: the dating label rendered Signed at, a test holding the map to the conventions; both trees",
-   "sha256_now": "037ece5d7a27514b4ba0ad2fe5b15e99fc30d9e64f850f45e212c61c9f176893"
+   "changed_by": "feature/step19-7",
+   "commit_subject": "Step 19.7 - the numeric-token report: source against output, counted by locale shape, printed, never a transform; step 19 closed; both trees",
+   "sha256_now": "b81a19f0ecf04292f638d215f1cda75223b4c3b99625c0c71d64e172fc357335"
   },
   "us/skill-docs/10-repack-and-validate.md": {
    "changed_by": "feature/step18-7",
