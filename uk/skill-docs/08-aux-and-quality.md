@@ -229,7 +229,9 @@ codes, tab stops, line breaks) byte-for-byte. Step 10 (repack) picks these up vi
 `--language <lang>` is retained — fast but can only translate tokens in its built-in
 dictionaries. Prefer the scaffold round-trip. It guesses no language, prints NOT
 SUPPORTED for one it has no dictionary for, and counts the text runs it left as they
-were: read each, and use the round-trip for any still in the source language.
+were: read each, and use the round-trip for any still in the source language. Its
+dictionaries follow the furniture conventions in `references/general-legal.md`, which
+govern every header, footer and body paragraph you translate yourself.
 
 #### Step 8c: Translate comments — MANDATORY (whenever the part carries text)
 

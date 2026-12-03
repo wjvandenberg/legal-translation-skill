@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-12-03, WORKER 26 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** 19.3 landed as #207; now sub-step 19.4, the furniture conventions, planned into section 3.19 before any code, built in each tree and landed as its own pull request · nine statements, each a rule about a class of text, written into the cover-page section of the general lexicon, and a named furniture checklist in skill Step 4's doc, Wouter's rulings on the execution line, the editorial notice and the split title block taken verbatim · **so that the furniture of an instrument has one home and one checklist** *(written at 19.4's start, on `feature/step19-4` from main `732761b`)* |
+| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-12-03, WORKER 26 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** 19.3 and 19.4 landed as #207 and #208; now sub-step 19.5, the header script's 221-entry phrase map reconciled with the furniture conventions, planned into section 3.19 before any code and landed as its own pull request · every entry classed against 19.4's statements, the one disagreeing pair re-rendered in each tree, the map's comment and step doc 08 pointed at the conventions, a test holding the map to them · **so that the header script and the conventions never render one label two ways** *(written at 19.5's start, on `feature/step19-5` from main `3cc85d9`)* |
 | **purpose** | so that goals (ii) and (iv) are BUILT — the formatting-defect classes closed and install-truncation made detectable — each fix pointing at a specific observed failure, never at theory |
 | **serves** | section 3 of `CLAUDE.md` — its **phase 2**, Building. *(This project has used the house's words since 2026-10-13 — phase, step, sub-step — and text dated before that keeps the old ones, read through the mapping in that charter's section 1.3. So do this document's records, whatever their date: each option's verdict and build record after its brief, §9.3's rows, and Parts Two and Four — rename (b2), 2026-10-19.)* |
 | **produces** | steps **3–22** — the fixes for goals (ii) and (iv), each merge-sized, each with its own acceptance condition |
@@ -4961,6 +4961,41 @@ instruments and parity green; dated notes on E7, E8, E9, E10, F17 and F33; the d
 **What the model reads:** `general-legal.md` 22,647 to 27,706 bytes (uk) and 23,103 to 28,202 (us); step doc 04
 44,903 to 45,778 (uk) and 47,045 to 47,920 (us) — option 4's "nine statements and a few pages", on Wouter's word.
 **TEST** (`temp/s1203b_run194.py test`): the covering suites both trees and the five safety-guard suites.
+
+**19.5's OWN PLAN — worker 26, 2026-12-03, WRITTEN BEFORE ANY CODE** *(option 4's Part 3: "reconciled to it, not
+merely surfaced"; E7's script half, F31's third instance)*. **Measured first:** 221 entries in nine maps, both trees,
+the two scripts differing only in two spelling-variant comment lines; listed against 19.4's statements, every
+signature-block label agrees (`Title:`, `Signature:`, `Name:`, `Date:`), party and officer roles, watermarks,
+notarial formulas and page words fall under no statement, and **one pair disagrees** — the Hungarian dating label,
+`Kelt:` and `Kelt`, rendered `Dated:` and `Dated` against Wouter's `Signed at [place], [date]`. **What it builds,
+each tree on its own:** (a) those two entries rendered `Signed at`, the map applying longest key first so
+`Kelt: [place]` becomes `Signed at [place]`; (b) the maps' header comment saying their furniture renderings follow
+`general-legal.md`'s furniture conventions, never the reverse; (c) step doc 08's legacy-mode paragraph pointed at
+those conventions in one sentence; (d) `tests/test_header_map_furniture.py`, which reads both trees' maps, classes
+all 221 entries (agrees, no statement governs, disagrees), fails on any entry rendering a form a statement's Avoid
+names (`Dated`, `Done at`, `Position:`, `Function:`, `Role:`, `Capacity:`), and proves it can fail on a planted
+entry. **Must not:** promote the map into a lexicon or move a word of it; change any other entry; change how the
+script applies its maps; add a file to a tree. **VERIFY:** the list, 221 of 221 classed per tree, 0 disagreeing; the
+control red; the new test's suite; the three confidentiality controls; parity; the divergence baseline. **TEST:** the
+header script's suites (`declared_gaps`, `graphic_metadata`, `delivered_sides`, `change_journal`,
+`container_inventory`, `language_module_integrity`, `sibling_import_integrity`, `no_bytecode_in_tree`,
+`check_scoping`), `instruction_rules`, `gate_tree_scan`, `baseline_unmodified`, the five safety-guard suites.
+**Size:** HEAVY, small; its own pull request.
+
+**19.5's RESULT — worker 26, 2026-12-03, BUILT AND LANDED** *(its own pull request, pushed under 5.2's override)*.
+Each tree edited on its own (`temp/s1203b5_build.py`): the Hungarian dating label's two entries render `Signed at`,
+the maps' header comment says their furniture renderings follow the conventions, and step doc 08's legacy-mode
+paragraph says the conventions govern. `tests/test_header_map_furniture.py` is new and in the runner; its FIRST run,
+before the change, was red in both trees on exactly those two entries. **VERIFY** (`temp/s1203b5_run.py verify`):
+221 of 221 entries classed a tree — 40 agree, 181 under no statement, 0 disagree, the list in
+`temp/s1203b5_list.txt` — the control's planted `Dated:` and `Position:` caught; in the map source only the two
+entries changed; LIVE, the legacy map writes `Signed at Szeged, …` and `Title: …` on an invented header, both trees;
+the three confidentiality controls judged by content (leakage: four standing hits, every fingerprint equal to main's
+on an untouched line; the added lines clean); the commit gate CLEAR; the register validator, the document
+instruments and parity green; dated notes on E7 and F31; the divergence baseline re-recorded. **What the model
+reads:** step doc 08 up 161 bytes a tree; the script, not read by the model, up 213. **TEST**
+(`temp/s1203b5_run.py test`): the header script's suites, the instruction, tree-scan, baseline and parity suites, and
+the five safety-guard suites.
 
 ## 4. How each step is tested — THE METHOD
 
