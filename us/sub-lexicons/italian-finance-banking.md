@@ -114,7 +114,7 @@ their correct English equivalents.
 
 | Italian | English | Avoid |
 |---|---|---|
-| istituti finanziatori | finance parties / lenders | "financing institutions" |
+| istituti finanziatori | finance parties / lenders | "financing institution(s)" |
 | comunicazione di avvio | notice to proceed (NTP) | "commencement notice", "start communication" |
 | mutamenti legislativi | change in law | "legislative changes" |
 | recesso | termination for convenience | "withdrawal" |

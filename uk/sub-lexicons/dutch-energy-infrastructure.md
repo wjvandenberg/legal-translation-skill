@@ -244,7 +244,7 @@ grid code, offshore wind, heating networks, and broader infrastructure concessio
 | net op zee / NOZ | offshore grid | TenneT-operated offshore transmission |
 | windenergie op land | onshore wind | |
 | windturbine / windmolen | wind turbine | |
-| zonneparken / zonneweides | solar parks / solar fields | |
+| zonneparken / zonneweides | solar farms / PV plants | |
 | zon-op-dak / zon-op-daksysteem | rooftop solar | |
 | grootschalige zon-PV | utility-scale solar PV | |
 | thermische zonne-energie | solar thermal | |
@@ -291,7 +291,7 @@ grid code, offshore wind, heating networks, and broader infrastructure concessio
 | windpark | Wind Farm | "Wind Park" (calque) |
 | — | Solar Farm / PV plant | "sun park" (literal calque) |
 | grondrechten (project context) | land rights | "ground rights" (calque) |
-| grondeigenaren | landowners | "ground owner" (calque) |
+| grondeigenaren | landowners | "ground owner(s)" (calque) |
 | netaansluiting | grid connection | "net connection" (calque) |
 | gedragscode | code of conduct | "behaviour code" (calque) |
 | slagschaduw | shadow flicker / flicker | "striking shadow" (calque) |
@@ -310,9 +310,9 @@ grid code, offshore wind, heating networks, and broader infrastructure concessio
 - **Energiewet (2025)**: New consolidated Dutch Energy Act, merging Electricity Act 1998 and Gas Act. In force 2025. Flag date of translation — Elektriciteitswet 1998 references in older documents should generally be preserved (not replaced with Energiewet).
 - **Wcw / Warmtewet**: Heating network regulation. Wet collectieve warmtevoorziening (Wcw) is the proposed successor to the 2014 Warmtewet with broader scope including municipal designation of heat supply areas. Still in legislative process — check in force status at time of translation.
 - **Wkb — Wet kwaliteitsborging voor het bouwen**: Came into force 1 January 2024 alongside Omgevingswet. Private quality inspectors now approve building-quality assurance; local authority role reduced. New contractor liability for defects (BW 7:758 amended). Relevant for Wkb-category buildings (currently Gevolgklasse 1).
-- **Net op zee**: Offshore grid — TenneT builds and operates offshore transmission for wind parks. Wind park connects at offshore substation; transmission risk allocation is a specific concern in offshore wind PPA and connection contracts.
+- **Net op zee**: Offshore grid — TenneT builds and operates offshore transmission for wind farms. Wind farm connects at offshore substation; transmission risk allocation is a specific concern in offshore wind PPA and connection contracts.
 - **Congestie / congestion**: Dutch grid is severely congested in many regions (particularly Gelderland, Noord-Brabant, Limburg). Large industrial connections often subject to congestion management, time-of-use restrictions, or deferred connections. Flag in translations — timing assumptions may be unreliable.
-- **Erfpacht vs opstalrecht**: Two distinct Dutch property rights. Erfpacht (long lease / ground lease, BW 5:85) = right to use and exploit another's land, usually for annual canon. Opstalrecht (right of superficies, BW 5:101) = right to own buildings/works on/under another's land (severs the principle of "vertical accession"). Critical for solar parks, wind farms, cable routes, heating networks. Translate separately.
+- **Erfpacht vs opstalrecht**: Two distinct Dutch property rights. Erfpacht (long lease / ground lease, BW 5:85) = right to use and exploit another's land, usually for annual canon. Opstalrecht (right of superficies, BW 5:101) = right to own buildings/works on/under another's land (severs the principle of "vertical accession"). Critical for solar farms, wind farms, cable routes, heating networks. Translate separately.
 - **Rijksinpassingsplan (RIP)**: Central-government equivalent of an omgevingsplan — used for national infrastructure (e.g., offshore wind zones, major power lines). Translate as "national coordination plan" or "central government planning decision".
 - **Kavelbesluit**: Plot decision for offshore wind — a decision specifying which plot may be developed, with what capacity, and under what conditions. Analogous to a site permit.
 - **BRP / programmaverantwoordelijkheid**: BRP (balancing responsible party) carries programme responsibility under Dutch electricity market rules — must submit schedules to TenneT and bears imbalance costs. Preserve BRP acronym; translate programmaverantwoordelijkheid as "programme responsibility".

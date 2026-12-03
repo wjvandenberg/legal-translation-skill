@@ -115,7 +115,7 @@ actually built.
 | Italian | English | Avoid |
 |---|---|---|
 | comunicazione di avvio | notice to proceed (NTP) | "start communication" |
-| istituti finanziatori | finance parties | "financing institutions" |
+| istituti finanziatori | finance parties | "financing institution(s)" |
 | mutamenti legislativi | change in law | "legislative changes" |
 | accordo diretto | direct agreement | — |
 | recesso | termination for convenience | "withdrawal", "recession" |
