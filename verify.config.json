@@ -51,6 +51,7 @@
       {"name": "language_module_integrity [us]", "command": "uv run --with lxml python tests/test_language_module_integrity.py --variant us", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
       {"name": "lexicon_choice", "command": "uv run --with lxml python tests/test_lexicon_choice.py", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
       {"name": "lexicon_choice [us]", "command": "uv run --with lxml python tests/test_lexicon_choice.py --variant us", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
+      {"name": "header_map_furniture", "command": "uv run --with lxml python tests/test_header_map_furniture.py", "count": "HEADER MAP FURNITURE: ([0-9]+) check"},
       {"name": "lexicon_rules_generated", "command": "uv run --with lxml python tests/test_lexicon_rules_generated.py", "count": "LEXICON RULES GENERATED: ([0-9]+) check"},
       {"name": "md_tables", "command": "uv run --with lxml python tests/test_md_tables.py", "count": "[0-9]+ of ([0-9]+) cases"},
       {"name": "minimal_flags", "command": "uv run --with lxml python tests/test_minimal_flags.py", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},

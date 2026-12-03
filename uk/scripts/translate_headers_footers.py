@@ -188,6 +188,10 @@ except (ImportError, SyntaxError) as _exc:
 # substitute for the round-trip on anything that has free-text content
 # (agreement titles, version labels, month names, initialling boxes,
 # custom watermarks, compliance stamps).
+#
+# Their FURNITURE renderings - the dating label, the signature-block
+# labels - follow the furniture conventions in references/general-
+# legal.md, never the reverse; a development test holds them to it.
 # ──────────────────────────────────────────────────────────────────────
 
 HUNGARIAN_MAP = {
@@ -221,8 +225,8 @@ HUNGARIAN_MAP = {
     'Aláírás': 'Signature',
     'Név:': 'Name:',
     'Dátum:': 'Date:',
-    'Kelt:': 'Dated:',
-    'Kelt': 'Dated',
+    'Kelt:': 'Signed at',
+    'Kelt': 'Signed at',
     'napján': '',
     # Countersignature / notarial
     'A jelen okiratot ezennel ellenjegyzem': 'I hereby countersign this deed',
