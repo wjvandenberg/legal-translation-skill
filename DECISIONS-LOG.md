@@ -3751,3 +3751,13 @@ claim audit. **(6) The three older step-21 passages are read through his step-21
 they stay, each already noted in section 3.5 of `PLAN-2-step-b.md` as governed by it. **(7) Questions 1, 4, 5, 9, 10,
 11 and 12 of 2026-12-02 are confirmed as taken** — each had landed in #205 or #206. **Where it is written:** 19.3's
 plan amendment in section 3.19 of the build plan carries (3) to (5); this entry owns the rest.
+
+## 2026-12-03, Wouter's answer at 16:27 — E5's two mappings fixed in 19.7, not left for phase 3
+
+**Through the question tool, relayed by the conductor:** *"Fix them now, in 19.7"* (worker 26's question 1, the option NOT
+recommended). Register E5's two offending mappings, both in `sub-lexicons/italian-general-legal.md` and found from committed
+text alone, are scoped in 19.7 before step 19's full run, so that run vouches for them: `disposizioni generali` renders
+*miscellaneous* for a closing boilerplate clause and *general provisions* for an opening one, and `recesso` renders
+*unilateral termination / termination for convenience*, *withdrawal* only for a statutory right of withdrawal — the
+reading the energy and finance sub-lexicons already hold. **It overturns** the deferral recorded in 19.6's plan and result,
+which stay as written, dated; section 3.19's 19.7 entry carries the amendment.

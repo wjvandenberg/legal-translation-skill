@@ -5054,6 +5054,10 @@ controls; parity; the divergence baseline. **TEST:** `quality_check`'s own suite
 safety-guard suites — and, this closing step 19, **THE ONE FULL RUN, with no override, on the exact commit of the
 pull request**, one LibreOffice conversion timed under 60 s first; anything it finds is fixed in this pull request.
 **Size:** HEAVY; its own pull request; step 19's last.
+**19.7's PLAN AMENDED AT 16:27 BEFORE THE FULL RUN** *(Wouter, worker 26's question 1: "Fix them now, in 19.7")*: register
+E5's two offending mappings, both in `sub-lexicons/italian-general-legal.md`, scoped here — `disposizioni generali` and `recesso`,
+each tree on its own, each row still a general term pair — so the step's full run vouches for them; 19.6's deferral stands as
+dated history.
 
 **19.7's RESULT — worker 26, 2026-12-03, BUILT; STEP 19 CLOSED BY ITS PULL REQUEST** *(the step's one full run on
 that pull request's commit, no override)*. Each tree edited on its own (`temp/s1203b7_build.py`): `quality_check.py`
@@ -5067,7 +5071,8 @@ with and without it, every workdir file hash-identical after; main's checker and
 the same exit code and the same output but for the report block, both trees; the three confidentiality controls by
 content (leakage: six hits, every fingerprint equal to main's copies; the added lines clean); the commit gate CLEAR;
 the register validator, the document instruments and parity green; a dated note on F17; the divergence baseline
-re-recorded. **What the model reads:** `SKILL.md` up 134 bytes a tree, step doc 08 up 410; the script, not read by
+re-recorded. **E5's two rows** (the amendment above): scoped in both trees, each a general term pair, the generator still
+IDENTICAL, `italian-general-legal.md` up 142 bytes a tree. **What the model reads:** `SKILL.md` up 134 bytes a tree, step doc 08 up 410; the script, not read by
 the model, up 2,305. **TEST** (`temp/s1203b7_run.py test`): quality_check's suites, the covering suites both trees
 and the five safety-guard suites; then the full runner, once.
 

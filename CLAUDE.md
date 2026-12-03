@@ -591,6 +591,6 @@ fingerprint against main's copy; the editing tool turns a typed unicode escape i
 **WHAT A NEW SESSION WOULD GET WRONG:** the fast check is parked in `temp/s1203_adoption.patch` — adopt it before
 step 20's first push; change a rule by its ROW, then `tools/gen_lexicon_rules.py --write`, never the table.
 
-**Open, none blocking:** E5's two mappings (Q1 of 2026-12-03, worker 26); 14 untaken Avoid phrases a tree (Q5); Q6
+**Open, none blocking:** E5's two mappings scoped in 19.7 (Wouter, 16:27); 14 untaken Avoid phrases a tree (Q5); Q6
 and Q8 of 2026-12-02; 11b, decision 4, the render arm (Q43 of 2026-11-20); Q1 to Q5 of 2026-11-23; Q1 to Q11 of
 2026-11-24; Q1-Q5 and Q1-Q3 of 2026-11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30; F12.
