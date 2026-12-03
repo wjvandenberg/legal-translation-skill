@@ -5059,8 +5059,8 @@ E5's two offending mappings, both in `sub-lexicons/italian-general-legal.md`, sc
 each tree on its own, each row still a general term pair — so the step's full run vouches for them; 19.6's deferral stands as
 dated history.
 
-**19.7's RESULT — worker 26, 2026-12-03, BUILT; STEP 19 CLOSED BY ITS PULL REQUEST** *(the step's one full run on
-that pull request's commit, no override)*. Each tree edited on its own (`temp/s1203b7_build.py`): `quality_check.py`
+**19.7's RESULT — worker 26, 2026-12-03, BUILT AND COMMITTED, NOT YET PUSHED** *(the step's one full run, on the
+branch's tip with no override, is the next session's first act; its pull request then closes step 19)*. Each tree edited on its own (`temp/s1203b7_build.py`): `quality_check.py`
 gains `numeric_report()` and its printed block after the issue table, *report, not counted*; step doc 08's Step 9 tells
 the operator to read each listed figure and convert a quantity by hand; `SKILL.md`'s script-table row names the report.
 `README.md` makes no claim about quality_check's checks and does not change. The grouping class holds a space, a
