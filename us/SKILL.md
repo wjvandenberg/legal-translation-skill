@@ -184,6 +184,8 @@ The skill's lexicons fall into two layers and they do NOT have equal authority. 
 
 Always read the relevant `references/*.md` before relying on a sub-lexicon mapping for a cross-language convention. If you only consulted the sub-lexicon, you have only half the answer.
 
+**Within one layer, the more specific file governs.** For a term inside its domain, a domain sub-lexicon wins over the language's `general-legal` one; where two domain references prescribe differently, the one for the document's principal subject wins. A mapping's own scope note still limits where it applies, and the choice holds for the whole document.
+
 ## Pipeline overview
 
 High-level summary of what each step does. Detail in the step files.

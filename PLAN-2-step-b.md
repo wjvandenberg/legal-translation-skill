@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-12-03, WORKER 26 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** 19.3 and 19.4 landed as #207 and #208; now sub-step 19.5, the header script's 221-entry phrase map reconciled with the furniture conventions, planned into section 3.19 before any code and landed as its own pull request · every entry classed against 19.4's statements, the one disagreeing pair re-rendered in each tree, the map's comment and step doc 08 pointed at the conventions, a test holding the map to them · **so that the header script and the conventions never render one label two ways** *(written at 19.5's start, on `feature/step19-5` from main `3cc85d9`)* |
+| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-12-03, WORKER 26 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** 19.3 to 19.5 landed as #207 to #209; now sub-step 19.6, the coverage half, planned into section 3.19 before any code and landed as its own pull request · one instruction in step doc 03 to search all the language's sub-lexicons for the document's prominent terms, and one same-layer precedence rule beside the lexicon priority rule in SKILL.md, each tree on its own, every obligation kept · **so that a term no domain file holds is still found, and two files in one layer never leave a tie** *(written at 19.6's start, on `feature/step19-6` from main `157b6e2`)* |
 | **purpose** | so that goals (ii) and (iv) are BUILT — the formatting-defect classes closed and install-truncation made detectable — each fix pointing at a specific observed failure, never at theory |
 | **serves** | section 3 of `CLAUDE.md` — its **phase 2**, Building. *(This project has used the house's words since 2026-10-13 — phase, step, sub-step — and text dated before that keeps the old ones, read through the mapping in that charter's section 1.3. So do this document's records, whatever their date: each option's verdict and build record after its brief, §9.3's rows, and Parts Two and Four — rename (b2), 2026-10-19.)* |
 | **produces** | steps **3–22** — the fixes for goals (ii) and (iv), each merge-sized, each with its own acceptance condition |
@@ -4996,6 +4996,43 @@ instruments and parity green; dated notes on E7 and F31; the divergence baseline
 reads:** step doc 08 up 161 bytes a tree; the script, not read by the model, up 213. **TEST**
 (`temp/s1203b5_run.py test`): the header script's suites, the instruction, tree-scan, baseline and parity suites, and
 the five safety-guard suites.
+
+**19.6's OWN PLAN — worker 26, 2026-12-03, WRITTEN BEFORE ANY CODE** *(E1, E2, E3 and E6: the most prominent term
+found only by searching the whole tree, which the skill never asks for; E5 and E10's precedence half: two files in
+ONE layer disagree and the priority rule is silent)*. **What it builds, each tree on its own:** (a) in step doc 03,
+after the paragraph choosing *general-legal plus one or two domain files*, one instruction: search ALL fourteen of
+the language's sub-lexicons for the title's terms and the body's most repeated terms, by stem, read the row each
+hit lands on whatever its domain, and list a term with no hit as a gap for the user — the read-only rule unchanged —
+plus a line in its compliance check; (b) in `SKILL.md`'s *Lexicon priority* section, beside the cross-layer rule,
+ONE same-layer rule: within one layer the more specific file governs — a domain sub-lexicon over the language's
+general-legal one for a term inside its domain, the domain reference for the document's principal subject over
+another domain reference — a mapping's own scope note still limits where it applies, and the choice holds for the
+whole document. **Not in it:** E5's two offending mappings, named in the register only by document — scoping them is
+a content edit to a sub-lexicon with no committed instance to measure against, taken as phase 3's (question 1 of
+worker 26). **Must not:** soften the mandatory end-to-end read, the per-document re-read, the read receipt or the
+read-only rule; touch a script, a lexicon or the batch cap; add a file. **Each addition at its least**, `SKILL.md`
+being the file whose size goal (iv) watches. **VERIFY:** both sentences present once a tree; every kept obligation
+phrase of step doc 03 and the priority section still present, a planted deletion caught; `reachability.py`
+(instrument 1); instrument 2 — the priority section now names a governing rule for all three collisions
+(cross-layer, two sub-lexicons, two references); the bytes the model reads before and after; the three
+confidentiality controls; parity; the divergence baseline. **TEST:** the instruction, read-receipt, tree-scan,
+baseline and parity suites, both trees, and the five safety-guard suites. **Size:** HEAVY, small; its own pull
+request.
+
+**19.6's RESULT — worker 26, 2026-12-03, BUILT AND LANDED** *(its own pull request, pushed under 5.2's override)*.
+Each tree edited on its own (`temp/s1203b6_build.py`): step doc 03 gains the whole-language search for a document's
+prominent terms, with its command and a compliance line; `SKILL.md`'s priority section gains the same-layer rule.
+**VERIFY** (`temp/s1203b6_run.py verify`, 28 rows): each new instruction present once and absent at main, in all four
+files; every kept obligation phrase present before and after — 6 of 6 in step doc 03 (the end-to-end read, the
+per-document re-read, the read receipt, the read-only rule), 3 of 3 in the priority section — a planted deletion
+caught; instrument 2, the priority section naming a governing rule for all three collisions; `reachability.py`
+(instrument 1) PASS; the three confidentiality controls judged by content (leakage: four hits, every fingerprint
+equal to main's copies; the added lines clean); the commit gate CLEAR; the register validator, the document
+instruments and parity green; dated notes on E1, E2, E3, E5, E6 and E10; the divergence baseline re-recorded.
+**What the model reads:** `SKILL.md` 72,606 to 72,963 bytes (uk) and 72,869 to 73,226 (us); step doc 03 17,420 to
+18,118 (uk) and 17,547 to 18,245 (us). E5's two offending mappings stay for phase 3 (worker 26's question 1).
+**TEST** (`temp/s1203b6_run.py test`): the instruction, read-receipt, tree-scan, baseline, parity and `SKILL.md`
+reading suites, both trees, and the five safety-guard suites.
 
 ## 4. How each step is tested — THE METHOD
 
