@@ -115,6 +115,18 @@ Read the relevant sub-lexicons for the document's language and domain(s) — typ
 for a facility agreement). Sub-lexicons map source-language legal terms to correct English
 equivalents and are the single best source of terminology consistency for this skill.
 
+**Then search all of the language's sub-lexicons for the document's prominent terms** — the
+terms in its title and those its body repeats most. A document's central term can sit in
+one file outside its domain, and the domain choice above will never open it:
+
+```bash
+grep -il "<term stem>" "<skill-path>/sub-lexicons/<language>-"*.md
+```
+
+Search by stem, so an inflected form still hits, and read the row each hit lands on,
+whatever its domain. A term with no hit anywhere is a gap: render it from the references
+and list it for the user at the end, as the read-only rule below says.
+
 If the document is in a language not covered by the bundled sub-lexicons, proceed with
 translation using the English reference lexicons alone — no sub-lexicon is required to
 complete the translation. **But know what that costs.** The calque defences this skill
@@ -236,6 +248,7 @@ Before moving to the next step, confirm:
 - [ ] You read every applicable per-language sub-lexicon in full **in this document's session** (sub-lexicon renderings that fit Document N-1 may not fit Document N — re-Read or you will drift)
 - [ ] In the variant-conversion mode (Step 1c) none applies: you read no sub-lexicon, and every English reference above in full
 - [ ] You filed the read receipt (rule 7) after the read, each named line copied from its file
+- [ ] You searched all of the language's sub-lexicons for the title's terms and the body's most repeated terms
 - [ ] For TC documents, you scaffolded `en_segments` (Step 3b) before translating
 - [ ] You did NOT skim the lexicons or summarise — you read them end-to-end
 

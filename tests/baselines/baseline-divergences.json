@@ -6,9 +6,9 @@
  "count": 77,
  "divergences": {
   "uk/SKILL.md": {
-   "changed_by": "feature/step19-1",
-   "commit_subject": "Step 19.1 - the false prohibition instructions reworded: eleven passages per tree that sent the translator to sub-lexicon Avoid rows that do not exist; both trees",
-   "sha256_now": "28f6fd04d8017699b7838f3462afa7016812e093b94e8bfbf63eb7aa15465d99"
+   "changed_by": "feature/step19-6",
+   "commit_subject": "Step 19.6 - the coverage half: a whole-language search for a document's prominent terms at skill Step 3, and one same-layer precedence rule beside the lexicon priority rule; both trees",
+   "sha256_now": "8945ae4af672345a24c1b36991cf0b42b2f60a4c9a90fbadf4100635b2edb0ac"
   },
   "uk/scripts/apply_translations_textmatch.py": {
    "changed_by": "feature/step18-5",
@@ -106,9 +106,9 @@
    "sha256_now": "55567b07c2d783f04fdaeddd0e3ff893eabf6982b0cc72497fdafabfd4823912"
   },
   "us/SKILL.md": {
-   "changed_by": "feature/step19-1",
-   "commit_subject": "Step 19.1 - the false prohibition instructions reworded: eleven passages per tree that sent the translator to sub-lexicon Avoid rows that do not exist; both trees",
-   "sha256_now": "86f4ae8888f55790ce9e0f4f5882e5ebbb946a0b7e9ec67d318e63e792aad5a9"
+   "changed_by": "feature/step19-6",
+   "commit_subject": "Step 19.6 - the coverage half: a whole-language search for a document's prominent terms at skill Step 3, and one same-layer precedence rule beside the lexicon priority rule; both trees",
+   "sha256_now": "37cec67179771a8bc67ac3c49fc5456976ca8434a267ce7120064be231ef3e95"
   },
   "us/scripts/apply_translations_textmatch.py": {
    "changed_by": "feature/step18-5",
@@ -226,9 +226,9 @@
    "sha256_now": "72d9b6afb3ed5ba3288a3bc085f04e813b8b61ecd991c375555b42bdf67f26bf"
   },
   "uk/skill-docs/03-lexicons-and-segments.md": {
-   "changed_by": "feature/step19-1",
-   "commit_subject": "Step 19.1 - the false prohibition instructions reworded: eleven passages per tree that sent the translator to sub-lexicon Avoid rows that do not exist; both trees",
-   "sha256_now": "9a43c4fccbc59a453bd20f6bb2942830063418c9f1e4a397e69004397c501002"
+   "changed_by": "feature/step19-6",
+   "commit_subject": "Step 19.6 - the coverage half: a whole-language search for a document's prominent terms at skill Step 3, and one same-layer precedence rule beside the lexicon priority rule; both trees",
+   "sha256_now": "4a696406d7d33902ca4949bc1d7fc9eef1bcfe3b6680ccd1f1f9f5b20ed0286a"
   },
   "uk/skill-docs/04-translate.md": {
    "changed_by": "feature/step19-4",
@@ -246,9 +246,9 @@
    "sha256_now": "72d9b6afb3ed5ba3288a3bc085f04e813b8b61ecd991c375555b42bdf67f26bf"
   },
   "us/skill-docs/03-lexicons-and-segments.md": {
-   "changed_by": "feature/step19-1",
-   "commit_subject": "Step 19.1 - the false prohibition instructions reworded: eleven passages per tree that sent the translator to sub-lexicon Avoid rows that do not exist; both trees",
-   "sha256_now": "b294132cc160f78bea6b01dd64e43462c9edbd49c2b5cbb2aa5ee4ac2fd87731"
+   "changed_by": "feature/step19-6",
+   "commit_subject": "Step 19.6 - the coverage half: a whole-language search for a document's prominent terms at skill Step 3, and one same-layer precedence rule beside the lexicon priority rule; both trees",
+   "sha256_now": "f2d0c1a48fed1a002194cdbda789ebd6af9da25dd22d9394947aebde71ff6e9d"
   },
   "us/skill-docs/04-translate.md": {
    "changed_by": "feature/step19-4",
