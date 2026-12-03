@@ -47,7 +47,7 @@ load it alongside this file. See the main SKILL.md for sub-lexicon instructions.
 | representations and warranties | Standard formulation for statements of fact and promises by a party | "declarations and warranties", "declarations and guarantees" |
 | undertakings (UK finance/LMA) / covenants (M&A/US) / obligations (FIDIC/construction) | Contractual promises a party commits to. Use the term that matches the document's domain and drafting tradition. | — |
 | consideration | The thing of value exchanged; a common law concept. Include only where the English-law concept applies. | — |
-| conditions precedent | Conditions that must be satisfied before obligations become effective | "suspensive conditions" (civil law calque) |
+| conditions precedent | Conditions that must be satisfied before obligations become effective | "suspensive condition(s)" (civil law calque) |
 | recitals | The introductory "whereas" section of a contract | "preambles" or "premises" as clause headings |
 | now, therefore, | Standard bridge between recitals and operative provisions | "having established all the above" |
 
@@ -266,7 +266,7 @@ not write.
 
 | Correct English | Avoid | Notes |
 |---|---|---|
-| authorised representative | "representative acting on behalf of the organisation" | Civil law languages use verbose constructions; English is concise |
+| authorised representative | "representative acting on behalf of the organisation" / "representative acting on behalf of the [entity]" | Civil law languages use verbose constructions; English is concise |
 | Authorised signatory: [name] | "Authorised representative and signature: [name]" / "authenticating signature" | A person is a **signatory** (noun: the person who signs); "signature" is the mark on paper. On cover pages and signature blocks, always use **signatory** when referring to the person. Never write "authorised representative and signature" — this is a direct calque from Hungarian ("jogosult képviselő és aláírás") and Italian ("rappresentante autorizzato e firma"). Correct forms: "Authorised signatory", "Signatory", "Signed by" |
 | Title: [Managing Director] | "Position: …" / "Function: …" / "Capacity: …" | In English signature blocks, the label over the signatory's role is always **"Title"** — never "Position", "Function", "Capacity", or "Role". This applies no matter what the source uses: Dutch *Functie*, Italian *Qualifica*, French *Fonction*, German *Funktion* / *Stellung*, Spanish *Cargo*, Portuguese *Cargo*, Polish *Stanowisko*, Hungarian *Beosztás*. Translate all of these as "Title". The value under "Title:" is the officer's corporate title — "Managing Director", "Director", "Chief Executive Officer", "Authorised Signatory", etc. Do not invent a title if the source gives a generic word like *Directeur* — render it as "Managing Director" for Dutch/French-style *directeur* when the signatory is a company director, "Director" when plainly a board member. |
 | Title: | "Role: …" | As the row above: the label is never "Role" either |
@@ -276,7 +276,7 @@ not write.
 | on behalf of [entity] | "in the name and on behalf of [entity]" | Unless a legal distinction between "in the name of" and "on behalf of" is intentional |
 | [Title], dated [date] | "the [Title] bearing the date of [date]" | Verbose calque common in civil law instruments |
 | pursuant to | "on the basis of and pursuant to" | Pick one; do not stack both |
-| duly authorised | "duly invested with powers" / "endowed with necessary powers" | Calques from civil law power-of-attorney language |
+| duly authorised | "duly invested with (the) (necessary) power(s)" / "endowed with (the) necessary power(s)" | Calques from civil law power-of-attorney language |
 
 **Cover page completeness rule:** Every field on the cover page must be translated **in
 full**. Never truncate a phrase, drop a reference number, or leave a field partially

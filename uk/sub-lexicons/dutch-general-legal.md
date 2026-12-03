@@ -60,7 +60,7 @@ Belgian Civil Code (Burgerlijk Wetboek / Code civil) and Gerechtelijk Wetboek.
 | rangorde / voorrang van bepalingen | order of precedence | |
 | vrij van bezwaringen / onbelast | free of encumbrances | |
 | opschortende voorwaarden | conditions precedent | |
-| ontbindende voorwaarden | conditions subsequent / resolutive conditions | |
+| ontbindende voorwaarden | conditions subsequent | |
 | hierbij / bij deze | hereby | |
 | tegenprestatie / vergoeding | consideration | |
 | volledige overeenkomst / integrale overeenkomst | entire agreement | |
@@ -232,12 +232,12 @@ Belgian Civil Code (Burgerlijk Wetboek / Code civil) and Gerechtelijk Wetboek.
 
 | Dutch | English | Avoid |
 |---|---|---|
-| randvoorwaarden | conditions / parameters | "framework condition" (Eurospeak calque) |
+| randvoorwaarden | conditions / parameters | "framework condition(s)" (Eurospeak calque) |
 | concretiseren | set out / specify / flesh out | "in more concrete terms" (calque) |
 | — | having its registered office at | "statutorily established at", "statutorily domiciled at", "legally established at", "legally domiciled at" (calque) |
 | ten deze rechtsgeldig vertegenwoordigd | duly represented | "legally validly represented" (calque) |
 | ingebrekestelling | notice of default | "putting in default" (calque) |
-| ontbindende voorwaarden | conditions subsequent | "resolutive condition" (civil-law calque) |
+| ontbindende voorwaarden | conditions subsequent | "resolutive condition(s)" (civil-law calque) |
 | hoofdelijk aansprakelijk | jointly and severally liable | "solidarily liable" (civil-law calque) |
 | opzet of grove schuld | wilful misconduct or gross negligence | "intent or gross fault" (calque) |
 

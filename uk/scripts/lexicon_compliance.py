@@ -141,6 +141,9 @@ except (ImportError, SyntaxError) as _exc:  # deleted, or cut short: a broken in
 # Adding a new rule: it must be traceable to a specific lexicon line
 # (English reference or language sub-lexicon Avoid column). Do not add
 # rules based on personal preference — only documented guidance.
+# Since sub-step 19.3 the literal rules are GENERATED from those Avoid
+# rows by tools/gen_lexicon_rules.py (development only, never shipped):
+# add the phrase to its row, and the tool writes the rule.
 
 Rule = Tuple[str, "re.Pattern[str]", str, List[str]]
 
@@ -183,190 +186,249 @@ ART_LEGISLATION_AHEAD = (_ART_GAP + r"(?:" + _ART_TAIL
                          + r"|of Book|BW|of Directive|of Regulation|of the EU|of the European|of Law)")
 ART_LEGISLATION_FOLLOWS = _c(ART_LEGISLATION_AHEAD)
 
-RULES: List[Rule] = [
-    # ------ Language-agnostic (from references/general-legal.md) ------
-    ("BLOCK", _c(r"\bthe present (?:agreement|contract|deed)\b"),
-     "'the present agreement/contract/deed' is a civil-law calque. Use 'this Agreement' / 'this Contract' / 'this Deed' (general-legal.md).",
-     ["*"]),
-    ("BLOCK", _c(r"\bthis present (?:agreement|contract|deed)\b"),
-     "'this present agreement' is a calque (often from NL 'deze onderhavige overeenkomst'). Use 'this Agreement' (general-legal.md; dutch-general-legal.md).",
-     ["*"]),
-    ("BLOCK", _c(r"\bauthenticating signature\b"),
-     "'authenticating signature' is a calque (HU 'hitelesítő aláírás'). Use 'signature' or 'authorised signatory' (general-legal.md).",
-     ["*"]),
-    ("BLOCK", _c(r"\brepresentative acting on behalf of the\b"),
-     "Verbose calque. Use 'authorised representative' (general-legal.md).",
-     ["*"]),
-    ("BLOCK", _c(r"\bduly invested with (?:the )?(?:necessary )?powers?\b"),
-     "'duly invested with powers' is a civil-law calque. Use 'duly authorised' (general-legal.md).",
-     ["*"]),
-    ("BLOCK", _c(r"\bendowed with (?:the )?necessary powers?\b"),
-     "Civil-law calque. Use 'duly authorised' (general-legal.md).",
-     ["*"]),
-    ("BLOCK", _c(r"\bon the basis of and pursuant to\b"),
-     "Redundant stacking. Use 'pursuant to' (general-legal.md).",
-     ["*"]),
-    ("BLOCK", _c(r"\bbearing the date of\b"),
-     "Verbose calque. Use '[Title], dated [date]' (general-legal.md).",
-     ["*"]),
-    ("BLOCK", _c(r"\bin the name and on behalf of\b"),
-     "Stacked calque. Use 'on behalf of' unless the 'in the name of' distinction is intentional (general-legal.md).",
-     ["*"]),
-    ("BLOCK", _c(r"\b(?:plants|receivables|assets) existing and future\b"),
-     "Civil-law adjective-after-noun word order. Use 'existing and future plants/receivables/assets' (general-legal.md).",
-     ["*"]),
-    ("BLOCK", _c(r"\bapplicant organisation:\s*$"),
-     "Verbose on a cover page. Drop 'organisation' when the entity name makes it obvious (general-legal.md).",
-     ["*"]),
-    ("BLOCK", _c(r"\bfor the grant application entitled\b"),
-     "Vague indirect phrasing on cover pages. Use 'Application under Call [ref]' (general-legal.md).",
-     ["*"]),
-
+# >>> HAND-KEPT RULES - the patterns no Avoid phrase states (the signature label, the 'Article N' warning,
+# the two Spanish heading rules) and the positive marker. tools/gen_lexicon_rules.py never writes this block;
+# the generated table below names each rule here by its key. Edit these by hand.
+_HAND_KEPT = {
     # UK signature-block label — this is a HARD RULE in general-legal.md
     # so we flag the alternatives. We only match them *when they look like
     # a signature-block label* (colon at end-of-line or followed by capitalised name).
-    ("BLOCK", _c(r"(?m)^\s*(?:Position|Function|Capacity|Role)\s*:\s*[A-Z]"),
+    "signature-label": ("BLOCK", _c(r"(?m)^\s*(?:Position|Function|Capacity|Role)\s*:\s*[A-Z]"),
      "English signature-block label is 'Title:', never 'Position/Function/Capacity/Role:'. Re-label (general-legal.md).",
      ["*"]),
-
     # Headings — internal refs must be 'Clause', 'Article' is for legislation
     # Too easy to false-positive; only warn.
     # Flag 'Article N' only when it clearly is NOT a statutory/regulatory
     # reference: statutory refs include colons (civil-code style 'Article 2:24b'),
     # or are followed by a legislation tail (_ART_TAIL above), 'of Book', 'BW', etc.
-    ("WARN", _c(r"\bArticle\s+\d+(?:\.\d+)*\b"
+    "article-n": ("WARN", _c(r"\bArticle\s+\d+(?:\.\d+)*\b"
                 r"(?![\:\.]\d)"
                 r"(?!" + ART_LEGISLATION_AHEAD + r")"),
      "'Article N' for an internal reference is non-standard in UK legal drafting — prefer 'Clause N' unless this is a reference to legislation (general-legal.md).",
      ["*"]),
-
-    # Date format under UK variant — we do not hard-block here (US output is supported).
-
-    # ------ Dutch-specific (from sub-lexicons/dutch-*.md) ------
-    ("BLOCK", _c(r"\bframework conditions?\b"),
-     "'framework conditions' is a Eurospeak calque (NL 'randvoorwaarden'). Use 'conditions' or 'parameters' (dutch-general-legal.md; dutch-corporate-ma-jv.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bin more concrete terms\b"),
-     "'in more concrete terms' is a calque (NL 'concretiseren'). Use 'set out' / 'specify' / 'flesh out' (dutch-general-legal.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\benvirons fund\b"),
-     "'environs fund' is a calque (NL 'omgevingsfonds'). Use 'community fund' or 'local-impact fund' (dutch-energy-infrastructure.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bacceptance by the environs\b"),
-     "'acceptance by the environs' is a calque (NL 'acceptatie door de omgeving'). Use 'acceptance by the local community' (dutch-energy-infrastructure.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bwind park\b"),
-     "'Wind Park' is a calque (NL 'Windpark'). UK English is 'Wind Farm' (dutch-energy-infrastructure.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bsun park\b"),
-     "Literal calque. Use 'Solar Farm' or 'PV plant' (dutch-energy-infrastructure.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bground rights\b"),
-     "'ground rights' is a calque (NL 'grondrechten' in project context). Use 'land rights' (dutch-energy-infrastructure.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bground owners?\b"),
-     "'ground owners' is a calque (NL 'grondeigenaren'). Use 'landowners' (dutch-energy-infrastructure.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bnet connection\b"),
-     "'net connection' is a calque (NL 'netaansluiting'). Use 'grid connection' (dutch-energy-infrastructure.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bbehaviour code\b"),
-     "'behaviour code' is a calque (NL 'gedragscode'). Use 'code of conduct' (dutch-energy-infrastructure.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bstriking shadow\b"),
-     "'striking shadow' is a calque (NL 'slagschaduw'). Use 'shadow flicker' or 'flicker' (dutch-energy-infrastructure.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bsupport base\b"),
-     "'support base' is a calque (NL 'draagvlak'). Use 'support' or 'public support' (dutch-energy-infrastructure.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\blandscape insertion\b"),
-     "'landscape insertion' is a calque (NL 'landschappelijke inpassing'). Use 'landscape integration' (dutch-energy-infrastructure.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bgroup society\b"),
-     "'group society' is a calque (NL 'groepsmaatschappij'). Use 'group company' (dutch-corporate-ma-jv.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\b(?:statutorily|legally) (?:established|domiciled) at\b"),
-     "Calque. Use 'having its registered office at' (dutch-general-legal.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\blegally validly represented\b"),
-     "Calque (NL 'ten deze rechtsgeldig vertegenwoordigd'). Use 'duly represented' (dutch-general-legal.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bputting in default\b"),
-     "Calque (NL 'ingebrekestelling'). Use 'notice of default' (dutch-general-legal.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bsuspensive conditions?\b"),
-     "Civil-law calque (NL 'opschortende voorwaarden'). Use 'conditions precedent' (dutch-general-legal.md; general-legal.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bresolutive conditions?\b"),
-     "Civil-law calque (NL 'ontbindende voorwaarden'). Use 'conditions subsequent' (dutch-general-legal.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bsolidarily liable\b"),
-     "Civil-law calque (NL 'hoofdelijk aansprakelijk'). Use 'jointly and severally liable' (dutch-general-legal.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bintent or gross fault\b"),
-     "Calque (NL 'opzet of grove schuld'). Use 'wilful misconduct or gross negligence' (dutch-general-legal.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bequivalent partner\b"),
-     "Calque (NL 'gelijkwaardige partner'). Use 'equal partner' (dutch-corporate-ma-jv.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bconcurrent activities\b"),
-     "False-friend calque (NL 'concurrerende activiteiten' = competing). Use 'competing activities' (dutch-corporate-ma-jv.md).",
-     ["dutch"]),
-    ("BLOCK", _c(r"\bapproach plan\b"),
-     "Calque (NL 'Plan van Aanpak'). Use 'Plan of Action' / 'Action Plan' (dutch-corporate-ma-jv.md).",
-     ["dutch"]),
-    ("WARN", _c(r"\bcooperation on an equal footing\b"),
+    "positive-marker-equal-footing": ("WARN", _c(r"\bcooperation on an equal footing\b"),
      "Acceptable UK rendering of 'samenwerking op basis van gelijkwaardigheid' — this is a positive marker, not a violation. Retained here only so that reviewers can confirm the term is used consistently.",
      ["dutch"]),
+    # The sub-lexicon already prescribes "Notices" for Comunicación / Notificaciones
+    # section headings; this rule enforces that explicitly on clause-heading lines.
+    "spanish-heading-notification": ("BLOCK", _c(r"(?m)^\s*(?:Clause\s+\d+\.?\s+)?Notification\s*$"),
+     ("Clause heading 'Notification' must be 'Notices' per spanish-general-legal.md (Section Headings / Universal "
+      "Legal Terms: 'ALWAYS Notices; never Notification, never Communication')."),
+     ["spanish"]),
+    "spanish-heading-communication": ("BLOCK", _c(r"(?m)^\s*(?:Clause\s+\d+\.?\s+)?Communication\s*$"),
+     "Clause heading 'Communication' must be 'Notices' per spanish-general-legal.md.",
+     ["spanish"]),
+}
+# <<< HAND-KEPT RULES
+
+# >>> GENERATED by tools/gen_lexicon_rules.py from the lexicons' Avoid rows - edit the rows or the tool, never this block
+RULES: List[Rule] = [
+    # ------ Language-agnostic (from references/general-legal.md) ------
+    # general-legal.md row Self-reference
+    ("BLOCK", _c(r"(?:\bthe\s+present\s+deed\b|\bthe\s+present\s+agreement\b|\bthe\s+present\s+contract\b)"),
+     "'the present agreement/contract/deed' is a civil-law calque. Use 'this Agreement' / 'this Contract' / 'this Deed' (general-legal.md).",
+     ["*"]),
+    # general-legal.md row Self-reference
+    ("BLOCK", _c(r"(?:\bthis\s+present\s+agreement\b|\bthis\s+present\s+contract\b|\bthis\s+present\s+deed\b)"),
+     "'this present agreement' is a calque (often from NL 'deze onderhavige overeenkomst'). Use 'this Agreement' (general-legal.md; dutch-general-legal.md).",
+     ["*"]),
+    # general-legal.md row Authorised signatory: [name]
+    ("BLOCK", _c(r"\bauthenticating\s+signature\b"),
+     "'authenticating signature' is a calque (HU 'hitelesítő aláírás'). Use 'signature' or 'authorised signatory' (general-legal.md).",
+     ["*"]),
+    # general-legal.md row authorised representative
+    ("BLOCK", _c(r"(?:\brepresentative\s+acting\s+on\s+behalf\s+of\s+the\s+organisation\b|\brepresentative\s+acting\s+on\s+behalf\s+of\s+the\b)"),
+     "Verbose calque. Use 'authorised representative' (general-legal.md).",
+     ["*"]),
+    # general-legal.md row duly authorised
+    ("BLOCK", _c(r"\bduly\s+invested\s+with\s+(?:the\s+)?(?:necessary\s+)?power(?:s)?\b"),
+     "'duly invested with powers' is a civil-law calque. Use 'duly authorised' (general-legal.md).",
+     ["*"]),
+    # general-legal.md row duly authorised
+    ("BLOCK", _c(r"\bendowed\s+with\s+(?:the\s+)?necessary\s+power(?:s)?\b"),
+     "Civil-law calque. Use 'duly authorised' (general-legal.md).",
+     ["*"]),
+    # general-legal.md row pursuant to
+    ("BLOCK", _c(r"\bon\s+the\s+basis\s+of\s+and\s+pursuant\s+to\b"),
+     "Redundant stacking. Use 'pursuant to' (general-legal.md).",
+     ["*"]),
+    # general-legal.md row [Title], dated [date]
+    ("BLOCK", _c(r"\bbearing\s+the\s+date\s+of\b"),
+     "Verbose calque. Use '[Title], dated [date]' (general-legal.md).",
+     ["*"]),
+    # general-legal.md row on behalf of [entity]
+    ("BLOCK", _c(r"\bin\s+the\s+name\s+and\s+on\s+behalf\s+of\b"),
+     "Stacked calque. Use 'on behalf of' unless the 'in the name of' distinction is intentional (general-legal.md).",
+     ["*"]),
+    # general-legal.md row existing and future assets / receivables / plants
+    ("BLOCK", _c(r"(?:\bassets\s+existing\s+and\s+future\b|\breceivables\s+existing\s+and\s+future\b|\bplants\s+existing\s+and\s+future\b)"),
+     "Civil-law adjective-after-noun word order. Use 'existing and future plants/receivables/assets' (general-legal.md).",
+     ["*"]),
+    # general-legal.md row Applicant: [name] - context declared
+    ("BLOCK", _c(r"\bApplicant\s+organisation:\s*$"),
+     "Verbose on a cover page. Drop 'organisation' when the entity name makes it obvious (general-legal.md).",
+     ["*"]),
+    # general-legal.md row Application under Call [reference]
+    ("BLOCK", _c(r"\bfor\s+the\s+grant\s+application\s+entitled\b"),
+     "Vague indirect phrasing on cover pages. Use 'Application under Call [ref]' (general-legal.md).",
+     ["*"]),
+    _HAND_KEPT["signature-label"],
+    _HAND_KEPT["article-n"],
+
+    # Date format under UK variant — we do not hard-block here (US output is supported).
+    # ------ Dutch-specific (from sub-lexicons/dutch-*.md) ------
+    # dutch-general-legal.md row randvoorwaarden
+    ("BLOCK", _c(r"\bframework\s+condition(?:s)?\b"),
+     "'framework conditions' is a Eurospeak calque (NL 'randvoorwaarden'). Use 'conditions' or 'parameters' (dutch-general-legal.md; dutch-corporate-ma-jv.md).",
+     ["dutch"]),
+    # dutch-general-legal.md row concretiseren
+    ("BLOCK", _c(r"\bin\s+more\s+concrete\s+terms\b"),
+     "'in more concrete terms' is a calque (NL 'concretiseren'). Use 'set out' / 'specify' / 'flesh out' (dutch-general-legal.md).",
+     ["dutch"]),
+    # dutch-energy-infrastructure.md row omgevingsfonds
+    ("BLOCK", _c(r"\benvirons\s+fund\b"),
+     "'environs fund' is a calque (NL 'omgevingsfonds'). Use 'community fund' or 'local-impact fund' (dutch-energy-infrastructure.md).",
+     ["dutch"]),
+    # dutch-energy-infrastructure.md row acceptatie door de omgeving
+    ("BLOCK", _c(r"\bacceptance\s+by\s+the\s+environs\b"),
+     "'acceptance by the environs' is a calque (NL 'acceptatie door de omgeving'). Use 'acceptance by the local community' (dutch-energy-infrastructure.md).",
+     ["dutch"]),
+    # dutch-energy-infrastructure.md row windpark
+    ("BLOCK", _c(r"\bWind\s+Park\b"),
+     "'Wind Park' is a calque (NL 'Windpark'). UK English is 'Wind Farm' (dutch-energy-infrastructure.md).",
+     ["dutch"]),
+    # dutch-energy-infrastructure.md row —
+    ("BLOCK", _c(r"\bsun\s+park\b"),
+     "Literal calque. Use 'Solar Farm' or 'PV plant' (dutch-energy-infrastructure.md).",
+     ["dutch"]),
+    # dutch-energy-infrastructure.md row grondrechten (project context)
+    ("BLOCK", _c(r"\bground\s+rights\b"),
+     "'ground rights' is a calque (NL 'grondrechten' in project context). Use 'land rights' (dutch-energy-infrastructure.md).",
+     ["dutch"]),
+    # dutch-energy-infrastructure.md row grondeigenaren
+    ("BLOCK", _c(r"\bground\s+owner(?:s)?\b"),
+     "'ground owners' is a calque (NL 'grondeigenaren'). Use 'landowners' (dutch-energy-infrastructure.md).",
+     ["dutch"]),
+    # dutch-energy-infrastructure.md row netaansluiting
+    ("BLOCK", _c(r"\bnet\s+connection\b"),
+     "'net connection' is a calque (NL 'netaansluiting'). Use 'grid connection' (dutch-energy-infrastructure.md).",
+     ["dutch"]),
+    # dutch-energy-infrastructure.md row gedragscode
+    ("BLOCK", _c(r"\bbehaviour\s+code\b"),
+     "'behaviour code' is a calque (NL 'gedragscode'). Use 'code of conduct' (dutch-energy-infrastructure.md).",
+     ["dutch"]),
+    # dutch-energy-infrastructure.md row slagschaduw
+    ("BLOCK", _c(r"\bstriking\s+shadow\b"),
+     "'striking shadow' is a calque (NL 'slagschaduw'). Use 'shadow flicker' or 'flicker' (dutch-energy-infrastructure.md).",
+     ["dutch"]),
+    # dutch-energy-infrastructure.md row draagvlak
+    ("BLOCK", _c(r"\bsupport\s+base\b"),
+     "'support base' is a calque (NL 'draagvlak'). Use 'support' or 'public support' (dutch-energy-infrastructure.md).",
+     ["dutch"]),
+    # dutch-energy-infrastructure.md row landschappelijke inpassing
+    ("BLOCK", _c(r"\blandscape\s+insertion\b"),
+     "'landscape insertion' is a calque (NL 'landschappelijke inpassing'). Use 'landscape integration' (dutch-energy-infrastructure.md).",
+     ["dutch"]),
+    # dutch-corporate-ma-jv.md row groepsmaatschappij
+    ("BLOCK", _c(r"\bgroup\s+society\b"),
+     "'group society' is a calque (NL 'groepsmaatschappij'). Use 'group company' (dutch-corporate-ma-jv.md).",
+     ["dutch"]),
+    # dutch-general-legal.md row —
+    ("BLOCK", _c(r"(?:\bstatutorily\s+established\s+at\b|\bstatutorily\s+domiciled\s+at\b|\blegally\s+established\s+at\b|\blegally\s+domiciled\s+at\b)"),
+     "Calque. Use 'having its registered office at' (dutch-general-legal.md).",
+     ["dutch"]),
+    # dutch-general-legal.md row ten deze rechtsgeldig vertegenwoordigd
+    ("BLOCK", _c(r"\blegally\s+validly\s+represented\b"),
+     "Calque (NL 'ten deze rechtsgeldig vertegenwoordigd'). Use 'duly represented' (dutch-general-legal.md).",
+     ["dutch"]),
+    # dutch-general-legal.md row ingebrekestelling
+    ("BLOCK", _c(r"\bputting\s+in\s+default\b"),
+     "Calque (NL 'ingebrekestelling'). Use 'notice of default' (dutch-general-legal.md).",
+     ["dutch"]),
+    # general-legal.md row conditions precedent
+    ("BLOCK", _c(r"\bsuspensive\s+condition(?:s)?\b"),
+     "Civil-law calque (NL 'opschortende voorwaarden'). Use 'conditions precedent' (dutch-general-legal.md; general-legal.md).",
+     ["dutch"]),
+    # dutch-general-legal.md row ontbindende voorwaarden
+    ("BLOCK", _c(r"\bresolutive\s+condition(?:s)?\b"),
+     "Civil-law calque (NL 'ontbindende voorwaarden'). Use 'conditions subsequent' (dutch-general-legal.md).",
+     ["dutch"]),
+    # dutch-general-legal.md row hoofdelijk aansprakelijk
+    ("BLOCK", _c(r"\bsolidarily\s+liable\b"),
+     "Civil-law calque (NL 'hoofdelijk aansprakelijk'). Use 'jointly and severally liable' (dutch-general-legal.md).",
+     ["dutch"]),
+    # dutch-general-legal.md row opzet of grove schuld
+    ("BLOCK", _c(r"\bintent\s+or\s+gross\s+fault\b"),
+     "Calque (NL 'opzet of grove schuld'). Use 'wilful misconduct or gross negligence' (dutch-general-legal.md).",
+     ["dutch"]),
+    # dutch-corporate-ma-jv.md row gelijkwaardige partner
+    ("BLOCK", _c(r"\bequivalent\s+partner\b"),
+     "Calque (NL 'gelijkwaardige partner'). Use 'equal partner' (dutch-corporate-ma-jv.md).",
+     ["dutch"]),
+    # dutch-corporate-ma-jv.md row concurrerende activiteiten
+    ("BLOCK", _c(r"\bconcurrent\s+activities\b"),
+     "False-friend calque (NL 'concurrerende activiteiten' = competing). Use 'competing activities' (dutch-corporate-ma-jv.md).",
+     ["dutch"]),
+    # dutch-corporate-ma-jv.md row Plan van Aanpak
+    ("BLOCK", _c(r"\bapproach\s+plan\b"),
+     "Calque (NL 'Plan van Aanpak'). Use 'Plan of Action' / 'Action Plan' (dutch-corporate-ma-jv.md).",
+     ["dutch"]),
+    _HAND_KEPT["positive-marker-equal-footing"],
 
     # ------ Italian-specific placeholders (for future work) ------
-    ("BLOCK", _c(r"\blegislative changes\b(?!\s+(?:and|or))"),
+    # italian-energy-infrastructure.md row mutamenti legislativi - context declared
+    # italian-finance-banking.md row mutamenti legislativi - context declared
+    ("BLOCK", _c(r"\blegislative\s+changes\b(?!\s+(?:and|or))"),
      "Likely calque (IT 'Mutamenti Legislativi'). Use 'Change in Law' (FIDIC/PF standard) (italian-*.md).",
      ["italian"]),
-    ("BLOCK", _c(r"\bfinancing institutions?\b"),
+    # italian-energy-infrastructure.md row istituti finanziatori
+    # italian-finance-banking.md row istituti finanziatori
+    ("BLOCK", _c(r"\bfinancing\s+institution(?:s)?\b"),
      "Literal calque (IT 'Istituti Finanziatori'). Use 'Finance Parties' (PF standard) (italian-*.md).",
      ["italian"]),
-    ("BLOCK", _c(r"\bpenalties for delay\b"),
+    # energy-infrastructure.md row delay damages / liquidated damages for delay
+    ("BLOCK", _c(r"\bpenalties\s+for\s+delay\b"),
      "Calque (IT 'penali per ritardo'). Use 'delay damages' / 'liquidated damages for delay' (energy-infrastructure.md).",
      ["italian"]),
-    ("BLOCK", _c(r"\bdefinitive project\b"),
+    # energy-infrastructure.md row Stage 2 — intermediate
+    ("BLOCK", _c(r"\bdefinitive\s+project\b"),
      "Calque (IT 'progetto definitivo'). Use 'detailed design' (Stage 2) (energy-infrastructure.md).",
      ["italian"]),
-    ("BLOCK", _c(r"\bexecutive project\b"),
+    # energy-infrastructure.md row Stage 3 — construction-ready
+    ("BLOCK", _c(r"\bexecutive\s+project\b"),
      "Calque (IT 'progetto esecutivo'). Use 'construction design' (Stage 3) (energy-infrastructure.md).",
      ["italian"]),
 
     # ------ Spanish-specific (from sub-lexicons/spanish-*.md) ------
-    # The sub-lexicon already prescribes "Notices" for Comunicación / Notificaciones
-    # section headings; this rule enforces that explicitly on clause-heading lines.
-    ("BLOCK", _c(r"(?m)^\s*(?:Clause\s+\d+\.?\s+)?Notification\s*$"),
-     "Clause heading 'Notification' must be 'Notices' per spanish-general-legal.md (Section Headings / Universal Legal Terms: 'ALWAYS Notices; never Notification, never Communication').",
-     ["spanish"]),
-    ("BLOCK", _c(r"(?m)^\s*(?:Clause\s+\d+\.?\s+)?Communication\s*$"),
-     "Clause heading 'Communication' must be 'Notices' per spanish-general-legal.md.",
-     ["spanish"]),
+    _HAND_KEPT["spanish-heading-notification"],
+    _HAND_KEPT["spanish-heading-communication"],
 
     # Ley Común Española — classic false friend. Spain is a civil-law jurisdiction;
     # "common law" in English denotes the English common-law tradition.
+    # spanish-general-legal.md row Ley Común Española
     ("BLOCK", _c(r"\bSpanish\s+common\s+law\b"),
      "False friend for 'Ley Común Española'. Use 'Spanish general law' or 'Spanish law' — Spain is civil-law, not common-law (spanish-general-legal.md: False Friends).",
      ["spanish"]),
 
     # EXPONEN — standard English heading is RECITALS, not RECITE.
-    ("BLOCK", _c(r"(?m)^\s*RECITE\s*$"),
+    # spanish-general-legal.md row EXPONEN (section heading) - context declared
+    ("BLOCK", _c(r"(?m)^\s*\bRECITE\b\s*$"),
      "Spanish 'EXPONEN' as a section heading should be 'RECITALS', not 'RECITE' (spanish-general-legal.md: Section Headings).",
      ["spanish"]),
 
     # Closing-formula calque.
+    # spanish-general-legal.md row a un solo efecto
     ("BLOCK", _c(r"\bfor\s+a\s+single\s+effect\b"),
      "Calque of 'a un solo efecto'. Use 'as a single instrument' or 'in [N] original counterparts' (spanish-general-legal.md: Closing Formulae).",
      ["spanish"]),
 
     # Passive-stack calque — warn only, since a narrow active-voice variant may appear.
+    # spanish-general-legal.md row —
     ("WARN", _c(r"\bshall\s+be\s+endeavoured\s+to\s+be\b"),
      "Awkward passive stack. Prefer active voice — 'the Parties shall seek to' / 'shall endeavour to' (spanish-general-legal.md: Dispute-Resolution Formulae).",
      ["spanish"]),
 ]
+# <<< GENERATED by tools/gen_lexicon_rules.py
 
 # --------------------------------------------------------------------------
 # I/O helpers

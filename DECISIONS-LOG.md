@@ -3729,3 +3729,25 @@ about Chat** — the warning, `README.md`, the `SKILL.md` preamble — falls und
 written:** one sentence in the charter's section 3.2, Phase 3 block, tightened to hold it in the same number of lines
 (the superseded Opus 5 plan's mention dropped there, section 1.3 already saying so; phase 1's row in section 3.1 one
 word shorter, to pay the line).
+
+## 2026-12-03, Wouter's answers at 11:45 — the fast check dropped until step 19 closes; 19.3's design accepted
+
+**Given through the question tool and relayed by the conductor session; worker 25's questions of that morning and
+the open ones of 2026-12-02.** **(1) The house's fast push check is DROPPED until step 19 closes** (question 6 of
+2026-12-03) — his choice was the option NOT recommended. Worker 25 had adopted it from the house main the same
+morning, uncommitted, with 8 of the 46 covering groups red and undiagnosed; rather than spend a session's first hour
+on them mid-step, the adoption waits. It is PARKED, never discarded: the whole diff is in the gitignored
+`temp/s1203_adoption.patch`, proved to re-apply cleanly to main's content in a scratch index (11 of 11 files), and the
+local branch kept; it is adopted at the opening after step 19 closes, and the rule of 2026-12-02 above still governs
+until then. **(2) Every step-19 push goes under the override with a reason** (question 1): the charter's section 5.2
+checks, then `HOUSE_PUSH_WITHOUT_FULL_RUN` naming the step and sub-step, never `--no-verify`; one full run, on 19.7's
+pull request. The `covers` question (2) was not asked, deferred with the adoption. **(3) 19.3's three departures from
+its plan are accepted** (question 3): a rule takes all its row's quoted phrases unless its entry lists the ones it
+takes, untaken phrases listed; no implicit plural, a bracketed letter or word being optional instead; three rules
+keep a declared context copied from their old pattern. **(4) The Dutch energy alignments are four, not three**
+(question 4 with question 13 of 2026-12-02): the property-rights note's *solar parks* aligned too. **(5) Avoid phrases
+no rule blocks are listed by the generator, never blocked** (question 5) — a new rule is its own decision, step 21's
+claim audit. **(6) The three older step-21 passages are read through his step-21 ruling** (question 7 of 2026-12-02):
+they stay, each already noted in section 3.5 of `PLAN-2-step-b.md` as governed by it. **(7) Questions 1, 4, 5, 9, 10,
+11 and 12 of 2026-12-02 are confirmed as taken** — each had landed in #205 or #206. **Where it is written:** 19.3's
+plan amendment in section 3.19 of the build plan carries (3) to (5); this entry owns the rest.

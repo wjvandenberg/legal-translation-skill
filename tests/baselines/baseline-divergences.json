@@ -3,7 +3,7 @@
  "_what": "Files that DELIBERATELY differ from the rev44 publication archives. Branch 0 committed both trees unmodified so that every later change would be readable against a provable original; this is the register of those changes.",
  "_why_a_list_and_not_a_switch": "Deleting the byte comparison once the trees legitimately changed would have thrown the guarantee away to avoid the paperwork. Naming each divergence keeps it: anything NOT in this list is still an unexplained change and still fails.",
  "_on_changed_by": "changed_by is the branch for a change not yet merged, and the squash-merge commit once it is. A branch author cannot know its own merge hash, and inventing one would be worse than naming the branch.",
- "count": 75,
+ "count": 77,
  "divergences": {
   "uk/SKILL.md": {
    "changed_by": "feature/step19-1",
@@ -266,9 +266,9 @@
    "sha256_now": "e544a18fd6d3d50bb1b0ccacbb1c671da11220761fa77831faadaa48aae9f4f6"
   },
   "uk/sub-lexicons/italian-finance-banking.md": {
-   "changed_by": "fix/lexicon-table-widths",
-   "commit_subject": "E15 and E16 - two shipped sub-lexicon tables match their headers, GENCON and BALTIME named as the forms they are, every shipped table now tested",
-   "sha256_now": "41313fa570550701bd6c9a840a4af72a0714b3d726776a318e4cdffb97828191"
+   "changed_by": "feature/step19-3",
+   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
+   "sha256_now": "2685dcdf1d6dd612a3a754e495a3e0240fb111d24e5c056abc5ee106af5539b6"
   },
   "uk/sub-lexicons/italian-transport-and-insurance.md": {
    "changed_by": "fix/lexicon-table-widths",
@@ -276,9 +276,9 @@
    "sha256_now": "fcda752d60be096561dca5b934129dfffa56270ab7ec16ea6600c0117f92ce10"
   },
   "us/sub-lexicons/italian-finance-banking.md": {
-   "changed_by": "fix/lexicon-table-widths",
-   "commit_subject": "E15 and E16 - two shipped sub-lexicon tables match their headers, GENCON and BALTIME named as the forms they are, every shipped table now tested",
-   "sha256_now": "2ed920dc7b43d7d03bb840672813af22f55da7d97209c418ea49c7774b8d7a71"
+   "changed_by": "feature/step19-3",
+   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
+   "sha256_now": "1608318383c995d6e3fa9f315e750595cf93b68e4a9953702d88c2e6ca68ff1f"
   },
   "us/sub-lexicons/italian-transport-and-insurance.md": {
    "changed_by": "fix/lexicon-table-widths",
@@ -286,14 +286,14 @@
    "sha256_now": "e8dd91e2d4b4dd8dfd64efd26ae4b9aaebe365d191c92ac6dff7bf0eb525f344"
   },
   "uk/scripts/lexicon_compliance.py": {
-   "changed_by": "feature/step14-10-g12-text-free-route",
-   "commit_subject": "Step 14.11 - quality_check asks what the skill decides: an article read whole against 14.4's legislation tail, and the italic the notes declare (G12)",
-   "sha256_now": "c509a31d68b8ae13fdfb11165c4243455363e7371d5fb8a7fd5a7949c6f64c99"
+   "changed_by": "feature/step19-3",
+   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
+   "sha256_now": "a9782b753491be5c4fe178153febb3dc30da70331c6c37d027545b079767a549"
   },
   "us/scripts/lexicon_compliance.py": {
-   "changed_by": "feature/step14-10-g12-text-free-route",
-   "commit_subject": "Step 14.11 - quality_check asks what the skill decides: an article read whole against 14.4's legislation tail, and the italic the notes declare (G12)",
-   "sha256_now": "978b86ef2f23746f02a5182e4ff5320b992f402efebc8fa9f780f92865b42b32"
+   "changed_by": "feature/step19-3",
+   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
+   "sha256_now": "e0c12565e16956416825e3ca2bf0bef5a4a5cfb5a0e3ba7738243799831d7e7e"
   },
   "uk/scripts/validate_reject_all.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",
@@ -316,24 +316,24 @@
    "sha256_now": "69767c727c806f8dfae1df97be796f7d3d9248cca13a4db0e8583343633caa8e"
   },
   "uk/references/general-legal.md": {
-   "changed_by": "feature/step19-2",
-   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
-   "sha256_now": "4d0f89eaf4f4a0bf11067cebf714fa828f6abacb3c2f01acdc7783a105c50a0d"
+   "changed_by": "feature/step19-3",
+   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
+   "sha256_now": "6397bdead24530a19f78ded55a030656d352fe43ccd051b726665311dfe41255"
   },
   "uk/sub-lexicons/dutch-general-legal.md": {
-   "changed_by": "feature/step19-2",
-   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
-   "sha256_now": "419ef709855e32f9b12c5f9c9a33ca381521cd1289dab67b05b67702080ab4bb"
+   "changed_by": "feature/step19-3",
+   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
+   "sha256_now": "a830933b29b9c532ab4c82ed9b88f068100fef240b3a87b5ad50655d79c76d78"
   },
   "us/references/general-legal.md": {
-   "changed_by": "feature/step19-2",
-   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
-   "sha256_now": "a2320f5dcead71bb1e59ecb3bb0297b30838c7f26e199b78f317589cd837c340"
+   "changed_by": "feature/step19-3",
+   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
+   "sha256_now": "8edcce0a3f5c0d777eab2aec8f7848952e7281afdd6794e9501bcd9c46b9fc7b"
   },
   "us/sub-lexicons/dutch-general-legal.md": {
-   "changed_by": "feature/step19-2",
-   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
-   "sha256_now": "bf753527b2f383b385de9bb10b19bc9de178021b3a84aed82a96b9e669059897"
+   "changed_by": "feature/step19-3",
+   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
+   "sha256_now": "56d34602dde90b2e41d4370ba22feaa345e8ac08b656ef0c13921a48ff7e563d"
   },
   "us/sub-lexicons/japanese-general-legal.md": {
    "changed_by": "feature/step14-9-3-step-4-rules",
@@ -346,9 +346,9 @@
    "sha256_now": "00bbbafe0852b8071b716cfdcddea5f478b4042920b82011c948e0de018e9d3c"
   },
   "uk/sub-lexicons/dutch-energy-infrastructure.md": {
-   "changed_by": "feature/step19-2",
-   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
-   "sha256_now": "112bd2d724b1208866528b483cd058bf1d2fe377867c69675d92c132056d6c33"
+   "changed_by": "feature/step19-3",
+   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
+   "sha256_now": "89ef191bae766c00171bbe2434aa1bb9bf9baf843babcbe485cd9cb2e7281dfb"
   },
   "uk/sub-lexicons/dutch-corporate-ma-jv.md": {
    "changed_by": "feature/step19-2",
@@ -366,9 +366,9 @@
    "sha256_now": "f86616248c2d568062c267589f75f51cdca670e5b64e2652ab9b03f4df72ef8b"
   },
   "us/sub-lexicons/dutch-energy-infrastructure.md": {
-   "changed_by": "feature/step19-2",
-   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
-   "sha256_now": "b03c55d6a1cfd7c23554fca631e4c3640a2fd0f7f46638320f7578118674eba5"
+   "changed_by": "feature/step19-3",
+   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
+   "sha256_now": "4555d064787b44d052cb01d951bd675cd48c5e477236f1560dc0be6cb402b8a9"
   },
   "us/sub-lexicons/dutch-corporate-ma-jv.md": {
    "changed_by": "feature/step19-2",
@@ -379,6 +379,16 @@
    "changed_by": "feature/step19-2",
    "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
    "sha256_now": "ddb721f552da1d8a7f23aa3f4da093f1d1e19035e9e86b21f491c3e6957f79e6"
+  },
+  "uk/sub-lexicons/italian-energy-infrastructure.md": {
+   "changed_by": "feature/step19-3",
+   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
+   "sha256_now": "6dbe1c72f6e60bd4e041ef2bfddc803d365dc932a0a4e0fa65f77f3f142584fc"
+  },
+  "us/sub-lexicons/italian-energy-infrastructure.md": {
+   "changed_by": "feature/step19-3",
+   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
+   "sha256_now": "46922567c36b93ec27c70c201dd0db00a56ed3eaf8e8650491b8a4676a100797"
   }
  }
 }

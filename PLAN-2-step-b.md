@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-12-02, WORKER 24 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** Wouter's three rulings of 2026-12-02 recorded, then sub-step 19.2, the harvest, planned and built as its own pull request · the rulings in the decisions log, the charter's 5.2 and phase 3 block, replacing and never growing; 19.2's plan written into section 3.19 before any code, from the rule-by-rule probe, on the recommended answers until Wouter's arrive; each tree edited on its own, pushed under the per-step rule · **so that every phrase the compliance scan blocks has a row in the lexicon it cites, and 19.3 can generate the rules from rows without losing one** *(written immediately after the tag `rollback-2026-12-02b-start`)* |
+| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-12-03, WORKER 26 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** the dropped fast-check adoption parked, proved re-applicable, then sub-step 19.3, the compliance rules generated from the lexicon rows, built from worker 25's drafts on Wouter's answers of 11:45 and landed as its own pull request · the adoption patch proved against main in a scratch index before the checkout was restored; 19.3's plan amended in section 3.19 before any code; the rows notated, a development tool writing each tree's rule table, a test freezing every old phrase · **so that the compliance scan and the lexicon can never again say different things** *(written immediately after the branch switch to `feature/step19-3`, no tag)* |
 | **purpose** | so that goals (ii) and (iv) are BUILT — the formatting-defect classes closed and install-truncation made detectable — each fix pointing at a specific observed failure, never at theory |
 | **serves** | section 3 of `CLAUDE.md` — its **phase 2**, Building. *(This project has used the house's words since 2026-10-13 — phase, step, sub-step — and text dated before that keeps the old ones, read through the mapping in that charter's section 1.3. So do this document's records, whatever their date: each option's verdict and build record after its brief, §9.3's rows, and Parts Two and Four — rename (b2), 2026-10-19.)* |
 | **produces** | steps **3–22** — the fixes for goals (ii) and (iv), each merge-sized, each with its own acceptance condition |
@@ -4885,6 +4885,44 @@ confidentiality controls; the divergence baseline re-recorded. **TEST:** the sca
 `check_scoping`, `g12_shapes`, `instruction_rules`, `declared_language`, `sibling_import_integrity`), 19.2's
 covering suites and the five safety-guard suites; pushed under the per-step rule. **Size:** HEAVY, a session of
 its own; this plan lands with its build's pull request.
+
+**19.3's PLAN AMENDED BEFORE ANY CODE — worker 25, 2026-12-03, from the re-measurement** *(the census re-run and a
+row-by-row probe, both trees)*. The census holds: 45 literal rules, 4 patterns, 1 marker, 0 missing. Three things it
+could not show change HOW, never WHAT: **(1) rows are shared and mixed** — one row holds two rules' phrases (the
+self-reference row, the powers row), and others hold phrases no rule blocks (a stage note, a rendering reserved for
+another stage, a label that is right), so a rule takes ALL its row's quoted phrases unless its entry lists the ones
+it takes (9 rules do), and every untaken phrase in a named row is LISTED, never dropped; a row is named by its
+leading cells, per tree where they differ (three rows, authorised against authorized). **(2) The one generation
+rule has no silent plural** — a plural the generator made optional would fire a whole-word phrase on its own plural
+(*Delay LD* on *Delay LDs*), so instead a letter or word in round brackets inside a quoted phrase is optional
+(*power(s)*, *(the) necessary*), and a bracketed placeholder such as *[name]* marks words the scan does not see, the
+longest run without one being the phrase; seven rows per tree gain that notation, and one gains a placeholder phrase
+carrying its rule's open ending. **(3) Three rules keep a declared context** copied verbatim from their d516f29
+pattern — the cover-page label only at the end of its line, the Italian change-in-law phrase never before *and* or
+*or*, the Spanish heading alone on its line — because the phrase alone would match more; each is listed by name.
+**The 50 of 50 test** holds the d516f29 set fully expanded, optional parts both ways (69 phrases UK, 72 US, each
+proved against its old pattern when frozen), and every phrase must fire on its rule. The rest of the plan stands. **Wouter's answers of 2026-12-03, 11:45, settle all three** *(`DECISIONS-LOG.md`, that date)*: the three
+changes of HOW accepted (question 3); question 13's alignments are FOUR, not three — the property-rights
+note's *solar parks* made *solar farms* too, the same disagreement one line on (question 4); and the Avoid
+phrases no rule blocks stay LISTED by the generator, never blocked (question 5).
+
+**19.3's RESULT — worker 26, 2026-12-03, BUILT AND LANDED** *(its own pull request, pushed under 5.2's override)*.
+`tools/gen_lexicon_rules.py` writes 45 literal rules a tree between the GENERATED markers of `lexicon_compliance.py`,
+each naming its file and row, its message word for word; the 5 rules no phrase states sit in a declared hand-kept
+block it copies and lists by name; 14 untaken phrases a tree are listed, never blocked (question 5). Each tree had
+12 row edits first — seven notations, one placeholder phrase, the four Dutch alignments (question 4). **VERIFY**
+(`temp/s1203b_run.py verify`, 20 rows): both trees IDENTICAL to their rows, two runs the same bytes;
+`tests/test_lexicon_rules_generated.py` 20 of 20 — all 69 UK and 72 US phrases frozen from `d516f29` fire on their
+rule, and both controls go red; the scan before (main's checker) and after, on 13 invented paragraphs: the same 12
+blocks and 2 warnings, the three near misses silent in both, and the quoted context longer on ONE finding only (UK,
+the representative rule, whose first alternative is now the row's longer phrase — declared, the same rule on the
+same paragraph); the three confidentiality controls judged by content (leakage: only the two standing hits, the
+added lines clean; the sweep's candidates the calque phrases themselves and a published property-law note;
+publication: the 12 BLOCKING rows equal main's); the divergence baseline re-recorded from the index, 75 to 77
+entries. **TEST** (`temp/s1203b_run.py test`): the scan's own suites, 19.2's covering suites both trees, the five
+safety-guard suites and the step-B audits, `stepb_audit3`'s standing red by content. **One fix on the way:** the
+commit gate read a MOVED published message (the Spanish heading rule's, now in the hand-kept block) as a
+three-part name; its literal is split over two lines, the gate untouched and all 50 messages equal main's.
 
 ## 4. How each step is tested — THE METHOD
 
