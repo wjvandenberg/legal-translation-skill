@@ -3780,3 +3780,39 @@ load; a second full run on `705a089` was stopped. **The record is composed** —
 run's 147 PASS rows by name and re-runs `layout_mode` fresh (PASS, 22 of 22), recorded on `705a089`'s tree; the push
 gate accepted it with no override. **Never composed across a code change.** The precedent is 2026-10-09's composed TEST
 record; this is the first composed FULL run.
+
+## 2026-12-04, hop LT - fast check — the house's fast push check adopted (Wouter, 2026-12-03, question 6)
+
+**What:** the house's phase-10 release — `run_tests.py` v8 with `--fast`, `cycle_evidence.py` v5, `check_checkers.py`
+v25, `install_hooks.py` v17, `house_common.py` v21 and the pre-push hook's full-run block — adopted at the opening after
+step 19 closed, as Wouter ruled on 2026-12-03. Worker 25's parked patch (`temp/s1203_adoption.patch`, its sha256
+checked in full) was applied on main `3f0b920`: its eight code files unchanged, main having moved only under its three
+document hunks, which were rewritten to today's facts instead. Each script's fingerprint equals git's object id at the
+house's phase-10 commit `5060033`; the hook block sits between its markers, this project's own lines outside untouched.
+**Not the house's later release:** the house main moved the same afternoon (`396cf45`, its phase 11) to
+`cycle_evidence.py` v6, `auto_mode_guard.py` v6 and `install_hooks.py` v18 — a new commit-gate row and a new hook kind
+in the hook settings — so those three rows are declared by content and adopted in a pull request of their own (the
+hop's question 1, the recommended option taken). **The project change:** `verify.config.json` gains `tests.fast.always`
+— the five safety-guard suites — and two `covers`, each on the only suite that runs the file: `baseline_unmodified`
+claims `tests/baselines/baseline-divergences.json`, `pre_push_hook` claims `tools/hooks/pre-push`. And
+`tests/test_pre_push_hook.py` moved with the hook: its stub knew only the old one-argument call, so the new block's
+`--remote`, `--ref` and `--from` read as a refusal (7 of 14 red on 2026-12-03); now 14 of 14.
+
+**Worker 25's eight red groups, each re-run ALONE through the runner's own judges** (`temp/s1204f_groups.py`; worker
+25's helper had judged every group by its exit code):
+**all eight PASS, none needing a code change.** `pre_push_hook` 14 of 14 (worker 25's red predates the test moving
+with the hook); `precommit_gate` 11 of 11 in 232.7 s and the `verify_expected` entry point clean in 150.6 s (both had
+been ended by the time limit under load, at 948 s and 1,071 s); the `auto_mode_headless` selftest in 196.8 s (it had run
+beside another suite); and four entry points that START and report a finding, which the runner counts as a pass:
+`check_checkers` the rows the house moved after phase 10, `auto_mode_headless --dry-run` the auto-mode state STOPPED,
+`vocabulary_census` one old word in `tests/make_fixtures.py`, a file this change does not touch, and `verify_code` its
+standing findings (it exits 1 by design, `verify.config.json` says).
+
+**How a push goes from here:** a push whose fast check does not widen is pushed on its fast record
+(`cycle_evidence.py fast -- run_tests.py --fast`); one that widens — a changed `verify.config.json`, which nothing
+covers by design, or a file no suite names — goes as the 2026-12-02 rule says, its checks and then
+`HOUSE_PUSH_WITHOUT_FULL_RUN` with a reason; ONE full run per step, on the pull request closing it, a suite lost to
+load re-run alone and the record composed (13:12 today). The 2026-12-02 override yields as it said it would. This
+adoption's own push widened (it changes the config) and went under the override. **Where it is written:**
+the charter's section 5.2, its first bullet, rewritten in the same four lines; it now also carries the 13:12 ruling,
+until now in this log and section 7 only.

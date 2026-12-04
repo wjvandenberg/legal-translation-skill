@@ -83,9 +83,9 @@ check_push() {
         return 3
     fi
     if [ -n "$py" ]; then
-        "$py" "$checker" check-push "$1"
+        "$py" "$checker" check-push "$@"
     elif command -v uv >/dev/null 2>&1; then
-        uv run python "$checker" check-push "$1"
+        uv run python "$checker" check-push "$@"
     else
         echo "  no Python to run cycle_evidence.py: house.python is not set and uv is not on the hook's PATH."
         echo "  A bare 'python' is not tried - it is whatever the PATH holds. Name one:"
@@ -102,20 +102,31 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     esac
 
     # A TAG MOVES NO BRANCH. When the remote already has every commit it reaches, as far as this repository's
-    # remote-tracking refs know, it carries nothing for a full run to vouch for. Not for a branch: one pushed
-    # with the override and then main moved onto it would put unvouched work on main. Any doubt is checked.
+    # remote-tracking refs know, it carries nothing for a full run to vouch for - and the CHECKER decides what
+    # that means (--name-only): a name only for a project with no fast key, a publication for one with it. Not
+    # for a branch: one pushed with the override and then main moved onto it would put unvouched work on main.
+    nameonly=""
     case "$remote_ref" in
         refs/tags/*)
             if new=$(git rev-list --max-count=1 "$local_sha" --not --remotes="$remote" 2>/dev/null) \
                 && [ -z "$new" ]; then
-                echo "pre-push: $local_ref carries no commit '$remote' lacks - a name only, not checked." >&2
-                continue
+                nameonly="--name-only"
             fi
             ;;
     esac
 
-    answer=$(check_push "$local_sha" 2>&1)
+    answer=$(check_push "$local_sha" --remote "$remote" --ref "$remote_ref" --from "$remote_sha" $nameonly 2>&1)
     rc=$?
+    # AN OLDER CHECKER (before v5) TAKES ONE ARGUMENT AND REFUSES THE REST: ask it the old way, and skip a
+    # name-only tag as this hook did before - so copying the hook first never refuses every push.
+    if [ "$rc" -eq 2 ] && printf '%s' "$answer" | grep -q "needs exactly one commit"; then
+        if [ -n "$nameonly" ]; then
+            echo "pre-push: $local_ref carries no commit '$remote' lacks - a name only, not checked." >&2
+            continue
+        fi
+        answer=$(check_push "$local_sha" 2>&1)
+        rc=$?
+    fi
     if [ "$rc" -eq 0 ]; then
         printf 'pre-push: %s ALLOWED%s\n' "$local_ref" "${answer#*PUSH ALLOWED}" >&2
         continue
@@ -128,15 +139,25 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     fi
 
     echo "" >&2
-    echo "  BLOCKED: no full run vouches for $local_ref ($local_sha) on '$remote'." >&2
+    echo "  BLOCKED: no check vouches for $local_ref ($local_sha) on '$remote'." >&2
     printf '%s\n' "$answer" | sed 's/^/  /' >&2
     echo "" >&2
     case "$rc" in
         3|126|127)                              # the hook's own, or house.python not found or not runnable
             echo "  The check could not be made here: put right what is named above, then push again." >&2 ;;
         *)
-            echo "  Run the full suite on this commit's CLEAN tree, then push again:" >&2
-            echo "    <python> <path to>/cycle_evidence.py full -- <the full test command>" >&2 ;;
+            # WHICH CHECK IS OWED, read off the checker's answer: the fast check only when it asks for one.
+            if printf '%s' "$answer" | grep -q "a full run is owed"; then
+                echo "  A FULL RUN IS OWED, for the reason named above. Run the full suite on this commit's CLEAN" >&2
+                echo "  or fully staged tree, then push again:" >&2
+                echo "    <python> <path to>/cycle_evidence.py full -- <the full test command>" >&2
+            elif printf '%s' "$answer" | grep -q "run the fast check"; then
+                echo "  THE FAST CHECK IS OWED. Run it on this commit's clean tree, then push again:" >&2
+                echo "    <python> <path to>/cycle_evidence.py fast -- <python> <path to>/run_tests.py --fast" >&2
+            else
+                echo "  Run the full suite on this commit's CLEAN tree, then push again:" >&2
+                echo "    <python> <path to>/cycle_evidence.py full -- <the full test command>" >&2
+            fi ;;
     esac
     echo "" >&2
     if [ -n "$reason" ]; then

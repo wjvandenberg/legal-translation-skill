@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """check_checkers.py - is this project's copy of each standard script current?
-CHECKER VERSION 24 (2026-11-12)
+CHECKER VERSION 25 (2026-12-02)
+
+v25 - A MISSING FAST LIST IS NAMED AS THE OPENING'S DECISION (phase 10, sub-step 7). Once the shared run_tests.py
+can run --fast, a project holding tools/run_tests.py gets one more row, `tests.fast`: CURRENT when a verify.config.json
+at its root or one folder down has a `fast` key under `tests`; ABSENT when `checkers.declared_absent` names
+`tests.fast` with its reason; MISSING - a decision, counted like any other - when it has neither, because until it
+declares one every push owes a full run (Wouter's answer 4: the list is declared at the project's next opening). No
+row where the shared runner has no --fast or the project has no runner, so nothing changes for a project the fast
+check cannot reach.
 
 Every project gets its OWN COPY of the standard scripts in its tools\\ folder. Copies drift:
 the shared one gets fixed and yours does not hear about it, or yours gets edited and the fix
@@ -484,6 +492,42 @@ def classify_hook(project: Path, shared: Path):
                       "edit. Record why with a FORKED FROM header, or re-copy the block")
 
 
+# ------------------------------------------------------------------ the fast list, v25
+
+FAST = "tests.fast"
+
+
+def classify_fast(project: Path, shared: Path, declared):
+    """(verdict, detail) for the project's fast list; (None, None) for no row - the shared runner has no --fast, or
+    this project has no tools/run_tests.py for a fast list to choose from."""
+    try:
+        if b"--fast" not in (shared / "run_tests.py").read_bytes():
+            return None, None
+    except OSError:
+        return None, None
+    if FAST in declared:
+        return ABSENT, declared[FAST]
+    if not (project / "tools" / "run_tests.py").is_file():
+        return None, None
+    for cfg in [project / CONFIG_NAME, *sorted(project.glob(f"*/{CONFIG_NAME}"))]:
+        try:
+            tests = json.loads(cfg.read_text(encoding="utf-8-sig")).get("tests")
+        except (OSError, ValueError, AttributeError):
+            continue
+        if isinstance(tests, dict) and "fast" in tests:
+            fast = tests["fast"] if isinstance(tests["fast"], dict) else {}
+            return CURRENT, (f"declared in {cfg.relative_to(project).as_posix()}: "
+                             f"{len(fast.get('always') or [])} suite(s) every fast check runs")
+    return MISSING, ("no 'fast' key under 'tests' - THIS OPENING'S DECISION: declare tests.fast.always, the safety "
+                     "suites every push runs, and pushes go on a fast check; or declare 'tests.fast' absent with "
+                     "its reason. Until then every push owes a full run")
+
+
+def run_fast(project: Path, shared: Path, declared):
+    v, d = classify_fast(project, shared, declared)
+    return [] if v is None else [(FAST, v, d)]
+
+
 def run_hook(project: Path, shared: Path):
     """The hook's row, or none when the shared folder holds no hook. Kept out of run(), which
     --adopt walks: adopt copies whole files, and the hook may be a project's guard around the block."""
@@ -537,6 +581,10 @@ def report(rows, refused=(), stale=()):
             print("hooks/pre-push -> its row says what to re-copy: the whole file, or only the lines")
             print("            between its full-run markers where the hook is the project's own.")
             print("            By hand - --adopt never writes a hook.")
+        if any(n == FAST and v in FAILING for n, v, _ in rows):
+            print("tests.fast -> the opening's decision: add \"fast\": {\"always\": [the safety suites]} under")
+            print("            \"tests\" in verify.config.json, or \"checkers\": {\"declared_absent\":")
+            print("            {\"tests.fast\": \"why\"}}. Until then every push owes a full run.")
     return 1 if bad else 0
 
 
@@ -892,12 +940,68 @@ def selftest() -> int:
         ok &= roster_selftest(tmp, shared)
         ok &= adopt_selftest(tmp)
         ok &= hook_selftest(tmp)
+        ok &= fast_selftest(tmp)
     finally:
         # git writes its objects read-only, which Windows will not delete without help
         cleanup = "onexc" if sys.version_info >= (3, 12) else "onerror"
         shutil.rmtree(tmp, **{cleanup: _writable_then_retry})
     print("\nSELFTEST: " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
+
+
+def fast_selftest(tmp: Path) -> bool:
+    """v25: the fast list's row - each verdict beside the state that gives another, and the run's exit code through
+    main(), since a MISSING row that never reached the exit code would be decoration."""
+    import contextlib
+    import io
+    print("\nSELFTEST - the fast list's row (v25)\n")
+    base = tmp / "fastlist"
+    shared = base / "shared"
+    shared.mkdir(parents=True)
+    (shared / "run_tests.py").write_text("# CHECKER VERSION 8\n# --fast\n", encoding="utf-8")
+    plain = base / "shared-plain"
+    plain.mkdir()
+    (plain / "run_tests.py").write_text("# CHECKER VERSION 7\n", encoding="utf-8")
+    n = iter(range(100))
+
+    def project(config=None, sub_config=None, runner=True) -> Path:
+        p = base / f"p{next(n):02d}"
+        (p / "tools").mkdir(parents=True)
+        if runner:
+            (p / "tools" / "run_tests.py").write_text("# CHECKER VERSION 8\n# --fast\n", encoding="utf-8")
+        if config is not None:
+            (p / CONFIG_NAME).write_text(json.dumps(config), encoding="utf-8")
+        if sub_config is not None:
+            (p / "sub").mkdir()
+            (p / "sub" / CONFIG_NAME).write_text(json.dumps(sub_config), encoding="utf-8")
+        return p
+
+    def verdict(p, sh=shared):
+        declared, _ = read_declared_absent(p)
+        return classify_fast(p, sh, declared)[0]
+
+    def rc_of(p):
+        with contextlib.redirect_stdout(io.StringIO()) as buf:
+            rc = report(run_fast(p, shared, read_declared_absent(p)[0]))
+        return rc, buf.getvalue()
+
+    no_key = project({"tests": {"suites": []}})
+    rows = [
+        ("no fast key is MISSING, a decision", verdict(no_key) == MISSING and rc_of(no_key)[0] == 1
+         and "OPENING'S DECISION" in rc_of(no_key)[1], verdict(no_key)),
+        ("a fast key at the root is CURRENT", verdict(project({"tests": {"fast": {"always": ["guard"]}}})) == CURRENT,
+         ""),
+        ("a fast key one folder down is CURRENT", verdict(project({}, {"tests": {"fast": {}}})) == CURRENT, ""),
+        ("declared absent with a reason is ABSENT",
+         verdict(project({"checkers": {"declared_absent": {FAST: "a one-file tool with no suites"}}})) == ABSENT, ""),
+        ("a shared runner with no --fast gives no row", verdict(no_key, plain) is None, ""),
+        ("a project with no runner gives no row", verdict(project({}, runner=False)) is None, ""),
+    ]
+    ok = True
+    for label, good, got in rows:
+        ok &= good
+        print(f"  {'OK  ' if good else 'MISS'} {label:<44} {got}")
+    return ok
 
 
 def config_selftest(tmp: Path, shared: Path) -> bool:
@@ -1451,9 +1555,10 @@ def main(argv=None):
             print("       roster arm on its own, before or after.")
             return 2
         rc_adopt = adopt(project, shared, declared)
-        return max(report(run(project, shared, declared) + run_hook(project, shared), refused, stale),
-                   rc_adopt)
-    rc = report(run(project, shared, declared) + run_hook(project, shared), refused, stale)
+        return max(report(run(project, shared, declared) + run_hook(project, shared)
+                          + run_fast(project, shared, declared), refused, stale), rc_adopt)
+    rc = report(run(project, shared, declared) + run_hook(project, shared) + run_fast(project, shared, declared),
+                refused, stale)
     rows, void = ([], None) if not args.roster else check_roster(Path(args.roster), shared)
     rc_roster = roster_report(rows, void, declared=bool(args.roster))
     # The WORSE code wins, and 2 > 1 > 0 orders them correctly already: "the instrument
