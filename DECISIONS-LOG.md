@@ -3770,3 +3770,13 @@ total or the exit code: a text box's paragraphs counted and listed twice; neighb
 numbers can merge into one space-grouped token; clause numbers counted as point decimals; an empty `paragraphs.json`
 reported as a missing `--with-source`. **19.7 merges unchanged**, and the four go into one small pull request of their
 own before phase 3, with its own VERIFY and TEST.
+
+## 2026-12-04, Wouter's ruling at 13:12 — step 19's full run composed: only the timed-out suite re-run
+
+**Relayed by the conductor:** *"But why don't you just do only the lay out test again? This is so inefficient."* Step
+19's first full run (on `d2c3bb8`) passed 147 of 148 rows, `layout_mode` alone ended by the 900 s wall-clock limit under
+load; a second full run on `705a089` was stopped. **The record is composed** — one command through
+`tools/cycle_evidence.py full` that asserts the tree differs from the first run's by this file only, reads the first
+run's 147 PASS rows by name and re-runs `layout_mode` fresh (PASS, 22 of 22), recorded on `705a089`'s tree; the push
+gate accepted it with no override. **Never composed across a code change.** The precedent is 2026-10-09's composed TEST
+record; this is the first composed FULL run.

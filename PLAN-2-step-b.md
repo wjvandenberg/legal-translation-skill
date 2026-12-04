@@ -5082,6 +5082,16 @@ on the branch's exact clean tip, through `tools/cycle_evidence.py full`**, the p
 request squash-merged on green. Nothing in the step was changed by the run's result unless a later dated line here
 says so. **Step 19 is CLOSED; 19.1 to 19.7 are #205 to #210 and 19.7's pull request.**
 
+**THE FULL RUN, AS IT HAPPENED — 2026-12-04, Wouter's ruling at 13:12:** the first run, on `d2c3bb8`, passed 147 of
+148 rows (131 of 132 suites, all 15 entry points); `layout_mode` alone was ended by the runner's 900 s wall-clock
+limit, the machine under load, 9,738 s in all — VOID, not a finding. A second full run started on `705a089` (the
+decisions-log entry added, nothing else) and was stopped on Wouter's word: *"why don't you just do only the lay out
+test again?"* **The record is COMPOSED, one command through `tools/cycle_evidence.py full` on `705a089`'s tree**
+(`temp/s1204c_composed_full.py`): it asserts the tree differs from the first run's by `DECISIONS-LOG.md` only, reads
+the first run's 147 PASS rows by name, and re-ran `layout_mode` alone and fresh — **PASS, 22 of 22 checks, 552.6 s**,
+the LibreOffice warm conversion 30.6 s before it. The push gate accepted it with NO override; a prose-only commit after
+it rides on that record, as the gate allows.
+
 ## 4. How each step is tested — THE METHOD
 
 
