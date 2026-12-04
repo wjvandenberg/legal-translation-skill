@@ -14,7 +14,8 @@ HOW. The hook is run as Git runs it - by Git's own `sh`, with the remote as its 
 lines on standard input - from inside a scratch repository made by `git init` in a temporary folder, never
 this one. That repository holds a stub `tools/cycle_evidence.py`, which the hook finds exactly where it finds
 the real one: the stub writes down every commit it is asked about and answers `check-push` with 0 only for the
-commits a case says a full run vouches for. `house.python` is set there to this interpreter, so the hook calls
+commits a case says a full run vouches for - with the house v5 block's `--remote`, `--ref` and `--from` after
+the commit, as the hook passes them since the fast push check was adopted (2026-12-03). `house.python` is set there to this interpreter, so the hook calls
 the stub directly. The refs are invented: the hook reads only their text, so no commit has to exist. Every
 inherited GIT_* variable and both override variables are cleared, so the case sets them, nothing else.
 
@@ -52,7 +53,7 @@ from pathlib import Path
 with open(Path(__file__).resolve().parent / "asked.log", "a", encoding="utf-8") as log:
     print(" ".join(sys.argv[1:]), file=log)
 vouched = os.environ.get("PRE_PUSH_TEST_VOUCHED", "").split()
-if len(sys.argv) == 3 and sys.argv[1] == "check-push" and sys.argv[2] in vouched:
+if len(sys.argv) >= 3 and sys.argv[1] == "check-push" and sys.argv[2] in vouched:
     print("  PUSH ALLOWED - the stub vouches for this commit")
     sys.exit(0)
 print("  PUSH REFUSED - the stub vouches for nothing else")
@@ -78,13 +79,13 @@ CASES = [
     ("LT_ALLOW_MAIN_PUSH=1 passes the guard, and a vouched commit is pushed",
      [push(MAIN, A)], {"LT_ALLOW_MAIN_PUSH": "1"}, [A], 0, [A], "LT_ALLOW_MAIN_PUSH=1"),
     ("LT_ALLOW_MAIN_PUSH=1 passes the guard only: an unvouched commit is still refused",
-     [push(MAIN, A)], {"LT_ALLOW_MAIN_PUSH": "1"}, [], 1, [A], "no full run vouches for"),
+     [push(MAIN, A)], {"LT_ALLOW_MAIN_PUSH": "1"}, [], 1, [A], "no check vouches for"),
     ("LT_ALLOW_MAIN_PUSH set to anything but 1 overrides nothing",
      [push(MAIN, A)], {"LT_ALLOW_MAIN_PUSH": "yes"}, [A], 1, [], "BLOCKED: direct push to main"),
     ("a branch a full run vouches for is pushed",
      [push(BRANCH, A)], {}, [A], 0, [A], f"{BRANCH} ALLOWED"),
     ("a branch no full run vouches for is refused",
-     [push(BRANCH, A)], {}, [], 1, [A], f"no full run vouches for {BRANCH}"),
+     [push(BRANCH, A)], {}, [], 1, [A], f"no check vouches for {BRANCH}"),
     ("HOUSE_PUSH_WITHOUT_FULL_RUN with a 14-character reason is refused as too short",
      [push(BRANCH, A)], {"HOUSE_PUSH_WITHOUT_FULL_RUN": SHORT}, [], 1, [A], "too short to be a reason"),
     ("HOUSE_PUSH_WITHOUT_FULL_RUN with a 15-character reason pushes without a full run",
@@ -92,7 +93,7 @@ CASES = [
     ("main on the SECOND ref line is refused, every commit vouched for",
      [push(BRANCH, A), push(MAIN, B)], {}, [A, B], 1, [], "BLOCKED: direct push to main"),
     ("every saved line reaches the full-run block: an unvouched second branch refuses the push",
-     [push(BRANCH, A), push(OTHER, B)], {}, [A], 1, [A, B], f"no full run vouches for {OTHER}"),
+     [push(BRANCH, A), push(OTHER, B)], {}, [A], 1, [A, B], f"no check vouches for {OTHER}"),
     ("a deletion carries no commit, so it is pushed without asking",
      [f"(delete) {ZERO} {BRANCH} {A}"], {}, [], 0, [], ""),
 ]
@@ -151,7 +152,9 @@ def run_case(sh, hook, repo, case):
     except subprocess.TimeoutExpired:
         return "the hook did not finish in 120 s"
     out = (r.stdout + r.stderr).decode("utf-8", "replace")
-    asked = [ln.split()[-1] for ln in log.read_text(encoding="utf-8").splitlines()] if log.exists() else []
+    # The commit is the word after check-push: since the house's v5 block (2026-12-03) the hook also passes
+    # --remote, --ref and --from, so the LAST word is no longer the commit.
+    asked = [ln.split()[1] for ln in log.read_text(encoding="utf-8").splitlines()] if log.exists() else []
     wrong = []
     if r.returncode != want_rc:
         wrong.append(f"exit {r.returncode}, wanted {want_rc}")

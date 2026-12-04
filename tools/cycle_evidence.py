@@ -1,6 +1,32 @@
 #!/usr/bin/env python3
 """cycle_evidence.py - did VERIFY and TEST actually run, against the content being committed?
-CHECKER VERSION 4 (2026-11-12)
+CHECKER VERSION 5 (2026-12-02)
+
+v5 - A STOPPED FULL RUN PICKS UP WHERE IT STOPPED (phase 10, sub-step 3). `full` now keys its run - the staged tree
+plus a 12-character hash of this interpreter's path and version - and hands the key and a record file to the command
+in HOUSE_RUN_KEY and HOUSE_RUN_RECORD, with the piece number in HOUSE_RUN_PIECE; run_tests.py (v8) appends a plan line
+and one line per group as each ends. `full -- <cmd>` starts a NEW run, rewriting the record; `full --resume -- <cmd>`
+continues the LATEST one - HOUSE_RUN_RESUME=1, so the runner skips every group already passed under the key - and
+REFUSES, running nothing, when there is no record, when its key is another (a content change, which covers every
+tracked tool and config, or another interpreter: both keys are named) or when it is older than RESUME_HOURS. A
+failure and a time-out are FAIL and run again. On exit 0 the record decides: every planned group of every root must
+have a passing LAST line, one plan per root and one interpreter across the pieces, or nothing is recorded (exit 2,
+naming what is missing); the gate prints "one run, N of N groups" or "combined from K pieces, N of N groups", and the
+full record keeps both numbers for the push check. A command that writes no group lines is recorded as before, as
+one run. verify and test never pass the variables on, so they can never write into a full run's record.
+
+v5 also - THE FAST RECORD AND THE PUSH RULE (phase 10, sub-step 5). `fast -- <cmd>` runs on a clean or fully staged
+tree, as `full` does, and records under FAST_KEY by that tree, naming the full run it builds on - the nearest ancestor
+of HEAD with a full record, handed to the command as HOUSE_FAST_BASE so run_tests.py --fast builds on the same one.
+It records no TEST: a fast pick is not a covering set. `check-push <commit> [--remote N] [--ref R] [--from SHA]`, the
+pre-push hook's call, then decides for a project that has ADOPTED the fast check - a tracked verify.config.json whose
+`tests` has a `fast` key; any other keeps today's rule exactly. A FULL RUN IS OWED, and the refusal names which, when
+a pushed commit carries a `Step-Closed:` line (the range is --from..commit, or the commits on no remote-tracking ref),
+when the remote ref is a tag or the remote is named in `git config --get-all house.fullremotes`, when
+HOUSE_PUSH_FULL=1, or when the nearest full run is more than SAFETY_DAYS old or there is none; owed, today's rule
+decides. Not owed, a fast record on exactly this content passes - or on the nearest ancestor when only documents
+changed since - as does anything today's rule passes. A full pass names how it was made: one run, or combined from K
+pieces. Wouter's design and his answers 1, 3 and 6 of 2026-12-01; evidence/EVIDENCE-fast-push.md section 8.
 
 If a project's copy says a lower version than this one, it is stale - see the "Checkers"
 line for each version in ...\\Coding\\templates\\TEMPLATE-CHANGELOG.md and re-copy.
@@ -16,7 +42,10 @@ reading the tree, only by recording something at the moment a command runs.
     uv run python tools/cycle_evidence.py na verify "<why it does not apply, 15+ chars>"
     uv run python tools/cycle_evidence.py check          # what a pre-commit hook calls
     uv run python tools/cycle_evidence.py full -- <the full test command>   # v4: clean or FULLY STAGED
+    uv run python tools/cycle_evidence.py full --resume -- <the same command>   # v5: only the groups left
     uv run python tools/cycle_evidence.py check-push <commit>   # v2: what a pre-push hook calls
+    uv run python tools/cycle_evidence.py fast -- <the fast command>   # v5: run_tests.py --fast, recorded by tree
+    uv run python tools/cycle_evidence.py check-push <commit> --remote <name> --ref <remote ref> --from <sha> [--name-only]
     uv run python tools/cycle_evidence.py status
     uv run python tools/cycle_evidence.py status --passes [--since 2026-11-12T09:30]   # v4
     uv run python tools/cycle_evidence.py --selftest     # prove every check can FAIL
@@ -162,8 +191,26 @@ LEDGER_KEY = "passes:"
 #: and still leaves the store a small file read on every commit.
 LEDGER_CAP = 200
 
-#: v4. The phases the ledger counts - the two of PHASES and the push record's full run.
-LEDGER_PHASES = PHASES + ("full",)
+#: v4. The phases the ledger counts - the two of PHASES and the push record's full run; v5 adds the fast check.
+LEDGER_PHASES = PHASES + ("full", "fast")
+
+#: v5. The store key for fast checks - like FULL_KEY, a name git refuses as a branch.
+FAST_KEY = "fast-runs:"
+
+#: v5. The safety net: past this many days since the nearest full run, a push owes one - Wouter's answer 3.
+SAFETY_DAYS = 14
+
+#: v5. The line that says a commit closes a STEP - written only on the step's last sub-step (Wouter's answer 1).
+STEP_CLOSED_RE = re.compile(r"^Step-Closed:[ \t]*(\S.*)$", re.M)
+
+#: v5. The variables `full` hands its command - and that verify and test strip, so neither writes into a full run.
+RUN_ENV = ("HOUSE_RUN_RECORD", "HOUSE_RUN_KEY", "HOUSE_RUN_PIECE", "HOUSE_RUN_RESUME")
+
+#: v5. How old a run's record may be and still be resumed - Wouter's A1, 2026-12-01.
+RESUME_HOURS = 72
+
+#: v5. The statuses a group passed with - the three the runner's exit code treats as passing.
+GROUP_PASSED = ("PASS", "JUDGE", "N/A")
 
 DEFAULT_CONFIG = {
     "store": "temp/.cycle-evidence.json",
@@ -311,6 +358,8 @@ def record(root: Path, store: Path, phase: str, cmd, cwd: Path | None = None) ->
     print(f"  [{phase}] in {where}")
     sys.stdout.flush()
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    for k in RUN_ENV:                      # v5: a verify or test run never writes into a full run's record
+        env.pop(k, None)
     start, t0 = time.strftime("%Y-%m-%dT%H:%M:%S"), time.monotonic()
     rc = subprocess.run(cmd, cwd=str(where), env=env, stdin=subprocess.DEVNULL).returncode
     seconds, content, name = time.monotonic() - t0, worktree_hash(root), branch(root)
@@ -398,7 +447,118 @@ def staged_tree(root: Path):
     return out if rc == 0 and out else None
 
 
-def record_full(root: Path, store: Path, cmd, cwd: Path | None = None) -> int:
+# --------------------------------------------------------------------------- resume, v5
+
+def groups_path(store: Path) -> Path:
+    """v5. The group record, beside the store and ignored with it. A record placed where the ignore rules do not
+    reach is an untracked file, which the full run's own after-check refuses - so a misplacement fails closed."""
+    return store.with_name(store.stem + "-groups.jsonl")
+
+
+def interpreter_id() -> str:
+    """v5. A 12-character hash of this interpreter's path and version - the same formula as run_tests.py's, and
+    never the path, which can carry a username and is printed in a refusal."""
+    return hashlib.sha256(f"{sys.executable}|{sys.version.split()[0]}".encode("utf-8")).hexdigest()[:12]
+
+
+def run_key(tree: str) -> str:
+    return f"{tree}:{interpreter_id()}"
+
+
+def short_key(key: str) -> str:
+    """A key as a refusal prints it: the tree's first 12 and the interpreter hash."""
+    tree, _, py = (key or "").partition(":")
+    return f"{tree[:12]}:{py}" if py else (key or "")[:12]
+
+
+def group_lines(path: Path) -> list:
+    """Every whole JSON object line in the group record - a line cut by a hand stop is skipped, an absent file []."""
+    try:
+        raw = path.read_bytes().decode("utf-8", "replace")
+    except OSError:
+        return []
+    out = []
+    for ln in raw.splitlines():
+        try:
+            d = json.loads(ln)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(d, dict):
+            out.append(d)
+    return out
+
+
+def _line(d: dict) -> bytes:
+    return (json.dumps(d, sort_keys=True) + "\n").encode("utf-8")
+
+
+def open_piece(path: Path, key: str, resume: bool):
+    """(piece number, None) with the record ready for the command, or (None, why it may not run).
+
+    A NEW run REWRITES the record with one header, so a resume can only ever continue the latest run. A resume
+    appends a piece line - and refuses, running nothing, on no record, another key, or a header too old (A1, A4)."""
+    now = time.time()
+    stamp = time.strftime("%Y-%m-%dT%H:%M:%S")
+    if not resume:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(_line({"t": "run", "key": key, "piece": 1, "epoch": now, "when": stamp}))
+        return 1, None
+    lines = group_lines(path)
+    head = next((d for d in lines if d.get("t") == "run"), None)
+    if head is None:
+        return None, "there is no stopped run to resume here - start one with `full -- <cmd>`"
+    if head.get("key") != key:
+        return None, (f"the stopped run was on {short_key(head.get('key'))} and this is {short_key(key)} "
+                      f"(tree:interpreter) - the content or the interpreter changed, so no group it passed "
+                      f"counts here; start a new run with `full -- <cmd>`")
+    age = (now - float(head.get("epoch") or 0)) / 3600
+    if age > RESUME_HOURS:
+        return None, (f"the stopped run began {age:.0f} hours ago, past the {RESUME_HOURS} a resume may span - "
+                      f"start a new run with `full -- <cmd>`")
+    piece = 1 + max(int(d.get("piece") or 0) for d in lines if d.get("t") in ("run", "piece"))
+    with open(path, "ab") as f:
+        f.write(_line({"t": "piece", "key": key, "piece": piece, "epoch": now, "when": stamp}))
+    return piece, None
+
+
+def combine(path: Path, key: str):
+    """(pieces, groups, why-not) from the record under KEY; pieces is 0 when the command wrote no plan at all.
+
+    THE GATE'S HALF OF COMBINING, read off the record, beside the runner's exit code: every planned group of every
+    root has a line and its LAST line passed; each root planned the same groups in every piece; one interpreter ran
+    them all. Any miss names itself, and nothing is recorded."""
+    lines = [d for d in group_lines(path) if d.get("key") == key]
+    plans = [d for d in lines if d.get("t") == "plan"]
+    if not plans:
+        return 0, 0, None
+    planned, pieces = {}, set()
+    for p in plans:
+        pieces.add(p.get("piece"))
+        groups = tuple(tuple(g) for g in p.get("groups") or [])
+        if planned.setdefault(p.get("root"), groups) != groups:
+            return len(pieces), 0, (f"the groups planned under {Path(str(p.get('root'))).name} differ between "
+                                    f"pieces, so the pieces are not one run")
+    pythons = {d.get("python") for d in lines if d.get("t") in ("plan", "group")}
+    if len(pythons) > 1:
+        return len(pieces), 0, f"the pieces ran under {len(pythons)} interpreters, so they are not one run"
+    last = {}
+    for d in lines:
+        if d.get("t") == "group":
+            last[(d.get("root"), d.get("name"), d.get("command"))] = d
+    total = sum(len(g) for g in planned.values())
+    missing = [n for r, gs in planned.items() for n, c in gs if (r, n, c) not in last]
+    failed = [n for r, gs in planned.items() for n, c in gs
+              if (r, n, c) in last and last[(r, n, c)].get("status") not in GROUP_PASSED]
+    if missing or failed:
+        return len(pieces), total, (f"{total - len(missing) - len(failed)} of {total} groups passed - "
+                                    + "; ".join(x for x in (
+                                        f"{len(missing)} never ran ({', '.join(missing[:5])})" if missing else "",
+                                        f"{len(failed)} last failed ({', '.join(failed[:5])})" if failed else "")
+                                        if x))
+    return len(pieces), total, None
+
+
+def record_full(root: Path, store: Path, cmd, cwd: Path | None = None, resume: bool = False) -> int:
     """Run the FULL suite and record it against the TREE THE NEXT COMMIT WOULD CARRY - only on a
     FULLY STAGED tree, only on exit 0, and only if the index, the worktree and HEAD are all
     unmoved afterwards (THE PUSH RECORD and ONE RUN FOR TEST AND FULL, above).
@@ -407,6 +567,9 @@ def record_full(root: Path, store: Path, cmd, cwd: Path | None = None) -> int:
     regenerated fixture, a rewritten config - passes against content that is in no commit, and
     a record taken then would vouch for a tree it never saw. v4 adds the index to it: a run that
     STAGES something leaves nothing unstaged, and only the tree id shows that it moved.
+
+    v5: RESUME continues the latest run under the same key, or refuses having run nothing (open_piece); on exit 0
+    the group record must combine (combine) before anything is recorded.
     """
     why = not_fully_staged(root)
     if why:
@@ -423,10 +586,21 @@ def record_full(root: Path, store: Path, cmd, cwd: Path | None = None) -> int:
     head = git_text(root, "rev-parse", "HEAD")[1]
     staged = tree != tree_of(root, "HEAD")
     where = Path(cwd) if cwd else root
+    key, gpath = run_key(tree), groups_path(store)
+    piece, why = open_piece(gpath, key, resume)
+    if why:
+        print(f"  [full] RESUME REFUSED - {why}. Nothing was run or recorded.")
+        return RC_COULD_NOT_RUN
     print(f"  [full] {' '.join(cmd)}")
-    print(f"  [full] in {where}, on tree {tree[:12]}")
+    print(f"  [full] in {where}, on tree {tree[:12]}"
+          + (f" - piece {piece} of a resumed run" if resume else ""))
     sys.stdout.flush()
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", HOUSE_RUN_RECORD=str(gpath), HOUSE_RUN_KEY=key,
+               HOUSE_RUN_PIECE=str(piece))
+    if resume:
+        env["HOUSE_RUN_RESUME"] = "1"
+    else:
+        env.pop("HOUSE_RUN_RESUME", None)  # an inherited flag must not turn a new run into a resume
     start, t0 = time.strftime("%Y-%m-%dT%H:%M:%S"), time.monotonic()
     rc = subprocess.run(cmd, cwd=str(where), env=env, stdin=subprocess.DEVNULL).returncode
     seconds, name = time.monotonic() - t0, branch(root)
@@ -435,7 +609,17 @@ def record_full(root: Path, store: Path, cmd, cwd: Path | None = None) -> int:
         ledger_append(d, name, ledger_entry("full", start, seconds, rc, False, tree))
         save(store, d)
         print(f"  [full] exit {rc} - NOT recorded. A failing command is not evidence.")
+        if combine(gpath, key)[0]:
+            print("  [full] the groups that passed are kept: `full --resume -- <the same command>` runs only the "
+                  "rest, on this same content.")
         return rc
+    pieces, groups, short = combine(gpath, key)
+    if short:
+        ledger_append(d, name, ledger_entry("full", start, seconds, rc, False, tree))
+        save(store, d)
+        # 2, NOT 1, as below: the command passed; what is missing is a group the record cannot vouch for.
+        print(f"  [full] exit 0 but NOT recorded - the pieces do not make one full run: {short}.")
+        return RC_COULD_NOT_RUN
     after = not_fully_staged(root)
     moved = ("HEAD moved" if git_text(root, "rev-parse", "HEAD")[1] != head else
              "the index moved" if staged_tree(root) != tree else None)
@@ -453,6 +637,9 @@ def record_full(root: Path, store: Path, cmd, cwd: Path | None = None) -> int:
         # the key a push is checked by, so the commit made next finds this record unchanged.
         "commit": None if staged else head, "staged_on": head if staged else None,
         "command": " ".join(cmd), "cwd": str(where), "exit": rc, "when": now,
+        # v5: how the pass was made - 1 piece for one run, more for a combined one; 0 groups when the command kept
+        # no group record. The push check reads these to say which (sub-step 5).
+        "pieces": max(pieces, 1), "groups": groups,
     }
     if staged:
         # ONE RUN FOR TEST AND FULL. The whole suite is a superset of any covering group, run
@@ -467,25 +654,207 @@ def record_full(root: Path, store: Path, cmd, cwd: Path | None = None) -> int:
         }
     ledger_append(d, name, ledger_entry("full", start, seconds, rc, True, tree))
     save(store, d)
+    print("  [full] " + (f"combined from {pieces} pieces, {groups} of {groups} groups" if pieces > 1 else
+                         f"one run, {groups} of {groups} groups" if groups else
+                         "one run - the command kept no group record"))
     print(f"  [full] exit 0 - recorded for tree {tree[:12]} "
           + (f"(staged on {head[:12]}) - and as TEST for this content, so the commit needs no "
              f"separate TEST run." if staged else f"(commit {head[:12]})."))
     return RC_OK
 
 
-def check_push(root: Path, store: Path, rev: str):
+def record_fast(root: Path, store: Path, cmd, cwd: Path | None = None) -> int:
+    """v5. Run the FAST check and record it against the tree the next commit would carry - the same three conditions
+    as record_full (fully staged, exit 0, nothing moved), under FAST_KEY, naming the full run it builds on. That full
+    run's commit goes to the command as HOUSE_FAST_BASE, so the runner chooses from the same base the record names."""
+    why = not_fully_staged(root)
+    if why:
+        print(f"  [fast] REFUSED - {why}. A fast check vouches for a commit, so it runs on exactly a commit's "
+              f"content. Nothing was run or recorded.")
+        return RC_COULD_NOT_RUN
+    tree = staged_tree(root) if tree_of(root, "HEAD") else None
+    if not tree:
+        print("  [fast] REFUSED - there is no commit or no tree yet, so there is nothing to vouch for.")
+        return RC_COULD_NOT_RUN
+    head = git_text(root, "rev-parse", "HEAD")[1]
+    staged = tree != tree_of(root, "HEAD")
+    near = nearest_record(root, load(store).get(FULL_KEY, {}), "HEAD")
+    where = Path(cwd) if cwd else root
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    for k in RUN_ENV:
+        env.pop(k, None)
+    if near:
+        env["HOUSE_FAST_BASE"] = near[0]
+    else:
+        env.pop("HOUSE_FAST_BASE", None)
+    print(f"  [fast] {' '.join(cmd)}")
+    print(f"  [fast] in {where}, on tree {tree[:12]}, "
+          + (f"building on the full run at {near[0][:12]} ({near[1].get('when', '?')})" if near else
+             "with NO full run to build on - the fast command should widen to the whole suite"))
+    sys.stdout.flush()
+    start, t0 = time.strftime("%Y-%m-%dT%H:%M:%S"), time.monotonic()
+    rc = subprocess.run(cmd, cwd=str(where), env=env, stdin=subprocess.DEVNULL).returncode
+    seconds, name = time.monotonic() - t0, branch(root)
+    d = load(store)
+    moved = (not_fully_staged(root) or ("HEAD moved" if git_text(root, "rev-parse", "HEAD")[1] != head else
+                                        "the index moved" if staged_tree(root) != tree else None)) if rc == 0 else None
+    recorded = rc == 0 and not moved
+    ledger_append(d, name, ledger_entry("fast", start, seconds, rc, recorded, tree))
+    if recorded:
+        d.setdefault(FAST_KEY, {})[tree] = {
+            "commit": None if staged else head, "staged_on": head if staged else None,
+            "base": near[0] if near else None, "base_when": near[1].get("when") if near else None,
+            "command": " ".join(cmd), "cwd": str(where), "exit": rc, "when": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        }
+    save(store, d)
+    if rc != 0:
+        print(f"  [fast] exit {rc} - NOT recorded. A failing command is not evidence.")
+        return rc
+    if moved:
+        print(f"  [fast] exit 0 but NOT recorded - the run changed what it was testing ({moved}).")
+        return RC_COULD_NOT_RUN
+    print(f"  [fast] exit 0 - recorded for tree {tree[:12]}. It passes a push unless a full run is owed.")
+    return RC_OK
+
+
+def nearest_record(root: Path, records, rev: str):
+    """v5. (commit, record) of the nearest commit from REV back - REV itself first - whose tree RECORDS holds, or None."""
+    rc, out = git_text(root, "log", f"--max-count={SEARCH_DEPTH}", "--format=%H %T", rev)
+    for ln in out.splitlines() if rc == 0 else []:
+        parts = ln.split()
+        if len(parts) == 2 and parts[1] in records:
+            return parts[0], records[parts[1]]
+    return None
+
+
+def made(rec) -> str:
+    """v5. How a full pass was made, as the push check names it (A3)."""
+    pieces, groups = int(rec.get("pieces") or 1), int(rec.get("groups") or 0)
+    if pieces > 1:
+        return f"combined from {pieces} pieces, {groups} of {groups} groups"
+    return f"one run, {groups} of {groups} groups" if groups else "one run"
+
+
+def fast_adopted(root: Path) -> bool:
+    """v5. True when a TRACKED verify.config.json has a `fast` key under `tests` - the project has chosen its fast
+    list, so a push may go on a fast check. Any other project keeps the full run per push, exactly as before."""
+    rc, out = git_text(root, "-c", "core.quotePath=false", "ls-files")
+    for p in out.splitlines() if rc == 0 else []:
+        if p == "verify.config.json" or p.endswith("/verify.config.json"):
+            try:
+                tests = json.loads((root / p).read_text(encoding="utf-8-sig")).get("tests")
+            except (OSError, ValueError, AttributeError):
+                continue
+            if isinstance(tests, dict) and "fast" in tests:
+                return True
+    return False
+
+
+def age_days(when) -> float | None:
+    """Days since a record's 'when' (local time, as this script writes it), or None if it is no such time."""
+    try:
+        return (time.time() - time.mktime(time.strptime(str(when), "%Y-%m-%dT%H:%M:%S"))) / 86400
+    except (ValueError, OverflowError):
+        return None
+
+
+def full_owed(root: Path, runs, rev: str, remote=None, ref=None, frm=None):
+    """v5. Why this push owes a full run, or None - THE FOUR CASES, in the module docstring, first found named."""
+    if frm and set(frm) - {"0"}:
+        span = [f"{frm}..{rev}"]
+    else:
+        span = [rev, "--not", f"--remotes={remote}" if remote else "--remotes"]
+    rc, out = git_text(root, "log", "--format=%H%x00%B%x01", *span)
+    if rc != 0:
+        return f"the pushed range could not be read (git exit {rc}), so whether it closes a step is unknown"
+    for entry in out.split("\x01"):
+        sha, _, body = entry.strip().partition("\x00")
+        m = STEP_CLOSED_RE.search(body)
+        if m:
+            return f"commit {sha[:12]} closes a step (Step-Closed: {m.group(1).strip()})"
+    if ref and ref.startswith("refs/tags/"):
+        return f"it pushes the tag {ref[len('refs/tags/'):]} - a publication"
+    if remote:
+        names = set(git_text(root, "config", "--get-all", "house.fullremotes")[1].replace(",", " ").split())
+        if remote in names:
+            return f"the remote {remote} is named in house.fullremotes - a publication"
+    if os.environ.get("HOUSE_PUSH_FULL") == "1":
+        return "HOUSE_PUSH_FULL=1 asks for it"
+    near = nearest_record(root, runs, rev)
+    if near is None:
+        return f"no full run has passed on this history - the {SAFETY_DAYS}-day safety net"
+    age = age_days(near[1].get("when"))
+    if age is None or age > SAFETY_DAYS:
+        return (f"the last full run passed {'at an unreadable time' if age is None else f'{age:.0f} days ago'}, "
+                f"past the {SAFETY_DAYS}-day safety net")
+    return None
+
+
+def walk_rule(root: Path, records, rev: str, tree: str, what: str):
+    """(ok, why) for RECORDS of one kind: a record on exactly this tree, or on the nearest recorded ancestor when every
+    path changed since ends in .md. WHAT names the kind in the answer."""
+    if tree in records:
+        return True, f"a {what} passed on exactly this content ({records[tree].get('when', '?')})"
+    # ONE git call for the whole walk, commit and tree per line - not one process per ancestor.
+    rc, out = git_text(root, "log", f"--max-count={SEARCH_DEPTH}", "--format=%H %T", rev)
+    if rc != 0:
+        return False, f"git could not walk the history (exit {rc}), so no earlier {what} can be found"
+    for c, t in (ln.split() for ln in out.splitlines()[1:] if ln.strip()):
+        if t not in records:
+            continue
+        rc2, changed = git_text(root, "-c", "core.quotePath=false", "diff", "--no-renames", "--name-only", c, rev)
+        if rc2 != 0:
+            return False, f"git diff exited {rc2}, so what changed since the last {what} is unknown"
+        paths = [p for p in changed.splitlines() if p]
+        code = [p for p in paths if not p.lower().endswith(DOC_SUFFIXES)]
+        if not code:
+            return True, f"the last {what} passed at {c[:12]}; since then only {len(paths)} document(s) changed"
+        return False, (f"the last {what} passed at {c[:12]}, and {len(code)} non-document path(s) changed since")
+    return False, f"no {what} is recorded on this commit or its last {SEARCH_DEPTH} ancestors"
+
+
+def check_push(root: Path, store: Path, rev: str, remote=None, ref=None, frm=None, name_only=False):
     """(True, why) the push may go · (False, why) it is refused · (None, why) no commit named.
+
+    v5: a project that has adopted the fast check may push on a FAST record unless a full run is OWED (full_owed);
+    any other project, and any owed push, is decided by THE FULL RULE below, unchanged. NAME_ONLY is the hook saying
+    the ref carries no commit the remote lacks - a tag on pushed work: today's rule lets that go unchecked, and still
+    does for a project with no fast key; an adopted one treats every tag push as a publication (Wouter's answer 6).
+    """
+    tree = tree_of(root, rev)
+    if not tree:
+        return None, f"'{rev}' names no commit here, so nothing was decided"
+    adopted = fast_adopted(root)
+    if name_only and not adopted:
+        return True, "it carries no commit the remote lacks - a name only, not checked"
+    d = load(store)
+    runs = d.get(FULL_KEY, {})
+    if adopted:
+        owed = full_owed(root, runs, rev, remote, ref, frm)
+        ok, why = full_rule(root, runs, rev, tree)
+        if owed:
+            # Worded by the outcome (code review, 2026-12-02): an allowed push said "a full run is owed" after ALLOWED.
+            return ok, (f"a full run was owed - {owed} - and one covers it: {why}" if ok else
+                        f"a full run is owed - {owed}; {why}")
+        if ok:
+            return True, why
+        fok, fwhy = walk_rule(root, d.get(FAST_KEY, {}), rev, tree, "fast check")
+        if fok:
+            return True, fwhy
+        return False, (f"{fwhy}, and no full run covers it - run the fast check on this commit "
+                       f"(`cycle_evidence.py fast -- <the fast command>`)")
+    return full_rule(root, runs, rev, tree)
+
+
+def full_rule(root: Path, runs, rev: str, tree: str):
+    """THE FULL RULE, v2: (ok, why) on the full records alone.
 
     THE NEAREST RECORDED ANCESTOR, NOT ANY ONE: the question is what changed since the content a
     full run last saw, and an older run saw less of it. The NET diff from there to the pushed
     commit decides, because that is exactly what the push carries beyond what was tested.
     """
-    tree = tree_of(root, rev)
-    if not tree:
-        return None, f"'{rev}' names no commit here, so nothing was decided"
-    runs = load(store).get(FULL_KEY, {})
     if tree in runs:
-        return True, f"a full run passed on exactly this content ({runs[tree]['when']})"
+        return True, f"a full run passed on exactly this content ({runs[tree]['when']}) - {made(runs[tree])}"
     # ONE git call for the whole walk, commit and tree per line - not one process per ancestor.
     rc, out = git_text(root, "log", f"--max-count={SEARCH_DEPTH}", "--format=%H %T", rev)
     if rc != 0:
@@ -730,18 +1099,42 @@ def main(argv):
         return record(root, store, cmd, rest, cwd=Path.cwd())
 
     if cmd == "full":
+        resume = bool(rest) and rest[0] == "--resume"     # v5: a flag only BEFORE the --, never in the payload
+        if resume:
+            rest = rest[1:]
         if rest and rest[0] == "--":
             rest = rest[1:]
         if not rest:
             print("  give the full test command after --")
             return RC_COULD_NOT_RUN
-        return record_full(root, store, rest, cwd=Path.cwd())
+        return record_full(root, store, rest, cwd=Path.cwd(), resume=resume)
+
+    if cmd == "fast":
+        if rest and rest[0] == "--":
+            rest = rest[1:]
+        if not rest:
+            print("  give the fast test command after --")
+            return RC_COULD_NOT_RUN
+        return record_fast(root, store, rest, cwd=Path.cwd())
 
     if cmd == "check-push":
-        if len(rest) != 1:
+        if not rest:
             print("  check-push needs exactly one commit")
             return RC_COULD_NOT_RUN
-        ok, why = check_push(root, store, rest[0])
+        commit, opts, kw = rest[0], rest[1:], {}
+        while opts:                        # v5: what the pre-push hook knows about this ref, each optional
+            if opts[0] in ("--remote", "--ref", "--from") and len(opts) >= 2:
+                kw[opts[0][2:]] = opts[1]
+                opts = opts[2:]
+            elif opts[0] == "--name-only":
+                kw["name_only"] = True
+                opts = opts[1:]
+            else:
+                print("  check-push takes <commit> [--remote <name>] [--ref <remote ref>] [--from <remote sha>] "
+                      "[--name-only]")
+                return RC_COULD_NOT_RUN
+        ok, why = check_push(root, store, commit, remote=kw.get("remote"), ref=kw.get("ref"), frm=kw.get("from"),
+                             name_only=kw.get("name_only", False))
         print(f"  PUSH {'ALLOWED' if ok else 'REFUSED' if ok is False else 'VOID'} - {why}")
         return RC_OK if ok else RC_FAILED if ok is False else RC_COULD_NOT_RUN
 
@@ -1491,6 +1884,236 @@ def _assert_full_runs_leave_check_alone(tmp: Path) -> bool:
     return good
 
 
+_GROUP_SUITE = ('import sys\nfrom pathlib import Path\n'
+                'with open("temp/ran.log", "a", encoding="utf-8") as f:\n    f.write("{n}\\n")\n'
+                'mode = Path("temp/mode.txt").read_text(encoding="utf-8").strip() '
+                'if Path("temp/mode.txt").exists() else ""\n'
+                'if mode == "fail-{n}":\n    sys.exit(1)\n'
+                'print("PASS {n}")\n')
+
+
+def _resume_repo(tmp: Path, name: str) -> Path:
+    """v5. A real repository of FOUR suites that stops at its first failure; temp/mode.txt makes one fail."""
+    d = _repo(tmp, name)
+    (d / "tests").mkdir()
+    suites = []
+    for i in range(1, 5):
+        (d / "tests" / f"s{i}.py").write_bytes(_GROUP_SUITE.replace("{n}", f"s{i}").encode("utf-8"))
+        suites.append({"name": f"s{i}", "command": f'"{sys.executable}" "tests/s{i}.py"'})
+    (d / "verify.config.json").write_bytes(json.dumps({"tests": {
+        "suites": suites, "selftest_globs": [], "stop_on_first_failure": True}}).encode("utf-8"))
+    git_bytes(d, "add", "-A")
+    git_bytes(d, "commit", "-q", "-m", "suites")
+    (d / "temp").mkdir(exist_ok=True)
+    return d
+
+
+def _ran_log(d: Path) -> list:
+    p = d / "temp" / "ran.log"
+    return p.read_text(encoding="utf-8").split() if p.exists() else []
+
+
+def _assert_resume(tmp: Path) -> bool:
+    """v5 RESUME - phase 10 sub-step 3's done-when at the gate, through the real entry point and the real runner
+    beside this copy: each claim beside the run that would break it. A copy with no run_tests.py beside it says so
+    and is not failed, the claim then resting on run_tests.py's own selftest."""
+    runner = HERE / "run_tests.py"
+    if not runner.is_file():
+        print(f"  N/A  {'v5: resume, through the real runner':<42} -> no run_tests.py beside this copy, so the "
+              f"contract was not exercised here")
+        return True
+    rows = []
+    full = ["--", sys.executable, str(runner)]
+    # 1. piece 1 stops at s3's FAIL (s4 never runs); the resume runs s3 and s4 only, and the gate combines.
+    d = _resume_repo(tmp, "resume1")
+    (d / "temp" / "mode.txt").write_bytes(b"fail-s3")
+    rc1, _ = _cli(d, "full", *full)
+    (d / "temp" / "mode.txt").write_bytes(b"")
+    n1 = len(_ran_log(d))
+    rc2, out2 = _cli(d, "full", "--resume", *full)
+    rec = load(_store(d)).get(FULL_KEY, {}).get(tree_of(d, "HEAD"), {})
+    rows.append(("v5: resume runs only what is left", rc1 == 1 and _ran_log(d)[n1:] == ["s3", "s4"] and rc2 == 0
+                 and "combined from 2 pieces, 4 of 4 groups" in out2
+                 and (rec.get("pieces"), rec.get("groups")) == (2, 4),
+                 f"piece 1 exit {rc1}; piece 2 ran {_ran_log(d)[n1:]}, exit {rc2}, record "
+                 f"{rec.get('pieces')} pieces {rec.get('groups')} groups"))
+    # 2. a changed tree between pieces refuses, naming both keys, running nothing.
+    d2 = _resume_repo(tmp, "resume2")
+    (d2 / "temp" / "mode.txt").write_bytes(b"fail-s3")
+    _cli(d2, "full", *full)
+    (d2 / "temp" / "mode.txt").write_bytes(b"")
+    _commit(d2, "tracked.txt", b"content C\n")
+    n2 = len(_ran_log(d2))
+    rc, out = _cli(d2, "full", "--resume", *full)
+    rows.append(("v5: other content refuses, both keys", rc == RC_COULD_NOT_RUN and len(_ran_log(d2)) == n2
+                 and len(re.findall(r"[0-9a-f]{12}:[0-9a-f]{12}", out)) == 2, f"exit {rc}, ran {len(_ran_log(d2)) - n2}"))
+    # 3. nothing to resume refuses; 4. a run older than RESUME_HOURS refuses.
+    d3 = _resume_repo(tmp, "resume3")
+    rc3, _ = _cli(d3, "full", "--resume", *full)
+    d4 = _resume_repo(tmp, "resume4")
+    (d4 / "temp" / "mode.txt").write_bytes(b"fail-s3")
+    _cli(d4, "full", *full)
+    (d4 / "temp" / "mode.txt").write_bytes(b"")
+    gp = groups_path(_store(d4))
+    lines = group_lines(gp)
+    lines[0]["epoch"] = float(lines[0]["epoch"]) - (RESUME_HOURS + 1) * 3600
+    gp.write_bytes(b"".join(_line(x) for x in lines))
+    n4 = len(_ran_log(d4))
+    rc4, out4 = _cli(d4, "full", "--resume", *full)
+    rows.append(("v5: no stopped run refuses", rc3 == RC_COULD_NOT_RUN and not _ran_log(d3), f"exit {rc3}"))
+    rows.append(("v5: a run past 72 hours refuses", rc4 == RC_COULD_NOT_RUN and len(_ran_log(d4)) == n4
+                 and "hours ago" in out4, f"exit {rc4}"))
+    # 5. a command that exits 0 with a planned group never run records NOTHING, and says which.
+    d5 = _repo(tmp, "resume5")
+    short = ("import json, os\np = os.environ['HOUSE_RUN_RECORD']; k = os.environ['HOUSE_RUN_KEY']\n"
+             "f = open(p, 'a')\n"
+             "f.write(json.dumps({'t': 'plan', 'key': k, 'piece': 1, 'root': 'R', 'python': 'x',"
+             " 'groups': [['g1', 'c1'], ['g2', 'c2']]}) + '\\n')\n"
+             "f.write(json.dumps({'t': 'group', 'key': k, 'piece': 1, 'root': 'R', 'python': 'x',"
+             " 'name': 'g1', 'command': 'c1', 'status': 'PASS'}) + '\\n')\n")
+    rc5, out5 = _cli(d5, "full", "--", sys.executable, "-c", short)
+    rows.append(("v5: a group never run records nothing", rc5 == RC_COULD_NOT_RUN and _full_count(d5) == 0
+                 and "1 never ran (g2)" in out5, f"exit {rc5}, {_full_count(d5)} record(s)"))
+    # 6. verify and test never hand the variables on, even when this process has them.
+    d6 = _repo(tmp, "resume6")
+    probe = [sys.executable, "-c", "import os, sys; sys.exit(1 if os.environ.get('HOUSE_RUN_RECORD') else 0)"]
+    saved = os.environ.get("HOUSE_RUN_RECORD")
+    os.environ["HOUSE_RUN_RECORD"] = str(d6 / "temp" / "leak.jsonl")
+    try:
+        rc6 = record(d6, _store(d6), "verify", probe)
+    finally:
+        if saved is None:
+            os.environ.pop("HOUSE_RUN_RECORD", None)
+        else:
+            os.environ["HOUSE_RUN_RECORD"] = saved
+    rows.append(("v5: verify never passes the record on", rc6 == RC_OK, f"probe exit {rc6}"))
+    ok = True
+    for label, good, detail in rows:
+        ok &= good
+        print(f"  {'OK  ' if good else 'MISS'} {label:<42} -> {detail}")
+    return ok
+
+
+def _ts(days: float) -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(time.time() - days * 86400))
+
+
+def _put(d: Path, key: str, tree: str, **rec) -> None:
+    s = _store(d)
+    x = load(s)
+    x.setdefault(key, {})[tree] = dict({"when": _ts(0)}, **rec)
+    save(s, x)
+
+
+def _adopted(tmp: Path, name: str, full_days: float = 1, msg: str = "", fast=True, key=True) -> Path:
+    """v5. A project that has adopted the fast check (unless KEY is False): a full run FULL_DAYS old on the commit
+    holding the config, then a code commit (its message MSG first) carrying a fast record of its own (unless FAST)."""
+    d = _repo(tmp, name)
+    _commit(d, "verify.config.json", json.dumps({"tests": {"fast": {"always": []}} if key else {}}).encode("utf-8"))
+    _put(d, FULL_KEY, tree_of(d, "HEAD"), when=_ts(full_days))
+    _commit(d, "code.py", b"X = 1\n", *(("-m", msg) if msg else ()))
+    if fast:
+        _put(d, FAST_KEY, tree_of(d, "HEAD"))
+    return d
+
+
+def _assert_push_rule(tmp: Path) -> bool:
+    """v5 THE PUSH RULE - phase 10 sub-step 5's done-when: the four owed cases each refuse a push a fast record would
+    otherwise pass, each beside the push it allows; a fast record for other content refuses; a project with no fast
+    key keeps today's rule; a full pass names how it was made."""
+    rows = []
+    n = iter(range(100))
+
+    def name():
+        return f"push{next(n):02d}"
+
+    def push(d, **kw):
+        ok, why = check_push(d, _store(d), "HEAD", **kw)
+        return ("ALLOWED" if ok else "REFUSED" if ok is False else "VOID"), why
+
+    a = push(_adopted(tmp, name()))
+    rows.append(("v5: a fast record passes a push", a[0] == "ALLOWED" and "fast check passed" in a[1], a[0]))
+    s = push(_adopted(tmp, name(), msg="Step-Closed: build the fast push check"))
+    rows.append(("v5: owed - a commit says Step-Closed", s[0] == "REFUSED" and "closes a step" in s[1], s[0]))
+    t = push(_adopted(tmp, name()), ref="refs/tags/v1")
+    rows.append(("v5: owed - a tag push", t[0] == "REFUSED" and "tag v1" in t[1], t[0]))
+    d = _adopted(tmp, name())
+    git_bytes(d, "config", "house.fullremotes", "pub mirror")
+    r1, r2 = push(d, remote="pub"), push(d, remote="origin")
+    rows.append(("v5: owed - a house.fullremotes remote", r1[0] == "REFUSED" and "house.fullremotes" in r1[1]
+                 and r2[0] == "ALLOWED", f"pub {r1[0]}, origin {r2[0]}"))
+    d = _adopted(tmp, name())
+    saved = os.environ.get("HOUSE_PUSH_FULL")
+    os.environ["HOUSE_PUSH_FULL"] = "1"
+    try:
+        f1 = push(d)
+    finally:
+        if saved is None:
+            os.environ.pop("HOUSE_PUSH_FULL", None)
+        else:
+            os.environ["HOUSE_PUSH_FULL"] = saved
+    rows.append(("v5: owed - HOUSE_PUSH_FULL=1", f1[0] == "REFUSED" and "HOUSE_PUSH_FULL" in f1[1]
+                 and push(d)[0] == "ALLOWED", f1[0]))
+    old, young = push(_adopted(tmp, name(), full_days=15)), push(_adopted(tmp, name(), full_days=13))
+    rows.append(("v5: owed - a full run 15 days old", old[0] == "REFUSED" and "15 days ago" in old[1]
+                 and young[0] == "ALLOWED", f"15 days {old[0]}, 13 days {young[0]}"))
+    d = _adopted(tmp, name())
+    _commit(d, "code2.py", b"Y = 2\n")
+    o = push(d)
+    rows.append(("v5: a fast record for other content", o[0] == "REFUSED", o[0]))
+    nk = push(_adopted(tmp, name(), key=False))
+    rows.append(("v5: no fast key keeps today's rule", nk[0] == "REFUSED" and "fast" not in nk[1].split(" - ")[0],
+                 nk[0]))
+    d = _adopted(tmp, name(), msg="Step-Closed: build it")
+    _put(d, FULL_KEY, tree_of(d, "HEAD"), pieces=2, groups=4)
+    c = push(d)
+    rows.append(("v5: an owed push passes on a full run", c[0] == "ALLOWED"
+                 and "combined from 2 pieces, 4 of 4 groups" in c[1] and "a full run was owed" in c[1]
+                 and "is owed" not in c[1], c[0]))
+    # the RANGE: a Step-Closed already pushed (before --from) owes nothing now; one inside the range does.
+    d = _adopted(tmp, name(), msg="Step-Closed: an earlier step", fast=False)
+    closed = git_text(d, "rev-parse", "HEAD")[1]
+    before = git_text(d, "rev-parse", "HEAD~1")[1]
+    _commit(d, "code3.py", b"Z = 3\n")
+    _put(d, FAST_KEY, tree_of(d, "HEAD"))
+    after_it, with_it = push(d, frm=closed), push(d, frm=before)
+    rows.append(("v5: the range decides, from --from", after_it[0] == "ALLOWED" and with_it[0] == "REFUSED",
+                 f"from after it {after_it[0]}, from before it {with_it[0]}"))
+    # a NAME-ONLY tag (the hook's --name-only): today's skip without a fast key, a publication with one.
+    ok1, _ = check_push(*(lambda x: (x, _store(x)))(_adopted(tmp, name(), key=False, fast=False)), "HEAD",
+                        ref="refs/tags/v1", name_only=True)
+    ok2, why2 = check_push(*(lambda x: (x, _store(x)))(_adopted(tmp, name())), "HEAD", ref="refs/tags/v1",
+                           name_only=True)
+    rows.append(("v5: a name-only tag: skipped, owed if adopted", ok1 is True and ok2 is False and "tag v1" in why2,
+                 f"no key {ok1}, adopted {ok2}"))
+    # the fast CLI: records by tree, naming the full run it builds on, and hands that base to the command.
+    d = _adopted(tmp, name(), fast=False)
+    base = git_text(d, "rev-parse", "HEAD~1")[1]
+    probe = f"import os, sys; sys.exit(0 if os.environ.get('HOUSE_FAST_BASE') == '{base}' else 1)"
+    rc, _ = _cli(d, "fast", "--", sys.executable, "-c", probe)
+    rec = load(_store(d)).get(FAST_KEY, {}).get(tree_of(d, "HEAD"), {})
+    rows.append(("v5: fast records its base and passes it on", rc == 0 and rec.get("base") == base,
+                 f"exit {rc}, base {str(rec.get('base'))[:12]}"))
+    # a line under ANOTHER key never fills a gap in a full run.
+    d = _repo(tmp, name())
+    forged = ("import json, os\np = os.environ['HOUSE_RUN_RECORD']; k = os.environ['HOUSE_RUN_KEY']\n"
+              "f = open(p, 'a')\n"
+              "f.write(json.dumps({'t': 'plan', 'key': k, 'piece': 1, 'root': 'R', 'python': 'x',"
+              " 'groups': [['g1', 'c1'], ['g2', 'c2']]}) + '\\n')\n"
+              "f.write(json.dumps({'t': 'group', 'key': k, 'piece': 1, 'root': 'R', 'python': 'x',"
+              " 'name': 'g1', 'command': 'c1', 'status': 'PASS'}) + '\\n')\n"
+              "f.write(json.dumps({'t': 'group', 'key': 'other', 'piece': 1, 'root': 'R', 'python': 'x',"
+              " 'name': 'g2', 'command': 'c2', 'status': 'PASS'}) + '\\n')\n")
+    rc, _ = _cli(d, "full", "--", sys.executable, "-c", forged)
+    rows.append(("v5: another key's line fills no gap", rc == RC_COULD_NOT_RUN and _full_count(d) == 0,
+                 f"exit {rc}, {_full_count(d)} record(s)"))
+    ok = True
+    for label, good, detail in rows:
+        ok &= good
+        print(f"  {'OK  ' if good else 'MISS'} {label:<42} -> {detail}")
+    return ok
+
+
 def selftest() -> int:
     safe_stdout()
     print("SELFTEST - each check must fire on a bad input AND stay quiet on a good one")
@@ -1510,6 +2133,8 @@ def selftest() -> int:
         ok &= _assert_full_key_is_no_branch(tmp)
         ok &= _assert_push_cli(tmp)
         ok &= _assert_full_runs_leave_check_alone(tmp)
+        ok &= _assert_resume(tmp)
+        ok &= _assert_push_rule(tmp)
         ok &= selftest_config(tmp, "cycle", "store", load_config, width=42)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

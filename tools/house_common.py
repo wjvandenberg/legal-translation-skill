@@ -2,7 +2,8 @@
 """house_common.py - the plumbing every house checker shares.  CHECKER VERSION 21 (2026-12-01)
 
 v21 (2026-12-01) adds run_bounded: a configured command run with a time-out that ends the command's WHOLE process
-tree and never waits past it - subprocess.run on Windows waited for a timed-out suite's children with no limit.
+tree and never waits past it - subprocess.run on Windows waited for a timed-out suite's children with no limit. A
+hand stop (Ctrl+C) in the wait ends the tree too, since the new process group cuts it off from the console's signal.
 
 WHAT IS HERE AND WHY IT IS HERE. The result model (PASS / FAIL / VOID / N-A / JUDGE, the
 denominator rule, the exit-code convention), reading verify.config.json, and the selftest that
@@ -1135,18 +1136,27 @@ class BoundedTimeout(subprocess.TimeoutExpired):
         self.held = held
 
 
-def _end_tree(p: subprocess.Popen) -> None:
-    """End the process AND EVERYTHING IT STARTED. Windows: taskkill /T walks the tree by parent. POSIX: the process
-    was started as a session leader, so its group is the tree."""
+def _end_tree_pid(pid: int) -> None:
+    """End process PID and everything it started. Windows: taskkill /T walks the tree by parent. POSIX: the process
+    was started as a session leader, so its group is the tree. NEVER RAISES: a taskkill that itself hangs past its
+    limit must not skip what the caller does next (code review, 2026-12-02)."""
     if os.name == "nt":
-        subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True,
-                       stdin=subprocess.DEVNULL, timeout=60)
+        try:
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(pid)], capture_output=True,
+                           stdin=subprocess.DEVNULL, timeout=60)
+        except (OSError, subprocess.SubprocessError):
+            pass
     else:
         import signal
         try:
-            os.killpg(p.pid, signal.SIGKILL)
+            os.killpg(pid, signal.SIGKILL)
         except (ProcessLookupError, PermissionError):
             pass
+
+
+def _end_tree(p: subprocess.Popen) -> None:
+    """End the process AND EVERYTHING IT STARTED (_end_tree_pid), then the process itself."""
+    _end_tree_pid(p.pid)
     try:
         p.kill()
     except OSError:
@@ -1182,6 +1192,12 @@ def run_bounded(command, cwd, timeout, *, shell=True, grace=BOUNDED_GRACE):
         except subprocess.TimeoutExpired:
             held = True
         raise BoundedTimeout(command, timeout, held) from None
+    except BaseException:
+        # A HAND STOP (Ctrl+C) OR ANY OTHER EXIT FROM THE WAIT ENDS THE TREE, then goes on as it came. The new
+        # process group above is what cuts the command off from the console's Ctrl+C, so without this a stopped
+        # run left its suite running beside the next one (code review, 2026-12-02).
+        _end_tree(p)
+        raise
     return subprocess.CompletedProcess(command, p.returncode, out, err)
 
 
@@ -1842,6 +1858,49 @@ def _selftest_run_bounded():
         ok &= good
         print(f"  {'OK  ' if good else 'MISS'} a quick command keeps its output and exit code -> exit"
               f" {r.returncode}, stdout {r.stdout.strip()!r}")
+        # A HAND STOP ENDS THE TREE TOO (code review, 2026-12-02). The new process group that lets a time-out end
+        # the tree also cuts it off from the console's Ctrl+C, so a KeyboardInterrupt in the wait must end it, or
+        # the suite runs on beside the resumed piece. The interrupt is planted in the first wait, once the
+        # grandchild has written its pid - RED against the first v21, which left it alive for the full 40 s.
+        pidfile.unlink(missing_ok=True)
+        real_popen = subprocess.Popen
+
+        class _Stopped(real_popen):
+            # ARMED ONCE FOR THE CLASS, never per instance: the taskkill that ends the tree is a Popen too, and an
+            # interrupt planted in ITS wait made the first version of this row red for the wrong reason.
+            armed = [True]
+
+            def communicate(self, *a, **kw):
+                if _Stopped.armed[0]:
+                    _Stopped.armed[0] = False
+                    for _ in range(40):
+                        if pidfile.exists() and pidfile.read_text().strip():
+                            break
+                        time.sleep(0.25)
+                    raise KeyboardInterrupt
+                return super().communicate(*a, **kw)
+        stopped = False
+        subprocess.Popen = _Stopped
+        try:
+            run_bounded(cmd, str(tmp), 60)
+        except KeyboardInterrupt:
+            stopped = True
+        finally:
+            subprocess.Popen = real_popen
+        pid = int(pidfile.read_text()) if pidfile.exists() and pidfile.read_text().strip() else None
+        gone = False
+        if pid is not None:
+            for _ in range(10):
+                if not alive(pid):
+                    gone = True
+                    break
+                time.sleep(0.5)
+            if not gone:                       # the selftest leaves no process behind, red or green
+                _end_tree_pid(pid)
+        good = stopped and gone
+        ok &= good
+        print(f"  {'OK  ' if good else 'MISS'} a hand stop ends the whole tree -> interrupt "
+              f"{'re-raised' if stopped else 'SWALLOWED'}, child {'gone' if gone else 'STILL ALIVE' if pid else 'never started'}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return ok

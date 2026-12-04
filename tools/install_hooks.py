@@ -4,6 +4,10 @@
 v17 - THE SELFTEST IS SIX NAMED PARTS, NOT ONE 384-LINE FUNCTION, and nothing it checks changed. Its second job is
 stated here because it was recorded only in the changelog: THIS SCRIPT PROVES hooks/pre-push END TO END, driving the
 real hook through real pushes in a scratch repository (push_arms(), the selftest's part _selftest_push).
+v17 also (2026-12-02, phase 10 sub-step 6) - FIVE ARMS FOR THE FAST CHECK, (l) (n) (p) (o) (m), after (g), in the
+same scratch repository once it commits a `fast` key: a fast record lets a push go; a tag on pushed work, a
+house.fullremotes remote, a full run 15 days old and a Step-Closed: commit are each refused on one. RE-COPY
+hooks/pre-push AND cycle_evidence.py v5 WITH THIS FILE - beside an older checker the new arms fail, which is them working.
 
 If a project's copy says a lower version than this one, it is stale - see the "Checkers"
 line for each version in ...\\Coding\\templates\\TEMPLATE-CHANGELOG.md and re-copy.
@@ -120,6 +124,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -433,6 +438,13 @@ PUSH_ARMS = {
     "j": "a tag on a commit the remote already has carries nothing, so it is not checked",
     "k": "a tag that carries a new commit is still checked",
     "g": "with no checker in the project, a push refuses",
+    # v17, phase 10 sub-step 6: THE FAST CHECK, in a repository that has committed a `fast` key - after (g), since
+    # adopting it changes what every later push owes; (m) last, since it leaves an unpushed closing commit behind.
+    "l": "with a fast key, a fast record lets a push go",
+    "n": "with a fast key, a tag on a pushed commit is refused on a fast record",
+    "p": "with a fast key, a house.fullremotes remote is refused on a fast record",
+    "o": "with a fast key, a full run 15 days old is refused on a fast record",
+    "m": "with a fast key, a commit saying Step-Closed is refused on a fast record",
 }
 
 
@@ -663,6 +675,65 @@ def push_arms(hook: Path, work: Path, checker_dir: Path = HERE, only=None) -> di
         arms["g"] = (recorded and rc != 0 and on_remote("work") is None and "no cycle_evidence.py" in out,
                      f"recorded {recorded}, exit {rc}, on the remote: {bool(on_remote('work'))}, "
                      f"names the missing checker: {'no cycle_evidence.py' in out}")
+    fast_arms = [a for a in ("l", "n", "p", "o", "m") if want(a)]
+    if fast_arms:
+        # v17: ADOPT THE FAST CHECK - a committed `fast` key - and a full run on that commit, then each arm a commit of
+        # its own carrying a FAST record: so only the rule each arm names can refuse it.
+        (repo / "verify.config.json").write_bytes(json.dumps({"tests": {"fast": {"always": []}}}).encode("utf-8"))
+        _setup(repo, "add", "-A")
+        _setup(repo, "commit", "-q", "-m", "adopt the fast check")
+        adopted = full()
+
+        def fast_commit(name, msg=None):
+            (repo / name).write_bytes(b"print('fast')\n")
+            _setup(repo, "add", "-A")
+            _setup(repo, "commit", "-q", "-m", msg or name)
+            r = subprocess.run([sys.executable, str(repo / "tools" / "cycle_evidence.py"), "fast", "--",
+                                sys.executable, "-c", "pass"], cwd=str(repo), capture_output=True,
+                               stdin=subprocess.DEVNULL, env=base, timeout=120)
+            return r.returncode == 0
+
+        def full_age(days):
+            store = repo / "temp" / ".cycle-evidence.json"
+            d = json.loads(store.read_text(encoding="utf-8"))
+            for rec in d.get("full-runs:", {}).values():
+                rec["when"] = time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(time.time() - days * 86400))
+            store.write_bytes(json.dumps(d).encode("utf-8"))
+
+        if "l" in fast_arms:
+            ok = fast_commit("l.py")
+            rc, out = push("HEAD:refs/heads/arm-l")
+            arms["l"] = (adopted and ok and rc == 0 and on_remote("arm-l") == head(),
+                         f"adopted {adopted}, fast recorded {ok}, exit {rc}, the remote at HEAD: "
+                         f"{on_remote('arm-l') == head()}")
+        if "n" in fast_arms:
+            ok = fast_commit("n.py")
+            rc0, _ = push("HEAD:refs/heads/arm-n")
+            _setup(repo, "tag", "-a", "-m", "selftest", "arm-n-tag")
+            rc, out = push("refs/tags/arm-n-tag")
+            arms["n"] = (ok and rc0 == 0 and rc != 0 and on_remote("arm-n-tag", "tags") is None
+                         and "A FULL RUN IS OWED" in out and "tag arm-n-tag" in out,
+                         f"commit pushed: exit {rc0}; tag exit {rc}, on the remote: "
+                         f"{bool(on_remote('arm-n-tag', 'tags'))}, says a full run is owed: {'A FULL RUN IS OWED' in out}")
+        if "p" in fast_arms:
+            ok = fast_commit("p.py")
+            _setup(repo, "config", "house.fullremotes", "origin")
+            rc, out = push("HEAD:refs/heads/arm-p")
+            _setup(repo, "config", "--unset", "house.fullremotes")
+            arms["p"] = (ok and rc != 0 and on_remote("arm-p") is None and "house.fullremotes" in out,
+                         f"exit {rc}, on the remote: {bool(on_remote('arm-p'))}, names it: {'house.fullremotes' in out}")
+        if "o" in fast_arms:
+            ok = fast_commit("o.py")
+            full_age(15)
+            rc, out = push("HEAD:refs/heads/arm-o")
+            full_age(0)
+            arms["o"] = (ok and rc != 0 and on_remote("arm-o") is None and "15 days ago" in out,
+                         f"exit {rc}, on the remote: {bool(on_remote('arm-o'))}, names the age: {'15 days ago' in out}")
+        if "m" in fast_arms:
+            ok = fast_commit("m.py", "m\n\nStep-Closed: build the fast push check")
+            rc, out = push("HEAD:refs/heads/arm-m")
+            arms["m"] = (ok and rc != 0 and on_remote("arm-m") is None and "closes a step" in out,
+                         f"exit {rc}, on the remote: {bool(on_remote('arm-m'))}, names the step: {'closes a step' in out}")
     return arms
 
 
