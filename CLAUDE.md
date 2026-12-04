@@ -590,6 +590,6 @@ pre-push block) adopted from the parked patch as its own PR; worker 25's eight r
 **WHAT A NEW SESSION WOULD GET WRONG:** `check_checkers` stays red on every row the house moved after phase 10 (its
 phase 11 and an unmerged branch) — by content, phase 11 its own PR; a push changing the config widens to the override.
 
-**Open, none blocking:** phase 11's adoption (fast-check Q1); 19.7's review-nits PR; 14 Avoid phrases a tree (Q5); Q6,
+**Open, none blocking:** phase 11's adoption PR (Wouter 15:44); 19.7's review-nits PR; 14 Avoid phrases a tree (Q5); Q6,
 Q8 of 2026-12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; Q1-Q5 and Q1-Q3
 of 11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30; F12.
