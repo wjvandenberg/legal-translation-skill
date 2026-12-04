@@ -3816,3 +3816,12 @@ load re-run alone and the record composed (13:12 today). The 2026-12-02 override
 adoption's own push widened (it changes the config) and went under the override. **Where it is written:**
 the charter's section 5.2, its first bullet, rewritten in the same four lines; it now also carries the 13:12 ruling,
 until now in this log and section 7 only.
+
+## 2026-12-04, Wouter's answer at 15:44 — the house's phase 11 adopted in a pull request of its own
+
+**Through the question tool, the 15:35 round, relayed by the conductor:** *"Older now, newer next PR (Recommended)"*
+(hop LT - fast check's question 1, the option recommended and already taken). The house's phase-10 release lands as
+proved (#212, main `de015e9`); the three scripts its phase 11 moved on the house main (`396cf45`) — `cycle_evidence.py`
+v6, `auto_mode_guard.py` v6 and `install_hooks.py` v18, a new commit-gate row and a new hook kind in the hook settings
+— stay declared by content until then, and are adopted in their own small pull request with its own VERIFY and TEST.
+Whether that runs today is the conductor's call. **Where it is written:** the charter's section 7, its open items.
