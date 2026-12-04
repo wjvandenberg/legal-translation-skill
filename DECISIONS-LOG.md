@@ -3825,3 +3825,15 @@ proved (#212, main `de015e9`); the three scripts its phase 11 moved on the house
 v6, `auto_mode_guard.py` v6 and `install_hooks.py` v18, a new commit-gate row and a new hook kind in the hook settings
 — stay declared by content until then, and are adopted in their own small pull request with its own VERIFY and TEST.
 Whether that runs today is the conductor's call. **Where it is written:** the charter's section 7, its open items.
+
+## 2026-12-04, Wouter's answers at about 16:55 — step 20's plan APPROVED, every recommended option
+
+**Through the question tool, relayed by the conductor** (hop LT - 20 plan, Q1-Q8): Q1 *"Go, as written
+(Recommended)"*; Q2 *"Fixed subset, both copies (Recommended)"*; Q3 *"Exception list ends empty (Recommended)"*; Q4
+*"Same setting, four runs (Recommended)"*; Q5 *"Every reachable document (Recommended)"*; Q6 *"Leave it; package from
+git (Recommended)"*; Q7 *"Keep it deferred (Recommended)"*; Q8 *"Scripts first (Recommended)"*. So section 3.20 of the
+build plan is APPROVED as written; the 20.8 re-grade is the fixed subset in both variants, the original variant
+against its v3 grade and the other graded first and kept as its baseline; `known-divergences.json` ends empty, a
+legitimate difference taught to the checker with its reason; step 22 packages from the files git tracks, never the
+folder on disk; 7c stays deferred. **Where it is written:** section 3.20 of the build plan and its section 3.6 (Q6);
+the charter's sections 3.1 and 7.

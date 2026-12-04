@@ -345,7 +345,7 @@ live.
 
 | # | what | why it comes last | behaviour change? |
 |---|---|---|---|
-| **20** | **Reconciling the two trees** — the marker restoration, the drifted rule tables in both the tidy-up script and the checker, the parameterisation of the three drifted scripts, and the four substantive adjudications. **Decided 2026-08-05** *(§3.3)* | **It is the only change in the plan that requires re-grading both variants of every document** — a re-grade it now runs for itself, inside phase 2, the later run it was deferred to fold into having been dropped *(Wouter, 2026-10-13 (4))*. And the drift cannot grow while it waits, because the parity check lands at **step 2** and catches every new divergence as it is introduced | **yes** — on both variants · **PLANNED 2026-12-04 in section 3.20**, eight sub-steps, awaiting Wouter's go |
+| **20** | **Reconciling the two trees** — the marker restoration, the drifted rule tables in both the tidy-up script and the checker, the parameterisation of the three drifted scripts, and the four substantive adjudications. **Decided 2026-08-05** *(§3.3)* | **It is the only change in the plan that requires re-grading both variants of every document** — a re-grade it now runs for itself, inside phase 2, the later run it was deferred to fold into having been dropped *(Wouter, 2026-10-13 (4))*. And the drift cannot grow while it waits, because the parity check lands at **step 2** and catches every new divergence as it is introduced | **yes** — on both variants · **PLANNED 2026-12-04 in section 3.20**, eight sub-steps, **APPROVED by Wouter the same day** (Q1-Q8) |
 | **21** | The standalone claim audit — whatever of the claims pass has not already been folded into the steps above as they landed · **Wouter's constraint of 2026-12-02 — test every claim, change `README.md` and the preamble conservatively — is in 3.5** | Most of it rides with the steps that open the same files; only the residue is standalone | **doc only** |
 | **22** | The coverage-and-manifest work, and the size discipline | It belongs with the **skill's** publication, and the manifest is a packaging change | **no** |
 
@@ -1263,6 +1263,10 @@ by the distribution channel. **That is the missing version identity seen from th
 
 **One honesty note:** for the misplaced guard the **ordering is measured**, the **practical effect is inferred**
 — if the file were truncated the main block might itself be cut, so where the cut falls decides what happens.
+
+**A PACKAGING RULE FOR STEP 22, ADDED 2026-12-04** *(Wouter, step 20's question 6)*: the archive is built from the files
+git tracks in a tree, **never from the folder on disk** — an ignored `uk/temp/` sits inside the UK tree on this
+machine, and a packager zipping the folder as it stands would ship it.
 
 ### 3.7 Stop deleting what you do not recognise — option 1 · **GO, as written** · *steps 6, 7*
 
@@ -5099,7 +5103,14 @@ the house's phase-10 release byte for byte (`run_tests.py` v8 `--fast`, `cycle_e
 sub-step's push goes on its fast check, and under section 5.2's override only where that widens; `DECISIONS-LOG.md`,
 2026-12-04, owns it. Step 20's plan, a new section 3.20, is next.
 
-### 3.20 Reconciling the two trees — step 20 · *option 7, its 7b* · **PLANNED 2026-12-04, unattended — the session's answers, Wouter's to overturn; NO CODE before his go**
+### 3.20 Reconciling the two trees — step 20 · *option 7, its 7b* · **PLANNED 2026-12-04; APPROVED by Wouter 2026-12-04, Q1-Q8, every recommended option** *(`DECISIONS-LOG.md`, 2026-12-04)*
+
+> **WOUTER'S ANSWERS, BINDING** *(Q1-Q8 of `temp/s1204-questions.md`, "hop LT - 20 plan", about 16:55)*: **go, as
+> written** (Q1). **Q2 — the re-grade at 20.8 is the never-regress fixed subset, in BOTH variants:** the original
+> variant compared with its frozen v3 grade, the other variant graded for the first time and kept as its new baseline.
+> **Q3 — `known-divergences.json` ends EMPTY:** a legitimate difference is taught to the checker as a permitted
+> difference with its reason, the list shown to Wouter at 20.3. Q4 and Q5 as 20.1 says; Q6 the packaging rule in 3.6;
+> Q7 7c deferred; Q8 scripts first.
 
 > **FOR THE BUILD — THE PLAN, 2026-12-04** *(hop LT - 20 plan; the questions `temp/s1204-questions.md`, section
 > "hop LT - 20 plan", put at Wouter's 17:30 round)*. Section 3.3 owns WHAT step 20 is and Option 7 in section 6 owns
@@ -5140,7 +5151,7 @@ sub-lexicons, the largest sweep (20.7), then the close (20.8).
 | **20.5** | so that the three one-line drift defects close | **C21** — every literal in `lexicon_compliance`'s blocking rules spelling-tolerant in both trees; **U1** — the header script's eight-language attorney rendering variant-aware; **F34** — `uk/SKILL.md`'s two verbs the right way round, **the variant-selection logic around it untouched** | HEAVY, small | a planted `-z-` phrase blocked on a UK run; the UK header run renders the UK term; the F34 sentence equals the US tree's modulo spelling | VERIFY those three probes, each red first · TEST the covering suites; `instruction_rules` |
 | **20.6** | so that the reference lexicons give one answer per term, with both forms marked | **the references**: the 187 missing dictionary rows in 14 reference files, the 1 row-count difference and the 5 single-variant reference rows, as both-forms-with-markers rows, and 20.3's rulings applied in `general-legal.md` and wherever 20.2 places them | HEAVY | parity's items in `references/` **0**; each ruling's row present as ruled in both trees | VERIFY parity; a ruling-by-ruling probe; sizes before and after · TEST `md_tables`, `shipped_tables`, `parity_check`, the gate-tree scan |
 | **20.7** | so that no sub-lexicon row renders a variant-controlled term in one form only | **the sub-lexicons**: the 257 single-variant rows over 80 sub-lexicon paths, both trees counted, and the 28 missing rows in 10 sub-lexicons, both forms with markers, each tree edited on its own, the three-layer separation kept *(section 6, Option 7's positives)*; **the sweep journals every row it changes** — Option 7: a blanket pass once broke fourteen sentences | HEAVY | parity's items in `sub-lexicons/` **0**; a planted marker-less row caught | VERIFY parity; the journal against the census, 285 of 285 · TEST as 20.6 |
-| **20.8** | so that the step closes on 3.3's acceptance, not on a count | **the close**: `known-divergences.json` empty; the probe re-run; the graded run of 3.3's *(iii)* *(question 2)*; register U1, V1, C21, F34 and Q1 closed or re-stated; the 7c number handed to Wouter | HEAVY | the parity check **PASS, 0 known**; the probe **0** untraced; no criterion regressed against v3 | VERIFY all three; the confidentiality controls · TEST **the step's ONE full run, on 20.8's pull request** — composed where only a part fails *(Wouter, 2026-12-04, 13:12)* |
+| **20.8** | so that the step closes on 3.3's acceptance, not on a count | **the close**: `known-divergences.json` empty; the probe re-run; the graded run of 3.3's *(iii)* — the fixed subset in both variants, Q2; register U1, V1, C21, F34 and Q1 closed or re-stated; the 7c number handed to Wouter | HEAVY | the parity check **PASS, 0 known**; the probe **0** untraced; no criterion regressed against v3 | VERIFY all three; the confidentiality controls · TEST **the step's ONE full run, on 20.8's pull request** — composed where only a part fails *(Wouter, 2026-12-04, 13:12)* |
 
 **What every sub-step must NOT do** *(3.3's Must not, held)*: converge `SKILL.md`'s variant-selection logic — 31 of its
 49 changed line-pairs in A3's count are that logic; change a default flag value; collapse the three-layer separation;
