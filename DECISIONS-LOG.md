@@ -3761,3 +3761,12 @@ text alone, are scoped in 19.7 before step 19's full run, so that run vouches fo
 *unilateral termination / termination for convenience*, *withdrawal* only for a statutory right of withdrawal — the
 reading the energy and finance sub-lexicons already hold. **It overturns** the deferral recorded in 19.6's plan and result,
 which stay as written, dated; section 3.19's 19.7 entry carries the amendment.
+
+## 2026-12-04, Wouter's answer at 11:53 — 19.7's four review findings fixed later, in a pull request of their own
+
+**Through the question tool, relayed by the conductor:** *"Fix later, own PR"* (hop LT - 19.7's question 1, the option
+recommended). `/code-review` of 19.7 found four minor flaws in the numeric-token report, none touching the verdict, the
+total or the exit code: a text box's paragraphs counted and listed twice; neighbouring source entries joined so that two
+numbers can merge into one space-grouped token; clause numbers counted as point decimals; an empty `paragraphs.json`
+reported as a missing `--with-source`. **19.7 merges unchanged**, and the four go into one small pull request of their
+own before phase 3, with its own VERIFY and TEST.
