@@ -15,7 +15,7 @@ This file grows over time as new translations are performed.
 | in favore di | in favor of |
 | dichiarazioni e garanzie | representations and warranties |
 | impegni / obblighi | undertakings (finance) / covenants (M&A) / obligations (FIDIC/construction) |
-| disposizioni generali | miscellaneous |
+| disposizioni generali | miscellaneous (a closing boilerplate clause) / general provisions (an opening clause) |
 | legge applicabile e foro competente | governing law and jurisdiction |
 | elezione di domicilio | service address / chosen domicile for service (NOT "service of process" — that is "notificazione") |
 | invalidità parziale / nullità parziale | severability |
@@ -57,7 +57,7 @@ This file grows over time as new translations are performed.
 | controparte | counterparty / counterpart |
 | clausola vessatoria | unfair term / onerous clause (consumer context; Art. 1341 CC for onerous terms generally) |
 | foro (competente) | venue / court of competent jurisdiction |
-| recesso | withdrawal / unilateral termination |
+| recesso | unilateral termination / termination for convenience; withdrawal only for a statutory right of withdrawal |
 | nullità | nullity / void effect |
 | annullabilità | voidability |
 | forza maggiore | force majeure |

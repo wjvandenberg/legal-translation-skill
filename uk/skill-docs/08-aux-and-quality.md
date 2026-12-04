@@ -389,6 +389,12 @@ it, calques and untranslated text in headers / footers / numbering / comments sl
 quality_check entirely (only the post-repack scan inside `repack_docx.py` would catch
 them, and that scan covers fewer rule classes).
 
+**The numeric-token report.** With `--with-source`, quality_check ends with a report that is
+never counted: numeric tokens by locale shape, source against output, then every output figure
+still in a comma-decimal shape (`12,50`). Read each listed figure and convert a quantity by
+hand, per *Numeric locale* in `references/general-legal.md`; an identifier stays as it is.
+The report never changes the verdict.
+
 **Variant flag — use the same variant as Step 6.** `--variant uk` is the hardcoded
 default. Only pass `--variant us` if Step 6 was run with `--variant us`, which itself
 requires that the user's original prompt explicitly requested US English. Mismatched

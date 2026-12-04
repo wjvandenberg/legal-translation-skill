@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-12-03, WORKER 26 OF THE CHAIN — SESSION PURPOSE — what · how · purpose:** 19.3 to 19.5 landed as #207 to #209; now sub-step 19.6, the coverage half, planned into section 3.19 before any code and landed as its own pull request · one instruction in step doc 03 to search all the language's sub-lexicons for the document's prominent terms, and one same-layer precedence rule beside the lexicon priority rule in SKILL.md, each tree on its own, every obligation kept · **so that a term no domain file holds is still found, and two files in one layer never leave a tie** *(written at 19.6's start, on `feature/step19-6` from main `157b6e2`)* |
+| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-12-04, HOP LT - 19.7 — SESSION PURPOSE — what · how · purpose:** step 19's close — 19.7 (built and committed 2026-12-03 on `feature/step19-7`, three commits) merged on step 19's ONE full run · the close written onto the branch first, then the LibreOffice warm gate, the full run on that exact clean tip, a push with NO override, the pull request and its squash-merge on green · **so that step 19 of phase 2 closes on a full run, with no push override** *(written at the hop's start, on `feature/step19-7` tip `5bf24c2`)* |
 | **purpose** | so that goals (ii) and (iv) are BUILT — the formatting-defect classes closed and install-truncation made detectable — each fix pointing at a specific observed failure, never at theory |
 | **serves** | section 3 of `CLAUDE.md` — its **phase 2**, Building. *(This project has used the house's words since 2026-10-13 — phase, step, sub-step — and text dated before that keeps the old ones, read through the mapping in that charter's section 1.3. So do this document's records, whatever their date: each option's verdict and build record after its brief, §9.3's rows, and Parts Two and Four — rename (b2), 2026-10-19.)* |
 | **produces** | steps **3–22** — the fixes for goals (ii) and (iv), each merge-sized, each with its own acceptance condition |
@@ -339,7 +339,7 @@ live.
 | **16** | formatting, part 2 | 3 | The writing-back step consumes it per span; the explicit off-flags are removed **in the same step**, because separating them renders a document entirely bold. **Definition of done (agreed 2026-08-05): does not begin until step 11's delivered-document check exists** — a wrong cascade is the one failure that would make the skill quietly worse, and that check is the only instrument that would catch it *(corrected 2026-11-12 (6): it reads text only, so 16.1 builds the formatting comparison first — section 3.16)*. **Regenerate the frozen intermediates FROM THE ARCHIVED RUNS, not by re-translating** | **yes** — the largest single change in the plan |
 | **17** | formatting, part 3 | 3 | The longest rule in the skill collapses; the four instructions that existed only because the formatting was unknowable are deleted rather than reworded | **doc only** — *corrected 2026-11-20 at 17.6: **yes**, code in four shipped scripts per tree, `quality_check.py`, `reorder_definitions.py`, `apply_translations_textmatch.py` and `validate_en_runs.py`, section 3.17 saying why* · **CLOSED 2026-11-20** |
 | **18** | layout (**option 11**) | 11 | Flag any layout device whose **rendered** position changes between source and target — tab-positioned blocks, empty-paragraph page breaks, width-bearing padding, justified segments ending in a manual break — and route it through step 4's channel. **Plus the tab-authoring rule, which the register twice says belongs in this step and not elsewhere**, and the specific justified-short-tail check, which needs no render. **Decision 4 ANSWERED 2026-08-05: build 11a only.** And 11a must **CLASSIFY** each flagged instance — fixable by real tab stops / fixable by a real page break / neither — because that classification is what makes the later 11b decision arithmetic instead of judgement | **yes** — a new check |
-| **19** | furniture and prohibition | 4 | The furniture convention statements with both decided renderings; promote or reconcile the 221-entry script phrase map; and the prohibition decision. **Requires decision 1** | **yes** — content |
+| **19** | furniture and prohibition | 4 | The furniture convention statements with both decided renderings; promote or reconcile the 221-entry script phrase map; and the prohibition decision. **Requires decision 1** | **yes** — content · **CLOSED 2026-12-04**, on 19.7's pull request and the step's one full run |
 
 **Then, in this order, and all three are genuinely deferrable — steps 20, 21 and 22, called D1, D2 and D3 until 2026-10-19 and renumbered at Wouter's word of 2026-10-13 (6):**
 
@@ -5033,6 +5033,64 @@ instruments and parity green; dated notes on E1, E2, E3, E5, E6 and E10; the div
 18,118 (uk) and 17,547 to 18,245 (us). E5's two offending mappings stay for phase 3 (worker 26's question 1).
 **TEST** (`temp/s1203b6_run.py test`): the instruction, read-receipt, tree-scan, baseline, parity and `SKILL.md`
 reading suites, both trees, and the five safety-guard suites.
+
+**19.7's OWN PLAN — worker 26, 2026-12-03, WRITTEN BEFORE ANY CODE; IT CLOSES STEP 19** *(F17's report half; the
+rule half is 19.4's numeric-locale statement)*. **Where it goes:** no new file — the tree's last slot is step 22's —
+so the report is a section of `quality_check.py`, which the mandatory Step 9 call already runs with `--with-source`,
+pairing the source paragraphs with the English. **What it builds, each tree on its own:** (a) `numeric_report()`,
+counting the numeric tokens of the source and of the output by locale shape — comma decimal (`12,50`, `1.250,50`),
+point decimal (`12.50`, `1,250.50`), space grouping (`1 250`) — and listing, with context, every OUTPUT token still in
+a comma-decimal shape; printed after the issue table as *report, not counted*, it never adds to the total, never
+changes the verdict or the exit code, never writes a file and never converts a number; without `--with-source` it says
+it did not run; (b) step doc 08's Step 9 told to read each listed figure and convert it by hand, per the numeric-locale
+convention; (c) `SKILL.md`'s script-table row for `quality_check.py` naming the report — `README.md` holds no claim
+about quality_check's checks, so it does not change; (d) `tests/test_numeric_report.py` on a synthetic workdir: a
+planted unconverted comma decimal reported, its converted twin silent, the verdict and exit code identical with and
+without the planted token, every file in the workdir hash-identical before and after. **Must not:** change any
+existing check, the issue total, the exit code or the PASSED line; transform a number anywhere; add a file to a tree.
+**VERIFY:** the new test, its first run against main's checker red; main's and this branch's `quality_check.py` on one
+invented workdir — the same exit code and the same output but for the report block; the three confidentiality
+controls; parity; the divergence baseline. **TEST:** `quality_check`'s own suites, the covering suites, the five
+safety-guard suites — and, this closing step 19, **THE ONE FULL RUN, with no override, on the exact commit of the
+pull request**, one LibreOffice conversion timed under 60 s first; anything it finds is fixed in this pull request.
+**Size:** HEAVY; its own pull request; step 19's last.
+**19.7's PLAN AMENDED AT 16:27 BEFORE THE FULL RUN** *(Wouter, worker 26's question 1: "Fix them now, in 19.7")*: register
+E5's two offending mappings, both in `sub-lexicons/italian-general-legal.md`, scoped here — `disposizioni generali` and `recesso`,
+each tree on its own, each row still a general term pair — so the step's full run vouches for them; 19.6's deferral stands as
+dated history.
+
+**19.7's RESULT — worker 26, 2026-12-03, BUILT AND COMMITTED, NOT YET PUSHED** *(the step's one full run, on the
+branch's tip with no override, is the next session's first act; its pull request then closes step 19)*. Each tree edited on its own (`temp/s1203b7_build.py`): `quality_check.py`
+gains `numeric_report()` and its printed block after the issue table, *report, not counted*; step doc 08's Step 9 tells
+the operator to read each listed figure and convert a quantity by hand; `SKILL.md`'s script-table row names the report.
+`README.md` makes no claim about quality_check's checks and does not change. The grouping class holds a space, a
+no-break space and a narrow no-break space as literal characters, measured by code point. **VERIFY**
+(`temp/s1203b7_run.py verify`, 16 rows): `tests/test_numeric_report.py` 10 of 10 — its FIRST run, against main's
+checker, 6 of 10 red — a planted `12,50` reported, its converted twin silent, the verdict and exit code identical
+with and without it, every workdir file hash-identical after; main's checker and this one on an invented workdir:
+the same exit code and the same output but for the report block, both trees; the three confidentiality controls by
+content (leakage: six hits, every fingerprint equal to main's copies; the added lines clean); the commit gate CLEAR;
+the register validator, the document instruments and parity green; a dated note on F17; the divergence baseline
+re-recorded. **E5's two rows** (the amendment above): scoped in both trees, each a general term pair, the generator still
+IDENTICAL, `italian-general-legal.md` up 142 bytes a tree. **What the model reads:** `SKILL.md` up 134 bytes a tree, step doc 08 up 410; the script, not read by
+the model, up 2,305. **TEST** (`temp/s1203b7_run.py test`): quality_check's suites, the covering suites both trees
+and the five safety-guard suites; then the full runner, once.
+
+**19.7 MERGED AND STEP 19 CLOSED — hop LT - 19.7, 2026-12-04** *(written before the run, true when the pull request
+merges)*: the close committed onto the branch first, the LibreOffice warm gate passed, then **step 19's ONE full run
+on the branch's exact clean tip, through `tools/cycle_evidence.py full`**, the push with NO override, and the pull
+request squash-merged on green. Nothing in the step was changed by the run's result unless a later dated line here
+says so. **Step 19 is CLOSED; 19.1 to 19.7 are #205 to #210 and 19.7's pull request.**
+
+**THE FULL RUN, AS IT HAPPENED — 2026-12-04, Wouter's ruling at 13:12:** the first run, on `d2c3bb8`, passed 147 of
+148 rows (131 of 132 suites, all 15 entry points); `layout_mode` alone was ended by the runner's 900 s wall-clock
+limit, the machine under load, 9,738 s in all — VOID, not a finding. A second full run started on `705a089` (the
+decisions-log entry added, nothing else) and was stopped on Wouter's word: *"why don't you just do only the lay out
+test again?"* **The record is COMPOSED, one command through `tools/cycle_evidence.py full` on `705a089`'s tree**
+(`temp/s1204c_composed_full.py`): it asserts the tree differs from the first run's by `DECISIONS-LOG.md` only, reads
+the first run's 147 PASS rows by name, and re-ran `layout_mode` alone and fresh — **PASS, 22 of 22 checks, 552.6 s**,
+the LibreOffice warm conversion 30.6 s before it. The push gate accepted it with NO override; a prose-only commit after
+it rides on that record, as the gate allows.
 
 ## 4. How each step is tested — THE METHOD
 

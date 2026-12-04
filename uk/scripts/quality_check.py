@@ -1264,6 +1264,31 @@ def check_aux_files(aux_dir, source_language, verbose=False, bare_months=None):
 # MAIN
 # ======================================================================
 
+# Numeric-token report (sub-step 19.7; register F17's report half). A REPORT, NEVER A CHECK: it adds
+# nothing to the total, changes neither the verdict nor the exit code, writes no file and converts no
+# number. The numeric-locale convention in references/general-legal.md is the rule; this only makes a
+# figure left in its source locale visible before delivery. A list of figures such as "1,2" is shaped
+# like a comma decimal too, which is why each listed token is read, never changed by a script.
+_NUM_SHAPES = (
+    ('comma decimal', re.compile(r'(?<![\d.,])(?:\d{1,3}(?:\.\d{3})+,\d+|\d+,\d{1,2})(?![\d,])')),
+    ('point decimal', re.compile(r'(?<![\d.,])(?:\d{1,3}(?:,\d{3})+\.\d+|\d+\.\d{1,2})(?![\d.])')),
+    ('space grouping', re.compile('(?<![\\d.,])\\d{1,3}(?:[   ]\\d{3})+(?!\\d)')),
+)
+
+
+def numeric_report(root, source_data):
+    """(counts by shape, source against output; every output token still in a comma-decimal shape)."""
+    src = ' '.join((e.get('text') or '') for e in source_data if isinstance(e, dict))
+    out = [''.join(t.text or '' for t in p.iter(f'{{{W}}}t')) for p in root.iter(f'{{{W}}}p')]
+    counts = [(name, len(rx.findall(src)), sum(len(rx.findall(t)) for t in out)) for name, rx in _NUM_SHAPES]
+    left = []
+    for t in out:
+        for m in _NUM_SHAPES[0][1].finditer(t):
+            a, b = max(0, m.start() - 30), min(len(t), m.end() + 30)
+            left.append(f"{m.group(0)!r} in ...{t[a:b]}...")
+    return counts, left
+
+
 def check(xml_path, verbose=False, source_json=None, variant='uk',
           source_language=None, aux_dir=None, original_xml=None, styles=None):
     bare_months = []
@@ -1397,6 +1422,21 @@ def check(xml_path, verbose=False, source_json=None, variant='uk',
             print(f"    -> {line}")
         if len(bare_months) > 10:
             print(f"    ... and {len(bare_months) - 10} more")
+
+    if source_data:
+        num_counts, num_left = numeric_report(root, source_data)
+        print("\n  NUMERIC TOKENS (report, not counted) - source against output, by locale shape:")
+        for name, n_src, n_out in num_counts:
+            print(f"    {name:16s} source {n_src:4d}   output {n_out:4d}")
+        if num_left:
+            print(f"  {len(num_left)} output figure(s) still in a comma-decimal shape. Read each; convert a "
+                  "quantity by hand (references/general-legal.md, Numeric locale), never an identifier:")
+            for line in num_left[:10]:
+                print(f"    -> {line}")
+            if len(num_left) > 10:
+                print(f"    ... and {len(num_left) - 10} more")
+    else:
+        print("\n  NUMERIC TOKENS - not run: the report needs --with-source <paragraphs.json>.")
 
     if cannot_rule:
         print("\n  " + not_supported("the source-language remnant check", cannot_rule))

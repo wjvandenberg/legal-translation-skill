@@ -3751,3 +3751,32 @@ claim audit. **(6) The three older step-21 passages are read through his step-21
 they stay, each already noted in section 3.5 of `PLAN-2-step-b.md` as governed by it. **(7) Questions 1, 4, 5, 9, 10,
 11 and 12 of 2026-12-02 are confirmed as taken** — each had landed in #205 or #206. **Where it is written:** 19.3's
 plan amendment in section 3.19 of the build plan carries (3) to (5); this entry owns the rest.
+
+## 2026-12-03, Wouter's answer at 16:27 — E5's two mappings fixed in 19.7, not left for phase 3
+
+**Through the question tool, relayed by the conductor:** *"Fix them now, in 19.7"* (worker 26's question 1, the option NOT
+recommended). Register E5's two offending mappings, both in `sub-lexicons/italian-general-legal.md` and found from committed
+text alone, are scoped in 19.7 before step 19's full run, so that run vouches for them: `disposizioni generali` renders
+*miscellaneous* for a closing boilerplate clause and *general provisions* for an opening one, and `recesso` renders
+*unilateral termination / termination for convenience*, *withdrawal* only for a statutory right of withdrawal — the
+reading the energy and finance sub-lexicons already hold. **It overturns** the deferral recorded in 19.6's plan and result,
+which stay as written, dated; section 3.19's 19.7 entry carries the amendment.
+
+## 2026-12-04, Wouter's answer at 11:53 — 19.7's four review findings fixed later, in a pull request of their own
+
+**Through the question tool, relayed by the conductor:** *"Fix later, own PR"* (hop LT - 19.7's question 1, the option
+recommended). `/code-review` of 19.7 found four minor flaws in the numeric-token report, none touching the verdict, the
+total or the exit code: a text box's paragraphs counted and listed twice; neighbouring source entries joined so that two
+numbers can merge into one space-grouped token; clause numbers counted as point decimals; an empty `paragraphs.json`
+reported as a missing `--with-source`. **19.7 merges unchanged**, and the four go into one small pull request of their
+own before phase 3, with its own VERIFY and TEST.
+
+## 2026-12-04, Wouter's ruling at 13:12 — step 19's full run composed: only the timed-out suite re-run
+
+**Relayed by the conductor:** *"But why don't you just do only the lay out test again? This is so inefficient."* Step
+19's first full run (on `d2c3bb8`) passed 147 of 148 rows, `layout_mode` alone ended by the 900 s wall-clock limit under
+load; a second full run on `705a089` was stopped. **The record is composed** — one command through
+`tools/cycle_evidence.py full` that asserts the tree differs from the first run's by this file only, reads the first
+run's 147 PASS rows by name and re-runs `layout_mode` fresh (PASS, 22 of 22), recorded on `705a089`'s tree; the push
+gate accepted it with no override. **Never composed across a code change.** The precedent is 2026-10-09's composed TEST
+record; this is the first composed FULL run.

@@ -175,7 +175,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | phase | what | status | blocked on |
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
-| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEP 15 CLOSED #196 · STEP 16 CLOSED #199 · STEP 17 CLOSED #200 · STEP 18 CLOSED: 18.1 to 18.7 merged, #201 to #204, 2026-12-01 · STEP 19 OPEN, its plan section 3.19 of the build plan, 19.1 merged as #205, 19.2 merged #206 · 19.3 to 19.5 merged #207 to #209 · 19.6 merged · the fast check parked until step 19 closes · 20–22 not begun** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
+| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEP 15 CLOSED #196 · STEP 16 CLOSED #199 · STEP 17 CLOSED #200 · STEP 18 CLOSED: 18.1 to 18.7 merged, #201 to #204, 2026-12-01 · STEP 19 CLOSED: 19.1 to 19.7 merged, #205 to #210 and 19.7's PR, on the step's composed full run, no override, 2026-12-04 · the fast check parked, its adoption next · 20–22 not begun** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
 | **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here | **NOT STARTED**; its plan written when it starts | phase 2 |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED** | phase 3 |
 | **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 22 | phase 4 — **built only after both skills publish** |
@@ -578,19 +578,18 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-03, WORKER 26: FAST CHECK PARKED; 19.3 TO 19.6 LANDED
+### HANDOFF — 2026-12-04, HOP LT - 19.7: STEP 19 CLOSED
 
-**PURPOSE: MET** — the fast-check adoption parked, re-applicable (11 of 11 files); 19.3 (#207) rules from rows;
-19.4 (#208) the furniture statements; 19.5 (#209) the header map; 19.6 the whole-language search, same-layer rule.
+**PURPOSE: MET** — 19.7 (F17's numeric-token report; E5's Italian rows) merged on step 19's full run, COMPOSED on
+Wouter's 13:12 ruling, no override. **NEXT ACTION:** adopt the parked fast check, `temp/s1203_adoption.patch`, on a
+fresh branch from main, its section 7, 3.1 and decisions-log hunks rewritten (worker 25's close) — then plan step 20.
 
-**STATE AND SINGLE NEXT ACTION:** main holds 19.6 — plan 19.7 into 3.19, build it, ONE full run on its PR, step 19 shut.
+**LEARNED:** one suite lost to a load time-out: re-run it ALONE and compose the record (`temp/s1204c_composed_full.py`,
+Wouter 13:12); launch runs from the shell tool in the background; the LibreOffice gate is the WARM conversion, ≤ 40 s.
 
-**LEARNED:** a moved published line is an added line to the commit gate; judge a standing scan hit by its text
-fingerprint against main's copy, never by its line number, which moves when lines are added above it.
+**WHAT A NEW SESSION WOULD GET WRONG:** the adoption's red covering groups (8 of 46, 2026-12-03) are undiagnosed —
+expect them; steps 20 to 22 are deferrable but planned, section 2 of the build plan first.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** 19.7 closes step 19, so ITS pull request takes the one full run, no override;
-time one LibreOffice conversion first; change a rule by its ROW, then `tools/gen_lexicon_rules.py --write`.
-
-**Open, none blocking:** E5's two mappings (Q1 of 2026-12-03, worker 26); 14 untaken Avoid phrases a tree (Q5); Q6
-and Q8 of 2026-12-02; 11b, decision 4, the render arm (Q43 of 2026-11-20); Q1 to Q5 of 2026-11-23; Q1 to Q11 of
-2026-11-24; Q1-Q5 and Q1-Q3 of 2026-11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30; F12.
+**Open, none blocking:** 14 untaken Avoid phrases a tree, listed (Q5); Q6 and Q8 of 2026-12-02; 11b, decision 4,
+the render arm (Q43 of 2026-11-20); Q1 to Q5 of 2026-11-23; Q1 to Q11 of 2026-11-24; Q1-Q5 and Q1-Q3 of
+2026-11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30; F12.
