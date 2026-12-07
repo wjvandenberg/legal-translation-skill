@@ -1,6 +1,33 @@
 #!/usr/bin/env python3
 """run_tests.py - one command that runs everything this project tests with.
-CHECKER VERSION 8 (2026-12-01)
+CHECKER VERSION 11 (2026-12-07)
+
+v11 - A RESUME ACROSS A CONTENT CHANGE, AND A TIME-OUT RECORDED AS ONE (phase 11 step 5, sub-step 19; Wouter's ruling
+of 2026-12-04: redo only the failed part of a full run). When cycle_evidence.py v10's piece line names, in `changed`,
+the paths changed since each earlier tree of the run, a pass made on that tree stands unless the --fast selection
+(fast_plan, unchanged) picks its group for those paths; a changed path that is not a document and that nothing selects
+REFUSES the piece at exit 2, before its plan line, running nothing. A pass that stands is CARRIED: a group line under
+the new key with `carried_from` and `passed_on`, so the gate reads one key. Every group line now says `timed_out`, so
+a time-out and a red are told apart in the record. Measured cause: a project's 3-hour full run lost to one suite's
+load time-out, then a second whole run to re-prove 131 suites that had passed on the same content.
+
+v10 - UNDER --fast, A HOUSE SCRIPT'S SELFTEST RUNS ONLY WHEN THAT SCRIPT ITSELF CHANGED (phase 11 step 3, sub-step 6).
+A --selftest group whose script is a COPY byte-identical to the shared house folder's (shared_scripts: HOUSE_SCRIPTS_DIR,
+else the walk check_checkers.py makes) is HELD when it would run only because the script NAMES a changed file or is in
+tests.fast.always - the house proved that exact file - and the quick check says which it held and why. A copy that
+differs, one that changed, and the shared folder's own scripts run as before. Measured cause: a project's quick check
+ran an unchanged gate's whole --selftest, past 900 s, on every push. AND (sub-step 7) under --fast a --selftest group
+whose script declares SELFTEST_QUICK at the start of a line runs `--selftest quick` - cycle_evidence.py v8's named
+subset; a full run, and every script without the mark, runs the whole selftest as before.
+
+v9 - THE FAST CHECK NARROWED WITH A REASON, --fast --narrow "<reason>" (phase 11 step 2, sub-step 3; Wouter's
+"Override with a reason", 2026-12-03). When every path that would widen the fast run is CONFIGURATION - CONFIG_SUFFIXES
+or CONFIG_NAMES, a fixed list - it runs what was selected, the tests.fast.always guards and the coverage row, printing
+the reason and every path that would have widened. Code beside it still widens, saying the reason does not apply; so
+does a run with no full run to build on. A reason under 15 characters, or --narrow without --fast, is VOID at exit 2.
+The gate passes the reason in HOUSE_FAST_NARROW (read only with --fast) and names a file in HOUSE_FAST_NARROWED, where
+this runner writes {reason, paths} when it narrowed - so the gate records what happened. Measured cause: a project's
+settings-only pushes each cost its whole suite, 50 to 80 minutes.
 
 v8 - A TIME-OUT ENDS THE SUITE'S WHOLE PROCESS TREE, AND THE WAIT. Every suite and entry point runs through
 house_common.run_bounded (v21 - copy it with this). Until v8, subprocess.run on Windows killed only the shell a suite
@@ -42,6 +69,7 @@ folder of commands someone has to remember.
     uv run python tools/run_tests.py             # run everything, report each suite
     uv run python tools/run_tests.py --list      # what would run, without running it
     uv run python tools/run_tests.py --fast [--since=<rev>]   # v8: only what this change can break
+    uv run python tools/run_tests.py --fast --narrow "<reason, 15+ chars>"   # v9: settings-only, not widened
     uv run python tools/run_tests.py --quiet     # exit code only - for git bisect
     uv run python tools/run_tests.py --selftest
     uv run python tools/run_tests.py --write-config
@@ -524,14 +552,65 @@ def read_records(path: Path) -> list:
     return out
 
 
-def earlier_passes(path: Path, key: str, root_s: str) -> dict:
-    """{(name, command): line} for each group under this key and root whose LAST line passed. The command is part
-    of the group: an earlier PASS never stands for a group whose command has since changed."""
+def key_parts(key) -> tuple:
+    """(tree, interpreter) of a gate's run key, `<tree>:<12-character interpreter hash>`."""
+    tree, _, py = str(key or "").partition(":")
+    return tree, py
+
+
+def earlier_passes(path: Path, key: str, root_s: str, piece=None):
+    """({(name, command): line}, {tree: [paths]}) - each group under this root whose LAST line passed, and what changed.
+
+    The command is part of the group: an earlier PASS never stands for a group whose command has since changed. v11:
+    a line under an EARLIER tree counts too when this piece's own line - the gate's - names that tree in `changed`,
+    with the same interpreter; resume_across then drops every pass the change reaches."""
+    lines = read_records(path)
+    changed = {}
+    for d in lines:
+        if (d.get("t") == "piece" and d.get("key") == key and d.get("piece") == piece
+                and isinstance(d.get("changed"), dict)):
+            changed = d["changed"]
+    py = key_parts(key)[1]
     last = {}
-    for d in read_records(path):
-        if d.get("t") == "group" and d.get("key") == key and d.get("root") == root_s:
+    for d in lines:
+        if d.get("t") != "group" or d.get("root") != root_s:
+            continue
+        tree, kpy = key_parts(d.get("key"))
+        if d.get("key") == key or (changed and kpy == py and tree in changed):
             last[(d.get("name"), d.get("command"))] = d
-    return {g: d for g, d in last.items() if d.get("status") in PASSED}
+    return {g: d for g, d in last.items() if d.get("status") in PASSED}, changed
+
+
+def passed_on(line: dict) -> str:
+    """v11. The tree a pass was made on - its own key's, or, for a pass carried across a change, the one it came from."""
+    return line.get("passed_on") or key_parts(line.get("key"))[0]
+
+
+def resume_across(root: Path, cfg, suites, eps, scripts, done: dict, changed: dict):
+    """v11. Drop from DONE every pass that the paths changed since its tree reach - the --fast selection, fast_plan,
+    unchanged - and return None; or return why the piece must REFUSE: a changed path that is not a document and that
+    no group's covers, file or name reaches, so no pass on that tree can be shown to stand."""
+    rc_top, out = git_out(root, "rev-parse", "--show-toplevel")
+    top = Path(out.strip()) if rc_top == 0 and out.strip() else root
+    for tree, paths in changed.items():
+        on_tree = [g for g, d in done.items() if passed_on(d) == tree]
+        if not on_tree:
+            continue
+        mine, _ = owned(top, root, [str(p) for p in (paths or [])])
+        why, widen = fast_plan(root, cfg, suites, eps, scripts, mine)
+        if widen:
+            return (f"{widen[0]} changed since tree {tree[:12]} and no group's covers, file or name reaches it, so no "
+                    f"pass made on that tree can stand")
+        # A CHANGED DOCUMENT IS READ BY THE ENTRY POINTS (code review, 2026-12-07): they run the real checkers over the
+        # real project - verify_md, verify_refs, crossdoc - while a suite runs its own fixtures. So a document change
+        # re-runs every entry point, and every suite whose command names a .md, beside what fast_plan picked.
+        if any(p.lower().endswith(DOC_SUFFIXES) for p in mine):
+            why = dict(why, **{n: "a document changed" for n, _, _ in eps},
+                       **{n: "a document changed" for n, c, _ in suites if ".md" in c.lower()})
+        for g in on_tree:
+            if g[0] in why:
+                done.pop(g)
+    return None
 
 
 # ------------------------------------------------------------------ the fast run, v8 (phase 10 sub-step 4)
@@ -668,12 +747,146 @@ def fast_plan(root: Path, cfg, suites, eps, scripts, mine):
     # WHAT WIDENS: any changed path that nothing selected and that is not a DOCUMENT - the same .md line the gate's
     # push rule draws. Until the code review of 2026-12-02 only a .py or verify.config.json widened, so a changed
     # git hook or shell script ran the always-list alone. A file a suite answers for is claimed by its `covers`.
-    widen = next((p for p in mine if not p.lower().endswith(DOC_SUFFIXES) and p not in used), None)
+    widen = [p for p in mine if not p.lower().endswith(DOC_SUFFIXES) and p not in used]
     return why, widen
 
 
+def shared_scripts(root: Path):
+    """v10. The house's shared scripts folder, or None: HOUSE_SCRIPTS_DIR when set, else a 'standard-scripts' folder -
+    as a child of ROOT or of any parent, directly or under 'templates' - that holds a run_tests.py. The same walk
+    check_checkers.py makes, and a candidate must hold the runner, not merely carry the name."""
+    env = os.environ.get("HOUSE_SCRIPTS_DIR")
+    if env:
+        return Path(env) if Path(env).is_dir() else None
+    here = root.resolve()
+    for parent in (here, *here.parents):
+        for c in (parent / "standard-scripts", parent / "templates" / "standard-scripts"):
+            if (c / "run_tests.py").is_file():
+                return c
+    return None
+
+
+def house_copy(script: Path, shared) -> bool:
+    """v10. True when SCRIPT is a COPY of a house script - not in the shared folder itself - byte-identical to it."""
+    if shared is None:
+        return False
+    try:
+        if script.resolve().parent == Path(shared).resolve():
+            return False
+        twin = Path(shared) / script.name
+        return twin.is_file() and twin.read_bytes() == script.read_bytes()
+    except OSError:
+        return False
+
+
+def hold_house_copies(root: Path, why: dict, scripts, shared, mine=()) -> list:
+    """v10 (phase 11 step 3, sub-step 6; Daily Digest's finding 1). Under --fast, A HOUSE SCRIPT'S SELFTEST RUNS ONLY
+    WHEN THAT SCRIPT ITSELF CHANGED - never by a name match or tests.fast.always while its copy is byte-identical to
+    the shared one: the house proved that exact file, and one gate's --selftest ran past 900 s inside a quick check.
+    Removes those groups from WHY and returns them, each with the reason it would have run. A copy that differs, a
+    copy that changed, and the shared folder's own scripts are untouched."""
+    held = []
+    for p in scripts:
+        name = f"{p.stem} --selftest"
+        reason = why.get(name)
+        if reason is None:
+            continue
+        try:
+            rel = p.resolve().relative_to(root.resolve()).as_posix()
+        except ValueError:
+            rel = None
+        # THE CHANGED SET, NEVER THE REASON STRING (code review, 2026-12-04): fast_plan writes `always` first with
+        # setdefault, so a changed script listed in always carries the reason "always" and would be held.
+        if rel is not None and (rel in set(mine) or reason == f"{rel} changed"):
+            continue
+        if house_copy(p, shared):
+            del why[name]
+            held.append(f"{name} ({reason})")
+    return held
+
+
+#: v10. A script that declares this at the start of a line has a `--selftest quick` - the set a quick check runs.
+_QUICK_MARK = re.compile(r"^SELFTEST_QUICK\b", re.M)
+
+
+def quick_selftest(suite, scripts):
+    """v10 (phase 11 step 3, sub-step 7). Under --fast only: a `<stem> --selftest` group whose script declares
+    SELFTEST_QUICK runs `--selftest quick` instead - one gate's whole selftest ran past 900 s inside a quick check. Any
+    other group, and every group of a full run, is returned unchanged."""
+    name, command, spec = suite
+    script = next((p for p in scripts if f"{p.stem} --selftest" == name), None)
+    if script is None or spec is not None or not command.endswith(" --selftest"):
+        return suite
+    try:
+        declared = _QUICK_MARK.search(script.read_text(encoding="utf-8", errors="replace")) is not None
+    except OSError:
+        declared = False
+    return (name, command + " quick", spec) if declared else suite
+
+
+#: v9. What --narrow counts as CONFIGURATION - a fixed list, never a guess: a settings file changes what runs or what is
+#: allowed, not the code a suite tests. Anything else that widens - a script, a git hook with no suffix - is code.
+CONFIG_SUFFIXES = (".json", ".toml", ".yaml", ".yml", ".ini", ".cfg", ".conf")
+CONFIG_NAMES = (".gitignore", ".gitattributes", ".editorconfig")
+#: v9. A narrowing reason is a person's word, so it has the length the gate asks of a declared N/A.
+MIN_NARROW_REASON = 15
+
+
+def is_config(path: str) -> bool:
+    """v9. True for a path --narrow may narrow over - CONFIG_SUFFIXES or CONFIG_NAMES, case-folded."""
+    name = Path(path).name.lower()
+    return name in CONFIG_NAMES or name.endswith(CONFIG_SUFFIXES)
+
+
+def narrow_reason(args):
+    """v9. (reason, None) from --narrow <reason>, --narrow=<reason> or the gate's HOUSE_FAST_NARROW; (None, None)
+    when none was given; (None, why) when one was given that cannot stand."""
+    given = None
+    for i, a in enumerate(args):
+        if a == "--narrow":
+            if i + 1 >= len(args) or args[i + 1].startswith("--"):
+                return None, "--narrow needs a reason after it"
+            given = args[i + 1]
+        elif a.startswith("--narrow="):
+            given = a.split("=", 1)[1]
+    if given is None:
+        # The gate's variable speaks only to a FAST run UNDER THE GATE - --fast, and the gate's file named beside it.
+        # Inherited by a full run, or left in a person's shell for a direct run, it must change nothing.
+        given = (os.environ.get("HOUSE_FAST_NARROW")
+                 if "--fast" in args and os.environ.get("HOUSE_FAST_NARROWED") else None)
+        if given is None:
+            return None, None
+    if "--fast" not in args:
+        return None, "--narrow narrows the fast check, so it needs --fast"
+    if len(given.strip()) < MIN_NARROW_REASON:
+        return None, (f"a narrowing reason needs {MIN_NARROW_REASON} characters or more, and this was "
+                      f"{len(given.strip())}")
+    return given.strip(), None
+
+
+def tell_gate(reason: str, paths, widened: bool = False) -> None:
+    """v9. Tell the gate, in the file named in HOUSE_FAST_NARROWED, what this root did with the reason - so it records
+    what HAPPENED. MERGED, never overwritten: one gate command may run this runner over several roots, and a root that
+    WIDENED must not be hidden by another that narrowed. Best effort: a run has still run if the write fails."""
+    target = os.environ.get("HOUSE_FAST_NARROWED")
+    if not target:
+        return
+    try:
+        prior = json.loads(Path(target).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        prior = {}
+    if not isinstance(prior, dict) or prior.get("reason") != reason:
+        prior = {}
+    said = {"reason": reason, "paths": sorted({*(prior.get("paths") or []), *paths}),
+            "widened": bool(prior.get("widened")) or widened}
+    try:
+        Path(target).write_text(json.dumps(said), encoding="utf-8", newline="")
+    except OSError:
+        pass
+
+
 #: EVERY ARGUMENT main() READS (v7). Anything else is refused before anything runs.
-KNOWN_ARGS = ("--write-config", "--selftest", "--quiet", "--list", "--fast")
+KNOWN_ARGS = ("--write-config", "--selftest", "--quiet", "--list", "--fast", "--narrow")
 
 
 def main(argv):
@@ -687,7 +900,10 @@ def main(argv):
         print("\n".join(ln for ln in (__doc__ or "").splitlines() if "run_tests.py" in ln
                         and ln.startswith("    uv run")))
         return RC_OK
-    unknown = [a for a in args if a not in KNOWN_ARGS and not (a.startswith("--since=") and "--fast" in args)]
+    # v9: the word after --narrow is its reason, not an argument.
+    valued = {i + 1 for i, a in enumerate(args) if a == "--narrow"}
+    unknown = [a for i, a in enumerate(args) if i not in valued and a not in KNOWN_ARGS
+               and not (a.startswith("--since=") and "--fast" in args) and not a.startswith("--narrow=")]
     if unknown:
         print(f"VOID: unknown argument(s) {unknown} - nothing was run. This script takes "
               f"{', '.join(KNOWN_ARGS)}, or --help for the usage.")
@@ -722,6 +938,10 @@ def main(argv):
 
     # v8 THE FAST RUN (sub-step 4): what a push can break, chosen from what changed since the last passing full run.
     fast_lines = []
+    narrow, narrow_bad = narrow_reason(args)
+    if narrow_bad:
+        print(f"VOID: {narrow_bad} - nothing was run.")
+        return RC_COULD_NOT_RUN
     if "--fast" in argv:
         if cfg.get("fast") is None:
             print("VOID: --fast needs a 'fast' key under 'tests' in verify.config.json - at least "
@@ -740,18 +960,37 @@ def main(argv):
         if base and paths is None:
             base, said = None, "git could not list what changed"
         if not base:
-            fast_lines.append(f"fast check WIDENED to the whole suite - {said}")
+            if narrow:
+                tell_gate(narrow, [], widened=True)
+            fast_lines.append(f"fast check WIDENED to the whole suite - {said}"
+                              + (f"; --narrow was given ('{narrow}') and does not apply: there is no full run to "
+                                 f"narrow from" if narrow else ""))
         else:
             mine, elsewhere = owned(top, root, paths)
             why, widen = fast_plan(root, cfg, suites, eps, scripts, mine)
             fast_lines.append(f"fast check built on {said}: {len(mine)} changed path(s) here"
                               + (f", {elsewhere} left to another runner or none" if elsewhere else ""))
+            held = hold_house_copies(root, why, scripts, shared_scripts(root), mine)
+            if held:
+                fast_lines.append(f"held {len(held)} house selftest(s) - each copy byte-identical to the shared one "
+                                  f"and unchanged, so the house's proof stands: {', '.join(held)}")
+            code = [p for p in widen if not is_config(p)]
+            if widen and narrow and not code:
+                # v9: EVERY widening path is configuration, and a person gave the reason - run what was selected.
+                fast_lines.append(f"fast check NARROWED with a reason - '{narrow}': {len(widen)} configuration "
+                                  f"path(s) would have widened it: {', '.join(widen)}")
+                tell_gate(narrow, widen)
+                widen = []
             if widen:
-                fast_lines.append(f"fast check WIDENED to the whole suite - {widen} is code or config "
-                                  f"nothing covers (a suite's 'covers' can claim it)")
+                if narrow:
+                    tell_gate(narrow, [], widened=True)
+                fast_lines.append(f"fast check WIDENED to the whole suite - {(code or widen)[0]} is code or config "
+                                  f"nothing covers (a suite's 'covers' can claim it)"
+                                  + (f"; --narrow was given ('{narrow}') and does not apply: {len(code)} path(s) "
+                                     f"are code, not configuration" if narrow else ""))
             else:
                 waits = [n for n, _, _ in [*suites, *eps] if n not in why]
-                suites = [s for s in suites if s[0] in why]
+                suites = [quick_selftest(s, scripts) for s in suites if s[0] in why]
                 eps = [e for e in eps if e[0] in why]
                 for n, _, _ in [*suites, *eps]:
                     fast_lines.append(f"  ran {n} - {why[n]}")
@@ -772,7 +1011,13 @@ def main(argv):
     if rec:
         rpath, rkey, rpiece, resume = rec
         if resume:
-            done = earlier_passes(rpath, rkey, root_s)
+            done, changed = earlier_passes(rpath, rkey, root_s, rpiece)
+            refused = resume_across(root, cfg, suites, eps, scripts, done, changed) if changed else None
+            if refused:
+                # v11: BEFORE the plan line, so a refused piece leaves no plan behind and nothing ran.
+                print(f"RESUME REFUSED - {refused}. Start a new run with `full -- <the same command>`. "
+                      f"Nothing was run.")
+                return RC_COULD_NOT_RUN
         append_record(rpath, {"t": "plan", "key": rkey, "piece": rpiece, "root": root_s,
                               "python": interpreter_id(), "when": time.strftime("%Y-%m-%dT%H:%M:%S"),
                               "groups": [[n, c] for n, c, _ in suites] + [[n, c] for n, c, _ in eps]})
@@ -782,17 +1027,31 @@ def main(argv):
         prior = done.get((name, command))
         if prior is None or name in always:
             return None
+        came = prior.get("carried_from") or prior.get("piece", "?")
+        across = prior.get("key") != rkey
         rep.add(name, prior.get("status", PASS), prior.get("examined", 1),
-                [f"passed in piece {prior.get('piece', '?')} ({prior.get('when', '?')}) - not run again on resume"])
+                [f"passed in piece {came} ({prior.get('when', '?')})"
+                 + (" on an earlier tree, and nothing changed since reaches it" if across or prior.get("passed_on")
+                    else "") + " - not run again on resume"])
+        if across:
+            # v11: CARRIED under this key, so the gate reads one key, and a later piece still knows the pass's tree.
+            append_record(rpath, {"t": "group", "key": rkey, "piece": rpiece, "root": root_s,
+                                  "python": interpreter_id(), "name": name, "command": command,
+                                  "status": prior.get("status", PASS), "examined": prior.get("examined", 1),
+                                  "seconds": 0, "when": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                                  "carried_from": came, "passed_on": passed_on(prior), "timed_out": False})
         return prior
 
-    def keep(name, command, status, examined, t0):
+    def keep(name, command, status, examined, t0, problems=()):
         if rec:
             append_record(rpath, {"t": "group", "key": rkey, "piece": rpiece, "root": root_s,
                                   "python": interpreter_id(), "name": name, "command": command,
                                   "status": status, "examined": examined,
                                   "seconds": round(time.monotonic() - t0, 1),
-                                  "when": time.strftime("%Y-%m-%dT%H:%M:%S")})
+                                  "when": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                                  # v11: a time-out is a FAIL, and the record says which kind of FAIL it was.
+                                  "timed_out": status == FAIL and any(str(p).startswith("timed out after")
+                                                                      for p in problems)})
 
     began = time.monotonic()
     for name, command, spec in suites:
@@ -804,7 +1063,7 @@ def main(argv):
                                                count=(spec or {}).get("count"),
                                                configured=spec is not None)
         rep.add(name, status, examined, problems)
-        keep(name, command, status, examined, t0)
+        keep(name, command, status, examined, t0, problems)
         if status == FAIL and cfg["stop_on_first_failure"]:
             rep.add("(remaining suites)", NA, 0, ["stopped at the first failure"])
             stopped = True
@@ -822,7 +1081,7 @@ def main(argv):
             t0 = time.monotonic()
             status, problems = run_entry_point(root, name, command, cfg["timeout_seconds"])
             rep.add(name, status, 1, problems)
-            keep(name, command, status, 1, t0)
+            keep(name, command, status, 1, t0, problems)
         check_coverage(rep, scripts, declared_eps, cfg)
 
     if quiet:
@@ -1117,9 +1376,10 @@ def _ran(d: Path) -> list:
     return p.read_text(encoding="utf-8").split() if p.exists() else []
 
 
-def _piece(d: Path, record: Path, key: str, piece: int, resume: bool, stop_after=None):
+def _piece(d: Path, record: Path, key: str, piece: int, resume: bool, stop_after=None, times_out=None):
     """main() over D as one piece of a gate's run: (exit code or 'stopped', what it printed, suites it started).
-    STOP_AFTER n raises KeyboardInterrupt as the (n+1)th suite begins - what Ctrl+C does to a person's run."""
+    STOP_AFTER n raises KeyboardInterrupt as the (n+1)th suite begins - what Ctrl+C does to a person's run.
+    v11: TIMES_OUT names a suite that starts (it is logged) and then returns run_suite's own time-out FAIL."""
     global run_suite
     env = {"HOUSE_RUN_RECORD": str(record), "HOUSE_RUN_KEY": key, "HOUSE_RUN_PIECE": str(piece)}
     if resume:
@@ -1131,6 +1391,9 @@ def _piece(d: Path, record: Path, key: str, piece: int, resume: bool, stop_after
         calls[0] += 1
         if stop_after is not None and calls[0] > stop_after:
             raise KeyboardInterrupt
+        if times_out is not None and a[1] == times_out:
+            real(*a, **kw)
+            return FAIL, [f"timed out after {a[3]}s - planted"], 1
         return real(*a, **kw)
     try:
         for k in RUN_ENV:
@@ -1214,9 +1477,61 @@ def _assert_resume(tmp: Path) -> bool:
     rows.append(("resume: the plan line comes first", first.get("t") == "plan" and len(first.get("groups", [])) == 4
                  and first.get("python") == interpreter_id() and len(interpreter_id()) == 12,
                  f"first line {first.get('t')}, {len(first.get('groups', []))} group(s), python {first.get('python')}"))
+    # v11 - A RESUME ACROSS A CONTENT CHANGE (phase 11 step 5, sub-step 19). Piece 1 runs on tree A, piece 2 on tree B;
+    # the gate's piece line names what changed since A, and the runner keeps only the passes the change does not reach.
+    def across(name, changed, mode="fail-s2", times_out=None, then=""):
+        dd = _resumable(tmp, name, mode=mode)
+        rr = dd / "groups.jsonl"
+        p1 = _piece(dd, rr, "A:p", 1, False, times_out=times_out)
+        (dd / "mode.txt").write_text(then, encoding="utf-8")
+        append_record(rr, {"t": "piece", "key": "B:p", "piece": 2, "changed": {"A": changed}})
+        return dd, rr, p1, _piece(dd, rr, "B:p", 2, True)
+    # 9. (N4) a document-only change: s2 failed and runs again; the three passes on A stand, carried under B.
+    _, r9, _, h = across("res_doc", ["notes.md"])
+    carried = [x for x in read_records(r9) if x.get("t") == "group" and x.get("key") == "B:p" and x.get("carried_from")]
+    rows.append(("resume: a document change keeps passes", h[0] == RC_OK and h[2] == ["s2"] and len(carried) == 3
+                 and all(x.get("passed_on") == "A" for x in carried), f"exit {h[0]} ran {h[2]}, {len(carried)} carried"))
+    # 10. (P1) a fix to s3's own file: s2 (the failure) and s3 (its file changed) run; s1 and s4 stand.
+    _, _, _, h = across("res_fix", ["tests/s3.py"])
+    rows.append(("resume: a fix re-runs what it reaches", h[0] == RC_OK and h[2] == ["s2", "s3"], f"exit {h[0]} ran {h[2]}"))
+    # 11. (N1) code nothing selects: REFUSED, exit 2, nothing run, the path named.
+    _, _, _, h = across("res_code", ["lib/zzhelper.py"])
+    rows.append(("resume: uncovered code refuses", h[0] == RC_COULD_NOT_RUN and h[2] == []
+                 and "lib/zzhelper.py" in h[1], f"exit {h[0]} ran {h[2]}"))
+    # 12. (N3, P2) s3 timed out on A; it passes on the resume and its line said so - or fails again, a red.
+    _, r12, p1, h = across("res_slow", ["notes.md"], mode="", times_out="s3")
+    slow = [x for x in read_records(r12) if x.get("t") == "group" and x.get("name") == "s3"]
+    rows.append(("resume: a time-out is recorded as one", p1[0] == RC_FAILED and h[0] == RC_OK and h[2] == ["s3"]
+                 and [x.get("timed_out") for x in slow] == [True, False],
+                 f"piece 1 exit {p1[0]}; piece 2 exit {h[0]} ran {h[2]}; timed_out {[x.get('timed_out') for x in slow]}"))
+    _, _, _, h = across("res_slow_red", ["notes.md"], mode="", times_out="s3", then="fail-s3")
+    rows.append(("resume: failing again is a red", h[0] == RC_FAILED and h[2] == ["s3"], f"exit {h[0]} ran {h[2]}"))
+    # 13. (code review) a changed DOCUMENT re-runs every entry point - the real checkers over the real project, where
+    #     documents are read - while a suite's pass stands. The entry point here runs s4's script, so it logs "s4".
+    d13 = _resumable(tmp, "res_doc_reader", mode="fail-s2")
+    conf = json.loads((d13 / "verify.config.json").read_text(encoding="utf-8"))
+    conf["tests"]["entry_points"] = [{"command": f'"{sys.executable}" "tests/s4.py"', "name": "reader"}]
+    (d13 / "verify.config.json").write_text(json.dumps(conf), encoding="utf-8")
+    r13 = d13 / "groups.jsonl"
+    _piece(d13, r13, "A:p", 1, False)
+    (d13 / "mode.txt").write_text("", encoding="utf-8")
+    append_record(r13, {"t": "piece", "key": "B:p", "piece": 2, "changed": {"A": ["notes.md"]}})
+    h = _piece(d13, r13, "B:p", 2, True)
+    rows.append(("resume: a document change re-runs readers", h[0] == RC_OK and h[2] == ["s2", "s4"],
+                 f"exit {h[0]} ran {h[2]}"))
+    # ...and a code change the selection reaches leaves an unreached entry point's pass standing.
+    d14 = _resumable(tmp, "res_code_reader", mode="fail-s2")
+    (d14 / "verify.config.json").write_text(json.dumps(conf), encoding="utf-8")
+    r14 = d14 / "groups.jsonl"
+    _piece(d14, r14, "A:p", 1, False)
+    (d14 / "mode.txt").write_text("", encoding="utf-8")
+    append_record(r14, {"t": "piece", "key": "B:p", "piece": 2, "changed": {"A": ["tests/s3.py"]}})
+    h = _piece(d14, r14, "B:p", 2, True)
+    rows.append(("resume: code leaves an unreached reader", h[0] == RC_OK and h[2] == ["s2", "s3"],
+                 f"exit {h[0]} ran {h[2]}"))
     for label, good, detail in rows:
         ok &= good
-        print(f"  {'OK  ' if good else 'MISS'} {label:<34} -> {detail}")
+        print(f"  {'OK  ' if good else 'MISS'} {label:<38} -> {detail}")
     return ok
 
 
@@ -1283,6 +1598,92 @@ def _fast(d: Path, *extra):
     return rc, re.findall(r"^  ran (.+?) - ", out, re.M), out
 
 
+def _rerecord(d: Path, rel: str, body: str) -> Path:
+    """v10: commit BODY at REL and record the new tree as the passing full run - so REL is in the base, unchanged."""
+    _commit_change(d, rel, body)
+    tree = git_out(d, "rev-parse", "HEAD^{tree}")[1].strip()
+    (d / "temp" / ".cycle-evidence.json").write_text(
+        json.dumps({"full-runs:": {tree: {"when": "2026-12-03T00:00:00"}}}), encoding="utf-8")
+    return d
+
+
+def _fast_shared(d: Path, shared, *extra):
+    """v10: _fast with HOUSE_SCRIPTS_DIR set to SHARED, or unset when SHARED is None - put back afterwards."""
+    old = os.environ.pop("HOUSE_SCRIPTS_DIR", None)
+    if shared is not None:
+        os.environ["HOUSE_SCRIPTS_DIR"] = str(shared)
+    try:
+        return _fast(d, *extra)
+    finally:
+        os.environ.pop("HOUSE_SCRIPTS_DIR", None)
+        if old is not None:
+            os.environ["HOUSE_SCRIPTS_DIR"] = old
+
+
+def _assert_house_hold(proj, tmp: Path) -> list:
+    """v10 (phase 11 step 3, sub-step 6; Daily Digest's finding 1): under --fast, a house script's selftest runs only
+    when that script itself changed - never by name or `always` while its copy is byte-identical to the shared one."""
+    rows = []
+    body = _SELFTEST_OK + "# checker_b - reads helper\n"
+    shared = tmp / "shared-v10"
+    shared.mkdir(exist_ok=True)
+    (shared / "checker_b.py").write_text(body, encoding="utf-8")
+    name = "checker_b --selftest"
+    d = _rerecord(proj(), "tools/checker_b.py", body)
+    rc, ran, out = _fast_shared(_commit_change(d, "lib/helper.py", "VALUE = 2\n"), shared)
+    rows.append(("v10: an identical copy, named, is held", name not in ran and "held" in out, f"ran {ran}"))
+    d = _rerecord(proj(_fast_tests(fast={"always": ["guard", name]})), "tools/checker_b.py", body)
+    rc, ran, out = _fast_shared(d, shared)
+    rows.append(("v10: ...and in always, unchanged, held", ran == ["guard"], f"ran {ran}"))
+    d = _rerecord(proj(), "tools/checker_b.py", body + "# a stale copy\n")
+    rc, ran, out = _fast_shared(_commit_change(d, "lib/helper.py", "VALUE = 2\n"), shared)
+    rows.append(("v10: a copy that differs still runs", name in ran, f"ran {ran}"))
+    shared2 = tmp / "shared-v10-new"
+    shared2.mkdir(exist_ok=True)
+    (shared2 / "checker_b.py").write_text(body + "# v2\n", encoding="utf-8")
+    d = _rerecord(proj(), "tools/checker_b.py", body)
+    rc, ran, out = _fast_shared(_commit_change(d, "tools/checker_b.py", body + "# v2\n"), shared2)
+    rows.append(("v10: a changed copy, now identical, runs", name in ran, f"ran {ran}"))
+    d = _rerecord(proj(_fast_tests(fast={"always": ["guard", name]})), "tools/checker_b.py", body)
+    rc, ran, out = _fast_shared(_commit_change(d, "tools/checker_b.py", body + "# v2\n"), shared2)
+    rows.append(("v10: ...and in always, changed, still runs", name in ran, f"ran {ran}"))
+    d = _rerecord(proj(), "tools/checker_b.py", body)
+    rc, ran, out = _fast_shared(_commit_change(d, "lib/helper.py", "VALUE = 2\n"), d / "tools")
+    rows.append(("v10: the shared folder itself still runs", name in ran, f"ran {ran}"))
+    d = _rerecord(proj(), "tools/checker_b.py", body)
+    rc, ran, out = _fast_shared(_commit_change(d, "lib/helper.py", "VALUE = 2\n"), None)
+    rows.append(("v10: no shared folder found still runs", name in ran, f"ran {ran}"))
+    return rows
+
+
+#: v10: a checker that writes the arguments it was given, and passes - so a row can read which selftest ran.
+_ARGV_PROBE = ('import sys\nfrom pathlib import Path\nPath("temp").mkdir(exist_ok=True)\n'
+               'Path("temp/argv-" + Path(__file__).stem + ".txt").write_text(" ".join(sys.argv[1:]))\n'
+               'if "--selftest" in sys.argv:\n    sys.exit(0)\n')
+
+
+def _assert_quick_selftest(proj) -> list:
+    """v10 (phase 11 step 3, sub-step 7): under --fast, a script that declares SELFTEST_QUICK runs `--selftest quick`;
+    one that does not runs its whole selftest; a full run never runs quick."""
+    rows = []
+
+    def argv(d, stem):
+        f = d / "temp" / f"argv-{stem}.txt"
+        return f.read_text() if f.exists() else None
+    d = _commit_change(proj(), "tools/quickchk.py", "SELFTEST_QUICK = True  # --selftest quick\n" + _ARGV_PROBE)
+    _commit_change(d, "tools/plainchk.py", _ARGV_PROBE)
+    rc, ran, out = _fast(d)
+    rows.append(("v10: --fast runs a declared quick", argv(d, "quickchk") == "--selftest quick",
+                 f"quickchk got {argv(d, 'quickchk')!r}"))
+    rows.append(("v10: ...an undeclared one runs whole", argv(d, "plainchk") == "--selftest",
+                 f"plainchk got {argv(d, 'plainchk')!r}"))
+    (d / "temp" / "argv-quickchk.txt").unlink()
+    run_main(d)
+    rows.append(("v10: a full run never runs quick", argv(d, "quickchk") == "--selftest",
+                 f"quickchk got {argv(d, 'quickchk')!r}"))
+    return rows
+
+
 def _assert_fast(tmp: Path) -> bool:
     """v8 THE FAST RUN - phase 10 sub-step 4's done-when: the three real catches each turn --fast red, beside the same
     state with the rule that catches it absent; an uncovered script widens; no key refuses."""
@@ -1342,6 +1743,90 @@ def _assert_fast(tmp: Path) -> bool:
                  f"exit {rc}"))
     rc, _, _ = _fast(proj(), "--since=no-such-rev")
     rows.append(("fast: a bad --since refuses", rc == RC_COULD_NOT_RUN, f"exit {rc}"))
+    # v9 --narrow (phase 11 step 2, sub-step 3): a SETTINGS-ONLY change widens today; with a reason it runs what was
+    # selected - the always guards and the coverage row - and says why. Code still widens; a short reason is refused.
+    reason = "settings only: permissions list"
+    d = _commit_change(proj(), ".claude/settings.json", '{"permissions": []}\n')
+    rc, ran, out = _fast(d)
+    rows.append(("v9: settings-only widens unasked", "WIDENED" in out and ".claude/settings.json" in out
+                 and "NARROWED" not in out, f"exit {rc}, ran {ran}"))
+    rc, ran, out = _fast(d, "--narrow", reason)
+    rows.append(("v9: ...and narrows with a reason", rc == RC_OK and ran == ["guard"] and "WIDENED" not in out
+                 and "NARROWED" in out and reason in out and ".claude/settings.json" in out
+                 and re.search(r"^\s*PASS\s+entry points cover the checkers", out, re.M) is not None,
+                 f"exit {rc}, ran {ran}"))
+    rc, ran, out = _fast(d, f"--narrow={reason}")
+    rows.append(("v9: --narrow=<reason> the same", rc == RC_OK and ran == ["guard"] and "NARROWED" in out,
+                 f"exit {rc}, ran {ran}"))
+    d = _commit_change(proj(), "verify.config.json", json.dumps({"tests": _fast_tests(), "x": 1}))
+    _commit_change(d, "lib/helper.py", "VALUE = 2\n")
+    rc, ran, out = _fast(d, "--narrow", reason)
+    rows.append(("v9: code beside settings still widens", "WIDENED" in out and "lib/helper.py" in out
+                 and "NARROWED" not in out and reason in out and "does not apply" in out, f"exit {rc}"))
+    d = _commit_change(proj(), ".claude/settings.json", '{"permissions": []}\n')
+    _commit_change(d, "hooks/pre-push", "#!/bin/sh\nexit 0\n")
+    rc, ran, out = _fast(d, "--narrow", reason)
+    rows.append(("v9: a hook beside settings widens", "WIDENED" in out and "hooks/pre-push" in out
+                 and "NARROWED" not in out, f"exit {rc}"))
+    rc, ran, out = _fast(_commit_change(proj(), ".claude/settings.json", "{}\n"), "--narrow", "too short")
+    rows.append(("v9: a reason under 15 refused", rc == RC_COULD_NOT_RUN and not re.search(
+        r"^\s*(?:PASS|FAIL)\s+guard", out, re.M), f"exit {rc}"))
+    rc, out = run_main(proj(), "--narrow", reason)
+    rows.append(("v9: --narrow without --fast refused", rc == RC_COULD_NOT_RUN and "--fast" in out, f"exit {rc}"))
+    # THE GATE'S ROUTE: the reason in HOUSE_FAST_NARROW, and the runner writes what it narrowed over to the file
+    # HOUSE_FAST_NARROWED names - so the gate records what happened, never what was asked.
+    d = _commit_change(proj(), ".claude/settings.json", '{"permissions": []}\n')
+    told = d / "temp" / "narrowed.json"
+    saved = {k: os.environ.get(k) for k in ("HOUSE_FAST_NARROW", "HOUSE_FAST_NARROWED")}
+    os.environ.update(HOUSE_FAST_NARROW=reason, HOUSE_FAST_NARROWED=str(told))
+    try:
+        rc, ran, out = _fast(d)
+    finally:
+        for k, v in saved.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+    try:
+        said = json.loads(told.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        said = {}
+    rows.append(("v9: the gate's route, written back", rc == RC_OK and "NARROWED" in out
+                 and said.get("reason") == reason and said.get("paths") == [".claude/settings.json"],
+                 f"exit {rc}, wrote {said}"))
+    # TWO ROOTS UNDER ONE GATE COMMAND (code review, 2026-12-03): a second root that WIDENS must show in the file the
+    # first one wrote, or the gate records a narrowing for a run that was half whole-suite.
+    d2 = _commit_change(proj(), ".claude/settings.json", '{"permissions": []}\n')
+    _commit_change(d2, "lib/helper.py", "VALUE = 2\n")
+    os.environ.update(HOUSE_FAST_NARROW=reason, HOUSE_FAST_NARROWED=str(told))
+    try:
+        _fast(d2)
+    finally:
+        for k, v in saved.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+    try:
+        both = json.loads(told.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        both = {}
+    rows.append(("v9: a second root that widens shows", both.get("widened") is True
+                 and ".claude/settings.json" in (both.get("paths") or []), f"wrote {both}"))
+    # A STRAY VARIABLE in a person's shell, with --fast but no gate (no HOUSE_FAST_NARROWED), narrows nothing.
+    os.environ["HOUSE_FAST_NARROW"] = reason
+    try:
+        rc, ran, out = _fast(_commit_change(proj(), ".claude/settings.json", "{}\n"))
+    finally:
+        for k, v in saved.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+    rows.append(("v9: a stray variable, no gate: widens", "WIDENED" in out and "NARROWED" not in out,
+                 f"exit {rc}, ran {ran}"))
+    # MUST NOT: the gate's variable, inherited by a run WITHOUT --fast, changes nothing - not VOID, not narrowed.
+    saved = os.environ.get("HOUSE_FAST_NARROW")
+    os.environ["HOUSE_FAST_NARROW"] = "x"
+    try:
+        rc, out = run_main(_commit_change(proj(), ".claude/settings.json", "{}\n"))
+    finally:
+        os.environ.pop("HOUSE_FAST_NARROW", None) if saved is None else os.environ.__setitem__("HOUSE_FAST_NARROW", saved)
+    rows.append(("v9: inherited, no --fast: no effect", rc == RC_OK and "NARROWED" not in out and "VOID" not in out,
+                 f"exit {rc}"))
+    rows += _assert_house_hold(proj, tmp)
+    rows += _assert_quick_selftest(proj)
     ok = True
     for label, good, detail in rows:
         ok &= good
@@ -1356,7 +1841,8 @@ def selftest() -> int:
     gate refused to combine a run whose every real group had passed. The gate's variables are set aside for the whole
     selftest and put back after; and when there IS a gate, its record is measured before and after - a row, red if
     this selftest added a single line."""
-    gate = {k: os.environ.pop(k) for k in (*RUN_ENV, "HOUSE_FAST_BASE") if k in os.environ}
+    gate = {k: os.environ.pop(k) for k in (*RUN_ENV, "HOUSE_FAST_BASE", "HOUSE_FAST_NARROW", "HOUSE_FAST_NARROWED")
+            if k in os.environ}
     record = Path(gate["HOUSE_RUN_RECORD"]) if gate.get("HOUSE_RUN_RECORD") else None
 
     def size():

@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """verify_confidential.py - is a forbidden phrase in this project's FILES, or in its HISTORY?
-CHECKER VERSION 5 (2026-11-12)
+CHECKER VERSION 6 (2026-12-04)
+
+v6 - A HISTORY BLOB NAMES THE REF IT WAS REACHED THROUGH (phase 11 step 3, sub-step 8). A project put an untracked
+file carrying a username away with `git stash -u`; `--all` walks refs/stash, so this arm went red - rightly, the blob
+is in the object store - and reported `path@sha` with nothing saying it lived in a stash and no branch. A stashed
+scratch file and a committed leak read alike, and only one needs a history rewrite. Each finding now says `via
+<ref>`, and one ONLY refs/stash reaches says so: never pushed, move the file out and drop the stash. No verdict moved.
+DECLARED: a stash below the newest lives only in refs/stash's reflog, which `--all` does not walk - nor does a clone.
 
 If a project's copy says a lower version than this one, it is stale - see the "Checkers"
 line for each version in ...\\Coding\\templates\\TEMPLATE-CHANGELOG.md and re-copy.
@@ -185,6 +192,8 @@ ADDED = "forbidden phrases absent (added lines)"
 MSGS = "forbidden phrases absent (commit messages)"
 HIST = "forbidden phrases absent (history)"
 BLOBS = "forbidden phrases absent (all history blobs)"
+#: v6. Added to a history-blob finding that ONLY refs/stash reaches - a local stash is never pushed or cloned.
+STASH_NOTE = "a local stash only: never pushed - move the file out of the repository and drop the stash"
 LEAK = "the report itself names no phrase"
 CTRL = "the positive control fired"
 
@@ -399,6 +408,35 @@ def history_blobs(root: Path, ceiling: int):
     if not out:
         return by_sha, [], "not one blob could be read back from cat-file"
     return by_sha, out, None
+
+
+def refs_reaching(root: Path, shas) -> dict:
+    """v6. {blob sha: [ref names that reach it]} for the FOUND blobs only - one `rev-list --objects` per ref, a cost
+    paid on a red run and never on a clean one. A ref git will not walk is left out, never guessed at; a blob no ref
+    reaches maps to []. Not the reflog: a stash below the newest lives only there, which `--all` does not walk either."""
+    want = set(shas)
+    out = {s: [] for s in want}
+    if not want:
+        return out
+    r = git(root, "for-each-ref", "--format=%(refname)")
+    for ref in [x.strip() for x in (r.stdout or "").splitlines() if x.strip()]:
+        rl = git(root, "rev-list", "--objects", ref)
+        if rl.returncode != 0:
+            continue
+        for line in (rl.stdout or "").splitlines():
+            sha = line.split(" ", 1)[0].strip()
+            if sha in want and ref not in out[sha]:
+                out[sha].append(ref)
+    return out
+
+
+def ref_label(refs) -> str:
+    """v6. ' via <ref>, <ref>, <ref> +N more' - and the stash note when refs/stash is the ONLY ref reaching it."""
+    if not refs:
+        return " via no ref git would walk"
+    shown = ", ".join(refs[:3]) + (f" +{len(refs) - 3} more" if len(refs) > 3 else "")
+    note = f" - {STASH_NOTE}" if all(r == "refs/stash" for r in refs) else ""
+    return f" via {shown}{note}"
 
 
 def _problem(where: str, idx: int, phrases, sources) -> str:
@@ -626,7 +664,10 @@ def arm_all_blobs(rep, root, cfg, phrases, sources, globs, controls):
         for idx in got:
             for p in kept:
                 found.add((p, sha, idx))
-    problems = [_problem(f"{p}@{sha[:12]}", idx, phrases, sources)
+    # v6: EACH FINDING NAMES THE REF IT WAS REACHED THROUGH - a stashed scratch file and a committed leak read
+    # alike until then, and only one of them needs a history rewrite. Masked by _problem with the rest of `where`.
+    via = refs_reaching(root, {sha for _p, sha, _i in found})
+    problems = [_problem(f"{p}@{sha[:12]}{ref_label(via.get(sha, []))}", idx, phrases, sources)
                 for p, sha, idx in sorted(found)]
     controls[BLOBS] = fired
     rep.record(BLOBS, examined, problems, void_reason=_why_void(
@@ -1077,6 +1118,7 @@ def selftest() -> int:
         ok &= _selftest_path_is_the_needle(t)
         ok &= _selftest_leak_guard()
         ok &= _selftest_denominator(t)
+        ok &= _selftest_ref_named(t)
     finally:
         import shutil
         shutil.rmtree(t, ignore_errors=True)
@@ -1163,6 +1205,43 @@ def _deleted(d: Path, body: str) -> Path:
     git(r, "rm", "-q", "gone.md")
     git(r, "commit", "-qm", "two")
     return r
+
+
+def _stashed(d: Path, body: str) -> Path:
+    """v6. A repo whose only carrier is an UNTRACKED file put away with `git stash -u` - in no branch, reached
+    through refs/stash alone, which `--all` walks."""
+    r = _repo(d, {"keep.md": "clean\n"})
+    (r / "scratch.txt").write_bytes(body.encode("utf-8"))
+    git(r, "stash", "push", "-u", "-q")
+    return r
+
+
+def _selftest_ref_named(t: Path) -> bool:
+    """v6 (phase 11 step 3, sub-step 8; a project's stash reddened this scan). A HISTORY BLOB IS REPORTED WITH THE
+    REF IT WAS REACHED THROUGH - a PAIR, because a report that names refs/stash on every finding passes the first
+    half alone: a stashed needle names refs/stash and the stash note; a committed-then-deleted one names its branch
+    and NOT the note."""
+    print("\n  v6 - a history blob names the ref it was reached through\n")
+    good = True
+    stash_rep = _built(_stashed(t, f"{NEEDLE}\n"), _list(t, NEEDLE))
+    text = stash_rep.render(max_problems=10 ** 6)
+    s_red = stash_rep.exit_code == RC_FAILED
+    s_ref = "via refs/stash" in text
+    s_note = STASH_NOTE in text
+    ok1 = s_red and s_ref and s_note
+    print(f"  {'OK  ' if ok1 else 'MISS'} {'a stashed needle: FAIL, via refs/stash, noted':<46} "
+          f"fail={s_red} ref={s_ref} note={s_note} (want True x3)")
+    good &= ok1
+    del_rep = _built(_deleted(t, f"{NEEDLE}\n"), _list(t, NEEDLE))
+    text = del_rep.render(max_problems=10 ** 6)
+    d_red = del_rep.exit_code == RC_FAILED
+    d_ref = "via refs/heads/" in text
+    d_note = STASH_NOTE in text
+    ok2 = d_red and d_ref and not d_note
+    print(f"  {'OK  ' if ok2 else 'MISS'} {'a deleted file: FAIL, via its branch, no note':<46} "
+          f"fail={d_red} ref={d_ref} note={d_note} (want True, True, False)")
+    good &= ok2
+    return good
 
 
 def _no_repo(d: Path) -> Path:

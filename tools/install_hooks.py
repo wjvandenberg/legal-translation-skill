@@ -1,5 +1,26 @@
 #!/usr/bin/env python3
-"""install_hooks.py - install the hooks, and check they actually bite.  CHECKER VERSION 17 (2026-12-01)
+"""install_hooks.py - install the hooks, and check they actually bite.  CHECKER VERSION 20 (2026-12-07)
+
+v20 - THE GUARD SEES A BACKGROUND TASK, AND A RE-INSTALL TAKES TODAY'S MATCHER (phase 11 step 5, sub-step 20). The AUTO
+MODE guard's matcher adds Monitor, Agent and Workflow, so auto_mode_guard.py v8 can refuse a background task while a run
+is RUNNING; the board and context hooks keep TOOLS_MATCHER, the list all three had. And an entry whose command is
+already present now takes the matcher this file wants - until v20 it was left untouched, so no install made before a
+matcher change could ever pick it up. Only the entry with exactly that command is touched. RE-COPY auto_mode_guard.py
+v8 WITH THIS FILE, and re-run the install: an older guard ignores the new tools it is shown.
+
+v19 - A SIXTH KIND, `context` (phase 11, sub-step 5), in the default set: auto_mode_guard.py again, with --context, on
+the guard's own matcher, so a CONDUCTOR at 75% of its context starts no hop and does no work - only its successor's
+start and the hand-over get through (Wouter, 2026-12-03 16:50: "the conductor never compacts"). Read, Edit and Write
+stay unmatched: the repair route and the hand-over's own writes. Its bite plants a log at 76% and at 74% of a small
+window and fires a hop's start at each - refused, then allowed - and case 20 proves the bite fails a guard copy with
+--context cut out. RE-COPY auto_mode_guard.py v7 WITH THIS FILE: an older guard ignores --context and runs as the
+plain guard, which allows a session start, and the bite says so.
+
+v18 - A FIFTH KIND, `record` (phase 11, sub-step 3), in the default set: auto_mode_guard.py again, with --record, on
+Write and NotebookEdit, so the guard knows which files a session CREATED and a hop may delete what it or one of the ten
+sessions before it made. Its bite fires a real Write and reads the record back - a new file kept, an overwrite not,
+both exit 0 - and case 19 proves the bite fails a guard copy with the recorder cut out. RE-COPY auto_mode_guard.py v6
+WITH THIS FILE: an older guard has no --record, answers 0 and records nothing, and the bite says so.
 
 v17 - THE SELFTEST IS SIX NAMED PARTS, NOT ONE 384-LINE FUNCTION, and nothing it checks changed. Its second job is
 stated here because it was recorded only in the changelog: THIS SCRIPT PROVES hooks/pre-push END TO END, driving the
@@ -167,7 +188,11 @@ SETTINGS_REL = (".claude", "settings.local.json")
 #: dead, and the session had to be rescued from outside. A guard that can lock a session out
 #: of fixing the guard is not a guard. These are the tools that can actually perform anything
 #: on the deny list; Read, Edit and Write always get through, so the repair is always reachable.
-GUARD_MATCHER = r"Bash|PowerShell|Artifact|Cron\w*|ScheduleWakeup|mcp__.*"
+TOOLS_MATCHER = r"Bash|PowerShell|Artifact|Cron\w*|ScheduleWakeup|mcp__.*"
+#: v20 (phase 11 step 5, sub-step 20): THE GUARD ALONE also sees the tools that leave a task running - Monitor, Agent,
+#: Workflow - so auto_mode_guard.py v8 can refuse a background task while a run is RUNNING. Still not Read, Edit or
+#: Write: the repair route stays open. The board and context hooks keep TOOLS_MATCHER, the list they always had.
+GUARD_MATCHER = TOOLS_MATCHER + r"|Monitor|Agent|Workflow"
 
 #: THE SECOND HOOK, 2026-09-11: purpose_guard.py, which refuses an EDIT until the session has
 #: recorded what it is FOR. It matches exactly the tools the comment above says must always
@@ -195,7 +220,19 @@ PURPOSE_MATCHER = r"Write|Edit|NotebookEdit|MultiEdit"
 #: with one of these tools 7 times of 7. A hook call costs about a second here, and matching hooks
 #: run side by side, so beside the AUTO MODE guard it adds no wait.
 BOARD = HERE / "board_guard.py"
-BOARD_MATCHER = GUARD_MATCHER
+BOARD_MATCHER = TOOLS_MATCHER
+
+#: THE FOURTH CLAUDE CODE HOOK, v18, 2026-12-02: the AUTO MODE guard again, run with --record on the tools that MAKE
+#: a file, so a hop may delete what it or one of the ten sessions before it created (Wouter, 2026-12-02). The guard's
+#: own matcher leaves Write out on purpose - the repair route - so the record needs an entry of its own. SURVIVABLE
+#: FOR THE SAME REASON: --record exits 0 on anything, garbage included, and the bite below requires it.
+RECORD_ARG = "--record"
+RECORD_MATCHER = r"Write|NotebookEdit"
+
+#: THE FIFTH CLAUDE CODE HOOK, v19, 2026-12-03: the AUTO MODE guard with --context, on its OWN matcher - the tools a
+#: conductor works with, Read, Edit and Write left open, so a guard that cannot start never locks the repair route.
+CONTEXT_ARG = "--context"
+CONTEXT_MATCHER = TOOLS_MATCHER
 
 #: v7: A NAME NO CODE-PAGE READ SURVIVES - cp1252 mangles the 'é', and cannot decode the second
 #: byte of the 'Ł' at all. Every bite's folder or command carries it.
@@ -205,7 +242,7 @@ NON_ASCII = "Łódź-café"
 FIXED_READ = b'sys.stdin.buffer.read().decode("utf-8", errors="replace")'
 
 
-def fire(script: Path, payload: dict, env: dict) -> subprocess.CompletedProcess:
+def fire(script: Path, payload: dict, env: dict, *args: str) -> subprocess.CompletedProcess:
     """RUN A HOOK THE WAY CLAUDE CODE RUNS IT - v7, because every hook in the house failed this.
 
     Claude Code writes the payload as raw UTF-8 and escapes nothing, and Python reads a PIPE in
@@ -216,12 +253,12 @@ def fire(script: Path, payload: dict, env: dict) -> subprocess.CompletedProcess:
     catches the NEXT hook with the defect - the reason it is a helper, not only a fix per hook."""
     env = {k: v for k, v in env.items() if k not in ("PYTHONUTF8", "PYTHONIOENCODING")}
     env["PYTHONIOENCODING"] = "cp1252"
-    return subprocess.run([sys.executable, str(script)],
+    return subprocess.run([sys.executable, str(script), *args],
                           input=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
                           capture_output=True, env=env, timeout=60)
 
 
-def guard_command(root: Path, script: Path = None) -> str:
+def guard_command(root: Path, script: Path = None, extra: str = "") -> str:
     """The command string the settings entry runs. AN ABSOLUTE PATH, and both halves of that
     are decisions taken after being bitten, not defaults.
 
@@ -247,21 +284,21 @@ def guard_command(root: Path, script: Path = None) -> str:
     hooks differ ONLY in which file runs and which tools it is asked about.
     """
     script = script or GUARD
-    return f'uv run python "{script.as_posix()}"'
+    return f'uv run python "{script.as_posix()}"' + (f" {extra}" if extra else "")
 
 
 def settings_path(root: Path) -> Path:
     return root.joinpath(*SETTINGS_REL)
 
 
-def settings_entry(root: Path, script: Path = None, matcher: str = None) -> dict:
+def settings_entry(root: Path, script: Path = None, matcher: str = None, extra: str = "") -> dict:
     return {"matcher": matcher or GUARD_MATCHER,
             "hooks": [{"type": "command",
-                       "command": guard_command(root, script or GUARD)}]}
+                       "command": guard_command(root, script or GUARD, extra)}]}
 
 
-def settings_has_guard(settings: dict, root: Path, script: Path = None) -> bool:
-    want = guard_command(root, script or GUARD)
+def settings_has_guard(settings: dict, root: Path, script: Path = None, extra: str = "") -> bool:
+    want = guard_command(root, script or GUARD, extra)
     for group in settings.get("hooks", {}).get("PreToolUse", []) or []:
         for h in group.get("hooks", []) or []:
             if h.get("command") == want:
@@ -269,7 +306,7 @@ def settings_has_guard(settings: dict, root: Path, script: Path = None) -> bool:
     return False
 
 
-def install_settings_hook(root: Path, script: Path = None, matcher: str = None) -> None:
+def install_settings_hook(root: Path, script: Path = None, matcher: str = None, extra: str = "") -> None:
     """Merge the entry in WITHOUT disturbing anything else in the file.
 
     Read-modify-write, never write-fresh: this file also carries permissions and whatever
@@ -284,10 +321,19 @@ def install_settings_hook(root: Path, script: Path = None, matcher: str = None) 
         except ValueError:
             print(f"  {f.name} is not valid JSON - not touching it")
             return
-    if settings_has_guard(settings, root, script):
+    if settings_has_guard(settings, root, script, extra):
+        # v20: AN ENTRY THIS INSTALLER WROTE TAKES TODAY'S MATCHER. Until v20 a present command was left as it was, so
+        # a matcher widened here never reached an install made before it - the guard's v8 background refusal would
+        # have stayed blind in every project already wired. Only the entry with exactly this command is touched.
+        want, cmd, moved = matcher or GUARD_MATCHER, guard_command(root, script or GUARD, extra), False
+        for group in settings.get("hooks", {}).get("PreToolUse", []) or []:
+            if any(h.get("command") == cmd for h in group.get("hooks", []) or []) and group.get("matcher") != want:
+                group["matcher"], moved = want, True
+        if moved:
+            f.write_bytes((json.dumps(settings, indent=2) + "\n").encode("utf-8"))
         return
     settings.setdefault("hooks", {}).setdefault("PreToolUse", []).append(
-        settings_entry(root, script, matcher))
+        settings_entry(root, script, matcher, extra))
     f.write_bytes((json.dumps(settings, indent=2) + "\n").encode("utf-8"))
 
 
@@ -412,6 +458,74 @@ def guard_bites(root: Path) -> tuple[bool, str]:
                            f"Code sends it, did not arrive intact")
     except (OSError, subprocess.SubprocessError) as e:
         return False, f"{GUARD.name}: could not be run at all - {e}"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return True, ""
+
+
+def record_bites(root: Path) -> tuple[bool, str]:
+    """v18: FIRE A REAL WRITE AT THE RECORDER - a NEW file must be kept, an existing one not, and both calls must
+    exit 0, since the entry sits on the editing tools a person repairs with. Planted in a temp directory named with
+    NON_ASCII, its own state file pointed at, so nothing about the real project is read or written."""
+    if not GUARD.exists():
+        return False, f"{GUARD.name}: the record entry names it and it is not there"
+    tmp = Path(tempfile.mkdtemp(prefix=f"record_bite_{NON_ASCII}_"))
+    try:
+        (tmp / "AUTO-MODE-RUN.md").write_bytes(
+            b"```auto-mode\nRUN_ID: bite\nN: 1\nK: 0\nSTATUS: COMPLETE\nBRANCH: b\nHOP_ACTIVE: no\nWOKE: -\n```\n")
+        (tmp / "temp").mkdir()
+        (tmp / "temp" / "old.txt").write_bytes(b"already here\n")
+        env = dict(os.environ, AUTO_MODE_RUN_FILE=str(tmp / "AUTO-MODE-RUN.md"))
+        for name in ("new.txt", "old.txt"):
+            r = fire(GUARD, {"tool_name": "Write", "session_id": "bite-0000", "cwd": str(tmp),
+                             "tool_input": {"file_path": str(tmp / "temp" / name), "content": "x"}}, env, RECORD_ARG)
+            if r.returncode != 0:
+                return False, (f"{GUARD.name} {RECORD_ARG}: a Write got exit {r.returncode}, expected 0 - the "
+                               f"recorder must never block an edit")
+        rec = tmp / "temp" / ".auto-mode-created.json"
+        kept = rec.read_text(encoding="utf-8") if rec.exists() else ""
+        if "temp/new.txt" not in kept:
+            return False, f"{GUARD.name} {RECORD_ARG}: a NEW file was not recorded - the entry does not bite"
+        if "temp/old.txt" in kept:
+            return False, f"{GUARD.name} {RECORD_ARG}: an EXISTING file was recorded - an overwrite is no creation"
+    except (OSError, subprocess.SubprocessError) as e:
+        return False, f"{GUARD.name} {RECORD_ARG}: could not be run at all - {e}"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return True, ""
+
+
+def context_bites(root: Path) -> tuple[bool, str]:
+    """v19: FIRE A HOP'S START AT A CONDUCTOR AT 76% AND AT 74% of a 1,000-token window - refused, then allowed. A
+    planted state file (RUNNING, no hop holding the lock), config and log in a temp directory named with NON_ASCII,
+    so nothing about the real project is read or written. Both halves, because a hook proved only to refuse has not
+    been shown to be anything but an outage."""
+    if not GUARD.exists():
+        return False, f"{GUARD.name}: the context entry names it and it is not there"
+    tmp = Path(tempfile.mkdtemp(prefix=f"context_bite_{NON_ASCII}_"))
+    try:
+        (tmp / "AUTO-MODE-RUN.md").write_bytes(
+            b"```auto-mode\nRUN_ID: bite\nN: 2\nK: 1\nSTATUS: RUNNING\nBRANCH: b\nHOP_ACTIVE: no\nWOKE: -\n```\n")
+        (tmp / "verify.config.json").write_bytes(b'{"auto_mode_guard": {"context_window": 1000}}\n')
+        env = dict(os.environ, AUTO_MODE_RUN_FILE=str(tmp / "AUTO-MODE-RUN.md"))
+        got = {}
+        for tokens in (760, 740):
+            log = tmp / f"s{tokens}.jsonl"
+            log.write_bytes((json.dumps({"type": "assistant", "message": {"usage": {
+                "input_tokens": tokens, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0,
+                "output_tokens": 0}}}) + "\n").encode("utf-8"))
+            got[tokens] = fire(GUARD, {"tool_name": "mcp__ccd_session__start_session", "session_id": "bite-0000",
+                                       "cwd": str(tmp), "transcript_path": str(log),
+                                       "tool_input": {"title": "Sub-step 2, bite", "prompt": "x"}},
+                               env, CONTEXT_ARG).returncode
+        if got[760] != 2:
+            return False, (f"{GUARD.name} {CONTEXT_ARG}: a hop's start at 76% got exit {got[760]}, expected 2 - "
+                           f"the entry does not bite")
+        if got[740] != 0:
+            return False, (f"{GUARD.name} {CONTEXT_ARG}: a hop's start at 74% got exit {got[740]}, expected 0 - "
+                           f"that is an outage, not a guard")
+    except (OSError, subprocess.SubprocessError) as e:
+        return False, f"{GUARD.name} {CONTEXT_ARG}: could not be run at all - {e}"
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return True, ""
@@ -738,7 +852,7 @@ def push_arms(hook: Path, work: Path, checker_dir: Path = HERE, only=None) -> di
 
 
 #: THE KINDS --only can select, in the order they are reported. v4, 2026-09-24; 'board' joined in v12.
-KINDS = ("git", "auto", "purpose", "board")
+KINDS = ("git", "auto", "purpose", "board", "record", "context")
 
 
 def parse_selection(argv) -> tuple:
@@ -984,6 +1098,70 @@ def main(argv) -> int:
             print("  another session started. A session a person typed is never checked.")
             print("  IF IT EVER LOCKS YOU OUT: Read, Edit and Write are never matched - delete its")
             print("  entry from settings.local.json with Edit. IT CAN REACH A SESSION ALREADY RUNNING.")
+        print()
+
+    if "record" in only:
+        print("=" * 92)
+        print("CLAUDE CODE HOOK - keep the files a session creates, so a hop may delete them")
+        print("=" * 92)
+        if not GUARD.exists():
+            print(f"  {GUARD.name:<22} ABSENT - nothing is recorded, and a hop may delete nothing")
+            problems.append(f"{GUARD.name}: not present in {GUARD.parent}")
+        else:
+            if not check_only:
+                install_settings_hook(root, GUARD, RECORD_MATCHER, RECORD_ARG)
+            sf = settings_path(root)
+            settings = {}
+            if sf.exists():
+                try:
+                    settings = json.loads(sf.read_text(encoding="utf-8-sig"))
+                except ValueError:
+                    settings = {}
+            wired = settings_has_guard(settings, root, GUARD, RECORD_ARG)
+            print(f"  entry in {sf.name:<22} {'present' if wired else 'MISSING'}"
+                  f"   (matcher: {RECORD_MATCHER})")
+            if not wired:
+                problems.append(f"auto_mode_guard {RECORD_ARG}: no PreToolUse entry in {sf.name}")
+            bites, why = record_bites(root)
+            print(f"  it actually records    {'yes' if bites else 'NO'}"
+                  f"   (a NEW file is kept, an overwrite is not, neither call blocks)")
+            if not bites:
+                problems.append(why)
+            print()
+            print("  IT NEVER BLOCKS: it exits 0 on anything. A file made by Bash or PowerShell is not recorded,")
+            print("  so it stays undeletable by a hop - the safe direction.")
+        print()
+
+    if "context" in only:
+        print("=" * 92)
+        print("CLAUDE CODE HOOK - a conductor at 75% of its context starts no hop and hands over")
+        print("=" * 92)
+        if not GUARD.exists():
+            print(f"  {GUARD.name:<22} ABSENT - nothing stops a conductor compacting")
+            problems.append(f"{GUARD.name}: not present in {GUARD.parent}")
+        else:
+            if not check_only:
+                install_settings_hook(root, GUARD, CONTEXT_MATCHER, CONTEXT_ARG)
+            sf = settings_path(root)
+            settings = {}
+            if sf.exists():
+                try:
+                    settings = json.loads(sf.read_text(encoding="utf-8-sig"))
+                except ValueError:
+                    settings = {}
+            wired = settings_has_guard(settings, root, GUARD, CONTEXT_ARG)
+            print(f"  entry in {sf.name:<22} {'present' if wired else 'MISSING'}"
+                  f"   (matcher: {CONTEXT_MATCHER})")
+            if not wired:
+                problems.append(f"auto_mode_guard {CONTEXT_ARG}: no PreToolUse entry in {sf.name}")
+            bites, why = context_bites(root)
+            print(f"  it actually bites      {'yes' if bites else 'NO'}"
+                  f"   (a hop's start refused at 76%, allowed at 74%)")
+            if not bites:
+                problems.append(why)
+            print()
+            print("  IT BINDS ONLY A CONDUCTOR'S TIME: a run RUNNING and no hop holding the lock. The window")
+            print("  defaults to 1,000,000 tokens - set auto_mode_guard.context_window on a smaller one.")
     print("=" * 92)
     if problems:
         for p in problems:
@@ -1138,6 +1316,27 @@ def _selftest_settings(ctx: _Ctx) -> None:
           f" -> path {'absolute' if absolute else 'RELATIVE'}, "
           f"Edit {'exempt' if narrow else 'MATCHED'}, "
           f"{'gitignored' if local else 'COMMITTED'} file")
+
+    # 7b. v20 (phase 11 step 5, sub-step 20): THE GUARD SEES A BACKGROUND TASK, and only the guard does - the board and
+    #     context hooks keep the tool list they had; and A RE-INSTALL WIDENS AN OLD INSTALL'S MATCHER, since until v20
+    #     an entry whose command was present was left as it was, so no existing install could ever pick a change up.
+    sees = all(re.fullmatch(GUARD_MATCHER, t) for t in ("Monitor", "Agent", "Workflow"))
+    others = all(re.fullmatch(m, t) is None for m in (BOARD_MATCHER, CONTEXT_MATCHER)
+                 for t in ("Monitor", "Agent", "Workflow"))
+    root3 = tmp / "proj3"
+    (root3 / ".claude").mkdir(parents=True)
+    old = r"Bash|PowerShell|Artifact|Cron\w*|ScheduleWakeup|mcp__.*"
+    settings_path(root3).write_text(json.dumps({"hooks": {"PreToolUse": [
+        {"matcher": old, "hooks": [{"type": "command", "command": guard_command(root3)}]},
+        {"matcher": "Bash", "hooks": [{"type": "command", "command": "echo keep-me"}]}]}}), encoding="utf-8")
+    install_settings_hook(root3)
+    groups3 = json.loads(settings_path(root3).read_text(encoding="utf-8"))["hooks"]["PreToolUse"]
+    widened = [g.get("matcher") for g in groups3] == [GUARD_MATCHER, "Bash"]
+    good = sees and others and widened
+    ctx.ok &= good
+    print(f"    {'OK  ' if good else 'MISS'} v20: the guard alone sees a background task"
+          f" -> guard sees Monitor/Agent/Workflow: {sees}, board and context do not: {others}, "
+          f"an old install widened in place: {widened}")
 
 
 def _selftest_only(ctx: _Ctx) -> None:
@@ -1401,7 +1600,7 @@ def _selftest_args(ctx: _Ctx) -> None:
         good = (code16 == 0 and settings_has_guard(cfg16, repo16, saved_board)
                 and not settings_has_guard(cfg16, repo16, saved_guard)
                 and not settings_has_guard(cfg16, repo16, saved_purpose)
-                and matchers == [GUARD_MATCHER] and open_route)
+                and matchers == [BOARD_MATCHER] and open_route)   # v20: its own, no longer the guard's
         ctx.ok &= good
         print(f"    {'OK  ' if good else 'MISS'} --only board wires the board guard alone, Read/Edit/Write"
               f" unhooked -> exit {code16}, matchers {matchers}")
@@ -1422,8 +1621,74 @@ def _selftest_args(ctx: _Ctx) -> None:
 
 
 #: v17. The parts, in the order the cases always ran - a new case goes in the part that owns its job.
+def _selftest_record(ctx: _Ctx) -> None:
+    """v18, case 19: --only record wires the guard WITH --record on the creating tools, and nothing else; and its
+    bite FAILS a guard copy that has no recorder, so the bite is real."""
+    global GUARD
+    if not ctx.guard.exists():
+        print(f"    N/A  --only record -> DECLARED SKIP: {ctx.guard.name} is not beside this copy")
+        return
+    repo = _st_repo(ctx, "record-only")
+    code, cfg = _st_run(ctx, repo, ["--only", "record"])
+    entries = [g for g in cfg.get("hooks", {}).get("PreToolUse", [])
+               if any(h.get("command") == guard_command(repo, GUARD, RECORD_ARG) for h in g.get("hooks", []))]
+    wired = len(entries) == 1 and entries[0].get("matcher") == RECORD_MATCHER
+    alone = not settings_has_guard(cfg, repo, GUARD)
+    # The red arm: the real guard and its one import, copied, with the --record route cut out - a hook that
+    # answers 0 and records nothing, which an exit-code-only bite would pass.
+    cut = ctx.tmp / "no-recorder"
+    cut.mkdir()
+    shutil.copyfile(ctx.guard.parent / "auto_mode.py", cut / "auto_mode.py")
+    src = ctx.guard.read_bytes()
+    hole = b'    if "--record" in argv:\n        return record_main()\n'
+    (cut / ctx.guard.name).write_bytes(src.replace(hole, b""))
+    try:
+        real, _ = record_bites(repo)
+        GUARD = cut / ctx.guard.name
+        broken, why = record_bites(repo)
+    finally:
+        _st_restore(ctx)
+    good = code == 0 and wired and alone and real and not broken and hole in src
+    ctx.ok &= good
+    print(f"    {'OK  ' if good else 'MISS'} --only record wires the recorder alone, and its bite fails a guard"
+          f" with none -> exit {code}, wired:{wired}, auto guard left alone:{alone}, real bites:{real},"
+          f" cut copy bites:{broken}")
+
+
+def _selftest_context(ctx: _Ctx) -> None:
+    """v19, case 20: --only context wires the guard WITH --context on the guard's matcher, and nothing else; and its
+    bite FAILS a guard copy with the --context route cut out, so the bite is real."""
+    global GUARD
+    if not ctx.guard.exists():
+        print(f"    N/A  --only context -> DECLARED SKIP: {ctx.guard.name} is not beside this copy")
+        return
+    repo = _st_repo(ctx, "context-only")
+    code, cfg = _st_run(ctx, repo, ["--only", "context"])
+    entries = [g for g in cfg.get("hooks", {}).get("PreToolUse", [])
+               if any(h.get("command") == guard_command(repo, GUARD, CONTEXT_ARG) for h in g.get("hooks", []))]
+    wired = len(entries) == 1 and entries[0].get("matcher") == CONTEXT_MATCHER
+    alone = not settings_has_guard(cfg, repo, GUARD) and not settings_has_guard(cfg, repo, GUARD, RECORD_ARG)
+    cut = ctx.tmp / "no-context"
+    cut.mkdir()
+    shutil.copyfile(ctx.guard.parent / "auto_mode.py", cut / "auto_mode.py")
+    src = ctx.guard.read_bytes()
+    hole = b'    if "--context" in argv:\n'
+    (cut / ctx.guard.name).write_bytes(src.replace(hole, b'    if False:\n'))
+    try:
+        real, _ = context_bites(repo)
+        GUARD = cut / ctx.guard.name
+        broken, why = context_bites(repo)
+    finally:
+        _st_restore(ctx)
+    good = code == 0 and wired and alone and real and not broken and hole in src
+    ctx.ok &= good
+    print(f"    {'OK  ' if good else 'MISS'} --only context wires the context hook alone, and its bite fails a guard"
+          f" without it -> exit {code}, wired:{wired}, the other entries left alone:{alone}, real bites:{real},"
+          f" cut copy bites:{broken}")
+
+
 SELFTEST_PARTS = (_selftest_states, _selftest_settings, _selftest_only, _selftest_bites, _selftest_push,
-                  _selftest_args)
+                  _selftest_args, _selftest_record, _selftest_context)
 
 
 def selftest() -> int:
