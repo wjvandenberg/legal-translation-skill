@@ -227,13 +227,14 @@ MUTATIONS = [
  # order table always had the option column, so it parsed four rows of another table and found no claim (register
  # I-44). Repaired the same day; these two probes are its negative tests, and the third holds check 1e to the
  # living text's "step N" citations.
- ("misstate the step count (twenty-three -> twenty-two)",
-  lambda t: t.replace("**Twenty-three numbered steps, 0–22,", "**Twenty-two numbered steps, 0–22,", 1),
+ # RE-ANCHORED 2026-12-07: the claim audit, step 21, removed (Wouter) - twenty-two steps, 0-21, nine changing nothing.
+ ("misstate the step count (twenty-two -> twenty-one)",
+  lambda t: t.replace("**Twenty-two numbered steps, 0–21,", "**Twenty-one numbered steps, 0–21,", 1),
   "stepb_audit.py",
   "check 2a reads the count claim against section 2's two tables"),
 
- ("misstate the no-behaviour-change tally (eleven -> ten)",
-  lambda t: t.replace("**eleven of the twenty-three numbered steps**", "**ten of the twenty-three numbered steps**", 1),
+ ("misstate the no-behaviour-change tally (nine -> eight)",
+  lambda t: t.replace("**nine of the twenty-two numbered steps**", "**eight of the twenty-two numbered steps**", 1),
   "stepb_audit.py",
   "check 2b counts the rows whose last cell is not 'yes'"),
 

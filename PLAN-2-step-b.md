@@ -2,10 +2,10 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-12-04, HOP LT - 20 PLAN — SESSION PURPOSE — what · how · purpose:** step 20's plan, reconciling the two variant trees, written as a new section 3.20 of this document — the brief in §3.3 and Option 7 read, the register rows behind it opened, today's residue measured with the project's own parity check, each sub-step naming its files, population, VERIFY, TEST and triage class, Wouter's decisions filed in `temp/s1204-questions.md` for his 17:30 round, landed as a documents-only pull request — **so that step 20 can start on Wouter's go without a session re-deriving what it touches; no step-20 code** *(written at the hop's start, on `docs/step20-plan`)* |
+| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-12-07, HOP LT - 21 REMOVED — SESSION PURPOSE — what · how · purpose:** build-plan step 21, the standalone claim audit, removed with every claim-fixing duty tied to it, the build never touching `README.md`, and the coverage step renumbered from 22 to 21 — every inbound citation grepped and counted before and after, the register rows behind it kept and annotated in place, Wouter's three answers of 2026-12-07 recorded verbatim, landed as one documents-only pull request — **so that phase 2's remaining plan holds only work Wouter wants built; no code** *(written at the hop's start, on `docs/step21-removed`)* |
 | **purpose** | so that goals (ii) and (iv) are BUILT — the formatting-defect classes closed and install-truncation made detectable — each fix pointing at a specific observed failure, never at theory |
 | **serves** | section 3 of `CLAUDE.md` — its **phase 2**, Building. *(This project has used the house's words since 2026-10-13 — phase, step, sub-step — and text dated before that keeps the old ones, read through the mapping in that charter's section 1.3. So do this document's records, whatever their date: each option's verdict and build record after its brief, §9.3's rows, and Parts Two and Four — rename (b2), 2026-10-19.)* |
-| **produces** | steps **3–22** — the fixes for goals (ii) and (iv), each merge-sized, each with its own acceptance condition |
+| **produces** | steps **3–21** — the fixes for goals (ii) and (iv), each merge-sized, each with its own acceptance condition |
 | **deliverable** | each merged step with its own *Done when* met, tested by its kind's method in §4, no criterion regressed against the frozen v3 baseline |
 | **done when** | every step in §2 is merged with its own *Done when* in §3 met, tested by its kind's method in §4, and no criterion regressed against the frozen v3 baseline |
 | **must NOT** | restate the charter's project order — §3 of `CLAUDE.md` owns *when* a phase happens, this document owns *what it contains*, and that charter says so. ~~**Not to be renamed, and not to be split** *(Wouter, 2026-08-24)*~~ — **BOTH HALVES SUPERSEDED 2026-09-10**, see below |
@@ -99,7 +99,7 @@ with the reasoning and with what it leaves open.
 |---|---|---|
 | | **PART ONE — THE BUILD** | *read §1 to §4 in order; that is the whole build path* |
 | **1** | The verdict, on one page | the eight things that matter most, in one page |
-| **2** | **The plan of work** | what Step B hands over · the three ordering facts · **all twenty-three pieces of work in sequence**, each with its option, its risk and what it waits on |
+| **2** | **The plan of work** | what Step B hands over · the three ordering facts · **all twenty-two pieces of work in sequence**, each with its option, its risk and what it waits on |
 | **3** | **The build brief, option by option** | per option: **what to build, what it must NOT do, what counts as done**, the verdict, and what the verdict changed. Ordered to match §2 |
 | **4** | How each step is tested | the method by step kind, and the frozen-intermediate trick that makes it affordable |
 | | **PART TWO — THE CASE** | *why the work is worth doing; consult it when a judgement call comes up* |
@@ -120,7 +120,7 @@ with the reasoning and with what it leaves open.
 
 | read | for | and nothing else in it |
 |---|---|---|
-| **1st — §2** | **what to do next.** All twenty-three pieces of work in sequence, each with its option, whether it changes behaviour, and what it waits on | it holds no test methods and no rationale |
+| **1st — §2** | **what to do next.** All twenty-two pieces of work in sequence, each with its option, whether it changes behaviour, and what it waits on | it holds no test methods and no rationale |
 | **2nd — §3** | **what that piece actually is:** what it builds, what it must NOT do, what counts as done, and the verdict behind it. **Ordered to match §2** — §3.2 is the first option you meet, §3.11 the last | it does not restate the sequence |
 | **3rd — §4** | **how to prove it**, by step kind: byte comparison on frozen intermediates, synthetic fixtures, negative inputs, or a graded run | it does not say what done means — §3 does |
 
@@ -141,7 +141,7 @@ audit caught it rather than a reader.**
 
 | § | it owns | it does NOT own |
 |---|---|---|
-| **2** | **THE ORDER.** Twenty-three numbered steps, the last three deferrable, with the dependency and the gate on each | scope · rationale · test method |
+| **2** | **THE ORDER.** Twenty-two numbered steps, the last two deferrable, with the dependency and the gate on each | scope · rationale · test method |
 | **3** | **what each option BUILDS**, what it must not do, and **what counts as done** | the order (§2) · the method (§4) |
 | **4** | **the test METHOD** per step kind | what counts as done (§3) |
 | **6** | **what each option CONTAINS**, four-columned, plus the box recording what was decided about it | the order · the method |
@@ -282,7 +282,7 @@ each is recorded with its reasoning *and with what it leaves open*.
 
 | what exists | where |
 |---|---|
-| **Twenty-three pieces of work in order** — twenty-three numbered steps, the last three deferrable, each merge-sized, eleven of the twenty-three changing nothing observable | the table below |
+| **Twenty-two pieces of work in order** — twenty-two numbered steps, the last two deferrable, each merge-sized, nine of the twenty-two changing nothing observable *(twenty-three until 2026-12-07, when Wouter removed the claim audit)* | the table below |
 | **A build brief per option** — what it builds, what it must not do, what counts as done | §3 |
 | **A test method per step kind**, built on frozen intermediates that make the pipeline's mechanical half a deterministic function, with committable synthetic fixtures kept strictly apart from never-committable real ones, and **a negative input required for every check** | §4 |
 | **A row-level map covering all 168 findings** — 25 more than the structural analysis's own map, which this work was otherwise instructed to derive from, and the 25 include two of the worst grade | §9 |
@@ -312,9 +312,9 @@ each is recorded with its reasoning *and with what it leaves open*.
 > **And §10's ranking is not the order** — it is a statement of value, it has been overtaken, and it says so.
 > **Read §10 to understand why the work is worth doing; read this to decide what to do first.**
 
-**Twenty-three numbered steps, 0–22, the last three deferrable — twenty-three pieces of work.** No step
+**Twenty-two numbered steps, 0–21, the last two deferrable — twenty-two pieces of work.** No step
 depends on a decision that has not been taken by the time it starts. The **behaviour change?** column is the
-one to read for risk: **eleven of the twenty-three numbered steps** change nothing a document can see. The
+one to read for risk: **nine of the twenty-two numbered steps** change nothing a document can see. The
 **option** column is the cross-reference into §3, where that step's constraints and its definition of done
 live.
 
@@ -341,13 +341,15 @@ live.
 | **18** | layout (**option 11**) | 11 | Flag any layout device whose **rendered** position changes between source and target — tab-positioned blocks, empty-paragraph page breaks, width-bearing padding, justified segments ending in a manual break — and route it through step 4's channel. **Plus the tab-authoring rule, which the register twice says belongs in this step and not elsewhere**, and the specific justified-short-tail check, which needs no render. **Decision 4 ANSWERED 2026-08-05: build 11a only.** And 11a must **CLASSIFY** each flagged instance — fixable by real tab stops / fixable by a real page break / neither — because that classification is what makes the later 11b decision arithmetic instead of judgement | **yes** — a new check |
 | **19** | furniture and prohibition | 4 | The furniture convention statements with both decided renderings; promote or reconcile the 221-entry script phrase map; and the prohibition decision. **Requires decision 1** | **yes** — content · **CLOSED 2026-12-04**, on 19.7's pull request and the step's one full run |
 
-**Then, in this order, and all three are genuinely deferrable — steps 20, 21 and 22, called D1, D2 and D3 until 2026-10-19 and renumbered at Wouter's word of 2026-10-13 (6):**
+**Then, in this order, and both are genuinely deferrable — steps 20 and 21.** *(Three until 2026-12-07: steps 20, 21
+and 22, called D1, D2 and D3 until 2026-10-19 and renumbered at Wouter's word of 2026-10-13 (6). **On 2026-12-07
+Wouter removed step 21, the standalone claim audit** — *"I want it gone basically"* — **and the coverage step was renumbered
+from 22 to 21**; `DECISIONS-LOG.md`, 2026-12-07, holds his three answers.)*
 
 | # | what | why it comes last | behaviour change? |
 |---|---|---|---|
 | **20** | **Reconciling the two trees** — the marker restoration, the drifted rule tables in both the tidy-up script and the checker, the parameterisation of the three drifted scripts, and the four substantive adjudications. **Decided 2026-08-05** *(§3.3)* | **It is the only change in the plan that requires re-grading both variants of every document** — a re-grade it now runs for itself, inside phase 2, the later run it was deferred to fold into having been dropped *(Wouter, 2026-10-13 (4))*. And the drift cannot grow while it waits, because the parity check lands at **step 2** and catches every new divergence as it is introduced | **yes** — on both variants · **PLANNED 2026-12-04 in section 3.20**, eight sub-steps, **APPROVED by Wouter the same day** (Q1-Q8) |
-| **21** | The standalone claim audit — whatever of the claims pass has not already been folded into the steps above as they landed · **Wouter's constraint of 2026-12-02 — test every claim, change `README.md` and the preamble conservatively — is in 3.5** | Most of it rides with the steps that open the same files; only the residue is standalone | **doc only** |
-| **22** | The coverage-and-manifest work, and the size discipline | It belongs with the **skill's** publication, and the manifest is a packaging change | **no** |
+| **21** | The coverage-and-manifest work, and the size discipline *(numbered 22 until 2026-12-07)* | It belongs with the **skill's** publication, and the manifest is a packaging change | **no** |
 
 **And one thing that is deferred but is NOT on this list, because it is a decision rather than a piece of
 work: one tree instead of two, literally — a shared source with generated variants.** Its revisit trigger is
@@ -449,7 +451,7 @@ in the order above rather than in parallel.
 >
 > | this section owns | §2 owns | §4 owns |
 > |---|---|---|
-> | **what each approved option builds**, what it depends on, **what it must not do**, and **what counts as done** — plus the verdict and what it changed | **the ORDER**: all twenty-three pieces of work in sequence, with the dependency and the gate on each | **the METHOD**: how a step of that kind is actually tested — byte comparison, fixtures, or a graded run |
+> | **what each approved option builds**, what it depends on, **what it must not do**, and **what counts as done** — plus the verdict and what it changed | **the ORDER**: all twenty-two pieces of work in sequence, with the dependency and the gate on each | **the METHOD**: how a step of that kind is actually tested — byte comparison, fixtures, or a graded run |
 >
 > **So: read §2 to know what to do next, this section to know what to do and what would count as
 > having done it, and §4 to know how to prove it.** Where this section and §2 disagree about
@@ -495,7 +497,7 @@ are the only things a coding session needs to hold in mind while working through
 | **3.2** | **2 — Check against the original** | **GO** | 1, 5, 8, 9, 11, 12, 14 | Built as four named slices, mapping onto branches 1, 5, 8, 11 — **no change to the sequence** |
 | **3.3** | **7 — One tree instead of two** | **GO, AMENDED** | 2, D1 | **All five questions answered.** Rewritten before presentation: a third part, a second check arm, the script parameterisation, and two corrections to its own argument |
 | **3.4** | **5 — One authority, one way out, more gears** | **GO, AMENDED** | 3, 4, 13 | **Decision 3 = 3b.** **New gate: Wouter reviews the way-out specification before it lands**, so branch 5 waits on that review |
-| **3.5** | **9 — Fix the claim** | **GO** | 3, D2 | **Six new register rows**, and it executes as one editorial pass with option 5 |
+| **3.5** | **9 — Fix the claim** | **GO** | 3 *(D2, the claim audit, removed 2026-12-07)* | **Six new register rows**, and it executes as one editorial pass with option 5 |
 | **3.6** | **8 — Protect the whole package** | **GO, SPLIT** | 5, D3 | Items 2 and 3 ride early; the rest goes with the skill's publication, manifest first |
 | **3.7** | **1 — Stop deleting** | **GO** | 6, 7 | Nothing — approved as written. **The first fix branch** |
 | **3.8** | **6 — Take the tidy-up script's authority** | **GO** | 9, 10 | **Decision 2 = 2c revised.** No flag, no question, no switch |
@@ -1045,7 +1047,7 @@ specification review rather than on the decision. Recorded against Option 2 as w
 > AND THE PLAN ITSELF APPROVED BY HIM ON 2026-10-19** *(the explore `temp/s1013b_branch13_explore.md`; rows H1's remaining half, H3, L5,
 > R1 and the runtime problem — §9.3's row 13)*. **Each sub-step is its own pull request, both trees, red first, no
 > new file in either tree** — each stands at 198 of the 199 that section 6.3 of `CLAUDE.md` allows, the last slot
-> step 22's.
+> step 21's.
 >
 > **13.1 THE SHORT-DOCUMENT GEAR — MEASURED, NOTHING BUILT** *(Wouter: measure first)*. A counts-only reader over
 > the forensic logs, in `temp/` and never committed, printing per run and per skill step the minutes and the model
@@ -1083,7 +1085,8 @@ specification review rather than on the decision. Recorded against Option 2 as w
 > converted to the delivered variant — and **the variant conventions and every gate from apply onward are kept**,
 > the language-dependent checks saying NOT APPLICABLE as they already do. **The frontmatter widened to name the
 > job** — "give me the US version of this English contract" — and with it `README.md` and both `SKILL.md` files in
-> the same pull request, a feature claim changing in three places or in none (section 2.1 of `CLAUDE.md`).
+> the same pull request, a feature claim changing in three places or in none (section 2.1 of `CLAUDE.md`) *(that rule
+retired 2026-12-07 — `README.md` is Wouter's and the build never touches it)*.
 > `verify_diligence.py` reads the mode and stops asking for what it skips. **Done when:** D07's frozen
 > intermediate, run through the mode, delivers the variant changes it delivered in July and moves no other byte ·
 > a synthetic English source does the same, red first · the four instruments of §4 on the instruction change,
@@ -1167,31 +1170,21 @@ specification review rather than on the decision. Recorded against Option 2 as w
 > 0 failures; a planted failure in the saved run turns its reader red. Step 13 is done but for the runtime problem,
 > open until phase 3's timing.
 
-### 3.5 Fix the claim, not only the code — option 9 · **GO, plus six new register rows** · *step 3, then folded in as steps land, then step 21*
+### 3.5 Fix the claim, not only the code — option 9 · **GO, plus six new register rows** · *step 3 only — the rest REMOVED 2026-12-07*
 
-> **FOR THE BUILD.** **Step 3 for the scope-rule half; the rest folds into each step as it lands; the
-> residue is step 21.**
-> **Needs first:** nothing.
-> **Execute as ONE editorial pass with option 5's instruction work** — they open the same files, and that
-> is the operative fact rather than either one's rank.
-> **Done when:** every claim in the pass has been checked against the mechanism it describes. No script can
-> do this; it is prose accuracy against code.
-> **Must not:** delete the calque claim — **soften it to what the scan actually does.** Do not replace the
-> false dependency claim with nothing: describe the three real guards instead.
-
-> **BINDING ON STEP 21 — WOUTER, 2026-12-02, in his words:** *"For step 21, I don't want to change the readme or
-> skill preamble too much. We should test it, but then be very conservative in what we change, as I don't want to
-> undersell an improved skill, and make the claims weaker whilst the skill got better."* **So step 21 still TESTS
-> every public claim against the evidence, but changes `README.md` and the `SKILL.md` preamble, both trees,
-> conservatively:** a claim changes only where the evidence shows it is actually wrong, and then by the smallest
-> edit that makes it true; it never undersells the improved skill, and never weakens a claim the skill now meets as
-> well as or better than before *(`DECISIONS-LOG.md`, 2026-12-02, Wouter)*.
-> **Three older passages read against it, none overridden — question 7 of 2026-12-02:** (a) the *Must not* above,
-> *soften the calque claim*, holds only if step 21 re-measures that claim and finds it still false — 19.3 may make it
-> true — and then by the smallest edit; (b) option 9's *say which rules the gates enforce* and *not exhaustive*
-> sentences take the same test; (c) the charter's section 2.1 counts six published claims with no measured evidence
-> and says *fixing the claim is part of the build* — under this ruling no evidence is not evidence of a wrong claim,
-> so an unmeasured claim is tested and changed only if the test shows it wrong.
+> **FOR THE BUILD — REMOVED 2026-12-07, BUT FOR STEP 3** *(Wouter: "We can remove the step that everything aligns
+> with the readme and claims I have made - I will keep that as is anyways" and "I want it gone basically")*.
+> **Step 3 built the scope-rule half and stands. Nothing else of this option is build work any more:** no claim is
+> folded into a step as it lands, there is no standalone residue step — **the claim audit, step 21, is removed** —
+> and **the build never touches `README.md`, which is Wouter's.** The register rows whose remedy is *fix the claim*
+> stay, never deleted or renumbered, each annotated *not pursued* in place. **His binding of 2026-12-02 on step 21
+> and its three-passage reading fall with the step**; his words stay in `DECISIONS-LOG.md`, 2026-12-02, and the
+> ruling and his three answers are its 2026-12-07 entry. *(The brief below this line is kept as the record of what
+> was approved on 2026-08-05; it is no longer an instruction.)*
+>
+> ~~**Needs first:** nothing. **Execute as ONE editorial pass with option 5's instruction work.** **Done when:**
+> every claim in the pass has been checked against the mechanism it describes. **Must not:** delete the calque
+> claim — soften it to what the scan actually does; do not replace the false dependency claim with nothing.~~
 
 
 **Wouter's verdict:** *"go, add the six rows."*
@@ -1222,10 +1215,10 @@ been overtaken:** every option reviewed is approved, nothing cut, execution orde
 opens with that warning. **The operative fact for this option was never its rank — it and Option 5 open the same
 files and must be executed as one editorial pass.**
 
-### 3.6 Protect the whole package from truncation — option 8 · **GO, SPLIT** · *step 5, then step 22 with the skill's publication*
+### 3.6 Protect the whole package from truncation — option 8 · **GO, SPLIT** · *step 5, then step 21 with the skill's publication, numbered 22 until 2026-12-07*
 
 > **FOR THE BUILD.** **Step 5 for items 2 and 3** — a few lines each, in files steps 5 and 6 already
-> open. **Items 1, 4, 5, 6, 7 are step 22, with the skill's publication, and item 5 comes before item 4** because
+> open. **Items 1, 4, 5, 6, 7 are step 21, with the skill's publication, and item 5 comes before item 4** because
 > a Markdown file cannot carry its own guard.
 > **Needs first:** the manifest is a **precondition**, not a nicety — the coverage fix cannot be built
 > without it.
@@ -1264,7 +1257,7 @@ by the distribution channel. **That is the missing version identity seen from th
 **One honesty note:** for the misplaced guard the **ordering is measured**, the **practical effect is inferred**
 — if the file were truncated the main block might itself be cut, so where the cut falls decides what happens.
 
-**A PACKAGING RULE FOR STEP 22, ADDED 2026-12-04** *(Wouter, step 20's question 6)*: the archive is built from the files
+**A PACKAGING RULE FOR STEP 21 (STEP 22 UNTIL 2026-12-07), ADDED 2026-12-04** *(Wouter, step 20's question 6)*: the archive is built from the files
 git tracks in a tree, **never from the folder on disk** — an ignored `uk/temp/` sits inside the UK tree on this
 machine, and a packager zipping the folder as it stands would ship it.
 
@@ -3561,7 +3554,7 @@ the off-flag totals identical on 44 of 44 rows:
 **What every sub-step must NOT touch:** the operator's instructions — step 17's, which rewrites rule 3 once, over a
 finished apply; a gate's strength or an exit code, beyond 16.1's report and what 16.5 to 16.7 refuse as malformed;
 the anti-drift safeguards; the July frozen intermediates, read and never written; a re-translation; a new shipped
-file — the tree stays at 198 of 199, the last slot step 22's. **Left open, their home decided at step 17's plan**
+file — the tree stays at 198 of 199, the last slot step 21's. **Left open, their home decided at step 17's plan**
 *(Wouter's scope answer)*: A10, `en_runs` never placing formatting on a tracked-change paragraph; O1, a bold span
 taking its punctuation; A20, leading whitespace in `en`, measured unable to shift a span. F7, F13 and F22 are
 instructions, step 17's to delete once 16.3 removes their reason. A17 closes only when step 17 has the operator
@@ -3656,7 +3649,7 @@ paragraph is the correction, as 3.9's was for step 16.
   and after, kept only if the after is lower, the original recoverable from the pin. *Done when:* every FALSE and
   OBSOLETE sentence gone; every new instruction naming a field or option that exists, checked by grep against
   the code; `README.md` and both `SKILL.md` files changed in the same commit wherever a feature claim moves
-  (§2.4 item 6, fix the claim).
+  (§2.4 item 6, fix the claim) *(retired 2026-12-07 — `README.md` is Wouter's, and no claim is the build's to fix)*.
   **MUST NOT:** the anti-drift safeguards, the 35-paragraph batch cap, any gate's wording of what it enforces,
   the step numbers; a corpus-derived example — every example invented (§5.6).
 - **17.6 — the close.** LIGHT. The register rows filed (below); the rendered diff on a synthetic fixture for
@@ -4044,7 +4037,7 @@ paragraph, before the push; its result is the handoff's. **Step 17 is CLOSED.**
 | left open | C20's count against `en_runs` before apply; tab run properties and A21 (step 18); Wouter's corpus pages; F18, F30, F12 | declared, unchanged |
 
 **What every sub-step must NOT touch:** a new shipped file — the tree stays at 198 of 199, the last slot step
-22's; the July frozen intermediates, read and never written; a re-translation; a gate's strength, beyond what
+21's; the July frozen intermediates, read and never written; a re-translation; a gate's strength, beyond what
 17.2 to 17.4 refuse as malformed; the anti-drift safeguards; the tab-authoring rule's detection, step 18's.
 
 **Size:** two HEAVY sub-steps, two MEDIUM, two LIGHT — about three sessions. **One pull request,**
@@ -4064,7 +4057,7 @@ smoke suite; the full run once per pull request, before the push.
 > step 11's delivered-document check, `validate_apply.py --delivered --original`, the road a delivered finding takes
 > to that channel; step 17, closed with #200 (e36b753), whose rewrite already tells the operator to author the tab.
 > **Unblocks:** the deferred 11b decision — 3.10's revisit trigger is this step's classification run, so 18.2's table
-> goes to Wouter as decision 4's evidence; step 21's claims; phase 3, whose Cowork runs meet the new findings first.
+> goes to Wouter as decision 4's evidence; the claim audit's claims, a step removed 2026-12-07; phase 3, whose Cowork runs meet the new findings first.
 > **Done when:** 18.1 to 18.7 each meet their own *Done when* below, and together 3.10's: the check fires on the
 > four documents the register records — D11, D10, D03 with D03B, D04 — stays silent on D01, the positive control,
 > and classifies every instance it flags.
@@ -4081,7 +4074,7 @@ disclosed. L2's definitions-block walk, 17.6's rendered finding, is not layout: 
 | D6, the exact line height | 3.10's (d) places its fix in option 3, and steps 15 to 17 closed without touching it — so its detection is taken here, the session's answer |
 | the channel | a finding of `validate_apply.py --delivered` blocks unless marked otherwise; repack refuses the archive until each blocking finding passes or is named in `accepted_consequences.json`, then prints the ACCEPTED CONSEQUENCE block for the delivery notes; a non-blocking finding is counted and never blocks, as step 11's count-it ruling set |
 | a renderer inside the skill | LibreOffice is reached at skill Step 1b only, through the docx skill's `soffice.py`, for a legacy `.doc`; no shipped script reads a PDF, and `lxml` is the only third-party import |
-| the tree | 198 of 199 files, the last slot step 22's (§6.3) — so **every shipped change lands in an existing script** |
+| the tree | 198 of 199 files, the last slot step 21's (§6.3) — so **every shipped change lands in an existing script** |
 | `tools/render_diff.py` | compares an OLD against a NEW deliverable, and source against target by page count only; `--post-process` calls the reorder with neither `--notes` nor `--styles`, so it no longer mirrors skill Step 7 (17.5) |
 
 **Two splits shape the plan.** (1) **What needs a render and what does not.** D2's short tail, D4's width-bearing
@@ -4756,7 +4749,7 @@ comes before the generation**, and the generator's acceptance includes *no exist
 | **19.7** | so that a number left in its source locale is seen before delivery | step 19; F17's report | **the numeric-token report** — source against output, counted by locale shape, printed; **never a transform** | HEAVY | a planted unconverted comma decimal is reported; every output byte-identical with and without it |
 
 **What every sub-step must NOT do:** create a separate furniture file (3.11); convert a number in a script; add a
-file to a skill tree (198 of 199, the last slot step 22's); touch the anti-drift safeguards or the 35-paragraph cap;
+file to a skill tree (198 of 199, the last slot step 21's); touch the anti-drift safeguards or the 35-paragraph cap;
 weaken a gate or remove a binding rule — rewording a false instruction to say what is true is allowed; renumber the
 skill's eleven steps; copy one tree's prose over the other — each tree is edited on its own; harvest from anything but
 committed text (the register, the scan's rules, the reference Avoid tables) — never the sibling folders; type a word
@@ -5039,7 +5032,7 @@ instruments and parity green; dated notes on E1, E2, E3, E5, E6 and E10; the div
 reading suites, both trees, and the five safety-guard suites.
 
 **19.7's OWN PLAN — worker 26, 2026-12-03, WRITTEN BEFORE ANY CODE; IT CLOSES STEP 19** *(F17's report half; the
-rule half is 19.4's numeric-locale statement)*. **Where it goes:** no new file — the tree's last slot is step 22's —
+rule half is 19.4's numeric-locale statement)*. **Where it goes:** no new file — the tree's last slot is step 21's —
 so the report is a section of `quality_check.py`, which the mandatory Step 9 call already runs with `--with-source`,
 pairing the source paragraphs with the English. **What it builds, each tree on its own:** (a) `numeric_report()`,
 counting the numeric tokens of the source and of the output by locale shape — comma decimal (`12,50`, `1.250,50`),
@@ -5156,7 +5149,7 @@ sub-lexicons, the largest sweep (20.7), then the close (20.8).
 **What every sub-step must NOT do** *(3.3's Must not, held)*: converge `SKILL.md`'s variant-selection logic — 31 of its
 49 changed line-pairs in A3's count are that logic; change a default flag value; collapse the three-layer separation;
 fold anything the classification cannot positively call a variant question; copy one tree's prose over the other —
-each tree is edited on its own; add a file to a skill tree (198 of 199, the last slot step 22's) or a directory;
+each tree is edited on its own; add a file to a skill tree (198 of 199, the last slot step 21's) or a directory;
 remove the duplication — **7c stays deferred**, decided on 20.2's number after this step *(question 7)*; touch the
 anti-drift safeguards or the 35-paragraph batch cap, weaken a gate, or renumber the skill's eleven steps; let a page of
 a real corpus document reach the session — the probe compares mechanically; type client text into a row, fixture or
@@ -6997,7 +6990,7 @@ generator because the TABLES are generated and this SENTENCE was typed.)*
 | 15–17 formatting, parts 1–3 | 3 | A4 A5 **A6** A7 A10 A11 A12 A13 A14 A17 A18 O1 C13 C20 D6 F7 F13 F19 F22 L2 L3 · **plus A3's REMAINDER** *(both arrived 2026-09-02 from branch 6's row. **A6** is glued bullets on D05 — a marker separated from its text by a destroyed tab, in a paragraph shape option 1 never reached. **A3's remainder** is every tab whose position cannot be proved from the source: D02's two tables, D05's hanging-indent notices clause, D11's mid-phrase tabs. Branch 15's per-run English is what makes those knowable; the table-of-contents case did not need it, because a clause number and a page number translate to themselves.)* |
 | 18 layout: detect and disclose | 2, 5 | D1 D2 D3 D4 D5 |
 | 19 furniture and prohibition | 4 | E1 E2 E3 E5 E6 E7 E8 E9 E10 E11 E12 E13 E14 F17 F31 F33 |
-| deferred: reconciliation · claim audit · coverage and manifest | 7, 9, 8 | U1 V1 C21 F34 F8 Q1 · X1 X2 X4 X5 X6 C5 C11 F12 · W1 W2 |
+| deferred: 20 reconciliation · 21 coverage and manifest | 7, 8 | U1 V1 C21 F34 F8 Q1 · W1 W2 · *(**the claim audit, option 9's residue, REMOVED 2026-12-07** (Wouter), the coverage step renumbered from 22 to 21: of the eight rows it held, **X1 X2 X4 X5 X6 C11 are NOT PURSUED**, a claim being no longer the build's to fix, and each says so in its register row; **C5 and F12 are NOT dropped** — each has a fix that is not a claim, so each is unhoused until Wouter places it, and its row says so. F39 and F42, option 9's two open claim rows no step held, are annotated *not pursued* likewise.)* |
 | standalone · `fix/lexicon-table-widths` *(2026-10-09, not a numbered branch)* | 8, 4 | **E15 E16, both CLOSED by it** — E15 the two sub-lexicon tables whose rows did not match their header, with `tests/test_shipped_tables.py` reading every table of both shipped trees; E16 the GENCON and BALTIME rows naming each form as something it is not. *(A row of its own rather than branch 19's, which owns option 4's other rows: neither is branch 19's to fix, and both are closed — `DECISIONS-LOG.md`, 2026-10-09 (2).)* |
 
 ### 9.4 Positives a fix must not regress
