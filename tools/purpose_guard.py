@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """purpose_guard.py - refuse a session's edits until it has written down what it is FOR.
 
-CHECKER VERSION 5 (2026-10-09)
+CHECKER VERSION 7 (2026-12-04)
 
 If a project's copy says a lower version than this one, it is stale - see the "Checkers"
 line for each version in ...\\Coding\\templates\\TEMPLATE-CHANGELOG.md and re-copy.
@@ -38,7 +38,9 @@ itself written with Edit or Write. A guard refusing every edit until the line ex
 deadlock the session that is trying to comply. SO A WRITE TO THE PLAN FILE ITSELF IS
 ALWAYS ALLOWED - narrowly, by exact path, and never by a name the caller supplies. It is
 declared here rather than discovered later, because an undocumented hole is indistinguish-
-able from a bug.
+able from a bug. AND (v7, sub-step 13, 2026-12-04) THE ROOT'S AUTO-MODE-RUN.md, ONCE A RUN IS
+ARMED, by the same exact-path test: a conductor writes it while its hop owns the purpose line,
+and was refused live doing so - "the conductor may always write" (Wouter).
 
 FAILURE DIRECTION, DECLARED, AND IT IS THE SAME AS auto_mode_guard's FOR THE SAME REASON.
   no live plan file            -> ALLOW, silently. Most projects have none, and a guard
@@ -49,8 +51,19 @@ FAILURE DIRECTION, DECLARED, AND IT IS THE SAME AS auto_mode_guard's FOR THE SAM
   purpose line present         -> ALLOW, silently, for the rest of the session.
   purpose line absent          -> REFUSE with the exact line to write.
 
+A WRITE OUTSIDE EVERY REPOSITORY IS NOT JUDGED (v6, 2026-12-02) - a memory note in
+~/.claude/projects/ was refused by a repository's plan file it has nothing to do with, and
+the lesson was lost. Outside means: where the write RESOLVES is in no repository and not
+under the hook's root. lands_outside() says what stays judged and why.
+
+A WRITE TO A PATH GIT IGNORES IS NOT JUDGED EITHER (v7, 2026-12-04) - a conductor's scratch in
+temp/ was refused while a hop owned the purpose line. Ignored means `git check-ignore` says so of
+where the write resolves, which never calls a tracked file ignored. lands_ignored() says why.
+
 WHAT IT DOES NOT CATCH, SAID PLAINLY. A file written through Bash, through an interpreter,
-or by any tool other than the three matched here. This gate raises the cost of skipping
+or by any tool other than the three matched here. And since v7 any file git IGNORES - which
+in a repository that ignores them includes `.claude/settings.local.json` and `.env`: this
+guard asks what a session is FOR, it is not a lock on settings. This gate raises the cost of skipping
 the ritual; it does not make it impossible, and a session determined to route around it
 can. That is a boundary, not a defect - but an unstated boundary is a silent one.
 
@@ -140,6 +153,24 @@ def is_plan_file(target: Path | None, root: Path) -> bool:
     return any(resolved == p.resolve() for p in live_plans(root))
 
 
+#: v7, sub-step 13 - the AUTO MODE run file, which the conductor writes while its hop holds the purpose line.
+RUN_FILE = "AUTO-MODE-RUN.md"
+
+
+def is_run_file(target: Path | None, root: Path) -> bool:
+    """v7, sub-step 13. True only for the ROOT's AUTO-MODE-RUN.md, and only once a run is armed (it exists) - resolved
+    and compared as a path, as is_plan_file does. "The conductor may always write" the plan AND the run file (Wouter,
+    2026-12-04), and a conductor's edit of this one was refused live while a hop's purpose line stood."""
+    run = root / RUN_FILE
+    if target is None or not run.is_file():
+        return False
+    try:
+        resolved = (root / target).resolve() if not target.is_absolute() else target.resolve()
+        return resolved == run.resolve()
+    except (OSError, RuntimeError):
+        return False
+
+
 STATE_REL = ("temp", "purpose_guard_state.json")
 
 
@@ -216,10 +247,35 @@ def root_for(payload: dict, fallback: Path) -> Path:
     lets a session through on a line it never wrote. The git top-level of the edited file's
     folder is the plan that governs the edit. A target outside any repository, or none,
     keeps the old root, so a project with no repository behaves exactly as before."""
+    t = resolved_target(payload, fallback)
+    if t is None:
+        # A path that will not resolve keeps v4's routing by its unresolved folder, so a
+        # worktree edit is never handed to another checkout's plan.
+        raw = target_of(payload)
+        if raw is None:
+            return fallback
+        t = raw if raw.is_absolute() else fallback / raw
+    top = git_toplevel(t)
+    return Path(top) if top else fallback
+
+
+def resolved_target(payload: dict, hook_root: Path) -> Path | None:
+    """WHERE THE WRITE LANDS, NOT WHERE ITS PATH SAYS (v6): '..' collapsed, symlinks and junctions
+    followed, a relative path taken from the hook's root. None when there is no target or it will
+    not resolve - and the callers treat None as 'judge as before', never as 'allow'."""
     t = target_of(payload)
     if t is None:
-        return fallback
-    d = (t if t.is_absolute() else fallback / t).parent
+        return None
+    try:
+        return (t if t.is_absolute() else hook_root / t).resolve()
+    except (OSError, RuntimeError, ValueError):
+        return None
+
+
+def _rev_parse(target: Path) -> tuple[int | None, str, str]:
+    """(git's exit code, top-level, stderr) for the nearest folder of `target` that exists - a
+    Write usually creates its file and sometimes its folder. (None, "", "") when git will not run."""
+    d = target.parent
     while not d.exists() and d != d.parent:
         d = d.parent
     try:
@@ -227,9 +283,85 @@ def root_for(payload: dict, fallback: Path) -> Path:
                            text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL,
                            timeout=15)
     except (OSError, subprocess.SubprocessError):
-        return fallback
-    top = (r.stdout or "").strip()
-    return Path(top) if r.returncode == 0 and top else fallback
+        return None, "", ""
+    return r.returncode, (r.stdout or "").strip(), (r.stderr or "")
+
+
+def git_toplevel(target: Path) -> str | None:
+    """The repository holding `target`, or None."""
+    rc, top, _ = _rev_parse(target)
+    return top if rc == 0 and top else None
+
+
+def lands_outside(payload: dict, hook_root: Path) -> bool:
+    """TRUE ONLY FOR A WRITE THAT LANDS IN NO REPOSITORY AND OUTSIDE THE HOOK'S ROOT (v6).
+
+    WHY. Measured 2026-12-02: a conductor's memory note - ~/.claude/projects/<slug>/memory/, in
+    no repository - fell back to the hook's root, was judged by THAT repository's plan file, read
+    the hop's purpose line there as a different session's, and was REFUSED. A memory note is a
+    lesson, and this guard's question - what is this session FOR, in this repository - has no
+    answer for a file in no repository. So such a write is not judged at all.
+
+    WHAT STAYS JUDGED, and every doubt falls this way: anything under the hook's root, which is
+    how a project with NO repository keeps its guard; anything in a repository, judged by that
+    repository's plan (v4); a target that will not resolve; git that will not run. The test is
+    where the write RESOLVES, so a '..' or a link that only looks outside is judged where it lands.
+    The converse is declared: a link INSIDE the repository pointing out lands outside, and passes."""
+    t = resolved_target(payload, hook_root)
+    if t is None:
+        return False
+    try:
+        hr = hook_root.resolve()
+    except (OSError, RuntimeError):
+        return False
+    if t == hr or hr in t.parents:
+        return False
+    rc, top, err = _rev_parse(t)
+    # git answers 128 for "not a repository" - AND for other fatal errors, such as a repository
+    # it refuses to read (safe.directory's "dubious ownership"). So the exit code alone is not
+    # enough: its own words must say no repository. Git not running (None), any other code, or
+    # a message in another language is a doubt, and a doubt is judged, never allowed.
+    return rc == 128 and not top and "not a git repository" in err.lower()
+
+
+def lands_ignored(payload: dict, hook_root: Path) -> bool:
+    """TRUE ONLY FOR A WRITE THAT LANDS ON A PATH ITS REPOSITORY'S GIT IGNORES (v7).
+
+    WHY. Wouter's answer 3, 2026-12-03 16:50: a conductor's scratch in temp/ was refused while a hop
+    owned the purpose line - this guard keys on the SESSION, and the conductor's write read the hop's
+    line as another session's. A git-ignored file is scratch nothing publishes or reviews, so what
+    this session is FOR in the repository has no bearing on it.
+
+    `git check-ignore` WITHOUT --no-index never calls a TRACKED file ignored, so a tracked file inside
+    an ignored folder stays judged with no code here. Judged where the write RESOLVES, as in
+    lands_outside: a 'temp/..' path is judged where it lands. Every doubt is judged, never allowed -
+    no target, no repository, git not running, and any answer but 0 (1 = not ignored, 128 = error)."""
+    t = resolved_target(payload, hook_root)
+    if t is None:
+        return False
+    top = git_toplevel(t)
+    if not top:
+        return False
+    try:
+        rel = t.relative_to(Path(top).resolve()).as_posix()
+    except (ValueError, OSError, RuntimeError):
+        return False
+    try:
+        r = subprocess.run(["git", "-C", top, "check-ignore", "-q", "--", rel], capture_output=True,
+                           stdin=subprocess.DEVNULL, timeout=15)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return r.returncode == 0
+
+
+def judge(payload: dict, hook_root: Path, when: str | None = None) -> tuple[int, str]:
+    """THE HOOK'S WHOLE DECISION (v7): a watched write landing outside every repository and the
+    hook's root passes (v6), and so does one landing on a path git ignores (v7); everything else is
+    decided by the plan of the checkout it lands in."""
+    if (payload.get("tool_name") or "") in WATCHED_TOOLS and (
+            lands_outside(payload, hook_root) or lands_ignored(payload, hook_root)):
+        return ALLOW, ""
+    return decide(payload, root_for(payload, hook_root), when)
 
 
 def decide(payload: dict, root: Path, when: str | None = None) -> tuple[int, str]:
@@ -244,8 +376,8 @@ def decide(payload: dict, root: Path, when: str | None = None) -> tuple[int, str
     if tool not in WATCHED_TOOLS:
         return ALLOW, ""
     target = target_of(payload)
-    if is_plan_file(target, root):
-        return ALLOW, ""                        # writing the purpose line itself
+    if is_plan_file(target, root) or is_run_file(target, root):
+        return ALLOW, ""                        # writing the purpose line itself, or (v7) the run's state
     ok, err = purpose_recorded(root, when)
     if err:
         return UNDECIDED, f"purpose_guard could not read the plan file: {err}"
@@ -319,7 +451,7 @@ def main(argv) -> int:
               f"{'RECORDED - edits allowed' if ok else 'NOT recorded - edits would be REFUSED'}")
         return 0
     payload = read_payload()
-    code, msg = decide(payload, root_for(payload, root))
+    code, msg = judge(payload, root)
     if msg:
         print(msg, file=sys.stderr)
     return code
@@ -392,6 +524,22 @@ def selftest() -> int:
                       code2 == REFUSE))
         cases.append(("...and the refusal says to REPLACE, not to append",
                       "REPLACE" in msg2))
+        # v7, sub-step 13 (2026-12-04) - THE RUN FILE IS WRITABLE AS THE PLAN FILE IS. A conductor's edit of
+        # AUTO-MODE-RUN.md was refused live while its hop's purpose line stood; "the conductor may always write".
+        # Only the ROOT's, and only once armed (it exists): a file of that name anywhere else stays judged.
+        (root / "AUTO-MODE-RUN.md").write_bytes(b"# AUTO-MODE-RUN\n")
+        (root / "sub").mkdir(exist_ok=True)
+        (root / "sub" / "AUTO-MODE-RUN.md").write_bytes(b"# not the run file\n")
+        cases.append(("v7: session 2 writes the ROOT run file -> ALLOW",
+                      decide(dict(s2, tool_input={"file_path": str(root / "AUTO-MODE-RUN.md")}), root)[0]
+                      == ALLOW))
+        cases.append(("...by relative path too -> ALLOW",
+                      decide(dict(s2, tool_input={"file_path": "AUTO-MODE-RUN.md"}), root)[0] == ALLOW))
+        cases.append(("...but one of that NAME in a subfolder -> REFUSE",
+                      decide(dict(s2, tool_input={"file_path": "sub/AUTO-MODE-RUN.md"}), root)[0] == REFUSE))
+        cases.append(("...and a path that only LOOKS like it -> REFUSE",
+                      decide(dict(s2, tool_input={"file_path": "sub/../sub/AUTO-MODE-RUN.md"}), root)[0]
+                      == REFUSE))
         plan.write_bytes(
             f"# PLAN\n\n**{MARKER} {today()}** - WHAT: b - HOW: y - PURPOSE: z\n"
             .encode("utf-8"))
@@ -469,6 +617,100 @@ def selftest() -> int:
         cases.append((f"piped raw UTF-8, {label}: the plan's own path arrives intact,"
                       f" so writing it is ALLOWED", _piped_bootstrap(folder) == ALLOW))
 
+    # 11. v6: A WRITE OUTSIDE THE REPOSITORY IS NOT THIS GUARD'S. Measured 2026-12-02: a conductor's
+    #     memory note - ~/.claude/projects/<slug>/memory/, in NO repository - was judged by the
+    #     repository's plan file, read a hop's purpose line as a DIFFERENT session's, and was REFUSED,
+    #     losing the lesson. Each case names where the write RESOLVES, which is what is judged.
+    _judge = judge        # red first against v5's decide(payload, root_for(...)): 4 MISS (evidence 7.3)
+    with tempfile.TemporaryDirectory() as td3:
+        base = Path(td3)
+        repo, home = base / "repo", base / "home"
+        repo.mkdir()
+        subprocess.run(["git", "init", "-q", str(repo)], capture_output=True)
+        (repo / "PLAN-3-x.md").write_bytes(b"# PLAN\n\nno purpose recorded here\n")
+        memory = home / ".claude" / "projects" / "C--slug" / "memory"
+        memory.mkdir(parents=True)
+
+        def _w(path) -> dict:
+            return {"tool_name": "Write", "session_id": "conductor",
+                    "tool_input": {"file_path": str(path)}}
+        cases.append(("v6: a MEMORY-FOLDER note, in no repository -> ALLOW (v5 REFUSED it)",
+                      _judge(_w(memory / "lesson.md"), repo)[0] == ALLOW))
+        cases.append(("v6: ...and MEMORY.md, an Edit of an existing file -> ALLOW",
+                      _judge(dict(_w(memory / "MEMORY.md"), tool_name="Edit"), repo)[0] == ALLOW))
+        cases.append(("v6: a write INSIDE the repository, no purpose line -> still REFUSE",
+                      _judge(_w(repo / "src" / "x.py"), repo)[0] == REFUSE))
+        cases.append(("v6: a RELATIVE path inside the repository -> still REFUSE",
+                      _judge(_w("src/x.py"), repo)[0] == REFUSE))
+        looks_out = home / ".." / "repo" / "src" / "x.py"
+        cases.append(("v6: a '..' path that only LOOKS outside, resolving inside -> still REFUSE",
+                      _judge(_w(looks_out), repo)[0] == REFUSE))
+        link = home / "link-into-repo"
+        linked = _make_dir_link(link, repo)
+        cases.append(("v6: a LINK outside the repository, pointing INTO it -> still REFUSE",
+                      linked and _judge(_w(link / "src" / "x.py"), repo)[0] == REFUSE))
+        # NO REPOSITORY AT ALL - Daily Digest's shape: the hook's root is a plain folder, and an
+        # edit inside it must still be judged, or v6 would switch the guard off there entirely.
+        plain = base / "plain-project"
+        plain.mkdir()
+        (plain / "PLAN-1-y.md").write_bytes(b"# PLAN\n\nno purpose recorded here\n")
+        cases.append(("v6: no repository, an edit INSIDE the project folder -> still REFUSE",
+                      _judge(_w(plain / "notes.md"), plain)[0] == REFUSE))
+        cases.append(("v6: no repository, the memory folder -> ALLOW",
+                      _judge(_w(memory / "lesson.md"), plain)[0] == ALLOW))
+        # WHERE RESOLVING IS THE ONLY DEFENCE. In a repository git itself follows '..' and links,
+        # so the two cases above pass with or without resolve(); with NO repository git answers
+        # 128 either way, and only the resolved path shows the write landing inside the folder.
+        cases.append(("v6: no repository, a '..' path resolving INTO the folder -> still REFUSE",
+                      _judge(_w(home / ".." / "plain-project" / "notes.md"), plain)[0] == REFUSE))
+        link2 = home / "link-into-plain"
+        linked2 = _make_dir_link(link2, plain)
+        cases.append(("v6: no repository, a LINK pointing INTO the folder -> still REFUSE",
+                      linked2 and _judge(_w(link2 / "notes.md"), plain)[0] == REFUSE))
+        # GIT'S 128 IS NOT ALWAYS "NO REPOSITORY" (code review, 2026-12-03): it is also a repository
+        # git refuses to read - safe.directory's dubious ownership, a broken .git. A .git FILE of
+        # garbage gives 128 with "invalid gitfile format"; such a write is a doubt, and is judged.
+        odd = base / "unreadable-repo"
+        odd.mkdir()
+        (odd / ".git").write_bytes(b"garbage, not a gitdir line\n")
+        rc_odd, _, err_odd = _rev_parse(odd / "x.md")
+        cases.append(("v6: git's 128 that is NOT 'no repository' -> judged, still REFUSE",
+                      rc_odd == 128 and "not a git repository" not in err_odd.lower()
+                      and _judge(_w(odd / "x.md"), repo)[0] == REFUSE))
+    cases.append(("v6: piped raw, as Claude Code sends it: a memory-folder note -> ALLOW",
+                  _piped_outside() == ALLOW))
+
+    # 12. v7: A WRITE TO A PATH GIT IGNORES IS NOT THIS GUARD'S (Wouter, answer 3, 2026-12-03 16:50): a
+    #     conductor's scratch in temp/ was refused while a hop owned the purpose line. Ignored means
+    #     `git check-ignore` says so of where the write RESOLVES - which never calls a TRACKED file ignored.
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td4:
+        repo = Path(td4) / "repo"
+        repo.mkdir()
+        g = ["git", "-C", str(repo), "-c", "user.name=selftest", "-c", "user.email=selftest@example.invalid"]
+        subprocess.run(["git", "init", "-q", str(repo)], capture_output=True)
+        (repo / ".gitignore").write_bytes(b"temp/\n")
+        (repo / "PLAN-3-x.md").write_bytes(b"# PLAN\n\nno purpose recorded here\n")
+        (repo / "temp").mkdir()
+        (repo / "temp" / "kept.txt").write_bytes(b"tracked on purpose\n")
+        subprocess.run(g + ["add", ".gitignore", "PLAN-3-x.md"], capture_output=True)
+        subprocess.run(g + ["add", "-f", "temp/kept.txt"], capture_output=True)
+        subprocess.run(g + ["commit", "-qm", "one"], capture_output=True)
+
+        def _w4(path, tool="Write") -> dict:
+            return {"tool_name": tool, "session_id": "conductor", "tool_input": {"file_path": str(path)}}
+        cases.append(("v7: a temp/ write, git-ignored, no purpose line -> ALLOW (v6 REFUSED it)",
+                      judge(_w4(repo / "temp" / "scratch.py"), repo)[0] == ALLOW))
+        cases.append(("v7: a NEW file in a folder not yet made, under temp/ -> ALLOW",
+                      judge(_w4(repo / "temp" / "new" / "deep" / "x.py"), repo)[0] == ALLOW))
+        cases.append(("v7: a TRACKED file inside the ignored folder -> still REFUSE",
+                      judge(_w4(repo / "temp" / "kept.txt", "Edit"), repo)[0] == REFUSE))
+        cases.append(("v7: an untracked file git does NOT ignore -> still REFUSE",
+                      judge(_w4(repo / "src" / "x.py"), repo)[0] == REFUSE))
+        cases.append(("v7: a 'temp/..' path that only LOOKS ignored -> still REFUSE",
+                      judge(_w4(repo / "temp" / ".." / "src" / "x.py"), repo)[0] == REFUSE))
+        cases.append(("v7: piped raw, as Claude Code sends it: a temp/ write -> ALLOW",
+                      _piped_ignored(repo) == ALLOW))
+
     print("purpose_guard selftest")
     for name, good in cases:
         ok &= good
@@ -494,6 +736,52 @@ def _piped_bootstrap(folder: str) -> int:
                            input=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
                            capture_output=True, env=env, timeout=60)
         return r.returncode
+
+
+def _make_dir_link(link: Path, target: Path) -> bool:
+    """A directory link, by symlink where the machine allows one and by JUNCTION where it does
+    not (a Windows symlink needs developer mode; a junction needs nothing). False if neither."""
+    try:
+        os.symlink(target, link, target_is_directory=True)
+        return True
+    except (OSError, NotImplementedError, AttributeError):
+        pass
+    try:
+        import _winapi
+        _winapi.CreateJunction(str(target), str(link))
+        return True
+    except (ImportError, OSError, AttributeError):
+        return False
+
+
+def _piped_outside() -> int:
+    """The REAL hook's exit code for a memory-folder note, the hook's root a repository whose
+    plan file carries no purpose line - so only the v6 rule can allow it."""
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+        root = Path(td) / "repo"
+        root.mkdir()
+        subprocess.run(["git", "init", "-q", str(root)], capture_output=True)
+        (root / "PLAN-1-x.md").write_bytes(b"# PLAN\n\nno purpose recorded here\n")
+        memory = Path(td) / "home" / ".claude" / "projects" / "C--slug" / "memory"
+        memory.mkdir(parents=True)
+        env = dict(os.environ, CLAUDE_PROJECT_DIR=str(root))
+        payload = {"tool_name": "Write", "session_id": "conductor",
+                   "tool_input": {"file_path": str(memory / "lesson.md")}}
+        r = subprocess.run([sys.executable, str(Path(__file__).resolve())],
+                           input=json.dumps(payload).encode("utf-8"),
+                           capture_output=True, env=env, timeout=60)
+        return r.returncode
+
+
+def _piped_ignored(repo: Path) -> int:
+    """v7. The REAL hook's exit code for a write to an ignored temp/ file in REPO, whose plan file carries no
+    purpose line - so only the v7 rule can allow it."""
+    env = dict(os.environ, CLAUDE_PROJECT_DIR=str(repo))
+    payload = {"tool_name": "Write", "session_id": "conductor",
+               "tool_input": {"file_path": str(repo / "temp" / "piped.py")}}
+    r = subprocess.run([sys.executable, str(Path(__file__).resolve())],
+                       input=json.dumps(payload).encode("utf-8"), capture_output=True, env=env, timeout=60)
+    return r.returncode
 
 
 if __name__ == "__main__":

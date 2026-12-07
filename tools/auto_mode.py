@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""auto_mode.py - the counter an unattended chain of sessions runs on.  CHECKER VERSION 8 (2026-11-12)
+"""auto_mode.py - the counter an unattended chain of sessions runs on.  CHECKER VERSION 9 (2026-12-04)
+
+v9 - THE PLAN MOVES WITH THE HOP (phase 11, sub-step 16; Wouter's answer of 11:45, 2026-12-03: plan-file currency at
+hop release). On a RUNNING run, --release (and --release --done) is REFUSED, the lock left held, unless a commit made
+since the hop's claim (WOKE) turned at least one row of a live root PLAN-*.md - a sub-step or a step - DONE or N/A:
+plan_moved, reading the rows with cycle_evidence.py's own reader. N/A where the root holds no live plan file; a STOPPED
+or BLOCKED run is not asked, a person having ended it. A hop whose work is no plan row - a probe - releases with
+`--no-plan-row "<15+ characters>"`, printed with the release. Measured cause: this repository's plan carried a step
+BUILT after its merge and a status row naming the step before as next, each past a hop's release.
 
 If a project's copy says a lower version than this one, it is stale - see the "Checkers"
 line for each version in ...\\Coding\\templates\\TEMPLATE-CHANGELOG.md and re-copy.
@@ -664,6 +672,45 @@ def cycle_recorded(root: Path, since: str) -> tuple[bool, str]:
     return True, "verify and test both recorded inside this hop, both passing"
 
 
+#: v9. The shortest reason --no-plan-row accepts - the house's 15 characters, as for every declared N/A.
+MIN_REASON = 15
+
+
+def plan_moved(root: Path, woke: str) -> tuple[bool, str]:
+    """v9. (ok, why): did a commit made since the hop's claim turn a row of a live root PLAN-*.md DONE or N/A?
+
+    THE HOP'S COMMITS ARE THOSE ON HEAD COMMITTED AT OR AFTER WOKE, read by time and not by count, so a commit the
+    conductor made before the claim never counts for the hop. The plan before them is the plan at the oldest one's
+    parent. A row is a sub-step or a step - a plan with no sub-step table closes steps. The rows are read with
+    cycle_evidence.py's own reader, imported here and not at the top for cycle_recorded's reason."""
+    try:
+        from cycle_evidence import git_text, live_plans, plan_rows, reads_done, staged_blob   # noqa: PLC0415
+    except ImportError as e:
+        return False, f"cycle_evidence.py could not be imported beside this script - {e}"
+    plans = [p for p in live_plans(root, "HEAD", None) if "/" not in p]
+    if not plans:      # FIRST, so a folder with no plan never needs a claim time to answer
+        return True, "N/A - the root holds no live PLAN-*.md, so no plan row to move"
+    since = datetime.strptime(hop_window_start(woke), "%Y-%m-%dT%H:%M:%S").timestamp()
+    rc, out = git_text(root, "log", "--format=%H %ct", "--max-count=200", "HEAD")
+    mine = [ln.split()[0] for ln in out.splitlines() if ln.strip() and int(ln.split()[1]) >= since] if rc == 0 else []
+    if not mine:
+        return False, (f"no commit since your claim ({woke}) - commit your work, its plan rows marked DONE, "
+                       f"then release")
+    base = f"{mine[-1]}^"
+    moved = []
+    for p in plans:
+        now, then = staged_blob(root, f"HEAD:{p}"), staged_blob(root, f"{base}:{p}")
+        for kind in ("sub-step", "step"):
+            was = plan_rows(then, kind)
+            moved += [f"{p} {kind} {k}" for k, (st, _) in sorted(plan_rows(now, kind).items())
+                      if reads_done(st) and not reads_done(was.get(k, ("",))[0])]
+    if moved:
+        return True, f"{len(mine)} commit(s) since your claim marked DONE: {', '.join(moved)}"
+    return False, (f"{len(mine)} commit(s) since your claim, and none turned a row of {', '.join(plans)} DONE or "
+                   f"N/A - mark the sub-steps you finished DONE, with their evidence, and commit; or "
+                   f"--no-plan-row \"<why, {MIN_REASON}+ characters>\" for work that is no plan row")
+
+
 def act_hop_check(fields: dict, root: Path, started: int) -> tuple[int, list[str]]:
     """THE CONDUCTOR'S CHECK AFTER EVERY HOP (v4). Read-only.
 
@@ -835,6 +882,9 @@ def main(argv) -> int:
     ap.add_argument("--done", action="store_true",
                     help="--release only: the hop declares every item of the run's work row "
                          "finished, so the run closes COMPLETE before its hop bound (v8)")
+    ap.add_argument("--no-plan-row", metavar="REASON",
+                    help=f"--release only: the hop's work is no plan row (a probe) - {MIN_REASON}+ characters, "
+                         f"printed with the release (v9)")
     ap.add_argument("--stop", action="store_true")
     ap.add_argument("--blocked", action="store_true",
                     help="THE HOP'S OWN halt: a question it may not answer alone")
@@ -877,6 +927,9 @@ def main(argv) -> int:
         print("  --done goes with --release only - the hop's last act, declaring the run's work "
               "finished")
         return RC_COULD_NOT_RUN
+    if a.no_plan_row is not None and (not a.release or len(a.no_plan_row.strip()) < MIN_REASON):
+        print(f"  --no-plan-row goes with --release only, and needs a reason of {MIN_REASON}+ characters (v9)")
+        return RC_COULD_NOT_RUN
 
     f = find_state_file(a.file)
     if f is None:
@@ -904,7 +957,17 @@ def main(argv) -> int:
         elif a.claim:
             rc, lines, dirty = act_claim(fields)
         elif a.release:
-            rc, lines, dirty = act_release(fields, a.done)
+            # v9: THE PLAN MOVES WITH THE HOP - asked only of a live run and a hop that holds its claim, before the
+            # lock is touched, so a refused hop still holds it and can commit, then release.
+            asked = fields["STATUS"].upper() == RUNNING and fields["HOP_ACTIVE"].lower() == "yes"
+            moved, why = plan_moved(f.parent, fields["WOKE"]) if asked and a.no_plan_row is None else (True, "")
+            if not moved:
+                rc, lines, dirty = RC_REFUSED, [f"REFUSED: {why}.", "         The lock is still yours."], False
+            else:
+                rc, lines, dirty = act_release(fields, a.done)
+                if rc == RC_OK:
+                    lines.append(f"  NO PLAN ROW, declared: {a.no_plan_row.strip()}" if a.no_plan_row else
+                                 f"  PLAN: {why}" if why else "  PLAN: not asked - the run is not RUNNING")
         elif a.stop:
             rc, lines, dirty = act_stop(fields)
         elif a.blocked:
@@ -1371,11 +1434,90 @@ def selftest() -> int:
     print(f"  {'OK  ' if good else 'MISS'} a pre-v3 file is claimed and gains no field"
           f" -> {'no EFFORT, UNTIL or QUESTIONS line' if not added else ', '.join(added) + ' ADDED'}")
 
+    # 6. v9 THE PLAN MOVES WITH THE HOP: --release refused, the lock kept, unless a commit since the claim turned a
+    #    plan row DONE or N/A - each refusal beside the release it must allow, through main() as a hop runs it.
+    ok &= _assert_plan_moved(tmp)
+
     print()
     report_pairing(paired, unpaired)
     shutil.rmtree(tmp, ignore_errors=True)
     print("\nSELFTEST: " + ("PASS" if ok else "FAIL"))
     return RC_OK if ok else 1
+
+
+_PLAN9 = ("# PLAN\n\n| # | sub-step | status |\n| --- | --- | --- |\n| 1 | one | open |\n| 2 | two | open |\n")
+
+
+def _plan_repo(tmp: Path, name: str, before=(), after=(), plan=True, status=RUNNING) -> Path:
+    """v9. A git repository holding a claimed hop's state file, its plan committed ten minutes BEFORE the claim (five
+    minutes ago); then BEFORE's and AFTER's (old, new) edits to the plan, each committed on its side of the claim."""
+    import subprocess                                               # noqa: PLC0415
+    d = tmp / name
+    d.mkdir(parents=True, exist_ok=True)
+    now = datetime.now()
+
+    def git(*a, when=None):
+        env = dict(os.environ, GIT_COMMITTER_DATE=when.isoformat(), GIT_AUTHOR_DATE=when.isoformat()) if when else None
+        subprocess.run(["git", *a], cwd=d, capture_output=True, env=env, check=True)
+    git("init", "-q")
+    git("config", "user.email", "selftest@example.invalid")
+    git("config", "user.name", "selftest")
+    if plan:
+        (d / "PLAN-1-x.md").write_bytes(_PLAN9.encode("utf-8"))
+    _bad_block(d, f"RUN_ID: r\nN: 2\nK: 1\nSTATUS: {status}\nBRANCH: session/x\nHOP_ACTIVE: yes\n"
+                  f"WOKE: {stamp(now - timedelta(minutes=5))}\n")
+    git("add", "-A")
+    git("commit", "-q", "-m", "base", when=now - timedelta(minutes=10))
+    for edits, when in ((before, now - timedelta(minutes=8)), (after, None)):
+        for old, new in edits:
+            p = d / "PLAN-1-x.md"
+            p.write_bytes(p.read_bytes().replace(old.encode("utf-8"), new.encode("utf-8"), 1))
+            git("commit", "-q", "-am", "edit", when=when)
+    return d
+
+
+def _assert_plan_moved(tmp: Path) -> bool:
+    import contextlib                                               # noqa: PLC0415
+    import io                                                       # noqa: PLC0415
+    n = iter(range(100))
+
+    def release(d, *extra):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = main(["--file", str(d / STATE_NAME), "--release", *extra])
+        return rc, out.getvalue(), read_state(d / STATE_NAME)[0]["HOP_ACTIVE"]
+
+    def pr(**kw):
+        return _plan_repo(tmp, f"plan{next(n):02d}", **kw)
+
+    done = (("| one | open |", "| one | DONE |"),)
+    rows = []
+    rc, out, held = release(pr(after=done))
+    rows.append(("v9: a sub-step DONE since the claim releases", rc == RC_OK and held == "no"
+                 and "sub-step 1" in out, f"exit {rc}, lock {held}"))
+    rc, out, held = release(pr(after=(("| one | open |", "| one | half way |"),)))
+    rows.append(("v9: a plan edit with no DONE is refused", rc == RC_REFUSED and held == "yes"
+                 and "none turned a row" in out, f"exit {rc}, lock {held}"))
+    rc, out, held = release(pr())
+    rows.append(("v9: no commit since the claim is refused", rc == RC_REFUSED and held == "yes"
+                 and "no commit since your claim" in out, f"exit {rc}, lock {held}"))
+    rc, out, held = release(pr(before=done))
+    rows.append(("v9: DONE only BEFORE the claim is refused", rc == RC_REFUSED and held == "yes", f"exit {rc}"))
+    rc, out, held = release(pr(after=(("| two | open |", "| two | N/A - folded into one |"),)))
+    rows.append(("v9: a sub-step N/A since the claim releases", rc == RC_OK, f"exit {rc}"))
+    rc, out, held = release(pr(plan=False))
+    rows.append(("v9: no live plan file: N/A, released", rc == RC_OK and "N/A" in out, f"exit {rc}"))
+    rc, out, held = release(pr(), "--no-plan-row", "a probe run, no plan row to move")
+    rc2, _, held2 = release(pr(), "--no-plan-row", "too short")
+    rows.append(("v9: --no-plan-row with a reason, not without", rc == RC_OK and "NO PLAN ROW" in out
+                 and rc2 == RC_COULD_NOT_RUN and held2 == "yes", f"reason exit {rc}, short exit {rc2}"))
+    rc, out, held = release(pr(status=STOPPED))
+    rows.append(("v9: a STOPPED run is not asked", rc == RC_OK and "not asked" in out, f"exit {rc}"))
+    good_all = True
+    for label, good, detail in rows:
+        good_all &= good
+        print(f"  {'OK  ' if good else 'MISS'} {label:<46} -> {detail}")
+    return good_all
 
 
 def _bad_block(d: Path, body: str) -> Path:
