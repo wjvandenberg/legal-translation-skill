@@ -42,7 +42,7 @@ blind desk review's 2,222-line report lives outside the repository, its path in 
 
 **THE HOUSE'S WORDS, SINCE 2026-10-13** *(Wouter)*: a **phase**
 is one row of §3.1 *(this file said **step**, 0–5)*; a **step** is one row of section 2 of `PLAN-2-step-b.md`
-*(said **branch**, 0–19 plus D1–D3, now 20–22)*; a **sub-step** is a step's slice, numbered 12.1 and never 12c;
+*(said **branch**, 0–19 plus D1–D3, now 20–21, D2 cut)*; a **sub-step** is a step's slice, numbered 12.1 and never 12c;
 and **the skill's own eleven steps are written skill Step N**, so step 10 and skill Step 10 never meet. **Text
 dated before 2026-10-13 keeps its words**, read through this mapping; `DECISIONS-LOG.md`, 2026-10-13 (5), owns
 the four rulings.
@@ -80,13 +80,12 @@ is in `DECISIONS-LOG.md` under that date.
 ### 2.1 What the skill is, and who needs it
 
 **`README.md` owns the description** — the problem, the eleven-step pipeline, the golden rule and the feature
-list *(also in both `SKILL.md` files, so a feature claim changes in three places or in none)*. **What stays here:**
+list *(also in both `SKILL.md` files)*; **`README.md` is Wouter's, never the build's.** **What stays here:**
 
 - **The driving use case is the author's own in-house energy practice** — cross-border wind and energy work,
   sources in eight languages.
 - **Two published claims have measured evidence, six do not:** *"others translate very well too"* rests on
-  D03 alone *(§5.5)*, *"minutes, not seconds"* on `EVIDENCE-a3-structure.md` section 11. **Fixing the claim is
-  part of the build.**
+  D03 alone *(§5.5)*, *"minutes, not seconds"* on `EVIDENCE-a3-structure.md` section 11. **No claim is build work.**
 - **This is a PUBLIC skill** (GitHub, lawve.ai) — strangers read every file *(§5.6, a hard constraint)*.
 - **A reverse skill (English → each language) is OUT OF SCOPE** — a free lexicon option if direction-neutral
   at no cost, never a reason to add scope or compromise quality.
@@ -131,9 +130,9 @@ own committed checks.
    translation alone misses what is *absent*; §5.2 makes it a condition of done.
 5. **DO NOT WEAKEN THE ANTI-DRIFT SAFEGUARDS in response to any of this** — add the *missing* rule, never soften
    an existing one; fix a gate wrong in SCOPE, never bypass it, never alter a faithful translation.
-6. **Fix the CLAIM as well as the code** — six findings need it *(register cluster X)*: an independent reader
+6. **Never read a claim as coverage** — six findings show why *(register cluster X)*: an independent reader
    praised as strongest the exact layer the register shows is blind, and credited as coverage a device it
-   shows leaks. *(Pointed at by number — do not renumber this item.)*
+   shows leaks; **fixing a claim is not the build's** *(§2.5)*. *(Pointed at by number — do not renumber this item.)*
 7. **Judge a layout device on its RENDERED EFFECT, never its element count** — and what looked like one cluster
    is two independent failures: putting the English back *deletes* structure it should keep, while the data
    contract *cannot describe* the formatting. Two fixes, two files, neither closing the other's rows.
@@ -156,6 +155,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | 2026-08-05 | **eleven options: ten GO, the rebuild declined**; no shared library, no furniture file, **no cross-language parity check**; the sanctioned way out of a deadlocked gate, **its specification reviewed by Wouter first** |
 | 2026-08-06 | This file rewritten to seven sections, **the build plan never restated in it**; **a test document named by instrument class and language only** — §5.6 — the qualifier list outside the repo |
 | 2026-08-20 | **The private run-logging tier and monthly replay APPROVED as phase 5** *(§3.2)* — a **config overlay, never a third variant**, built only after publication, observable from commit one; its logs hold client text |
+| 2026-12-07 | **The claim audit (step 21) REMOVED**, its rows kept as not pursued; **`README.md` is Wouter's** |
 
 ## 3. Plan of action — what is still to be done
 
@@ -175,10 +175,10 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | phase | what | status | blocked on |
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
-| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEP 15 CLOSED #196 · STEP 16 CLOSED #199 · STEP 17 CLOSED #200 · STEP 18 CLOSED: 18.1 to 18.7 merged, #201 to #204, 2026-12-01 · STEP 19 CLOSED: 19.1 to 19.7 merged, #205 to #210 and 19.7's PR, on the step's composed full run, no override, 2026-12-04 · house fast check ADOPTED #212 · 20 PLANNED, 3.20, APPROVED 12-04 (Q1-Q8) · 21–22 not begun** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
+| **2** | **Building** (goals ii and iv) — steps 3 to 21 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEP 15 CLOSED #196 · STEP 16 CLOSED #199 · STEP 17 CLOSED #200 · STEP 18 CLOSED: 18.1 to 18.7 merged, #201 to #204, 2026-12-01 · STEP 19 CLOSED: 19.1 to 19.7 merged, #205 to #210 and #211, on the step's composed full run, no override, 2026-12-04 · fast check ADOPTED #212 · 20 PLANNED, 3.20, APPROVED 12-04 · claim audit cut · 21 not begun** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
 | **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here | **NOT STARTED**; its plan written when it starts | phase 2 |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED** | phase 3 |
-| **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 22 | phase 4 — **built only after both skills publish** |
+| **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
 
 **Re-read this table's status at a session's open, not only §7's** — a row here once stood stale for seven days
 *(2026-09-09)*. Phases 1 and 2 share the build plan's step numbering, phase 1 being steps 0–2.
@@ -199,7 +199,7 @@ work's second sub-step cannot begin before that check exists, and carries the of
 document through Cowork, all recorded, each failure repaired here; one short document timed with no harness notes, the gear designed on it *(Wouter, 2026-10-19 (2))*; and **the first documents also through the Chat-Cowork integration** — load, run, delivery and the Chat-mode warning recorded, the plan first finding out what it does *(Wouter, 2026-12-02)*.
 
 #### Phase 4 — Polish, then publish
-The skill's steps renumbered, as §6.3 allows, and smaller repairs; step 22 and the publish step are the build
+The skill's steps renumbered, as §6.3 allows, and smaller repairs; step 21 and the publish step are the build
 plan's. **Never make a repo public or publish without Wouter's explicit OK** — the only irreversible act here.
 
 #### Phase 5 — the private run-logging tier, and the monthly analysis
@@ -278,8 +278,8 @@ safeguards are not on the table.
   branching from `main`; a rebuilt branch carries no old evidence, so re-run the full check set.
 - **Branch protection on `main` is LIVE, `enforce_admins` TRUE, required approvals 0** (else Wouter cannot merge
   his own PR) — it stops the accident, not the decision: **no GitHub setting can make Claude ask permission**.
-- **`README.md` is the public front door on two public repos** — update it in the same PR as any change to
-  behaviour, the feature list or installation.
+- **The build never touches `README.md` — it is Wouter's** *(2026-12-07; the rule it replaced is quoted in
+  `DECISIONS-LOG.md` under that date)*.
 - **Debug a regression with `git bisect`**, against the smoke suite or the fixture byte-comparison, never
   "translate and grade" (not deterministic).
 
@@ -500,7 +500,7 @@ had drifted); `EVIDENCE-a3-structure.md` holds the byte figures; the 55,466-byte
 **Standing constraints on anyone tempted to reorganise:** the tree keeps its shape — no new directory, no
 reorganisation, **NO RENUMBERING of the eleven steps** before phase 4 (a renumber breaks every skill-step id in
 the forensic logs). **The tree may hold 199 files, is at 198, and the one remaining slot is spoken for**
-*(Wouter, 2026-09-10)* — a Cowork skill over 200 files will not install, and step 22's manifest is the committed
+*(Wouter, 2026-09-10)* — a Cowork skill over 200 files will not install, and step 21's manifest is the committed
 +1, so another step wanting a file must free one (§6.1 forbids the easy trims).
 
 ### 6.4 The repository — what it holds, what never enters it, and what ships from it
@@ -578,17 +578,19 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-04, HOP LT - 20 PLAN: STEP 20 PLANNED AND APPROVED
+### HANDOFF — 2026-12-07, HOP LT - 21 REMOVED: THE CLAIM AUDIT DROPPED, STEP 22 NOW 21
 
-**PURPOSE: MET** — step 20's plan is section 3.20 of `PLAN-2-step-b.md` (#214); Wouter APPROVED it, Q1-Q8 all as
-recommended, recorded here. **Documentation only, no code. NEXT ACTION:** 20.1, the probe — measurement only, next session.
+**PURPOSE: MET** — build-plan step 21, the claim audit, removed with every claim-fixing duty; `README.md` is
+Wouter's, never the build's; step 22 renumbered 21 — his three answers of 2026-12-07 in `DECISIONS-LOG.md`.
+**Documentation only, no code**, checkers following the text. **NEXT ACTION:** house phase-11 PR, then 20.1.
 
-**LEARNED:** the parity check PASSES only because all 493 divergences sit in its baseline, so *"from failing to clean"*
-means that baseline emptied; the 618-pair residue is A3's fold, not in the repository. F34, C21, U1, V1 all still open.
+**LEARNED:** removing a section 2 row moves typed counts in three tools and two metacheck probes; "step 22 until"
+reads to `stepb_audit.py` check 1e as a dangling citation — write "numbered 22". The no-change count was stale
+since 17 turned *yes*; it is nine now, and true. C5 and F12 have fixes that are not claims: kept, unhoused.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** quoting the brief's figures as today's (3.20's table re-measures them); running
-`parity_check.py --write-baseline` to look — it rewrites the baseline. An ignored `uk/temp/` is on disk (Q6).
+**WHAT A NEW SESSION WOULD GET WRONG:** reading "step 21" in a record dated before today as the coverage step — it
+was the claim audit; quoting 3.20's brief figures as today's; `parity_check.py --write-baseline` rewrites, never looks.
 
-**Open, none blocking:** phase 11's adoption PR (Wouter 15:44); 19.7's review-nits PR; 14 Avoid phrases a tree (Q5); Q6,
-Q8 of 2026-12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; Q1-Q5 and Q1-Q3
-of 11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30; F12.
+**Open, none blocking:** C5 and F12's home, and two more, `temp/s1207-questions.md`; phase 11's adoption PR (15:44);
+19.7's review-nits PR; 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20);
+Q1-Q5 of 11-23; Q1-Q11 of 11-24; Q1-Q5 and Q1-Q3 of 11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30.

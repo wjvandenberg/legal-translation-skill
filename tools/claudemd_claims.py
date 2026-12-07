@@ -596,16 +596,18 @@ print(f"  the analysis: {n_branches} numbered steps + {n_deferred} D-labelled = 
 SBC = [
     # rename (b2), 2026-10-19: D1-D3 renumbered as steps 20-22, so the plan's section 2 holds steps 0 to 22 and no
     # D-labelled row; CLAUDE.md's section 3.1 says "steps 3 to 22", read here in place of a phrase it no longer has
-    ("steps 3 to 22", sb_ids == list(range(23)) and n_deferred == 0),
+    # 2026-12-07 (Wouter): step 21, the claim audit, removed and step 22 renumbered 21, so section 2 holds 0 to 21
+    ("steps 3 to 21", sb_ids == list(range(22)) and n_deferred == 0),
     ("eleven options", len(sb_subs) == 11),
     ("ten options approved, the rebuild declined", sb_go == 10),
     ("in four parts", SB.count("## PART ") == 4),
     # "changes nothing a document can see" is every step row whose LAST cell is not
     # "yes" -- four plain "no", four "doc only", and three qualified "no -- ...", steps 20-22 included.
     # Counting only the plain "no" cells gave 3 and reported a true claim as false.
-    ("Eleven of the twenty-three steps change nothing a document can see",
+    # 2026-12-07: nine of twenty-two since row 17 turned "yes" (2026-11-20) and the claim audit's row went.
+    ("Nine of the twenty-two steps change nothing a document can see",
      len([r for r in re.findall(r"^\| \*\*\d+\*\* \|.*$", sb_branch_table, re.M)
-          if "yes" not in r.rsplit("|", 2)[-2].lower()]) == 11),
+          if "yes" not in r.rsplit("|", 2)[-2].lower()]) == 9),
     ("only Part One is needed to build", "only Part One is needed to build" in SB),
 ]
 for label, truth in SBC:

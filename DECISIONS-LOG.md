@@ -3837,3 +3837,39 @@ against its v3 grade and the other graded first and kept as its baseline; `known
 legitimate difference taught to the checker with its reason; step 22 packages from the files git tracks, never the
 folder on disk; 7c stays deferred. **Where it is written:** section 3.20 of the build plan and its section 3.6 (Q6);
 the charter's sections 3.1 and 7.
+
+## 2026-12-07, Wouter's ruling and three answers — the claim audit removed, `README.md` his, step 22 renumbered 21
+
+**His ruling, in his words, relayed by the conductor:** *"We can remove the step that everything aligns with the readme
+and claims I have made - I will keep that as is anyways"* and *"I want it gone basically"*. The step is build-plan
+step 21, *"The standalone claim audit"* (section 2, row 21), with his constraint of 2026-12-02 in section 3.5 — whose
+words stay in this log under that date. **Then three scope questions, through the question tool:**
+
+1. **Scope** — *"All of it (Recommended)"*: step 21 goes, and with it every claim-fixing duty tied to it — the
+   charter's section 2.1 sentence *"Fixing the claim is part of the build."*, the claim half of section 2.4 item 6
+   (the item and its number kept, other text pointing at it, reworded so it no longer orders a claim fixed), and the
+   2026-12-02 binding in section 3.5 of the build plan. **The register rows behind it stay, never deleted or
+   renumbered**, each annotated in place *not pursued*.
+2. **The README rule** — *"Drop it: README is mine"*: the build never touches `README.md`. Removed: the charter's
+   section 5.2 bullet, word for word *"`README.md` is the public front door on two public repos — update it in the
+   same PR as any change to behaviour, the feature list or installation."*, and section 2.1's *"so a feature claim
+   changes in three places or in none"*. Neither `.claude/rules/skill-authoring.md` nor either `SKILL.md` carried a
+   development rule about it, measured by search, so neither changed; no shipped text changed.
+3. **Numbering** — *"Renumber 22 to 21 (Recommended)"*: the coverage-and-manifest step becomes step 21 wherever it is
+   cited as a step number. History is by name, so text dated before today keeps its words.
+
+**What was done, hop LT - 21 removed:** section 2 now holds twenty-two steps, 0 to 21, two deferrable, nine changing
+nothing a document can see — the old "eleven" had been stale since row 17 turned *yes* on 2026-11-20, a standing red of
+`stepb_audit.py` check 2b, now true again; section 3.5 keeps its record and drops its instruction; section 3.6 and
+every "last slot step 22's" read step 21; section 9.3's deferred row carries 20 and 21 only. **Counted in the charter
+and the build plan, per citation:** 45 citations on main of steps 21 and 22 or of the old counts — the step numbers,
+section 2's two rows, the count words in the reading guide and section 2, the option table's "D2", the charter's
+"21–22" — **43 changed, 2 kept as dated history** (two "steps 15 to 22", in a status cell of 2026-11-02 and step 14's
+brief of 2026-10-26), 3 false positives set aside (a "worker 22's" and two quotations of A3's own "twenty-three");
+section 9.3's row besides. *(The hop's first count, 33 of 35, missed four count phrases in the reading guide changed
+later the same session; the audit gate re-derived it before commit.)* In the tools, 2 assertions follow the new text (`claudemd_claims.py`'s "steps 3 to 21",
+`stepb_audit3.py`'s step-count words) and 2 metacheck probes were re-anchored; 5 dated comments keep their words.
+**Register:** X1 X2 X4 X5 X6 C11 F39 F42 annotated *not pursued*; **C5 and F12 annotated NOT dropped** — each has a fix
+that is not a claim, so each is unhoused until Wouter places it (`temp/s1207-questions.md`, question 1). No row added,
+deleted or renumbered. **Where it is written:** build plan sections 2, 3.5, 3.6 and 9.3; the charter's sections 1.3,
+2.1, 2.4 item 6, 2.5 (a row for today), 3.1, 3.2, 5.2, 6.3 and 7; the register's ten rows.

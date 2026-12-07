@@ -151,8 +151,11 @@ count_variants("no-compliant-repair count", r"(eighteen|fourteen|thirteen) findi
 # guarded AND the table is counted, which is stronger than either.
 # RENAME (b2), 2026-10-19: "twenty-three numbered steps" since D1-D3 became steps 20-22. "numbered branches" is
 # still read, so a stale phrase left anywhere in LIVE counts as a second, inconsistent figure rather than vanishing.
+# 2026-12-07 (Wouter): "twenty-two numbered steps" since the claim audit, step 21, was removed - the old words stay
+# read, so a stale "twenty-three" left in LIVE is a second figure and fails rather than vanishing.
 count_variants("step count",
-               r"(Twenty-three|twenty-three|Twenty|twenty|Nineteen|nineteen) numbered (?:steps|branches)")
+               r"(Twenty-three|twenty-three|Twenty-two|twenty-two|Twenty|twenty|Nineteen|nineteen) "
+               r"numbered (?:steps|branches)")
 count_variants("total pieces of work", r"(twenty-three|twenty-two|twenty-four) pieces of work")
 # the step table lives in section 2 ONLY. Spanning to section 4 swallowed section 3's
 # record table and counted its rows as steps -- 29 instead of 20.
