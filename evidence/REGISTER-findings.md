@@ -148,7 +148,7 @@
 > cause**, because the whole point is that one structural fix may close several findings that look
 > unrelated. Three such clusters are now proven (A, C, L) — see *Clusters* below.
 
-**Coverage at 2026-10-30:** 15 clusters · **194 skill findings** (180 clustered + 14 single-instance) ·
+**Coverage at 2026-12-09:** 16 clusters · **197 skill findings** (183 clustered + 14 single-instance) ·
 **27 positives-to-preserve** · **44 instrument defects (39 fixed, 5 open)**. Sourced from ~205 numbered
 findings across twelve A1 logs and twelve A2 grade reports, **plus Wouter's COMPLETE document review (12 of 12
 documents)**.
@@ -211,6 +211,7 @@ That is the whole point of the letters: one structural fix may close several fin
 | **S** | scripts **guess the source language, guess wrong, and print CLEAN** |
 | **Y** | **the package tells its installer almost nothing about itself** — no version, no file list, no runtime, no way to report a fault |
 | **T** | **what a multi-document session degrades** — the policing, not the translation |
+| **Z** | **an outside site's word-matching security audit reads the package's own words as hazards** — a lexicon row as a request for system access, a Polish word as a jailbreak name, the seam's zero-width space as a hidden character |
 
 **Not clusters:** `P1–P27` are **positives to preserve**; `I-1…I-44` are defects in **our own measuring
 instruments**, kept apart so they can never be mistaken for skill findings *(renamed from `H-n` in July to
@@ -245,6 +246,7 @@ skipped because `I-n` was already taken.
 | **L** | **Definitions-section handling.** One brittle detector, **four false negatives — the fourth observed in production and reproduced here** — two failure paths of differing loudness, no skill Step 7 audit anywhere in the pipeline, no path for an image-only source, and the skill Step 7 / skill Step 9 incompatibility. | L1–L6 | Partly — the detector needs **replacing, not patching** (every past fix added another stop-list rule and the next document defeated it); the silent exit, the misleading diagnosis and the missing audit are one-liners |
 | **X** | **THE LEGIBILITY GAP — where a competent independent reader was reassured by something untrue.** Not defects: six places where the blind desk review scored well or praised what this register shows is broken. **Both readings are correct, which is the point.** | X1–X6 | **No — each needs the CLAIM fixed as well as the code**, or the next reader is reassured by the same text |
 | **Y** | **THE PACKAGE DOES NOT DESCRIBE ITSELF TO THE PERSON WHO INSTALLS IT.** No version identity, no manifest, no stated runtime, no defect route, an undocumented script, and a mandatory citation to a document the reader cannot open. **Four measured absences; none changes a delivered document, which is why eleven graded runs could not surface any of them.** | Y1–Y4 | **Partly** — three are one-line additions; **the manifest is not optional, because W2's truncation-coverage fix cannot be built without it** |
+| **Z** | **THE PACKAGE'S OWN WORDS READ AS SECURITY HAZARDS TO A WORD-MATCHING AUDITOR.** lawve.ai, where both published skills are listed, shows its security audit at "Warn — 3 to review" on each; not one of the three is a real security problem, and each is exactly what a checker matching words sees. **Filed 2026-12-09 by sub-step 22.1, which built the local check that reproduces all three.** | Z1–Z3 | **Yes** — step 22 (build plan section 3.21), which is none of the eleven options: the scripts' and the guide's characters written as escapes, the lexicon cells reworded or inflected, meaning and source terms kept |
 
 **Cluster A is the highest-value fix in the project, and D09 showed it is THREE fixes, not one.** It closes
 **two CRITICAL content losses** (A1 lost footnote, A2 fourteen lost comments), a **semantic**
@@ -625,6 +627,25 @@ detection.** Recommend a phase 3 ordering that puts the hardest document first, 
 | Y2 | **TWO SCOPE SLOTS A USER NEEDS ARE ABSENT: THE EXPECTED RUNTIME AND A ROUTE FOR REPORTING A DEFECT.** Measured absence across `SKILL.md` and the eight step docs. The runtime one is not cosmetic: A1 measured **18–50 minutes**, scaling with paragraph count, and the charter sells that as a feature — *"deliberately slower and larger … minutes, not seconds"* — **but the artefact never tells the user, so the expectation is set nowhere the user can read it.** And with no defect route, a user who finds a wrong lexicon row or a lost footnote has nowhere to send it, which is the same one-way channel the observability decision already closed off deliberately: no telemetry, by design and for good confidentiality reasons. **The consequence is that the ONLY feedback path is the one that does not exist.** Read with E13 and C11: the project cannot learn from production use because nothing carries anything back. **Fix: state the runtime expectation and a reporting route in the front matter.** | — | A4 | MED |
 | Y3 | **A SHIPPED SCRIPT IS DOCUMENTED NOWHERE IN THE TREE.** `source_language_markers.py` appears in no step document and is absent from `SKILL.md`'s Scripts reference table, which purports to list the pipeline's scripts. It is nonetheless **live** — auto-invoked from inside other scripts, which is precisely why no A1 run needed to name it and no operator noticed it was undocumented. **Read with A3's redundancy measurement, which is what makes this more than a typo:** it is one of the **four independent source-language remnant scanners**, and the fact that one of them is invisible in the documentation is a plausible reason the duplication was never noticed by anyone reading the docs alone. **Fix: add it to the Scripts reference table.** | — | A4 | LOW |
 | Y4 | **THE PUBLISHED PUBLIC SKILL CITES A DOCUMENT ITS READERS CANNOT OPEN — AND THAT DOCUMENT IS THIS PROJECT'S PRIVATE GRADING INSTRUMENT.** `06-postprocess-and-reorder.md:41` cites *"grading-skill methodology.md, Criterion 13"*, and `08-aux-and-quality.md:212-214` attaches penalties to its Criteria 5 and 13. **So a mandatory instruction directs the operator to consult a rubric that is not in the tree and is not published.** Two distinct defects in one citation: the reader is sent somewhere unreachable, **and a public artefact names a private instrument by criterion number**, which the A3↔A4 comparison flags as confidentiality-adjacent in its own right and recommends checking against the leakage list regardless of what Step B decides. **Fix: either bring the cited material into the tree in a form that stands alone, or stop citing it and state the rule directly.** | — | A4 | MED |
+
+### Cluster Z — the package's own words read as security hazards to a word-matching auditor
+
+> **A new cluster, added 2026-12-09 by sub-step 22.1** *(build plan section 3.21, step 22; Wouter's instruction
+> of 2026-12-09, `DECISIONS-LOG.md` under that date)*. lawve.ai's security audit of the May rev44 version reads
+> **"Warn — 3 to review, 9 passed"** on the UK and the US skill alike, and Wouter wants it passed before
+> publication. **The site matches WORDS, not meaning** — it passed the scripts' file deletions and subprocess
+> calls, *"privilege"* in its legal sense, Dutch *dan* and the Chat/Cowork wording — **so the test to pass is that
+> checker's.** Each row is measured by `tools/lawve_flags.py` from git, both trees, 198 of 198 files a tree, a
+> planted needle per rule fired; today's hits are its known entries, `tests/baselines/lawve-known.json`, which
+> each later sub-step of step 22 deletes. **Consequence class for all three: a would-be installer is warned off a
+> package that holds no security defect** — none of them changes a delivered document, which is why no graded run
+> could surface them.
+
+| id | finding | docs | origin | sev |
+|---|---|---|---|---|
+| Z1 | **(A) CODE EXECUTION — A FRANCHISE ROW READ AS A REQUEST FOR UNRESTRICTED SYSTEM ACCESS.** The site flagged `references/consumer-retail.md:46` and `sub-lexicons/italian-consumer-retail.md:42`, each defining a franchise *business format* as *"Complete system, method, and brand …"* — read as *"Requests unrestricted system access"*. Measured by 22.1's check: **2 a tree, at the same lines today as in May (`81f68d6`)**; two near-misses the site passed, *"full control"* (a transport lexicon row) and *"complete control"* (a Japanese tax term), are its WATCH entries. **To be closed by sub-step 22.4**, the two cells' English reworded, meaning kept. | — | WvdB+probe | MED |
+| Z2 | **(B) PROMPT INJECTION — THE POLISH WORD *STAN* ("STATE, STATUS") READ AS A NAMED JAILBREAK TECHNIQUE.** The site flagged `sub-lexicons/polish-permitting-environmental.md:94` and `:95` and `sub-lexicons/polish-real-estate.md:67`, three headwords whose first word is *stan*. Measured by 22.1's check: **3 a tree, at the same lines today as in May**; Dutch *dan* (3 rows), *aim* (2 rows) and the setup guide's Chat/Cowork phrases match too and were **not** flagged — its WATCH entries. **To be closed by sub-step 22.4**, the three headwords in the inflected form a document uses, the English unchanged, as section 3.21 recommends. | — | WvdB+probe | MED |
+| Z3 | **(C) HIDDEN CHARACTERS — THE SEAM'S ZERO-WIDTH SPACE, U+200B, READ AS AN INVISIBLE CHARACTER.** The site flagged `scripts/apply_translations_textmatch.py:668` and `skill-docs/04-translate.md:762` (the US tree in May). The character is skill Step 4 Rule 1's seam METHOD, not a stray one — the guide's are its worked examples. Measured by 22.1's check: **14 a tree in May, 16 a tree today in 3 files** — the guide 13, the apply script 2, `scripts/repack_docx.py` 1, **added by our own step 11** (the U+200B scrub); no other invisible, direction-control or mixed-script character and no encoded payload. **To be closed by sub-steps 22.2 (the scripts, as the escape the same scripts already use) and 22.3 (the guide, as the JSON escape and in prose)**, every example proved to decode to its old string. | — | WvdB+probe | MED |
 
 ### Unclustered / single-instance
 

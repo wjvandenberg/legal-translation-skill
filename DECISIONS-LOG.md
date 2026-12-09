@@ -3916,3 +3916,23 @@ the Chat/Cowork detection wording, which the site did not flag, is a hardening i
 phase 2, before phase 3), the Polish *stan* rows, the near-misses, how the guide shows U+200B (Q14 TAKEN), the
 conformity report, and when a fixed version is uploaded. **Where it is written:** the build plan's 3.21 and row 22;
 the charter's section 3.1 and section 7.
+
+## 2026-12-09 (3), Wouter's answers at the ~13:30 round — Q7-Q19, every one the recommended option
+
+**Relayed by the conductor to hop LT - 22.1 (resume), the round moved forward from 15:00 at his request** (question
+tool). **Thirteen answers, each the recommended option, as filed in `temp/s1209-questions.md`:** for 20.3's batch 1,
+**Q7** *"US order in both"* — the UK copy's two verbs put in the US copy's order, each in its own spelling (register
+F34); **Q8** *"Complete row in both"* — the practice/licence row giving noun and verb in both copies; **Q9**
+*"Exhibit / Schedule"* — UK "Schedule" maps to US "Exhibit / Schedule" in both copies; **Q10** *"Confirm both"* —
+C21 and U1 fixed at 20.5 as planned. For step 22, **Q11** *"Phase-2 step 22"* — the step's place as planned, before
+phase 3; **Q12** *"Inflected form"* — the three Polish *stan* headwords written as a document inflects them, the
+English kept; **Q13** *"Reword ours, watch the rest"* — the franchise, bareboat and *aim* wording reworded, the
+Japanese tax term, the Dutch rows and *AIM Italia* kept and watched; **Q14** *"Visible code + test"* — the guide's
+U+200B shown as the JSON escape and in prose, a test decoding every example; **Q15** *"Out; decide at phase 4"* — the
+conformity report not part of step 22; **Q16** *"At phase 4 publication"* — the fixed version uploaded at
+publication, its security page read before announcing. For 22.1, **Q17** *"Own short hop after the run"* — the two
+stale house copies adopted in their own hop after today's run; **Q18** *"New cluster Z"* — Z1-Z3 as built, declared
+closed by step 22; **Q19** *"Keep as built"* — *control* stays WATCH, a vanished WATCH entry only warns. **What it
+decides:** section 3.21 of the build plan is APPROVED as written (Q11-Q16), and 22.1 stands as built (Q17-Q19); 20.3
+applies Q7-Q10. **Nothing a hop did changes**, every taken option being confirmed. **Where it is written:** the
+questions file, each marked ANSWERED; section 3.21's heading; the charter's section 7.

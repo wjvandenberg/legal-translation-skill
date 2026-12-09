@@ -248,9 +248,12 @@ GROUPS = {
  # E15 ADDED 2026-10-09 (fix/lexicon-table-widths): two shipped sub-lexicons carried table rows wider
  # or narrower than their header, and nothing read the shipped trees' tables -- the dictionary data's
  # shape differing from what its readers assume, E13's group.
+ # Z1 Z2 Z3 ADDED 2026-12-09 (sub-step 22.1, build plan section 3.21): lawve.ai's word-matching security audit
+ # reads a lexicon row, a Polish headword and the seam's zero-width space as hazards. Nothing read the shipped
+ # trees the way that checker does -- E15's shape, a property of the package's data nothing kept in check.
  "4 hard to keep correct": """
    U1 V1 V2 W1 W2 T1 T2 T3 T4 T5 T6 F21 F23 F32 F36 F37 F38 L2 L3 E1 E2 E3 E5 E6 E10 E11 E13 E14 Q1 Y1
-   E15
+   E15 Z1 Z2 Z3
    """,
  # C29 added 2026-09-02 (branch 6, fourth slice). A gate crashes printing its own finding and
  # apply announces the crash as "INTENTIONAL BLOCK ... the script is working as intended",
@@ -408,6 +411,10 @@ OPTIONS = {
 # multi-document session behaves. They are WHY T1 and T6 route to options 1 and 6, and no
 # code change closes them.
 EVIDENCE_ONLY = "T2 T3 T4 T5".split()
+# Findings closed by a STEP that is none of the eleven options, declared for the same reason: step 22, the
+# lawve.ai security flags (build plan section 3.21, Wouter's instruction of 2026-12-09), closes Z1 Z2 Z3, and
+# forcing them into an option would be the false completeness the 2026-08-05 audit removed.
+STEP_22_ONLY = "Z1 Z2 Z3".split()
 
 def parse(m):
     out = {}
@@ -432,10 +439,12 @@ def audit(name, mapping, exclusive):
         print(f"  {k:<52} {len(mapping[k]):>3}")
     print(f"  {'assignments':<52} {sum(len(v) for v in mapping.values()):>3}")
     if not exclusive:
-        for i in EVIDENCE_ONLY:
+        for i in EVIDENCE_ONLY + STEP_22_ONLY:
             seen.setdefault(i, 0)
     missing = [f for f in SKILL if f not in seen]
-    tail = "" if exclusive else f"  (of which {len(EVIDENCE_ONLY)} are EVIDENCE-ONLY, closed by no option: {' '.join(EVIDENCE_ONLY)})"
+    tail = "" if exclusive else (f"  (of which {len(EVIDENCE_ONLY)} are EVIDENCE-ONLY, closed by no option: "
+                                 f"{' '.join(EVIDENCE_ONLY)}; {len(STEP_22_ONLY)} closed by step 22, which is no "
+                                 f"option: {' '.join(STEP_22_ONLY)})")
     print(f"  [{'FAIL' if missing else 'OK '}] every one of the {len(SKILL)} skill findings accounted for: "
           f"{len(missing)} missing{tail}")
     if missing:
