@@ -32,10 +32,10 @@ the UK-vs-US table of each tree's references/general-legal.md (harvested by the 
 spelling tables of both trees' post_process.py and quality_check.py; the variant names (uk, us, british, american,
 en-gb, en-us) read as one token; a marker like "(UK default)" dropped; a table cell's "/"-separated alternatives
 compared as a set. THEN, COUNTED APART because it is ours and not the package's, the ORTHOGRAPHIC fold: the UK/US
-spelling correspondences (-ise/-ize, -our/-or, -ence/-ense, -ll-/-l-, -ogue/-og, -tre/-ter and a short named list),
-nothing that changes a word's meaning. AND THE FOLD'S OWN SOURCES ARE NEVER READ THROUGH IT: a row of the UK-vs-US
-table is compared with its columns swapped, and a rule-table entry as written, or the row A3 found wrong would explain
-itself.
+spelling correspondences (-ise/-ize, -our/-or, -ence/-ense, -ll-/-l-, -ogue/-og, -tre/-ter, trade mark/trademark,
+a short named list), nothing that changes a word's meaning. AND THE FOLD'S OWN SOURCES ARE NEVER READ THROUGH IT:
+a row of the UK-vs-US table is compared with its columns swapped, and a rule-table entry as written, or the row A3
+found wrong would explain itself.
 
 A PLANTED CONTROL, every run: one unrelated line pair, one variant-only pair and one word-changed pair are classed
 beside the real ones, and must land in cannot classify, permitted variant layer and substance; and the UK-vs-US row
@@ -89,7 +89,7 @@ MARKER_WORDS = {"v", "default", "variant", "english", "form", "spelling", "only"
 # folds BOTH sides the same way, so a false merge needs one tree to hold one word and the other a different word that
 # the same rule folds to the same key.
 ORTHO_RULES = tuple((re.compile(a), b) for a, b in (
-    (r"(?<=[a-z]{2})iz(e|es|ed|ing|ation|ations|er|ers|able)$", r"is\1"),
+    (r"(?<=[a-z]{2})iz(e|es|ed|ing|ation|ations|ational|ationally|er|ers|able)$", r"is\1"),
     (r"(?<=[a-z])yz(e|es|ed|ing|er|ers)$", r"ys\1"),
     (r"^([a-z]{3,})our(s|ed|ing|able|ably|ite|ites|hood|ful|less|er|ers)?$", r"\1or\2"),
     (r"^(off|def|lic|pret)ence(s)?$", r"\1ense\2"),
@@ -101,7 +101,9 @@ ORTHO_WORDS = {"instalment": "installment", "instalments": "installments", "wilf
                "skilful": "skillful", "fulfil": "fulfill", "fulfils": "fulfills", "fulfilment": "fulfillment",
                "enrol": "enroll", "enrols": "enrolls", "enrolment": "enrollment", "judgement": "judgment",
                "judgements": "judgments", "acknowledgement": "acknowledgment", "ageing": "aging",
-               "programme": "program", "programmes": "programs"}
+               "programme": "program", "programmes": "programs", "artefact": "artifact", "artefacts": "artifacts"}
+# One correspondence is two words in one variant: the UK "trade mark" against the US "trademark". Joined first.
+ORTHO_PHRASES = ((re.compile(r"\btrade\s+(marks?)\b"), r"trade\1"),)
 
 
 def ortho(word):
@@ -140,9 +142,11 @@ class Fold:
             s = self.phrase.sub(lambda m: self.canon[m.group(0)], s)
         s = re.sub(r"[a-z]+", lambda m: self.words.get(m.group(0), m.group(0)), s)
         if orthography:
+            for rx, to in ORTHO_PHRASES:
+                s = rx.sub(to, s)
             s = re.sub(r"[a-z]+", lambda m: ortho(m.group(0)), s)
         if s.strip().startswith("|"):
-            cells = [" / ".join(sorted(a.strip() for a in c.split("/"))) for c in s.strip().strip("|").split("|")]
+            cells = [" / ".join(sorted({a.strip() for a in c.split("/")})) for c in s.strip().strip("|").split("|")]
             s = "| " + " | ".join(cells) + " |"
         return re.sub(r"\s+", " ", s).strip()
 

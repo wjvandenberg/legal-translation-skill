@@ -581,12 +581,12 @@ Wouter's explicit OK.)*
 ### HANDOFF — 2026-12-09, HOP LT - 20.1 AND 20.2: THE DRIFT MEASURED AND CLASSED, NOTHING THAT SHIPS EDITED
 
 **PURPOSE: MET** — Wouter's 2026-12-07 answers recorded (C5, F12 phase 3's repairs, three confirmed); 20.1 (#218): of
-26 document-flag pairs 1 differs tree against tree, D08 at flag us, traced to `post_process.py`, 0 untraced; 20.2: all
-493 parity items and 1919 line-pairs classed, **489 the variant does not explain,
-17 items and 130 line-pairs escalated**. 3.20 owns both RESULTs. **NEXT ACTION:** 20.3, Wouter's rulings.
+26 document-flag pairs 1 differs tree against tree, D08 at flag us, traced to `post_process.py`, 0 untraced; 20.2
+(#219 and its follow-up): 493 items and 1919 line-pairs classed, **459 the variant
+does not explain, 19 items and 101 line-pairs escalated**. **NEXT ACTION:** 20.3, Wouter's rulings.
 
-**LEARNED:** a fold harvested from a table explains that table's own rows — A3's *Schedule → Exhibit* row read as the
-variant layer until the table was read without it; and the package's tables cover few spellings, so 586 rest on ours.
+**LEARNED:** a fold harvested from a table explains that table's own rows; and an audit for false merges cannot see a
+miss — grouping the escalated list by its words found 29 line-pairs of spelling, corrected the same day.
 
 **WHAT A NEW SESSION WOULD GET WRONG:** reading *one tree behind* as ruled — it is the classifier's call, Q4 of
 `temp/s1209-questions.md`; or the 25 probe zeros as *harmless* — a corpus limit.
