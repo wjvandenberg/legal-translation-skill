@@ -12,7 +12,7 @@
 | **depends on** | `REGISTER-findings.md` for every claim · `EVIDENCE-a3-structure.md` for the measurements. **Nothing in the house templates** |
 | **size** | **BEYOND L — the overage is declared below** |
 
-**SESSION PURPOSE 2026-12-09, hop LT - 20.3, branch `feat/s1209-20-3-rulings` - what - how - purpose:** sub-step 20.3 exactly as section 3.20 writes it - Wouter's first batch of rulings (Q7-Q10) recorded against the escalated items they settle, every other escalated item (19 dictionary rows and 68 lines, re-derived from main by `tools/classify_drift.py`) grouped by repeated decision into batches 2 and 3 of `temp/s1209-questions.md`, each with both copies' published text and a recommendation, the recommended answer ASSUMED and recorded as reversible; nothing in `uk/` or `us/` edited, since 3.20 applies the rulings at 20.5-20.7; VERIFY a coverage check of 87 of 87 items and TEST through `tools/cycle_evidence.py`, the three confidentiality controls, one pull request - so that every substance case is Wouter's ruling, not a tree's accident; then 20.4 only if it can be finished and closed by 18:50.
+**SESSION PURPOSE 2026-12-09, hop LT - Cowork findings plan, branch `docs/s1209-cowork-findings` - what - how - purpose:** the 2026-12-09 Cowork run's findings (a privacy notice and a declaration, Italian) placed where each belongs - phase 3's repairs and phase 4's capability gate - each re-measured on main `a302beb`, both trees, by synthetic probes through the scripts' own functions, and recorded with where it came from: section 3.22, six register rows and mechanism A-i amended, the charter's pointer lines; documentation only, nothing built - purpose: Wouter's ruling of 2026-12-09, so phases 3 and 4 open on the run's evidence measured, not remembered.
 
 **SESSION PURPOSE — 2026-10-22 (2), a side session: the full test run made faster without testing less, options A and B as Wouter chose them — what · how · purpose:** the house rollout's pre-push commit put through its own pull request first; then A, this project's own environment holding lxml on the signed Python, documented; then B, the confidentiality gate's call leaving out the committability scanner's temp/ arm, which never blocks — two full runs on the starting tree and two after each change, recorded through `cycle_evidence.py full` and compared suite by suite; B's new checks red first and all three confidentiality controls run; each its own git branch and pull request, `/code-review` green before the squash-merge · **so that every full run, which each push now waits for, takes minutes less while every suite still runs** *(written immediately after the tag `rollback-2026-10-22-build-start`; a line of its own, not the status row)*
 
@@ -5380,6 +5380,70 @@ fixture or commit. **Each addition at its least**, the model-read bytes measured
 **Size:** one HEAVY (the close's full run), two MEDIUM, two LIGHT — about two sessions, **one pull request per
 sub-step**, each pushed on its fast check. **Checked against:** the site's seven hits and today's 21 a tree, the
 local check's three classes, the parsed programs of two scripts, and the guide's decoded examples.
+
+### 3.22 Intake for phases 3 and 4 — the Cowork run of 2026-12-09 · *not a phase-2 step: Wouter's ruling of 2026-12-09* · **RECORDED 2026-12-09, nothing built**
+
+> **What this is.** A real run on the installed May version of the skill (`v2026.04.22-rev44`), in one Claude app
+> session with a shell, a working folder that persisted between turns and a connected PC folder — **a privacy notice
+> and a declaration (Italian), into UK English**, 2026-12-09 — left a run log, delivery notes, a working-copy diff of
+> three scripts and three test files, **all outside the repository, never to enter it** *(charter section 5.6)*.
+> Wouter ruled the same day: **record them in the plan now, build nothing yet** *(`DECISIONS-LOG.md`, 2026-12-09,
+> the entry that quotes the ruling)*. **Every finding below was RE-MEASURED on main `a302beb`, both trees**, by
+> synthetic paragraphs passed through the scripts' own functions (`temp/s1209cw_probe_apply.py`,
+> `temp/s1209cw_probe_pp_qc.py`, `temp/s1209cw_probe_size.py`, gitignored, each with a control that fired); the run's
+> document was neither read nor rendered. **Where a finding is an instance of a register row, that row carries the
+> measurement and the commit** — this section owns only where each goes and its status. **Not a phase-2 step**:
+> section 2's order is unchanged, and phase 3's own plan, written when it starts, takes these rows as its intake.
+> **This run is also the first record of the Chat-Cowork integration** that the charter's section 3.2 names for
+> phase 3 — on the May version, so phase 3 still runs its own.
+
+| # | the finding, as the run reported it | status on `a302beb`, both trees | register | goes to |
+|---|---|---|---|---|
+| 1 | apply's `_run_should_be_preserved` deleted checkbox frames wrapped in `mc:AlternateContent`, 13 of 14 | **FIXED** — step 6 (#57) put `mc:AlternateContent` in `_PRESERVED_RUN_CHILDREN` (absent at the May baseline); a run holding only such a wrapper is kept, and one beside text is kept after the English, the wrapper not being position-critical | cluster A, mechanism A-i | phase 3: the fixture confirms it; no repair |
+| 2 | apply's `get_default_rpr_et` set the English in the symbol font of a leading checkbox glyph | **FIXED for the font, two residues** — 16.5 (#199) passes every template through `without_symbol_font`, so no symbol face reaches English text; the English still inherits the glyph run's OTHER properties (its size travelled in the probe), and whether the glyph itself keeps its face is untested | A5 | phase 3: repair the residues, red first |
+| 3 | post_process's `fix_spurious_italic_runs` stripped the source italic of three quotation paragraphs | **FIXED in post_process** — B1's fix (#100): kept unless the operator's `en_runs` cover it without italic; **OPEN in quality_check** — `check_formatting` flags it unless it is declared italic | B1 | phase 3: the quality_check half, red first |
+| 4 | quality_check did not read "GDPR" as legislation; and shares item 3's blind spot | **PARTLY** — since 14.11 (#195) `Article N of the GDPR` is silent in quality_check and lexicon_compliance alike; the post-positive `Article N GDPR` fires in both; a range `Articles N to M of the GDPR` fires in quality_check alone. The blind spot is item 3's open half | G12 | phase 3: the legislation tail, red first — **not** the keyword list |
+| 5 | *observed:* post_process's `fix_spacing` put a space after a `w:tab` | **FIXED** — B4's fix (#97): a tab between runs and a tab inside one run both give 0 fixes; the glued-text control gives 1; quality_check's spacing rule likewise | B4 | nothing |
+| 6 | *observed:* apply `.strip()`s every `en` value, losing leading spaces and tabs | **PARTLY** — since #57 (F27) a boundary tab or line break survives; a leading or trailing SPACE is still stripped, by design; the run's zero-width-space anchor survives the strip | F27 | phase 3: decide, then repair red first |
+| 7 | *observed:* `en_runs` carries no font size, so two 9-point parentheticals printed at body size | **FIXED AS A DEVICE, not on the run's shape** — 17.4's `source_run` (#200) carries a named source run's size (9 points in the probe, none in the control), and 16.5 carries a size that follows emphasis; the operator must declare it | A12 | phase 3: does skill Step 4 tell the operator to |
+| 8 | skill Step 1a's detection looks for markers ("Cowork mode", `mcp__cowork__*` tools) the session no longer has | **OPEN**, both trees — `skill-docs/01-setup-and-extract.md` still names them; `SKILL.md` keeps Anti-drift safeguard 7 and "Do not ask" item 9; `verify_diligence.py --mode` takes `chat`, `cowork`, `unknown` | no row yet — Q30 | phase 4 |
+
+**Phase 3 — the repairs, and how each is built.** Items 2, 3, 4 and 6 are phase 3's repairs *(Wouter's item 1)*, and
+items 1, 5 and 7 are confirmations on the same fixtures. **Each is red first, on a SYNTHETIC fixture reproducing the
+run document's SHAPE** — a paragraph opening with a symbol-font glyph run; checkbox frames in `mc:AlternateContent`,
+alone in a run and beside text; an italic statutory quotation inside quotation marks, with notes and without; the
+post-positive and range forms of an abbreviated regulation; an `en` with a leading space — **never the run's
+document, which stays outside the repository** *(charter sections 5.4 and 5.6)*. **The working-copy diff is
+EVIDENCE, NOT CODE:** its italic fix guesses that a paragraph opening or closing on a quotation mark is a quotation,
+where B1's fix asks the operator's declaration; and its legislation fix adds a keyword to the list whose
+whole-paragraph exemption G12 already records as too broad — so neither is copied, and each repair is designed from
+the register row. **The rule-5a question is phase 3's decision** *(Wouter's item 3)*: `SKILL.md` rule 5a lets an
+operator correct a wrongly scoped CHECK in a working copy; the run applied the same procedure to two non-check
+scripts, apply and post_process, and disclosed it. Phase 3 decides whether rule 5a widens to any disclosed script
+defect or stays with checks, every other defect a stop and report under 5b. **Two further deviations the run
+admitted** go with item 8: it created no task list although the tool existed, and it decided skill Step 1a silently,
+treating the session as Cowork and passing `--mode cowork` without telling Wouter.
+
+**Phase 4 — skill Step 1a becomes a capability gate** *(Wouter's item 2)*. Cowork is no longer a separate mode, so
+the "Cowork mode" label and the `mcp__cowork__*` tools no longer appear *(Wouter, 2026-12-09; and 2026-12-02,
+"Cowork and Chat now combined", the charter's section 3.2)*. What phase 4 builds, in both trees, red first, by pull
+request:
+
+- **Three capabilities, each TESTED, never inferred:** a shell that runs the scripts; a working folder that
+  persists between turns — written, then read back; and a way to hand over the `.docx` — a connected folder OR a
+  file-send tool. One confirming line when all three hold; **a hard stop when any fails, never decided silently.**
+- **A task list of the eleven steps** wherever the session has the tool.
+- **Chat mode removed from `SKILL.md`** — Anti-drift safeguard 7 and "Do not ask" item 9 — and from skill Step 1a;
+  the discipline those passages carry (the same eleven steps, the batch cap, the reading order, real files) is not
+  softened *(charter section 2.4 item 5)*: phase 4 decides where it lives once there is no mode to attach it to.
+- **`verify_diligence.py --mode workspace|chat`**, `chat` a FAIL, in place of today's `chat|cowork|unknown`.
+- **It works in a cloud-only session with no PC folder**, such as one started from a phone — the hand-over then by
+  file-send.
+- **The detection wording step 22 left alone** — section 3.21's *NOT IN THIS STEP*, a hardening item — is replaced
+  here, and 22.1's check, which watches it, re-baselined in the same pull request.
+
+**The run's proposed wording for the gate is input, not text to paste;** its offer to edit the installed skill was
+declined — the build happens here, both trees, by pull request.
 
 ## 4. How each step is tested — THE METHOD
 
