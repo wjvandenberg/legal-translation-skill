@@ -175,8 +175,8 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | phase | what | status | blocked on |
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
-| **2** | **Building** (goals ii and iv) — steps 3 to 21 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEP 15 CLOSED #196 · STEP 16 CLOSED #199 · STEP 17 CLOSED #200 · STEP 18 CLOSED: 18.1 to 18.7 merged, #201 to #204, 2026-12-01 · STEP 19 CLOSED: 19.1 to 19.7 merged, #205 to #210 and #211, on the step's composed full run, no override, 2026-12-04 · house fast check #212, phase 11 ADOPTED · 20 APPROVED, 3.20 · claim audit cut · 21 not begun** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
-| **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here | **NOT STARTED**; its plan written when it starts | phase 2 |
+| **2** | **Building** (goals ii and iv) — steps 3 to 21 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEP 15 CLOSED #196 · STEP 16 CLOSED #199 · STEP 17 CLOSED #200 · STEP 18 CLOSED: 18.1 to 18.7 merged, #201 to #204, 2026-12-01 · STEP 19 CLOSED: 19.1 to 19.7 merged, #205 to #211, on the step's composed full run, no override, 2026-12-04 · house fast check #212, phase 11 ADOPTED · 20 APPROVED, 3.20, 20.1 DONE · claim audit cut · 21 not begun** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
+| **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **NOT STARTED**; its plan written when it starts | phase 2 |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED** | phase 3 |
 | **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
 
@@ -578,19 +578,19 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-07, HOP LT - HOUSE PHASE 11: THE HOUSE'S PHASE 11 ADOPTED WHOLE
+### HANDOFF — 2026-12-09, HOP LT - 20.1: THE DRIFT MEASURED, NOTHING THAT SHIPS EDITED
 
-**PURPOSE: MET** — the house's phase 11 adopted whole, not the brief's v6, v6 and v18, four later releases on: seven
-STALE scripts copied byte for byte from house main `d6e3257` by `check_checkers.py --adopt`, 7 of 7 blob hashes equal;
-`install_hooks.py` v20 re-run, settings backed up first. **Tooling only.** **NEXT ACTION:** 20.1, measurement only.
+**PURPOSE: MET** — Wouter's 2026-12-07 answers recorded (C5 and F12 now phase 3's repairs, three confirmed); 20.1
+built and run: `tools/drift_probe.py`, both trees at both flags, 13 of 13 frozen workdirs, tree against tree —
+**1 of 26 pairs differs, D08 at flag us, traced to `post_process.py`'s US_SPELLING; 0 untraced**; both controls and a
+second reading agree; 3.20's 20.1 RESULT owns the figures. **NEXT ACTION:** 20.2, the classification, measurement only.
 
-**LEARNED:** `cycle_evidence.py` v6 refuses a commit staging the plan file, `HISTORY.md` or §3 without §7 — the purpose
-text in the plan's status row included: stage §7 with them. v9 refuses a push carrying `Step-Closed:` unless §2, §3 and
-§6 moved or carry a dated *re-read, still true* line; v10's resume re-runs only a failed suite, his 12-04 ruling built.
+**LEARNED:** here the drift reaches a delivered byte only through a rule table; the rest moves nothing — a corpus
+limit, not a clearance; lexicon drift acts on the translation, which only 20.8's graded run can see.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** reading the versions in `verify.config.json`'s `fast` note as current — it
-records phase 10's adoption; or reading the brief's v6, v6 and v18 as what landed.
+**WHAT A NEW SESSION WOULD GET WRONG:** reading the 25 zeros as *the drift is harmless*; or the probe as covering
+skill Step 8's side-part scripts — it feeds both trees the old run's own side parts.
 
-**Open, none blocking:** C5 and F12's home, and two more, `temp/s1207-questions.md`, with its Q4, the whole phase;
-19.7's review-nits PR; 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20);
-Q1-Q5 of 11-23; Q1-Q11 of 11-24; Q1-Q5 and Q1-Q3 of 11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30.
+**Open, none blocking:** `temp/s1209-questions.md` Q1-Q2; 19.7's review-nits PR; 14 Avoid phrases a tree (Q5); Q6,
+Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; Q1-Q5 and Q1-Q3 of
+11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30.
