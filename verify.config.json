@@ -83,6 +83,7 @@
       {"name": "notes_gates", "command": "uv run --with lxml python tests/test_notes_gates.py", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
       {"name": "notes_gates [us]", "command": "uv run --with lxml python tests/test_notes_gates.py --variant us", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
       {"name": "drift_probe", "command": "uv run python tests/test_drift_probe.py", "count": "([0-9]+) check\\(s\\), [0-9]+ failure", "covers": ["tools/drift_probe.py"]},
+      {"name": "classify_drift", "command": "uv run python tests/test_classify_drift.py", "count": "([0-9]+) check\\(s\\), [0-9]+ failure", "covers": ["tools/classify_drift.py"]},
       {"name": "parity_check", "command": "uv run --with lxml python tests/test_parity_check.py", "count": "RESULT: [0-9]+ of ([0-9]+)"},
       {"name": "pass_conditions", "command": "uv run --with lxml python tests/test_pass_conditions.py", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
       {"name": "pass_conditions [us]", "command": "uv run --with lxml python tests/test_pass_conditions.py --variant us", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
