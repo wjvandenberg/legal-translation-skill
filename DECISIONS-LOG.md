@@ -3873,3 +3873,17 @@ later the same session; the audit gate re-derived it before commit.)* In the too
 that is not a claim, so each is unhoused until Wouter places it (`temp/s1207-questions.md`, question 1). No row added,
 deleted or renumbered. **Where it is written:** build plan sections 2, 3.5, 3.6 and 9.3; the charter's sections 1.3,
 2.1, 2.4 item 6, 2.5 (a row for today), 3.1, 3.2, 5.2, 6.3 and 7; the register's ten rows.
+
+## 2026-12-07, Wouter's answers at about 18:45 — C5 and F12 placed in phase 3's repairs; three taken answers confirmed
+
+**Through the question tool, relayed by the conductor** (`temp/s1207-questions.md`, Q1-Q4, recorded by hop LT - 20.1
+on 2026-12-09): Q1 *"Phase 3's repairs (Recommended)"*; Q2 *"Keep it (Recommended)"*; Q3 *"Leave it as the record
+(Recommended)"*; Q4 *"Yes, all seven (Recommended)"*. **Q1 OVERTURNS the hop's taken answer:** register rows C5 (a gate
+the skill's Hard Rule 3 describes that does not exist at skill Step 5, CRITICAL) and F12 (a circular instruction in the
+conversion clean-up step, its fix a report-only flag, HIGH) were left open and *unhoused* by hop LT - 21 removed; they
+are now **phase 3's repairs**, repaired when a Cowork run meets them. Q2: the publish skill's *"every README must say
+which is which"* stays — it is the publish step's, and `README.md` is his. Q3: register cluster X's introduction stays
+unchanged as the record; its rows carry the ruling. Q4: #217's adoption of the whole released phase 11, all seven
+scripts from house main `d6e3257`, is confirmed. **Where it is written:** the register's rows C5 and F12, annotated in
+place, no row renumbered or deleted; the build plan's section 9.3 deferred row; the charter's section 3.1 (phase 3's row)
+and section 7.
