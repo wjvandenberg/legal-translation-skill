@@ -3960,6 +3960,14 @@ build nothing yet", and his three items, quoted:**
 3. *"Also note the run's deviation: working-copy patches went beyond rule 5a's scope (non-check scripts). Phase 3
    should decide whether rule 5a widens or stays."*
 
+**Three sentences he added later the same evening, relayed by the conductor, quoted:** *"Actually, I don't want this to prevent having the skill work in the cloud: we should still be able to work in the cloud AND still have the workspace/cowork safeguards as proposed."* — so the
+gate checks capabilities, never a place: a cloud workspace with all three passes, and the build plan's 3.22 states
+both acceptance halves (a cloud-only session completes a translation; a session lacking a shell or a persisting
+folder stops loudly). *"Also the translation came out with a different font and format than the original - we should add this to the set of testing also in phase 3 to see if it will be different with the revised skill"* and *"Also, spacing, indents etc is going completely wrong in the original."* (the translation against the original) — so this run's
+document joins phase 3's test set as a re-run, the May output and the revised skill's measured against the source
+for font, format, spacing, indents and list alignment, counted per kind, by class and language only and outside
+the repository.
+
 *"Put each in its phase's plan with where it came from; show me the rows at your next input point."* **What it
 decides:** the findings are phase 3's and phase 4's, recorded now and built then; **"using the run's document as the
 test case" is read as a SYNTHETIC fixture reproducing its shape**, the document itself staying outside the repository

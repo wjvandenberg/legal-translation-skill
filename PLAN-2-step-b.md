@@ -5424,21 +5424,39 @@ defect or stays with checks, every other defect a stop and report under 5b. **Tw
 admitted** go with item 8: it created no task list although the tool existed, and it decided skill Step 1a silently,
 treating the session as Cowork and passing `--mode cowork` without telling Wouter.
 
+**This run's document joins phase 3's test set as a RE-RUN** *(Wouter, 2026-12-09: "Also the translation came out with a different font and format than the original - we should add this to the set of testing also in phase 3 to see if it will be different with the revised skill"; and "Also, spacing, indents etc is going completely wrong in the original." — the translation, he means, against the original)*. **It is referred to as "a privacy notice and a declaration
+(Italian)", by class and language only**, and stays outside the repository like the rest of the corpus; the run
+folder holds only the May version's output, not the source, so phase 3 first places the source beside the corpus
+(Q33). It is translated again into UK English with the revised skill and compared with the original
+**MECHANICALLY** — paragraph and run properties, source against output, and the rendered visual diff — never by
+viewing a rendered page of it; the pages are Wouter's to review. **Acceptance: a measured before and after** — the
+May version's output and the revised skill's, each against the source, **differences counted per kind:** font (face
+and size); format (bold, italic, underline and the rest); SPACING (before, after, line spacing); INDENTS (left,
+right, first-line, hanging, tab stops); and list and numbering alignment. **Known contributors are items 2, 6 and 7
+above, and the layout rows D1, D4 and D6 with A3 and A6 for tabs and indents — the comparison must NOT assume they
+are the whole cause.** No register row records paragraph-property loss (spacing or indents) on the corpus — the
+English is written onto the source's own paragraph, and P26 records the pipeline keeping a source's layout as it
+was — and none is filed from this run until the re-run measures one, the source not being here to compare against.
+
 **Phase 4 — skill Step 1a becomes a capability gate** *(Wouter's item 2)*. Cowork is no longer a separate mode, so
 the "Cowork mode" label and the `mcp__cowork__*` tools no longer appear *(Wouter, 2026-12-09; and 2026-12-02,
 "Cowork and Chat now combined", the charter's section 3.2)*. What phase 4 builds, in both trees, red first, by pull
 request:
 
-- **Three capabilities, each TESTED, never inferred:** a shell that runs the scripts; a working folder that
-  persists between turns — written, then read back; and a way to hand over the `.docx` — a connected folder OR a
-  file-send tool. One confirming line when all three hold; **a hard stop when any fails, never decided silently.**
+- **The gate checks CAPABILITIES, never a place** *(Wouter, later on 2026-12-09: "Actually, I don't want this to prevent having the skill work in the cloud: we should still be able to work in the cloud AND still have the workspace/cowork safeguards as proposed.")*. **Three
+  capabilities, each TESTED, never inferred:** a shell that runs the scripts; a working folder that persists
+  between turns — written, then read back; and a way to hand over the `.docx`, where a file-send or download tool
+  counts exactly as fully as a connected PC folder. A cloud workspace holding all three PASSES, with one confirming
+  line; **only a session lacking one of the three stops, loudly — never decided silently.**
 - **A task list of the eleven steps** wherever the session has the tool.
 - **Chat mode removed from `SKILL.md`** — Anti-drift safeguard 7 and "Do not ask" item 9 — and from skill Step 1a;
   the discipline those passages carry (the same eleven steps, the batch cap, the reading order, real files) is not
   softened *(charter section 2.4 item 5)*: phase 4 decides where it lives once there is no mode to attach it to.
 - **`verify_diligence.py --mode workspace|chat`**, `chat` a FAIL, in place of today's `chat|cowork|unknown`.
-- **It works in a cloud-only session with no PC folder**, such as one started from a phone — the hand-over then by
-  file-send.
+- **Acceptance, both halves, each tested:** (a) **a cloud-only session with no PC folder** — one started from a
+  phone, say — **completes a translation**, the file handed over by its file-send or download tool; and (b) **a
+  session without a shell or without a persisting working folder stops with the gate's message** — it never
+  translates in chat and never decides silently.
 - **The detection wording step 22 left alone** — section 3.21's *NOT IN THIS STEP*, a hardening item — is replaced
   here, and 22.1's check, which watches it, re-baselined in the same pull request.
 
