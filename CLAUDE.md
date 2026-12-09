@@ -588,9 +588,9 @@ does not explain, 19 items and 101 line-pairs escalated**. **NEXT ACTION:** 20.3
 **LEARNED:** a fold harvested from a table explains that table's own rows; and an audit for false merges cannot see a
 miss — grouping the escalated list by its words found 29 line-pairs of spelling, corrected the same day.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** reading *one tree behind* as ruled — it is the classifier's call, Q4 of
-`temp/s1209-questions.md`; or the 25 probe zeros as *harmless* — a corpus limit.
+**WHAT A NEW SESSION WOULD GET WRONG:** reading *one tree behind* as ruled line by line — Wouter ruled it IN BULK,
+journalled (Q4, 11:45); or the 25 probe zeros as *harmless* — a corpus limit.
 
-**Open, none blocking:** `temp/s1209-questions.md` Q1-Q6; 19.7's review-nits PR; 14 Avoid phrases a tree (Q5); Q6,
+**Open, none blocking:** 20.3's batch 1, the questions file; 19.7's review-nits PR; 14 Avoid phrases a tree (Q5); Q6,
 Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; Q1-Q5 and Q1-Q3 of
 11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30.

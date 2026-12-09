@@ -3887,3 +3887,18 @@ unchanged as the record; its rows carry the ruling. Q4: #217's adoption of the w
 scripts from house main `d6e3257`, is confirmed. **Where it is written:** the register's rows C5 and F12, annotated in
 place, no row renumbered or deleted; the build plan's section 9.3 deferred row; the charter's section 3.1 (phase 3's row)
 and section 7.
+
+## 2026-12-09, Wouter's answers at the 11:45 round — 20.1 and 20.2's six questions, every taken option confirmed
+
+**Through the question tool, relayed by the conductor at 11:58** (`temp/s1209-questions.md`, Q1-Q6, hop LT - 20.1):
+Q1 *"Inside 20.1's PR (Recommended)"* — his 2026-12-07 answers rode in #218; Q2 *"Enough, limit recorded
+(Recommended)"* — the drift probe's reach stays the main chain, skill Step 8's side-part scripts outside it, as its
+docstring and 20.1's RESULT say; Q3 *"Accept (Recommended)"* — the classifier's orthographic fold (UK/US spelling
+correspondences, 615 line-pairs, 145 word pairs listed in section 4.4 of `evidence/EVIDENCE-a3-structure.md`) is the
+variant layer; Q4 *"In bulk, journalled (Recommended)"* — *one tree behind* and *missing marker* are repaired at 20.6
+and 20.7 as classes, each change journalled line by line and the journal shown at 20.8; Q5 *"Settle at 20.4
+(Recommended)"* — the 33 escalated script lines are settled by 20.4's one program text and the 20.1 probe, not
+ruled line by line; Q6 *"Grouped, ~4 at a time (Recommended)"* — 20.3 puts the 19 escalated parity items and 68
+non-script lines to him grouped by repeated decision, A3's four known cases first, about four questions at a time.
+**Nothing the hop did changes.** **Where it is written:** the questions file, each marked ANSWERED; the charter's
+section 7.
