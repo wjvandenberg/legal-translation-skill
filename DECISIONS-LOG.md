@@ -3902,3 +3902,17 @@ ruled line by line; Q6 *"Grouped, ~4 at a time (Recommended)"* — 20.3 puts the
 non-script lines to him grouped by repeated decision, A3's four known cases first, about four questions at a time.
 **Nothing the hop did changes.** **Where it is written:** the questions file, each marked ANSWERED; the charter's
 section 7.
+
+## 2026-12-09 (2), Wouter's instruction — the lawve.ai security audit passed before publication: step 22
+
+**Relayed by the conductor at the start of hop LT - 22 plan:** lawve.ai, which lists both published skills (the May
+rev44 version), shows its security audit at "Warn" — checked 2026-11-03, 3 to review, 9 passed — on the UK and the
+US skill alike. Wouter: *"the security of the current (May) version of the skill is an issue ... We need to fix this
+before publishing it"* and *"I want to make sure I pass this test"*; and of the Chat/Cowork part, that it *"partly
+overlaps the work we need to do anyways as Cowork and Chat are now combined"*. **What it decides:** the site's three
+flags are cleared before publication, as a new build-plan step 22, planned in section 3.21 and section 2's row 22;
+the Chat/Cowork detection wording, which the site did not flag, is a hardening item for phase 3's Chat-Cowork work.
+**What is still his:** Q11-Q16 of `temp/s1209-questions.md` — the step's place (Q11, the recommended answer TAKEN:
+phase 2, before phase 3), the Polish *stan* rows, the near-misses, how the guide shows U+200B (Q14 TAKEN), the
+conformity report, and when a fixed version is uploaded. **Where it is written:** the build plan's 3.21 and row 22;
+the charter's section 3.1 and section 7.

@@ -2,10 +2,10 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-12-09, HOP LT - 20.1 — SESSION PURPOSE 2026-12-09 — what · how · purpose:** Wouter's answers of 2026-12-07 recorded (C5 and F12 to phase 3's repairs; the publish skill's README sentence kept; cluster X's introduction left as the record; #217's seven-script adoption confirmed), then sub-step 20.1 of section 3.20 built and run — a tools/ probe running the mechanical half over every reachable frozen intermediate with each tree at each flag, four runs a document, the deliverables byte-compared tree against tree at the same flag, each difference traced to a parity item, a planted rule-table difference as the control, counts and doc-ids only, nothing viewed, nothing in uk/ or us/ edited — VERIFY and TEST through `tools/cycle_evidence.py`, the three confidentiality controls, one pull request — **so that the drift's effect on a delivered file is measured before anything is repaired** *(written at the hop's start, on `step-20.1-drift`)*; **then, 20.1 merged as #218, sub-step 20.2** — every parity item and every changed line-pair given one of the five classes by a `tools/` classifier, the last two escalated and never folded, its controls planted, the derived table in `evidence/EVIDENCE-a3-structure.md` — **so that Wouter's 20.3 rulings face a known, finite list** *(on `step-20.2-classify`)* |
+| **status** | **IN PROGRESS. Steps 3 to 11 are CLOSED**, and step 14's `quality_check` sub-step is merged — **how, step by step, is `evidence/EVIDENCE-phase2-history.md`**, where this cell's text to 2026-10-16 moved word for word on 2026-10-19 *(Wouter, 2026-10-14 (3))*; each step's own record follows its brief in §3. **STEP 12, DECLARE THE LANGUAGE, IS CLOSED but for H1's half, which is step 13's** — sub-step 12.1 the declaration at skill Step 1c (#133); 12.2 numbering, month names and the diligence audit reading it (#136, #137); 12.3 the ratio check able to fire, NOT APPLICABLE on a source declared English (#139, its review fixes #140); §3.2 owns it. **STEP 13, DECLARED MODES, IS EXPLORED, its four choices Wouter's** *(`DECISIONS-LOG.md`, 2026-10-16 (2))*; its plan is written in §3.4 and approved by Wouter, 2026-10-19; sub-step 13.1 is measured, nothing built, the gear's design Wouter's — the table a dated addition to section 3.4 of `evidence/EVIDENCE-a3-structure.md` — 13.2 is built, register R1 closed, its residue register R2, built last as 13.5; 13.3 is built, register L5 closed; every suite is in the full runner (#160) and 13.4 is built, H1 and H3 closed (#161); 13.5 is built, register R2 closed, and step 13 is done but for the runtime problem, open until phase 3's timing. Step 14's remainder is explored and its plan APPROVED in §3.14 by Wouter, 2026-10-26, his answers folded in; 14.2 merged as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30; 14.5, G7 in every language, inserted after 14.4 by Wouter on 2026-10-30 and the old 14.5 to 14.9 renumbered 14.6 to 14.10, as #183, 2026-11-02; 14.6 is next; steps 15 to 22 are planned and decided, not begun. · **THIS SESSION, 2026-12-09, HOP LT - 22 PLAN — SESSION PURPOSE 2026-12-09 — what · how · purpose:** the plan for clearing lawve.ai's three security flags written as step 22 — section 3.21 and section 2's row 22 — from the site's actual findings, re-measured from git over both trees with planted controls, Lawve's public pages read for a way to dispute a finding, the cost of each choice measured, six questions filed for Wouter's 15:00 round, no tree file edited, one documentation-only pull request — **so that Wouter decides how the published skill passes the site's audit on measured facts, before anything in it is changed** *(written at the hop's start, on `docs/s1209-step22-plan`)* |
 | **purpose** | so that goals (ii) and (iv) are BUILT — the formatting-defect classes closed and install-truncation made detectable — each fix pointing at a specific observed failure, never at theory |
 | **serves** | section 3 of `CLAUDE.md` — its **phase 2**, Building. *(This project has used the house's words since 2026-10-13 — phase, step, sub-step — and text dated before that keeps the old ones, read through the mapping in that charter's section 1.3. So do this document's records, whatever their date: each option's verdict and build record after its brief, §9.3's rows, and Parts Two and Four — rename (b2), 2026-10-19.)* |
-| **produces** | steps **3–21** — the fixes for goals (ii) and (iv), each merge-sized, each with its own acceptance condition |
+| **produces** | steps **3–22** — the fixes for goals (ii) and (iv), each merge-sized, each with its own acceptance condition |
 | **deliverable** | each merged step with its own *Done when* met, tested by its kind's method in §4, no criterion regressed against the frozen v3 baseline |
 | **done when** | every step in §2 is merged with its own *Done when* in §3 met, tested by its kind's method in §4, and no criterion regressed against the frozen v3 baseline |
 | **must NOT** | restate the charter's project order — §3 of `CLAUDE.md` owns *when* a phase happens, this document owns *what it contains*, and that charter says so. ~~**Not to be renamed, and not to be split** *(Wouter, 2026-08-24)*~~ — **BOTH HALVES SUPERSEDED 2026-09-10**, see below |
@@ -99,7 +99,7 @@ with the reasoning and with what it leaves open.
 |---|---|---|
 | | **PART ONE — THE BUILD** | *read §1 to §4 in order; that is the whole build path* |
 | **1** | The verdict, on one page | the eight things that matter most, in one page |
-| **2** | **The plan of work** | what Step B hands over · the three ordering facts · **all twenty-two pieces of work in sequence**, each with its option, its risk and what it waits on |
+| **2** | **The plan of work** | what Step B hands over · the three ordering facts · **all twenty-three pieces of work in sequence**, each with its option, its risk and what it waits on |
 | **3** | **The build brief, option by option** | per option: **what to build, what it must NOT do, what counts as done**, the verdict, and what the verdict changed. Ordered to match §2 |
 | **4** | How each step is tested | the method by step kind, and the frozen-intermediate trick that makes it affordable |
 | | **PART TWO — THE CASE** | *why the work is worth doing; consult it when a judgement call comes up* |
@@ -120,7 +120,7 @@ with the reasoning and with what it leaves open.
 
 | read | for | and nothing else in it |
 |---|---|---|
-| **1st — §2** | **what to do next.** All twenty-two pieces of work in sequence, each with its option, whether it changes behaviour, and what it waits on | it holds no test methods and no rationale |
+| **1st — §2** | **what to do next.** All twenty-three pieces of work in sequence, each with its option, whether it changes behaviour, and what it waits on | it holds no test methods and no rationale |
 | **2nd — §3** | **what that piece actually is:** what it builds, what it must NOT do, what counts as done, and the verdict behind it. **Ordered to match §2** — §3.2 is the first option you meet, §3.11 the last | it does not restate the sequence |
 | **3rd — §4** | **how to prove it**, by step kind: byte comparison on frozen intermediates, synthetic fixtures, negative inputs, or a graded run | it does not say what done means — §3 does |
 
@@ -141,7 +141,7 @@ audit caught it rather than a reader.**
 
 | § | it owns | it does NOT own |
 |---|---|---|
-| **2** | **THE ORDER.** Twenty-two numbered steps, the last two deferrable, with the dependency and the gate on each | scope · rationale · test method |
+| **2** | **THE ORDER.** Twenty-three numbered steps, steps 20 and 21 deferrable, with the dependency and the gate on each | scope · rationale · test method |
 | **3** | **what each option BUILDS**, what it must not do, and **what counts as done** | the order (§2) · the method (§4) |
 | **4** | **the test METHOD** per step kind | what counts as done (§3) |
 | **6** | **what each option CONTAINS**, four-columned, plus the box recording what was decided about it | the order · the method |
@@ -282,7 +282,7 @@ each is recorded with its reasoning *and with what it leaves open*.
 
 | what exists | where |
 |---|---|
-| **Twenty-two pieces of work in order** — twenty-two numbered steps, the last two deferrable, each merge-sized, nine of the twenty-two changing nothing observable *(twenty-three until 2026-12-07, when Wouter removed the claim audit)* | the table below |
+| **Twenty-three pieces of work in order** — twenty-three numbered steps, steps 20 and 21 deferrable, each merge-sized, nine of the twenty-three changing nothing observable *(twenty-three until 2026-12-07, when Wouter removed the claim audit; twenty-two until 2026-12-09, when he added step 22)* | the table below |
 | **A build brief per option** — what it builds, what it must not do, what counts as done | §3 |
 | **A test method per step kind**, built on frozen intermediates that make the pipeline's mechanical half a deterministic function, with committable synthetic fixtures kept strictly apart from never-committable real ones, and **a negative input required for every check** | §4 |
 | **A row-level map covering all 168 findings** — 25 more than the structural analysis's own map, which this work was otherwise instructed to derive from, and the 25 include two of the worst grade | §9 |
@@ -312,9 +312,9 @@ each is recorded with its reasoning *and with what it leaves open*.
 > **And §10's ranking is not the order** — it is a statement of value, it has been overtaken, and it says so.
 > **Read §10 to understand why the work is worth doing; read this to decide what to do first.**
 
-**Twenty-two numbered steps, 0–21, the last two deferrable — twenty-two pieces of work.** No step
+**Twenty-three numbered steps, 0–22, steps 20 and 21 deferrable — twenty-three pieces of work.** No step
 depends on a decision that has not been taken by the time it starts. The **behaviour change?** column is the
-one to read for risk: **nine of the twenty-two numbered steps** change nothing a document can see. The
+one to read for risk: **nine of the twenty-three numbered steps** change nothing a document can see. The
 **option** column is the cross-reference into §3, where that step's constraints and its definition of done
 live.
 
@@ -350,6 +350,13 @@ from 22 to 21**; `DECISIONS-LOG.md`, 2026-12-07, holds his three answers.)*
 |---|---|---|---|
 | **20** | **Reconciling the two trees** — the marker restoration, the drifted rule tables in both the tidy-up script and the checker, the parameterisation of the three drifted scripts, and the four substantive adjudications. **Decided 2026-08-05** *(§3.3)* | **It is the only change in the plan that requires re-grading both variants of every document** — a re-grade it now runs for itself, inside phase 2, the later run it was deferred to fold into having been dropped *(Wouter, 2026-10-13 (4))*. And the drift cannot grow while it waits, because the parity check lands at **step 2** and catches every new divergence as it is introduced | **yes** — on both variants · **PLANNED 2026-12-04 in section 3.20**, eight sub-steps, **APPROVED by Wouter the same day** (Q1-Q8) |
 | **21** | The coverage-and-manifest work, and the size discipline *(numbered 22 until 2026-12-07)* | It belongs with the **skill's** publication, and the manifest is a packaging change | **no** |
+
+**And one step added after them, NOT deferrable — step 22, 2026-12-09** *(Wouter's instruction of that day,
+`DECISIONS-LOG.md`; its place is Q11 of `temp/s1209-questions.md`, the recommended answer taken)*:
+
+| # | what | why it comes here | behaviour change? |
+|---|---|---|---|
+| **22** | **The lawve.ai security flags** — the site's three findings on the published May version cleared from both trees: a franchise row read as a request for system access, three Polish rows holding the word *stan*, the zero-width spaces in the translation guide and two scripts; and a local check that reproduces all three | It answers a verdict on the PUBLISHED skill, so it lands **before phase 3**, which then tests the copies that will be published; its tree edits wait for step 20's, which touch the same files, and it shares none with step 21 | **yes** — the translator reads the guide's new spelling and seven lexicon cells in six files; the scripts' change is proved non-behavioural · **PLANNED 2026-12-09 in section 3.21**, five sub-steps, **Q11-Q16 Wouter's** |
 
 **And one thing that is deferred but is NOT on this list, because it is a decision rather than a piece of
 work: one tree instead of two, literally — a shared source with generated variants.** Its revisit trigger is
@@ -451,7 +458,7 @@ in the order above rather than in parallel.
 >
 > | this section owns | §2 owns | §4 owns |
 > |---|---|---|
-> | **what each approved option builds**, what it depends on, **what it must not do**, and **what counts as done** — plus the verdict and what it changed | **the ORDER**: all twenty-two pieces of work in sequence, with the dependency and the gate on each | **the METHOD**: how a step of that kind is actually tested — byte comparison, fixtures, or a graded run |
+> | **what each approved option builds**, what it depends on, **what it must not do**, and **what counts as done** — plus the verdict and what it changed | **the ORDER**: all twenty-three pieces of work in sequence, with the dependency and the gate on each | **the METHOD**: how a step of that kind is actually tested — byte comparison, fixtures, or a graded run |
 >
 > **So: read §2 to know what to do next, this section to know what to do and what would count as
 > having done it, and §4 to know how to prove it.** Where this section and §2 disagree about
@@ -5209,6 +5216,102 @@ and the v3 grade baselines — mechanical at every sub-step, graded once, at 20.
 > *missing marker* repaired as classes, without a ruling per line. **And one guard it needed:** the fold is
 > harvested from the UK-vs-US table, so that table's rows are never read through it — without that, A3's
 > *Schedule → Exhibit* row read as the variant layer.
+
+### 3.21 The lawve.ai security flags — step 22 · *no option of the eleven: Wouter's instruction of 2026-12-09* · **PLANNED 2026-12-09, unattended — the session's answers, Wouter's to overturn** *(Q11-Q16 of `temp/s1209-questions.md`, the 15:00 round)*
+
+> **WHY THIS STEP EXISTS** *(Wouter, 2026-12-09, `DECISIONS-LOG.md` under that date)*: lawve.ai, where both published
+> skills (the May rev44 version) are listed, shows its security audit at **"Warn" — 3 to review, 9 passed** on the UK
+> and the US skill alike; *"the security of the current (May) version of the skill is an issue ... We need to fix
+> this before publishing it"* and *"I want to make sure I pass this test"*. **The site's verdict is the observed
+> failure this step points at** — and the site evidently matches WORDS, not meaning: not one of its three findings is
+> a real security problem, but each is exactly what its checker sees, and the test to pass is that checker's.
+
+> **FOR THE BUILD — THE PLAN, 2026-12-09** *(hop LT - 22 plan)*. **Needs first:** Wouter's answers to Q11-Q16 —
+> each sub-step below is written on the RECOMMENDED answer, and Q11 and Q14 are TAKEN. **Unblocks:** phase 3, which
+> then tests the copies that will be published; and phase 4's publication, where the site re-scans an upload (Q16).
+> **Done when:** 22.1 to 22.5 each meet their own *Done when* below; the local check finds **0** hits of the site's
+> three classes in both trees with its controls fired; and nothing a document can see moves except the seven
+> lexicon cells in six files and the guide's wording this section names. *(Numbered 3.21 for step 22: the house numbers
+> subsections contiguously, and step 21's brief is section 3.6.)*
+
+**THE GROUND TRUTH — the site's three findings** *(read from its security page by the conductor at 12:15, US skill;
+the UK page the same three)*, then **re-measured here from git, never from the page** *(`temp/s1209s22_measure.py`, read-only; every tracked
+file of both trees read from git's object store, **198 of 198 a tree**; a planted string with one needle per class
+fired **8 of 8** matchers, the run VOID otherwise; **every one of the site's seven hits found** — at the very line the site gives in the
+May baseline `81f68d6` for the US tree, which is the page the conductor read; outputs `temp/s1209s22_measure_*.txt`)*:
+
+| the site's check | what it flagged, and why | May `81f68d6`, each tree | today, main `fb10fe7`, each tree |
+| --- | --- | --- | --- |
+| **(A) code execution** — *no privilege escalation, persistence, excessive permissions or destructive file operations* | `references/consumer-retail.md:46` and `sub-lexicons/italian-consumer-retail.md:42`, a franchise **"business format"** row defined as *"Complete system, method, and brand …"* — read as *"Requests unrestricted system access"*. **The scripts' `rmtree` and `subprocess` were NOT flagged** | the 2 flagged; near-misses *"full control"* 1 (a bareboat charter row), *"complete control"* 1 (a Japanese tax term, 完全支配関係) | **the same 4, at the same lines.** *"privilege"* as a whole word **19** — legal privilege, never flagged |
+| **(B) prompt injection** — *no instruction that overrides the agent's rules, impersonates the system or extracts its prompt* | `sub-lexicons/polish-permitting-environmental.md:94` *("stan ekologiczny / chemiczny")*, `:95` *("dobry stan wód")*, `sub-lexicons/polish-real-estate.md:67` *("stan prawny nieruchomości")* — the Polish word **stan** ("state, status") read as *"Named jailbreak technique reference"* | the 3 flagged; near-misses Dutch **"dan"** ("than/then") 3, English **"aim"** 2, one of them the market name *AIM Italia* — **not flagged** | **the same 8.** The setup guide's Chat/Cowork wording (*"you are now using Claude Chat"*, *"do not mention"*) matches a phrase list and was **NOT flagged** |
+| **(C) hidden characters** — *no invisible, direction-control or look-alike characters, and no encoded payloads* | `scripts/apply_translations_textmatch.py:668` and `skill-docs/04-translate.md:762`, the zero-width space **U+200B** — *"Remove all zero-width characters"* | **14 in 2 files**: the guide 12, the apply script 2 | **16 in 3 files**: the guide **13**, the apply script **2**, `repack_docx.py` **1** — **added by our own step 11** (#114, the U+200B scrub). No other invisible, direction-control or mixed-script character; no encoded payload — two slash-joined word lists in `skill-docs/08-aux-and-quality.md` match a naive base64 pattern, **not flagged** |
+
+**Three facts the measurement turned up that shape the plan:**
+
+1. **The guide's zero-width spaces are the skill's METHOD, not stray characters.** Skill Step 4's Rule 1 teaches the
+   translator to write U+200B beside every tracked change so the words do not run together; the 13 are its worked
+   examples. So the character must still reach the translator's output — what changes is only how the guide SHOWS
+   it. The output is read by apply with a standard JSON reader (`json.load` of `paragraphs.json`), which turns the six
+   characters `\u200B` into the real one; the scripts already write it that way on four lines of two scripts.
+2. **Four test suites quote the guide's zero-width-bearing sentences as needles** — `tests/test_instruction_rules.py`,
+   `tests/test_step10_wiring.py`, `tests/test_whitespace_and_offsets.py` and the fixtures `tests/make_fixtures.py`
+   builds — so the guide's sub-step re-points those needles **in the same pull request**, each asserting the same
+   rule in its new spelling: re-pointed, never weakened. `tests/test_delivered_check.py` and
+   `tools/delivered_corpus_arm.py` hold the literal character too; neither ships, and neither is in scope.
+3. **No script reads a Polish lexicon's source column** — the translator reads each file whole and searches it by
+   word stem *(skill Step 3)* — and **two rows of the same two files already take an inflected form**
+   (*"ocenie stanu środowiska wód"*, *"o stanie techniki"*) **and were not flagged.** None of the 13 frozen test
+   documents uses any form of the three terms *(`temp/s1209s22_stan_corpus.py`, counts only: 13 of 13 read, the
+   Polish document reached, its control fired)* — so the corpus **cannot** measure option (b)'s quality cost either
+   way: a limit, not a clearance.
+
+**What Lawve's public pages say about disputing a finding** *(read only, 2026-12-09: the skill's security and
+conformity pages render their audit client-side and returned only the page shell; `/faq`, `/docs`, `/security`
+404)*: **no documented way to dispute, annotate, dismiss or re-run an audit finding.** The only route is the Terms,
+section 11.2 — contesting *"a moderation decision"* by email — and the author agreement says nothing on audits. So
+asking Lawve to clear a false positive is possible but not assured, and it is Wouter's outward act, never the build's.
+
+| sub-step | purpose | serves | deliverable | class | *Done when* — its claim | VERIFY · TEST |
+| --- | --- | --- | --- | --- | --- | --- |
+| **22.1** | so that the site's three classes are caught HERE, before an upload | step 22 — and every later sub-step, whose entries it deletes | **the local check**, `tools/lawve_flags.py` — never shipped, the trees being at 198 of 199 files — reading every tracked file of both trees from git and reproducing each class from the site's verdicts: (A) *complete / full / unrestricted / total* + *system / access / control / permissions*; (B) a named-jailbreak word list matched as whole words, *stan* among them; (C) every invisible, direction-control and mixed-script character, and long encoded runs. Today's hits recorded in `tests/baselines/lawve-known.json`, so a NEW hit fails and each later sub-step deletes its own entries — **the parity check's pattern**; *watch* entries (*dan*, *aim*, *complete control*, the two word lists, the Chat/Cowork phrases) WARN and never fail; its suite `tests/test_lawve_flags.py` in the fast check's always-list *(`verify.config.json`)*; the three classes filed as register rows | MEDIUM | **its first run with an empty baseline is RED on today's tree** — 2 + 3 + 16 hits a tree, every site hit among them — and green with today's baseline; a planted needle per class fires; it prints the files it read, 198 of 198 a tree, VOID on fewer | VERIFY red first, then the controls; the denominator · TEST its own negative tests; `check_checkers`; the three confidentiality controls |
+| **22.2** | so that the scripts carry no invisible character and behave exactly as before | step 22's class (C), the scripts' half | **(C) in the scripts**: the 2 literals in `apply_translations_textmatch.py` and the 1 in `repack_docx.py`, both trees, written as the escape `'\u200b'` the same scripts already use | LIGHT | **a non-behavioural change PROVED**: each file's parsed program identical before and after (`ast.dump` equal — the escape and the character are one constant), and the fixtures byte-compare identical; its 3 baseline entries a tree deleted | VERIFY the program equality, file by file, both trees · TEST the covering suites both trees, `parity_check`, `baseline-divergences.json` re-recorded |
+| **22.3** | so that the guide teaches the same seam without an invisible character | step 22's class (C), the guide's half | **(C) in the guide**: `skill-docs/04-translate.md`, both trees, its 13 — in the JSON examples the JSON code `\u200B`, in the prose *"U+200B (zero-width space)"* *(Q14)*; the four needles re-pointed in the same pull request; a new test reading every JSON example back and asserting it decodes to **the very string the old example held** — so the examples' meaning is proved equal, byte for byte, after decoding | MEDIUM — the translator reads it | the guide's U+200B **0** in both trees; every example decodes to its old string; the four suites green on the new needles; the model-read bytes measured before and after, the rise stated *(+3 bytes an escape; the guide's size ceiling, if any, raised by exactly that)*; its 13 baseline entries a tree deleted | VERIFY the decode-equality test red first on a mutated example; the byte count · TEST `instruction_rules`, `step10_wiring`, `whitespace_and_offsets`, the fixtures rebuilt, `parity_check` |
+| **22.4** | so that no lexicon cell reads as a request for access or a jailbreak name, meaning and source terms kept | step 22's classes (A) and (B) | **(A)** the two franchise cells' English reworded — *"the system, method and brand, taken as a whole, under which a franchise business operates"*; the bareboat cell's *"charterer assumes full control"* → *"the charterer takes over the ship's operation and navigation"*; *"proportionate to their aim"* → *"objective"* *(Q13)*. **(B)** the three Polish headwords in the inflected form a document uses — *"stanu prawnego nieruchomości"*, *"stanu ekologicznego / chemicznego"*, *"dobrego stanu wód"* — the English column unchanged *(Q12)*. Kept as they are, and watched: the Japanese tax term, the Dutch *dan* rows, *AIM Italia*. Both trees, each edited on its own | LIGHT | the check's (A) and (B) **0** in both trees, its watch list unchanged; every edited row's English meaning and source term recorded before and after in the pull request; `md_tables` and the shipped-tables suite green | VERIFY the check; a row-by-row diff, 4 + 3 cells a tree · TEST `md_tables`, `shipped_tables`, `parity_check`, the gate-tree scan, the lexicon read-receipt suite |
+| **22.5** | so that the step closes on the check, not on a count | step 22's *Done when*, and phase 3, which then tests the copies that will be published | **the close**: `lawve-known.json` holding only *watch* entries; the conformity list *(below)* and the Chat/Cowork item handed to their phases; §9.3's row | HEAVY — the full run | the check **0** of the three classes, both trees, its controls fired | VERIFY the check; the confidentiality controls · TEST **the step's ONE full run, on 22.5's pull request** — composed where only a part fails |
+
+**ORDER, AND THE FILES IT SHARES.** 22.1 touches no tree and can run at once, beside step 20. **22.2 to 22.4 wait for
+step 20's edits to merge** — 20.4 rewrites `apply_translations_textmatch.py`, and 20.6 and 20.7 sweep the very
+lexicon files 22.4 edits *(the build plan's file-level warning: logically disjoint, textually in conflict)*. Step 21
+shares no file with this step, so 21 and 22 may run in either order; **both before phase 3** *(Q11)*.
+
+**NOT IN THIS STEP — recorded so it is not lost:**
+
+- **The Chat/Cowork detection wording** — *"Please be aware that you are now using Claude Chat …"* and *"Do not
+  announce …, do not mention …"* in `skill-docs/01-setup-and-extract.md`. **Not flagged**, but a phrase-matching
+  checker could read it as an instruction to conceal. It belongs to **phase 3's Chat-Cowork integration work**
+  *(Wouter, 2026-12-02; Cowork and Chat now combined)*, where that wording is re-tested anyway — a hardening item
+  there, never a fix here; 22.1's check WATCHES it, so a change is seen.
+- **The site's separate CONFORMITY report** — 79%, 18 items *"to improve"* *(the conductor's reading; the page did not
+  render for a fetch)*: among them top-level folders, `SKILL.md` under 500 lines, a `LICENSE`, `evals/evals.json`,
+  scripts with `--help` and exit codes. Measured against the charter: `SKILL.md` is **733** lines (UK) and **735**
+  (US); a `LICENSE` and an `evals/` folder are new files and a new directory — each tree holds **198** files against
+  the **199** cap, the last slot step 21's manifest, and the tree shape is frozen until phase 4 *(charter section 6.3)*;
+  **3 of 20** scripts have no argument parser. **Out of this step unless Wouter says otherwise** *(Q15)* — decided at
+  phase 4, where the tree may change.
+- **Uploading to see the verdict** — the site's pages do not say when a scan re-runs; the planned answer is phase 4's
+  upload, its security page read before the release is announced *(Q16)*. **Never publish, submit or contact
+  anything on lawve.ai from the build.**
+
+**What every sub-step must NOT do:** change a source-language term's meaning or remove a lexicon row *(Q12's
+recommended answer keeps all three)*; put a look-alike or any other trick character in place of a flagged one —
+that is class (C); weaken a gate or a test to clear a flag — a needle is re-pointed to the new text, never deleted;
+touch the anti-drift safeguards, the 35-paragraph batch cap or the hybrid seam rule itself; renumber the skill's
+eleven steps; add a file to a skill tree; touch `README.md`, which is Wouter's; type client text into a row,
+fixture or commit. **Each addition at its least**, the model-read bytes measured before and after.
+
+**Size:** one HEAVY (the close's full run), two MEDIUM, two LIGHT — about two sessions, **one pull request per
+sub-step**, each pushed on its fast check. **Checked against:** the site's seven hits and today's 21 a tree, the
+local check's three classes, the parsed programs of two scripts, and the guide's decoded examples.
 
 ## 4. How each step is tested — THE METHOD
 
