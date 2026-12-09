@@ -1,5 +1,9 @@
 # PLAN-3-opus5-migration.md — goal (iii), and the verification run that follows it
 
+| | |
+| --- | --- |
+| **status** | **SUPERSEDED since 2026-10-13, Opus 5 dropped** *(Wouter)* — **nothing here is next, and nothing waits on anything**: kept for its reasoning only. What is next for the project is section 3 of `CLAUDE.md`'s. *(Re-read 2026-12-09, hop LT - house phase 11.6, still true.)* |
+
 > **SUPERSEDED, 2026-10-13** *(Wouter)*: Opus 5 is dropped, and step 3 is now the full Cowork test of every
 > document with its repairs — section 3 of `CLAUDE.md` owns it. This document is kept for its reasoning only;
 > nothing in it is planned. `DECISIONS-LOG.md`, 2026-10-13 (3), owns the decision.
@@ -9,8 +13,9 @@
 > detail and `CLAUDE.md` owns the order.** Where the two disagree about *when* this work happens,
 > `CLAUDE.md` §3 wins.
 >
-> **STATUS: NOT STARTED. Blocked on the build** (`CLAUDE.md` §3, step 2). Nothing here is a decision
-> awaiting an answer — the design is settled. It is waiting for its turn.
+> ~~**STATUS: NOT STARTED. Blocked on the build** (`CLAUDE.md` §3, step 2). Nothing here is a decision
+> awaiting an answer — the design is settled. It is waiting for its turn.~~ *Superseded 2026-10-13 — the
+> status row above.*
 >
 > **RENAMED FROM `OPUS-5-MIGRATION.md` ON 2026-09-10** *(Wouter)*, when the location convention arrived: a
 > document's **KIND** decides its **FOLDER**, and this is a **plan** — step 3's — so it stays at the **ROOT

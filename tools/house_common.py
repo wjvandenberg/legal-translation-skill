@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""house_common.py - the plumbing every house checker shares.  CHECKER VERSION 21 (2026-12-01)
+"""house_common.py - the plumbing every house checker shares.  CHECKER VERSION 22 (2026-12-09)
 
 v21 (2026-12-01) adds run_bounded: a configured command run with a time-out that ends the command's WHOLE process
 tree and never waits past it - subprocess.run on Windows waited for a timed-out suite's children with no limit. A
@@ -1136,14 +1136,142 @@ class BoundedTimeout(subprocess.TimeoutExpired):
         self.held = held
 
 
+#: v22. The FALLBACK taskkill's own limit - it ran 61.5 s on a two-level tree on one machine (2026-12-09).
+TASKKILL_LIMIT = 10
+
+
+def _nt_tree_kill(root: int) -> int:
+    """v22. End ROOT and every process descended from it, WITHOUT taskkill: one Toolhelp snapshot gives each
+    process's parent, the tree is walked from ROOT, and each member is ended by TerminateProcess - the call
+    Popen.kill() makes. Repeated until a snapshot finds no new member, since a member may start a child between the
+    snapshot and its end. A candidate CREATED BEFORE its parent is skipped: its parent id is a reused number, not
+    this tree (taskkill /T makes the same check). Returns how many it ended; raises OSError if the snapshot fails."""
+    import ctypes
+    from ctypes import wintypes
+
+    class PROCESSENTRY32W(ctypes.Structure):
+        _fields_ = [("dwSize", wintypes.DWORD), ("cntUsage", wintypes.DWORD),
+                    ("th32ProcessID", wintypes.DWORD), ("th32DefaultHeapID", ctypes.c_size_t),
+                    ("th32ModuleID", wintypes.DWORD), ("cntThreads", wintypes.DWORD),
+                    ("th32ParentProcessID", wintypes.DWORD), ("pcPriClassBase", ctypes.c_long),
+                    ("dwFlags", wintypes.DWORD), ("szExeFile", ctypes.c_wchar * 260)]
+
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.CreateToolhelp32Snapshot.restype = wintypes.HANDLE
+    k32.CreateToolhelp32Snapshot.argtypes = (wintypes.DWORD, wintypes.DWORD)
+    k32.Process32FirstW.argtypes = k32.Process32NextW.argtypes = (wintypes.HANDLE,
+                                                                  ctypes.POINTER(PROCESSENTRY32W))
+    k32.OpenProcess.restype = wintypes.HANDLE
+    k32.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+    k32.TerminateProcess.argtypes = (wintypes.HANDLE, wintypes.UINT)
+    k32.CloseHandle.argtypes = (wintypes.HANDLE,)
+    k32.GetProcessTimes.argtypes = (wintypes.HANDLE,) + (ctypes.POINTER(wintypes.FILETIME),) * 4
+    invalid = wintypes.HANDLE(-1).value
+    terminate, query = 0x0001, 0x1000          # PROCESS_TERMINATE, PROCESS_QUERY_LIMITED_INFORMATION
+
+    def parents():
+        snap = k32.CreateToolhelp32Snapshot(0x2, 0)            # TH32CS_SNAPPROCESS
+        if not snap or snap == invalid:
+            raise OSError(ctypes.get_last_error(), "CreateToolhelp32Snapshot failed")
+        try:
+            e = PROCESSENTRY32W()
+            e.dwSize = ctypes.sizeof(e)
+            found, more = {}, k32.Process32FirstW(snap, ctypes.byref(e))
+            while more:
+                found[e.th32ProcessID] = e.th32ParentProcessID
+                more = k32.Process32NextW(snap, ctypes.byref(e))
+            return found
+        finally:
+            k32.CloseHandle(snap)
+
+    def created(pid):
+        h = k32.OpenProcess(query, False, pid)
+        if not h:
+            return None
+        try:
+            t = [wintypes.FILETIME() for _ in range(4)]
+            if not k32.GetProcessTimes(h, *(ctypes.byref(x) for x in t)):
+                return None
+            return (t[0].dwHighDateTime << 32) | t[0].dwLowDateTime
+        finally:
+            k32.CloseHandle(h)
+
+    def end(pid):
+        h = k32.OpenProcess(terminate, False, pid)
+        if not h:
+            return False
+        try:
+            return bool(k32.TerminateProcess(h, 1))
+        finally:
+            k32.CloseHandle(h)
+
+    born = {root: created(root)}
+    ended = 0
+    for _ in range(5):
+        table = parents()
+        new = []
+        frontier = [p for p in born]
+        while frontier:
+            parent = frontier.pop()
+            for child, ppid in table.items():
+                if ppid != parent or child in born or child == parent:
+                    continue
+                c, pc = created(child), born.get(parent)
+                if c is not None and pc is not None and c < pc:
+                    continue                                    # older than its "parent": a reused id
+                born[child] = c
+                new.append(child)
+                frontier.append(child)
+        targets = new if ended or root not in table else [root] + new
+        for pid in targets:
+            ended += end(pid)
+        if not new:
+            break
+    return ended
+
+
+def _pid_alive(pid: int) -> bool:
+    """v22. Is process PID still running? Windows: OpenProcess and GetExitCodeProcess, STILL_ACTIVE meaning alive -
+    NOT `tasklist`, which hung over two minutes on the machine where taskkill took 61.5 s (2026-12-09). POSIX:
+    signal 0. A process that cannot be opened at all is read as gone."""
+    if os.name != "nt":
+        try:
+            os.kill(pid, 0)
+            return True
+        except OSError:
+            return False
+    import ctypes
+    from ctypes import wintypes
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.OpenProcess.restype = wintypes.HANDLE
+    k32.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+    k32.GetExitCodeProcess.argtypes = (wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD))
+    k32.CloseHandle.argtypes = (wintypes.HANDLE,)
+    h = k32.OpenProcess(0x1000, False, pid)            # PROCESS_QUERY_LIMITED_INFORMATION
+    if not h:
+        return False
+    try:
+        code = wintypes.DWORD()
+        return bool(k32.GetExitCodeProcess(h, ctypes.byref(code))) and code.value == 259   # STILL_ACTIVE
+    finally:
+        k32.CloseHandle(h)
+
+
 def _end_tree_pid(pid: int) -> None:
-    """End process PID and everything it started. Windows: taskkill /T walks the tree by parent. POSIX: the process
-    was started as a session leader, so its group is the tree. NEVER RAISES: a taskkill that itself hangs past its
-    limit must not skip what the caller does next (code review, 2026-12-02)."""
+    """End process PID and everything it started. Windows (v22): walked and ended directly (_nt_tree_kill), with
+    taskkill /T only as a FALLBACK under a short limit - taskkill itself took 61.5 s on a two-level tree on one
+    machine, so a 2 s time-out returned at 62 s (2026-12-09, Daily Digest's selftest). POSIX: the process was
+    started as a session leader, so its group is the tree. NEVER RAISES: a tree-kill that itself fails or hangs past
+    its limit must not skip what the caller does next (code review, 2026-12-02)."""
     if os.name == "nt":
         try:
+            _nt_tree_kill(pid)
+            return
+        except Exception:                       # noqa: BLE001 - ctypes or the snapshot failed: the old route
+            pass
+        try:
             subprocess.run(["taskkill", "/T", "/F", "/PID", str(pid)], capture_output=True,
-                           stdin=subprocess.DEVNULL, timeout=60)
+                           stdin=subprocess.DEVNULL, timeout=TASKKILL_LIMIT)
         except (OSError, subprocess.SubprocessError):
             pass
     else:
@@ -1821,6 +1949,15 @@ def _selftest_run_bounded():
                          "pathlib.Path(sys.argv[1]).write_text(str(gc.pid))\n"
                          f"time.sleep({sleep})\n", encoding="utf-8")
         cmd = f'"{Path(sys.executable).as_posix()}" "{suite.as_posix()}" "{pidfile.as_posix()}"'
+        # v22: A SPY ON subprocess.run - the tree-kill and the liveness check must call neither taskkill nor
+        # tasklist, which ran 61.5 s and hung 2+ minutes on one machine (2026-12-09). RED against v21.
+        real_run, tools_called = subprocess.run, []
+
+        def _spy(args, *a, **kw):
+            if isinstance(args, (list, tuple)) and args and str(args[0]).lower() in ("taskkill", "tasklist"):
+                tools_called.append(str(args[0]))
+            return real_run(args, *a, **kw)
+        subprocess.run = _spy
         start = time.monotonic()
         raised, held = None, None
         try:
@@ -1830,16 +1967,7 @@ def _selftest_run_bounded():
         took = time.monotonic() - start
         pid = int(pidfile.read_text()) if pidfile.exists() else None
 
-        def alive(n):
-            if os.name == "nt":
-                r = subprocess.run(["tasklist", "/FI", f"PID eq {n}", "/NH"], capture_output=True, text=True,
-                                   stdin=subprocess.DEVNULL)
-                return str(n) in r.stdout
-            try:
-                os.kill(n, 0)
-                return True
-            except OSError:
-                return False
+        alive = _pid_alive            # v22: never tasklist, which hung 2+ minutes where taskkill took 61.5 s
         gone = False
         if pid is not None:
             for _ in range(10):
@@ -1847,11 +1975,16 @@ def _selftest_run_bounded():
                     gone = True
                     break
                 time.sleep(0.5)
+        subprocess.run = real_run
         good = raised == "BoundedTimeout" and took < limit + 15 and gone and held is False
         ok &= good
         print(f"  {'OK  ' if good else 'MISS'} a timed-out command's whole tree ends -> {raised}, {took:.1f} s on a"
               f" {limit} s limit, child {'gone' if gone else 'STILL ALIVE' if pid else 'never started'}, output held:"
               f" {held}")
+        good = not tools_called
+        ok &= good
+        print(f"  {'OK  ' if good else 'MISS'} the tree is ended and checked without taskkill or tasklist (v22) ->"
+              f" called {tools_called or 'neither'}")
         r = run_bounded(f'"{Path(sys.executable).as_posix()}" -c "print(41 + 1); raise SystemExit(3)"',
                         str(tmp), 60)
         good = r.returncode == 3 and r.stdout.strip() == "42"
