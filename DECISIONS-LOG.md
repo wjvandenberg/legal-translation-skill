@@ -3936,3 +3936,36 @@ closed by step 22; **Q19** *"Keep as built"* — *control* stays WATCH, a vanish
 decides:** section 3.21 of the build plan is APPROVED as written (Q11-Q16), and 22.1 stands as built (Q17-Q19); 20.3
 applies Q7-Q10. **Nothing a hop did changes**, every taken option being confirmed. **Where it is written:** the
 questions file, each marked ANSWERED; section 3.21's heading; the charter's section 7.
+
+## 2026-12-09 (4), Wouter's ruling — the Cowork run of 2026-12-09 recorded in phases 3 and 4, nothing built
+
+**Pasted to the conductor at about 18:05, after a real run** on the installed May version of the skill — a privacy
+notice and a declaration (Italian), into UK English — whose run log, delivery notes, working-copy diff and tests sit
+**outside the repository and never enter it** *(charter section 5.6)*. **His ruling, "record them in the plan now,
+build nothing yet", and his three items, quoted:**
+
+1. *"Phase 3 (the full Cowork test, and its repairs): the four script defects - apply_translations_textmatch.py's
+   _run_should_be_preserved (drawings inside mc:AlternateContent deleted, 13 of 14 checkbox frames) and
+   get_default_rpr_et (English set in Wingdings); post_process.py's fix_spurious_italic_runs (source italics stripped
+   from quotations); quality_check.py (GDPR not legislation, the same quotation blind spot). Plus the three observed
+   and left alone: fix_spacing's space after a w:tab, the .strip() of every en value, en_runs carrying no font size.
+   Each a red-first repair, using the run's document as the test case. The diff is evidence, not code to copy
+   unread."*
+2. *"Phase 4 (polish, then publish): Step 1a's detection is obsolete - Cowork is no longer a separate mode, so the
+   "Cowork mode" label and mcp__cowork__* tools no longer appear. Replace it with a capability gate (a shell that
+   runs the scripts; a working folder that persists between turns, written then read back; a way to hand over the
+   .docx - a connected folder OR a file-send tool), a hard stop if any fails, never decided silently; a task list of
+   the 11 steps where the tool exists; Chat mode removed from SKILL.md; verify_diligence.py --mode workspace|chat.
+   And it must work in a cloud-only session with no PC folder, e.g. from a phone."*
+3. *"Also note the run's deviation: working-copy patches went beyond rule 5a's scope (non-check scripts). Phase 3
+   should decide whether rule 5a widens or stays."*
+
+*"Put each in its phase's plan with where it came from; show me the rows at your next input point."* **What it
+decides:** the findings are phase 3's and phase 4's, recorded now and built then; **"using the run's document as the
+test case" is read as a SYNTHETIC fixture reproducing its shape**, the document itself staying outside the repository
+*(charter sections 5.4 and 5.6)*. **What the hop found on re-measuring each on main `a302beb`**, both trees: two
+already fixed, one fixed as a device, three partly, two open — the build plan's 3.22 holds the table, the register
+rows the measurements. **The run's offer to edit the installed skill was declined on the conductor's advice;** its
+proposed wording for the gate is input to phase 4, not text to paste. **Where it is written:** the build plan's 3.22;
+register rows A5, A12, B1, B4, F27, G12 and mechanism A-i; the charter's section 3.1 phase-4 cell and section 7;
+Q30-Q32 of `temp/s1209-questions.md`. **Logged before Q20-Q29's answers of about 17:55**, which the next hop logs.
