@@ -591,6 +591,6 @@ GDPR's post-positive form), two open (the boundary space; skill Step 1a). Charte
 **WHAT A NEW SESSION WOULD GET WRONG:** copying the run's working-copy diff (evidence, not code); bringing the run's
 files into the repository (they name the client); reading 3.22 as a phase-2 step; the STOPPED 2026-11-16 run as live.
 
-**Open, none blocking:** Q30-Q32; PLAN-3 to `archive/` (Q21); 22.2-22.4 after step 20; 19.7's review-nits PR; 14 Avoid
+**Open, none blocking:** Q30-Q33; PLAN-3 to `archive/` (Q21); 22.2-22.4 after step 20; 19.7's review-nits PR; 14 Avoid
 phrases a tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of
 11-24; Q1-Q5 and Q1-Q3 of 11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30.
