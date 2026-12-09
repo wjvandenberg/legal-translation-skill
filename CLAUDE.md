@@ -175,7 +175,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | phase | what | status | blocked on |
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
-| **2** | **Building** (goals ii and iv) — steps 3 to 21 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEPS 15-17 CLOSED, #196 #199 #200 · STEP 18 CLOSED: 18.1 to 18.7 merged, #201 to #204, 2026-12-01 · STEP 19 CLOSED: 19.1 to 19.7 merged, #205 to #211, on the step's composed full run, no override, 2026-12-04 · house fast check #212, phase 11 ADOPTED · 20 APPROVED, 3.20; 20.1, 20.2 DONE · claim audit cut · 21 not begun** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
+| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c) to (d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in section 3.14 of the build plan, 2026-10-26; 14.9 measured as #187; 14.9.1 to 14.11 as #188 to #195: STEP 14 CLOSED · STEPS 15-17 CLOSED, #196 #199 #200 · STEP 18 CLOSED: 18.1 to 18.7 merged, #201 to #204, 2026-12-01 · STEP 19 CLOSED: 19.1 to 19.7 merged, #205 to #211, on the step's composed full run, no override, 2026-12-04 · house fast check #212, phase 11 ADOPTED · 20 APPROVED, 3.20; 20.1, 20.2 DONE · claim audit cut · 21 not begun · 22 PLANNED, 3.21** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
 | **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **NOT STARTED**; its plan written when it starts | phase 2 |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED** | phase 3 |
 | **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
@@ -578,19 +578,19 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-09, HOP LT - 20.1 AND 20.2: THE DRIFT MEASURED AND CLASSED, NOTHING THAT SHIPS EDITED
+### HANDOFF — 2026-12-09, HOP LT - 22 PLAN: THE LAWVE.AI FLAGS PLANNED AS STEP 22 — DOCUMENTATION ONLY, NO CODE
 
-**PURPOSE: MET** — Wouter's 2026-12-07 answers recorded (C5, F12 phase 3's repairs, three confirmed); 20.1 (#218): of
-26 document-flag pairs 1 differs tree against tree, D08 at flag us, traced to `post_process.py`, 0 untraced; 20.2
-(#219 and its follow-up): 493 items and 1919 line-pairs classed, **459 the variant
-does not explain, 19 items and 101 line-pairs escalated**. **NEXT ACTION:** 20.3, Wouter's rulings.
+**PURPOSE: MET** — no tree file edited, no tool built; two audits' anchors moved to 0–22. The site's flags re-measured
+from git, 198 of 198 files a tree, controls fired, its 7 hits found: (A) 2 franchise cells, (B) 3 Polish *stan* rows,
+(C) 16 U+200B a tree, one added by our step 11. Step 22 planned in the build plan's 3.21 and row 22, five sub-steps;
+Q11-Q16 filed for 15:00, Q11 and Q14 TAKEN. **NEXT ACTION:** Wouter's Q11-Q16, then 22.1, the local check (no tree).
 
-**LEARNED:** a fold harvested from a table explains that table's own rows; and an audit for false merges cannot see a
-miss — grouping the escalated list by its words found 29 line-pairs of spelling, corrected the same day.
+**LEARNED:** the guide's U+200B is the skill's seam METHOD, so (C) changes only how it is SHOWN, proved by decoding;
+Lawve documents no way to dispute a finding; the Write tool turned typed backslash-u escapes into the real character.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** reading *one tree behind* as ruled line by line — Wouter ruled it IN BULK,
-journalled (Q4, 11:45); or the 25 probe zeros as *harmless* — a corpus limit.
+**WHAT A NEW SESSION WOULD GET WRONG:** treating *stan* as removable — Q12 keeps the terms, inflected; editing
+22.2-22.4's files before step 20's edits merge; taking the conformity report into step 22 (Q15: phase 4).
 
-**Open, none blocking:** 20.3's batch 1, the questions file; 19.7's review-nits PR; 14 Avoid phrases a tree (Q5); Q6,
-Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; Q1-Q5 and Q1-Q3 of
-11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30.
+**Open, none blocking:** 20.3's batch 1 (Q7-Q10) and Q11-Q16 at 15:00; 19.7's review-nits PR; 14 Avoid phrases a
+tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; Q1-Q5
+and Q1-Q3 of 11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30.
