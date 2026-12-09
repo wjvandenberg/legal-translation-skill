@@ -5188,22 +5188,24 @@ and the v3 grade baselines — mechanical at every sub-step, graded once, at 20.
 > reports and delivers nothing, so is not run; no language is declared; and lexicon drift acts on the TRANSLATION,
 > which a frozen intermediate fixes — only 20.8's graded run can see that. 20.4's *every difference 0* means D08 here.
 
-> **20.2 RESULT — DONE 2026-12-09, measured from main `001312a`, nothing in `uk/` or `us/` edited** *(hop LT -
+> **20.2 RESULT — DONE 2026-12-09, measured from main `7e52410`, nothing in `uk/` or `us/` edited** *(hop LT -
 > 20.1/20.2; `tools/classify_drift.py`, rc 0, its tests `tests/test_classify_drift.py`)*. **493 of
 > 493 parity items and 1919 of 1919 changed line-pairs classed**,
 > every changed line of both trees in exactly one unit; four planted controls landed. **The derived table, the
 > escalated list by file and line, and how each class was reached are section 4.4 of
-> `evidence/EVIDENCE-a3-structure.md`** — not restated here.
+> `evidence/EVIDENCE-a3-structure.md`** — not restated here. **Corrected the same day** by #219's follow-up: the
+> orthographic fold missed *-isational*, *artefact* and *trade mark*, 29 line-pairs of spelling escalated, and a cell
+> giving both forms now equals one giving either (34 re-classed, 32 to *missing marker*).
 >
 > | population | permitted variant layer | missing marker | one tree behind | substance | cannot classify |
 > | --- | --- | --- | --- | --- | --- |
-> | the 493 parity items | 168 | 262 | 46 | 14 | 3 |
-> | the 1919 line-pairs | 1430 | 20 | 339 | 92 | 38 |
+> | the 493 parity items | 168 | 262 | 44 | 16 | 3 |
+> | the 1919 line-pairs | 1460 | 52 | 306 | 63 | 38 |
 >
-> **THE NUMBER 7c WAITS ON: 489 of 1919 line-pairs the variant layer does not explain.**
-> **Escalated to 20.3: 17 parity items (a row usually listed from each tree's side) and 130 line-pairs**,
+> **THE NUMBER 7c WAITS ON: 459 of 1919 line-pairs the variant layer does not explain.**
+> **Escalated to 20.3: 19 parity items (a row usually listed from each tree's side) and 101 line-pairs**,
 > A3's four named cases among them. **Two judgements are the classifier's and are Wouter's to overturn at 20.3**
-> *(`temp/s1209-questions.md`)*: the orthographic fold, which explained 586 line-pairs; and *one tree behind* and
+> *(`temp/s1209-questions.md`)*: the orthographic fold, which explained 615 line-pairs; and *one tree behind* and
 > *missing marker* repaired as classes, without a ruling per line. **And one guard it needed:** the fold is
 > harvested from the UK-vs-US table, so that table's rows are never read through it — without that, A3's
 > *Schedule → Exhibit* row read as the variant layer.

@@ -1020,38 +1020,40 @@ blanket UK→US spelling conversion would have produced *"Anglicize … to US"*,
 hand-corrected and the UK tree never received the correction. **A semantic error, in the always-loaded
 file, in the variant section, in the default variant.**
 
-### 4.4 The 20.2 classification — every divergence given one class, 2026-12-09 *(hop LT - 20.1/20.2, main `001312a`)*
+### 4.4 The 20.2 classification — every divergence given one class, 2026-12-09 *(hop LT - 20.1/20.2, main `7e52410`)*
 
 **A dated addition, not a revision of 4.1–4.3.** `tools/classify_drift.py` gives each of the parity check's 493 baselined items and each of the 1919 changed line-pairs (section 3.20's text measure, not 4.1's fold) one of five classes — *permitted variant layer · missing marker · one tree behind · substance · cannot classify*; the last two go to Wouter at 20.3 and are never folded. **The fold is the package's own** (each tree's UK-vs-US table and spelling tables), **then an orthographic fold counted apart**, as it is ours; **the fold's own sources are never read through it** — without that rule the UK tree's *Schedule → Exhibit* row, 4.2's finding, read as the variant layer. Its tests are `tests/test_classify_drift.py`; its counts below are re-derivable by running it.
+
+**CORRECTED THE SAME DAY** *(the follow-up to #219)*: the first version's orthographic fold missed three UK/US spellings — *-isational*, *artefact*, *trade mark* — found when the escalated list was grouped by the words that differ, 29 line-pairs of plain spelling escalated. An audit that looks only for FALSE merges cannot see a MISS; grouping what was escalated by its words can. Its review added one more: a table cell giving both forms now equals one giving either once folded (34 line-pairs re-classed, 32 of them to missing marker). The figures below are the corrected run's.
 
 | parity items, by kind | n | classes |
 | --- | --- | --- |
 | body-differs | 10 | one tree behind 10 |
 | dictionary-row-count | 1 | one tree behind 1 |
-| dictionary-row-missing | 215 | permitted variant layer 168 · one tree behind 30 · substance 14 · cannot classify 3 |
+| dictionary-row-missing | 215 | permitted variant layer 168 · one tree behind 28 · substance 16 · cannot classify 3 |
 | rule-table-length | 4 | one tree behind 4 |
 | signature | 1 | one tree behind 1 |
 | single-variant-row | 262 | missing marker 262 |
-| **all** | **493** | permitted variant layer 168 · missing marker 262 · one tree behind 46 · substance 14 · cannot classify 3 |
+| **all** | **493** | permitted variant layer 168 · missing marker 262 · one tree behind 44 · substance 16 · cannot classify 3 |
 
 | changed line-pairs, by folder | n | classes |
 | --- | --- | --- |
 | `SKILL.md` | 47 | permitted variant layer 37 · missing marker 1 · one tree behind 3 · substance 5 · cannot classify 1 |
-| `references` | 268 | permitted variant layer 204 · missing marker 3 · one tree behind 27 · substance 24 · cannot classify 10 |
-| `scripts` | 304 | permitted variant layer 99 · missing marker 3 · one tree behind 166 · substance 23 · cannot classify 13 |
-| `skill-docs` | 109 | permitted variant layer 60 · one tree behind 38 · substance 8 · cannot classify 3 |
-| `sub-lexicons` | 1191 | permitted variant layer 1030 · missing marker 13 · one tree behind 105 · substance 32 · cannot classify 11 |
-| **all** | **1919** | permitted variant layer 1430 · missing marker 20 · one tree behind 339 · substance 92 · cannot classify 38 |
+| `references` | 268 | permitted variant layer 209 · missing marker 4 · one tree behind 25 · substance 20 · cannot classify 10 |
+| `scripts` | 304 | permitted variant layer 102 · missing marker 3 · one tree behind 166 · substance 20 · cannot classify 13 |
+| `skill-docs` | 109 | permitted variant layer 62 · one tree behind 38 · substance 6 · cannot classify 3 |
+| `sub-lexicons` | 1191 | permitted variant layer 1050 · missing marker 44 · one tree behind 74 · substance 12 · cannot classify 11 |
+| **all** | **1919** | permitted variant layer 1460 · missing marker 52 · one tree behind 306 · substance 63 · cannot classify 38 |
 
-**How the variant layer's 1430 were explained:** the package's own tables 836, the orthographic fold 586 (141 distinct word pairs, listed below), the UK-vs-US table's column order 8. **One tree behind's 339:** a line in one tree only 192, punctuation or markup only 9, words added in one tree 138.
+**How the variant layer's 1460 were explained:** the package's own tables 837, the orthographic fold 615 (145 distinct word pairs, listed below), the UK-vs-US table's column order 8. **One tree behind's 306:** a line in one tree only 192, punctuation or markup only 6, words added in one tree 108.
 
-**The 141 word pairs the orthographic fold equated, each with its count of line-pairs** — every one a spelling variant, none a change of word:
+**The 145 word pairs the orthographic fold equated, each with its count of line-pairs** — every one a spelling variant, none a change of word:
 
-alphabetised / alphabetized 1; americanising / americanizing 1; amortisation / amortization 14; analogue / analog 2; analysing / analyzing 1; anglicising / anglicizing 1; artificialisation / artificialization 1; authorisations / authorizations 12; authorises / authorizes 10; authorising / authorizing 7; behaviour / behavior 17; capitalisation / capitalization 24; capitalise / capitalize 1; capitalised / capitalized 13; capitalises / capitalizes 1; capitalising / capitalizing 1; catalogue / catalog 6; categorisation / categorization 4; categorised / categorized 2; centralised / centralized 8; centres / centers 1; characterisation / characterization 4; collateralised / collateralized 1; consularisation / consularization 1; criminalise / criminalize 2; criminalises / criminalizes 1; criminalising / criminalizing 1; crystallisation / crystallization 2; crystallise / crystallize 1; customisation / customization 1; decarbonisation / decarbonization 1; defences / defenses 5; dematerialisation / dematerialization 1; dematerialised / dematerialized 2; dialogue / dialog 16; digitisation / digitization 2; disfavour / disfavor 1; endeavours / endeavors 1; equalisation / equalization 1; favouring / favoring 2; favours / favors 1; finalised / finalized 2; formalised / formalized 3; harbour / harbor 14; harmonisation / harmonization 2; harmonise / harmonize 2; harmonised / harmonized 10; immobilisation / immobilization 1; individualised / individualized 1; initialling / initialing 2; instalment / installment 17; instalments / installments 2; institutionalised / institutionalized 3; itemised / itemized 1; labelled / labeled 1; labelling / labeling 8; legalisation / legalization 31; legalised / legalized 1; liberalisation / liberalization 1; liberalised / liberalized 4; licences / licenses 16; localisation / localization 5; maximising / maximizing 1; metre / meter 2; metres / meters 1; minimise / minimize 1; minimising / minimizing 1; misdemeanour / misdemeanor 8; modelled / modeled 3; modelling / modeling 1; modernisation / modernization 3; modernised / modernized 6; modernises / modernizes 1; neighbour / neighbor 11; neighbouring / neighboring 9; neighbours / neighbors 1; normalisation / normalization 7; normalise / normalize 1; normalised / normalized 9; normalises / normalizes 2; notarisation / notarization 6; notarised / notarized 11; offences / offenses 40; operationalises / operationalizes 1; organisations / organizations 2; organises / organizes 1; parallelisation / parallelization 2; penalised / penalized 2; periodisation / periodization 1; prioritised / prioritized 1; prioritising / prioritizing 1; privatised / privatized 3; programmes / programs 4; rationalisation / rationalization 2; rationalise / rationalize 1; rationalising / rationalizing 1; realisation / realization 3; realise / realize 1; realised / realized 1; realising / realizing 1; recapitalisation / recapitalization 1; recharacterise / recharacterize 1; recognises / recognizes 2; recognising / recognizing 2; regularisation / regularization 2; reorganisation / reorganization 35; reorganisations / reorganizations 15; revitalisation / revitalization 1; romanisation / romanization 1; scrutinise / scrutinize 1; scrutinised / scrutinized 2; securitisation / securitization 3; securitised / securitized 1; serialisation / serialization 2; serialises / serializes 2; serialising / serializing 1; signalling / signaling 1; skilful / skillful 1; specialised / specialized 21; stabilisation / stabilization 1; standardisation / standardization 2; standardise / standardize 2; standardised / standardized 15; subsidised / subsidized 3; subsidises / subsidizes 1; summarisation / summarization 2; summarise / summarize 2; tokenisation / tokenization 3; tokenisations / tokenizations 1; tokenise / tokenize 6; tokeniser / tokenizer 1; tokenises / tokenizes 2; tokenising / tokenizing 6; unauthorised / unauthorized 4; unrealised / unrealized 3; urbanisation / urbanization 6; utilisable / utilizable 1; utilising / utilizing 1; virtualised / virtualized 1; wilful / willful 12; wilfully / willfully 1
+alphabetised / alphabetized 1; americanising / americanizing 1; amortisation / amortization 14; analogue / analog 2; analysing / analyzing 1; anglicising / anglicizing 1; artefact / artifact 2; artefacts / artifacts 3; artificialisation / artificialization 1; authorisations / authorizations 12; authorises / authorizes 10; authorising / authorizing 7; behaviour / behavior 17; capitalisation / capitalization 24; capitalise / capitalize 1; capitalised / capitalized 13; capitalises / capitalizes 1; capitalising / capitalizing 1; catalogue / catalog 6; categorisation / categorization 4; categorised / categorized 2; centralised / centralized 8; centres / centers 1; characterisation / characterization 4; collateralised / collateralized 1; consularisation / consularization 1; criminalise / criminalize 2; criminalises / criminalizes 1; criminalising / criminalizing 1; crystallisation / crystallization 2; crystallise / crystallize 1; customisation / customization 1; decarbonisation / decarbonization 1; defences / defenses 5; dematerialisation / dematerialization 1; dematerialised / dematerialized 2; dialogue / dialog 16; digitisation / digitization 2; disfavour / disfavor 1; endeavours / endeavors 1; equalisation / equalization 1; favouring / favoring 2; favours / favors 1; finalised / finalized 2; formalised / formalized 3; harbour / harbor 14; harmonisation / harmonization 2; harmonise / harmonize 2; harmonised / harmonized 10; immobilisation / immobilization 1; individualised / individualized 1; initialling / initialing 2; instalment / installment 17; instalments / installments 2; institutionalised / institutionalized 3; itemised / itemized 1; labelled / labeled 1; labelling / labeling 8; legalisation / legalization 31; legalised / legalized 1; liberalisation / liberalization 1; liberalised / liberalized 4; licences / licenses 16; localisation / localization 5; maximising / maximizing 1; metre / meter 2; metres / meters 1; minimise / minimize 1; minimising / minimizing 1; misdemeanour / misdemeanor 8; modelled / modeled 3; modelling / modeling 1; modernisation / modernization 3; modernised / modernized 6; modernises / modernizes 1; neighbour / neighbor 11; neighbouring / neighboring 9; neighbours / neighbors 1; normalisation / normalization 7; normalise / normalize 1; normalised / normalized 9; normalises / normalizes 2; notarisation / notarization 6; notarised / notarized 11; offences / offenses 40; operationalises / operationalizes 1; organisational / organizational 20; organisations / organizations 2; organises / organizes 1; parallelisation / parallelization 2; penalised / penalized 2; periodisation / periodization 1; prioritised / prioritized 1; prioritising / prioritizing 1; privatised / privatized 3; programmes / programs 4; rationalisation / rationalization 2; rationalise / rationalize 1; rationalising / rationalizing 1; realisation / realization 3; realise / realize 1; realised / realized 1; realising / realizing 1; recapitalisation / recapitalization 1; recharacterise / recharacterize 1; recognises / recognizes 2; recognising / recognizing 2; regularisation / regularization 2; reorganisation / reorganization 36; reorganisations / reorganizations 15; revitalisation / revitalization 1; romanisation / romanization 1; scrutinise / scrutinize 1; scrutinised / scrutinized 2; securitisation / securitization 3; securitised / securitized 1; serialisation / serialization 2; serialises / serializes 2; serialising / serializing 1; signalling / signaling 1; skilful / skillful 1; specialised / specialized 21; stabilisation / stabilization 1; standardisation / standardization 2; standardise / standardize 2; standardised / standardized 15; subsidised / subsidized 3; subsidises / subsidizes 1; summarisation / summarization 2; summarise / summarize 2; tokenisation / tokenization 3; tokenisations / tokenizations 1; tokenise / tokenize 6; tokeniser / tokenizer 1; tokenises / tokenizes 2; tokenising / tokenizing 6; trade mark / trademark 6; unauthorised / unauthorized 4; unrealised / unrealized 3; urbanisation / urbanization 6; utilisable / utilizable 1; utilising / utilizing 1; virtualised / virtualized 1; wilful / willful 12; wilfully / willfully 1
 
-**THE NUMBER 7c WAITS ON: 489 of 1919 changed line-pairs the variant layer does not explain** — 130 escalated, the rest one tree behind or a missing marker. Not comparable with 4.1's 618 of 1,947, which came from A3's own fold over the rev44 archives.
+**THE NUMBER 7c WAITS ON: 459 of 1919 changed line-pairs the variant layer does not explain** — 101 escalated, the rest one tree behind or a missing marker. Not comparable with 4.1's 618 of 1,947, which came from A3's own fold over the rev44 archives.
 
-**Escalated to 20.3:** 17 parity items — a row two trees hold differently is usually listed from each tree's side — and 130 line-pairs, located below by line, *uk/us*, at `001312a` (*None*: the line is in one tree only). The parity rows:
+**Escalated to 20.3:** 19 parity items — a row two trees hold differently is usually listed from each tree's side — and 101 line-pairs, located below by line, *uk/us*, at `7e52410` (*None*: the line is in one tree only). The parity rows:
 
 - *substance* — `references/corporate-ma-jv.md::closing (US default) / completion (UK)`
 - *substance* — `references/corporate-ma-jv.md::completion (UK) / closing (US)`
@@ -1070,48 +1072,39 @@ alphabetised / alphabetized 1; americanising / americanizing 1; amortisation / a
 - *substance* — `references/ip-it-technology.md::software licence agreement (UK) / software licen`
 - *substance* — `references/ip-it-technology.md::software license agreement (US default) / softwa`
 - *cannot classify* — `references/ip-it-technology.md::sublicense (US default) / sub-licence (UK)`
+- *substance* — `references/ip-it-technology.md::trade mark (UK) / trademark (US)`
+- *substance* — `references/ip-it-technology.md::trademark (US default) / trade mark (UK)`
 
 | file | substance, uk/us | cannot classify, uk/us |
 | --- | --- | --- |
 | `SKILL.md` | 183/183, 365/365, 366/366, 463/463, 474/475 | 464/464 |
 | `references/corporate-ma-jv.md` | 32/32 | 536/536, 602/602 |
-| `references/employment.md` | 44/44, 80/80, 121/121 | - |
+| `references/employment.md` | 121/121 | - |
 | `references/finance-banking.md` | 329/329 | - |
 | `references/general-legal.md` | 71/71, 72/72, 85/85, 178/178, 179/179, 236/239, 237/240, 247/250 | 180/180, 181/181, 182/182, 183/183, 238/241, 249/252, 251/254 |
-| `references/ip-it-technology.md` | 48/48, 101/101, 103/103, 105/105, 138/138, 163/163, 191/191, 243/243, 337/337 | - |
+| `references/ip-it-technology.md` | 48/48, 101/101, 105/105, 163/163, 191/191, 243/243, 337/337 | - |
 | `references/litigation-settlement.md` | - | 219/219 |
-| `references/permitting-environmental.md` | 20/20 | - |
 | `references/taxes.md` | 460/460 | - |
+| `references/transport-and-insurance.md` | 137/137 | - |
 | `scripts/lexicon_compliance.py` | 194/194, 195/195, 199/200, 201/202, 202/203, 207/209, 210/212, 240/242, 268/270, 278/280, 317/319, 427/429 | 200/201, 203/204 |
-| `scripts/post_process.py` | 10/10, 1297/1327, 1540/1570, 1593/1686, 1643/1735, 1715/1816, 1716/1817 | 9/9, 793/793, 1552/1583, 1553/1584, 1554/1585, 1644/1736, 1645/1737, 1717/1818 |
+| `scripts/post_process.py` | 10/10, 1540/1570, 1593/1686, 1643/1735, 1715/1816, 1716/1817 | 9/9, 793/793, 1552/1583, 1553/1584, 1554/1585, 1644/1736, 1645/1737, 1717/1818 |
 | `scripts/quality_check.py` | 583/596, 593/609 | 14/14, 594/610, 595/611 |
-| `scripts/validate_segment_shapes.py` | 456/456, 463/463 | - |
-| `skill-docs/03-lexicons-and-segments.md` | 226/227, 237/238 | - |
-| `skill-docs/04-translate.md` | 64/64, 83/83, 84/84, 430/458 | - |
+| `skill-docs/03-lexicons-and-segments.md` | 226/227 | - |
+| `skill-docs/04-translate.md` | 64/64, 83/83, 84/84 | - |
 | `skill-docs/04b-translate-gates.md` | - | 71/71, 72/72, 73/73 |
 | `skill-docs/06-postprocess-and-reorder.md` | 16/16, 133/132 | - |
-| `sub-lexicons/chinese-ip-it-technology.md` | 217/217 | - |
-| `sub-lexicons/dutch-ip-it-technology.md` | 392/392 | - |
-| `sub-lexicons/dutch-ndas-service-agreements.md` | 374/374 | - |
 | `sub-lexicons/french-corporate-ma-jv.md` | - | 371/371 |
 | `sub-lexicons/french-ip-it-technology.md` | 101/101, 230/230 | 231/231, 232/232 |
 | `sub-lexicons/french-permitting-environmental.md` | 272/272 | 273/273 |
 | `sub-lexicons/german-corporate-ma-jv.md` | - | 376/376, 432/432, 433/433 |
 | `sub-lexicons/german-employment.md` | 73/73 | - |
-| `sub-lexicons/german-ip-it-technology.md` | 34/34, 98/98, 209/209, 228/228, 237/237 | - |
-| `sub-lexicons/hungarian-real-estate.md` | 161/161 | - |
-| `sub-lexicons/italian-consumer-retail.md` | 111/111 | - |
+| `sub-lexicons/german-ip-it-technology.md` | 98/98, 228/228 | - |
 | `sub-lexicons/italian-corporate-ma-jv.md` | - | 423/423 |
-| `sub-lexicons/italian-employment.md` | 44/44, 148/148 | - |
 | `sub-lexicons/italian-general-legal.md` | - | 172/172 |
 | `sub-lexicons/italian-ip-it-technology.md` | 174/174, 178/178, 347/347 | - |
-| `sub-lexicons/japanese-taxes.md` | 250/250, 274/274, 386/386, 415/415 | - |
-| `sub-lexicons/polish-ip-it-technology.md` | 185/185 | - |
-| `sub-lexicons/polish-ndas-service-agreements.md` | 277/277 | - |
-| `sub-lexicons/portuguese-ip-it-technology.md` | 34/34, 113/113, 213/213 | - |
+| `sub-lexicons/portuguese-ip-it-technology.md` | 113/113 | - |
 | `sub-lexicons/spanish-corporate-ma-jv.md` | - | 367/367 |
-| `sub-lexicons/spanish-employment.md` | 157/157 | - |
-| `sub-lexicons/spanish-ip-it-technology.md` | 36/36, 102/102 | 231/231 |
+| `sub-lexicons/spanish-ip-it-technology.md` | 102/102 | 231/231 |
 | `sub-lexicons/spanish-taxes.md` | 385/385 | - |
 
 **A3's four named cases all land escalated:** F34 at `SKILL.md` 365/365 and 366/366; C21 in `scripts/lexicon_compliance.py` 194–203; the lost *practise (verb)* at `references/general-legal.md` 247/250 and the *Schedule → Exhibit* row at 249/252. U1's eight hardcoded renderings are the same in both trees, so no cross-tree class can see them; its parity item (the signature) is one tree behind, 20.4's and 20.5's.

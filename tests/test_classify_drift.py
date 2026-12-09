@@ -75,6 +75,14 @@ def main():
     ok("a cell's alternatives compare as a set", FOLD("| colour / color | x |") == FOLD("| color / colour | x |"))
     ok("orthography folds only when asked", FOLD("organisation") != FOLD("organization")
        and FOLD("organisation", True) == FOLD("organization", True))
+    ok("the three forms the first run missed fold: -isational, artefact, trade mark",
+       FOLD("organisational measures", True) == FOLD("organizational measures", True)
+       and FOLD("build artefacts", True) == FOLD("build artifacts", True)
+       and FOLD("a registered trade mark", True) == FOLD("a registered trademark", True)
+       and FOLD("trade marks", True) == FOLD("trademarks", True)
+       and FOLD("a trade  mark", True) == FOLD("a trademark", True))
+    ok("a cell giving both forms equals one giving either, once folded",
+       FOLD("| trade mark / trademark | x |", True) == FOLD("| trademark | x |", True))
     ok("the dotted forms fold too", FOLD("registered in the U.K. only") == FOLD("registered in the U.S. only"))
     ok("the pronoun 'us' is never counted as a variant marker", not cd.MARKER_TOKEN.findall("let us agree")
        and len(cd.MARKER_TOKEN.findall("the US form, the U.K. form")) == 2)
