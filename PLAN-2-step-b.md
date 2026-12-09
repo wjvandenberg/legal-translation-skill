@@ -5284,9 +5284,9 @@ asking Lawve to clear a false positive is possible but not assured, and it is Wo
 > `--ref` for a commit), runs a planted control first (13 needles, one per rule, and a clean line), and is VOID on a
 > short read. Today's hits are `tests/baselines/lawve-known.json`, **36 entries keyed by tree, file, class and label
 > with a count, never a line number**, so step 20's edits moving a line do not disturb it. Its suite
-> `tests/test_lawve_flags.py` (30 checks: the real trees green and their denominator equal to an independent listing
+> `tests/test_lawve_flags.py` (32 checks: the real trees green and their denominator equal to an independent listing
 > of the index; a scratch git repository for every red, VOID and WATCH case; a dead matcher VOID; the
-> invisible-character class equal to its rule over every code point) is in
+> invisible-character class equal to its rule over every code point; a bad ref and a doubled known entry VOID) is in
 > `verify.config.json`'s suites and the fast check's always-list, now six. The three classes are register rows
 > **Z1-Z3**, a new cluster Z, consequence group 4, declared closed by step 22, which is no option *(Q18)*.
 >
@@ -5314,8 +5314,12 @@ asking Lawve to clear a false positive is possible but not assured, and it is Wo
 > **372 s**, because the check started one `git show` per file, 396 a run, and tested every character in a Python
 > loop. It now reads each tree in one `git cat-file --batch` and finds the invisible characters with one compiled
 > class - **every run's output byte-identical before and after** (the index, no baseline, the May commit), the class
-> proved equal to the rule over all 1,112,064 code points (the suite's thirtieth check) - and the suite took
-> **93 s** on a machine at about 70% load, most of it the scratch repository's seventeen runs of the tool.
+> proved equal to the rule over all 1,112,064 code points (a check of its own) - and the suite took
+> **93 s** on a machine at about 70% load, most of it the scratch repository's runs of the tool. **And the
+> pull request's review, four findings, all fixed before merge:** a git failure (a bad `--ref`) is VOID, never
+> a crash whose exit 1 reads as RED; a known file holding one key twice is VOID; an unmerged index path is
+> listed once, unreadable, never once per conflict stage; the suite's clean-up uses `onexc`. The two new checks
+> were red on the committed tool, 2 of 2, before the fix; the suite is 32 checks, 55 s at a lighter load.
 
 **ORDER, AND THE FILES IT SHARES.** 22.1 touches no tree and can run at once, beside step 20. **22.2 to 22.4 wait for
 step 20's edits to merge** — 20.4 rewrites `apply_translations_textmatch.py`, and 20.6 and 20.7 sweep the very

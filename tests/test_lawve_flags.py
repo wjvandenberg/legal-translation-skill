@@ -80,7 +80,7 @@ ok("every known entry carries a kind the rules give it",
 print("\n-- a scratch repository")
 
 
-def onerror(func, path, _):
+def onexc(func, path, _):
     Path(path).chmod(stat.S_IWRITE)
     func(path)
 
@@ -160,6 +160,17 @@ try:
     rc, out = run("--baseline", str(tmp / "absent.json"), root=tmp)
     ok("an unreadable known file: VOID", rc == 2 and "VERDICT: VOID" in out, out)
 
+    doc = json.loads(BASE.read_text(encoding="utf-8"))
+    doc["entries"].append(dict(doc["entries"][0]))
+    dup = tmp / "dup.json"
+    dup.write_bytes(json.dumps(doc).encode("utf-8"))
+    rc, out = run("--baseline", str(dup), root=tmp)
+    ok("a known file with one key twice: VOID", rc == 2 and "VERDICT: VOID" in out, out)
+
+    rc, out = run("--baseline", str(BASE), "--ref", "no-such-ref", root=tmp)
+    ok("a ref git cannot resolve: VOID (2), not a crash read as RED (1)",
+       rc == 2 and "READ: git could not list or read the trees" in out and "Traceback" not in out, out)
+
     put("uk/bin.md", raw=bytes([0xFF, 0xFE, 0x41, 0x42]))
     rc, out = run("--baseline", str(BASE), root=tmp)
     ok("a tracked file that is not UTF-8: VOID, named UNREAD, 3 of 4",
@@ -181,7 +192,7 @@ try:
     rc, out = run("--baseline", str(BASE), root=tmp)
     ok("a tree listing no tracked file: VOID", rc == 2 and "EMPTY  us/" in out, out)
 finally:
-    shutil.rmtree(tmp, onerror=onerror)
+    shutil.rmtree(tmp, onexc=onexc)
 ok("the scratch repository is removed", not tmp.exists())
 
 # ---- a dead matcher --------------------------------------------------------------------------------------------

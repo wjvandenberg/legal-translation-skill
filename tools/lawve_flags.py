@@ -196,12 +196,14 @@ def list_tree(root, tree, ref):
         out = git(root, "ls-tree", "-r", "-z", ref, "--", tree + "/")  # "<mode> <type> <id>\t<path>"
     else:
         out = git(root, "ls-files", "-z", "-s", "--", tree + "/")  # "<mode> <id> <stage>\t<path>"
-    items = []
+    items = {}
     for rec in out.decode("utf-8").split("\0"):
         if rec:
             meta, path = rec.split("\t", 1)
-            items.append((path, meta.split()[2] if ref else meta.split()[1]))
-    return sorted(items)
+            f = meta.split()
+            # an unmerged index path is listed once per conflict stage: list it ONCE, unreadable (None), never thrice
+            items[path] = f[2] if ref else (f[1] if f[2] == "0" and path not in items else None)
+    return sorted(items.items())
 
 
 def read_blobs(root, ids):
@@ -232,12 +234,12 @@ def collect(root, ref):
     for tree in TREES:
         items = list_tree(root, tree, ref)
         paths = [p for p, _ in items]
-        blobs = read_blobs(root, [oid for _, oid in items])
+        blobs = read_blobs(root, [oid for _, oid in items if oid])
         read = 0
         for p, oid in items:
             raw = blobs.get(oid)
             if raw is None:
-                unread.append((p, "unreadable blob"))
+                unread.append((p, "unmerged index entry" if oid is None else "unreadable blob"))
                 continue
             try:
                 text = raw.decode("utf-8")
@@ -258,7 +260,10 @@ def load_baseline(path):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     known = {}
     for e in data["entries"]:
-        known[(e["tree"], e["path"], e["class"], e["label"])] = [e["kind"], int(e["count"])]
+        key = (e["tree"], e["path"], e["class"], e["label"])
+        if key in known:  # two rows for one key would let file order decide the count
+            raise ValueError("duplicate known entry")
+        known[key] = [e["kind"], int(e["count"])]
     return known
 
 
@@ -294,7 +299,12 @@ def main(argv=None):
         return 2
     print("CONTROL: %d of %d needles fired, the clean line silent" % (len(CONTROL), len(CONTROL)))
 
-    counts, lines, denom, unread = collect(root, a.ref)
+    try:
+        counts, lines, denom, unread = collect(root, a.ref)
+    except (subprocess.CalledProcessError, OSError) as e:  # a bad --ref, no git: VOID (2), never a crash's 1 = RED
+        print("READ: git could not list or read the trees (%s)" % type(e).__name__)
+        print("VERDICT: VOID - a short read is never clean")
+        return 2
     source = ("commit " + a.ref) if a.ref else "the index"
     for tree in TREES:
         r, n = denom[tree]

@@ -582,7 +582,7 @@ Wouter's explicit OK.)*
 
 **PURPOSE: MET** — 22.1's work, left staged and uncommitted by the 13:41 restart, read through whole and landed:
 `tools/lawve_flags.py`, never shipped, red first again at 2 + 3 + 16 a tree, 198 of 198, control 13 of 13; 36 known
-entries; its 30-check suite in the fast check's always-list; register Z1-Z3. Wouter's ~13:30 answers, Q7-Q19, each
+entries; its 32-check suite in the fast check's always-list; register Z1-Z3. Wouter's ~13:30 answers, Q7-Q19, each
 the recommended option, recorded; 3.21 APPROVED. **NEXT ACTION:** 20.3, applying Q7-Q10; 22.2-22.4 after step 20.
 
 **LEARNED:** a restart costs a running TEST arm (exit 0xC000026B), never staged work; the always-suite took 372 s,
