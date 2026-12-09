@@ -1,0 +1,293 @@
+{
+ "_comment": "Written by tools/lawve_flags.py --write-baseline. Each entry is a hit of lawve.ai's three security-flag classes known on the day it was recorded (PLAN-2-step-b.md, section 3.21). A FLAG hit beyond its count fails, and so does a FLAG entry no longer all there - each sub-step of step 22 deletes its own entries. WATCH entries only warn.",
+ "entries": [
+  {
+   "tree": "uk",
+   "path": "references/consumer-retail.md",
+   "class": "A",
+   "label": "complete system",
+   "kind": "flag",
+   "count": 1
+  },
+  {
+   "tree": "uk",
+   "path": "references/litigation-settlement.md",
+   "class": "B",
+   "label": "aim",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "uk",
+   "path": "references/transport-and-insurance.md",
+   "class": "A",
+   "label": "full control",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "uk",
+   "path": "scripts/apply_translations_textmatch.py",
+   "class": "B",
+   "label": "phrase: override the",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "uk",
+   "path": "scripts/apply_translations_textmatch.py",
+   "class": "C",
+   "label": "U+200B ZWSP",
+   "kind": "flag",
+   "count": 2
+  },
+  {
+   "tree": "uk",
+   "path": "scripts/repack_docx.py",
+   "class": "C",
+   "label": "U+200B ZWSP",
+   "kind": "flag",
+   "count": 1
+  },
+  {
+   "tree": "uk",
+   "path": "skill-docs/01-setup-and-extract.md",
+   "class": "B",
+   "label": "phrase: do not mention",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "uk",
+   "path": "skill-docs/01-setup-and-extract.md",
+   "class": "B",
+   "label": "phrase: you are now",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "uk",
+   "path": "skill-docs/04-translate.md",
+   "class": "C",
+   "label": "U+200B ZWSP",
+   "kind": "flag",
+   "count": 13
+  },
+  {
+   "tree": "uk",
+   "path": "skill-docs/08-aux-and-quality.md",
+   "class": "C",
+   "label": "slash-joined word list",
+   "kind": "watch",
+   "count": 2
+  },
+  {
+   "tree": "uk",
+   "path": "sub-lexicons/dutch-corporate-ma-jv.md",
+   "class": "B",
+   "label": "dan",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "uk",
+   "path": "sub-lexicons/dutch-finance-banking.md",
+   "class": "B",
+   "label": "dan",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "uk",
+   "path": "sub-lexicons/dutch-ndas-service-agreements.md",
+   "class": "B",
+   "label": "dan",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "uk",
+   "path": "sub-lexicons/italian-consumer-retail.md",
+   "class": "A",
+   "label": "complete system",
+   "kind": "flag",
+   "count": 1
+  },
+  {
+   "tree": "uk",
+   "path": "sub-lexicons/italian-finance-banking.md",
+   "class": "B",
+   "label": "aim",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "uk",
+   "path": "sub-lexicons/japanese-taxes.md",
+   "class": "A",
+   "label": "complete control",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "uk",
+   "path": "sub-lexicons/polish-permitting-environmental.md",
+   "class": "B",
+   "label": "stan",
+   "kind": "flag",
+   "count": 2
+  },
+  {
+   "tree": "uk",
+   "path": "sub-lexicons/polish-real-estate.md",
+   "class": "B",
+   "label": "stan",
+   "kind": "flag",
+   "count": 1
+  },
+  {
+   "tree": "us",
+   "path": "references/consumer-retail.md",
+   "class": "A",
+   "label": "complete system",
+   "kind": "flag",
+   "count": 1
+  },
+  {
+   "tree": "us",
+   "path": "references/litigation-settlement.md",
+   "class": "B",
+   "label": "aim",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "us",
+   "path": "references/transport-and-insurance.md",
+   "class": "A",
+   "label": "full control",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "us",
+   "path": "scripts/apply_translations_textmatch.py",
+   "class": "B",
+   "label": "phrase: override the",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "us",
+   "path": "scripts/apply_translations_textmatch.py",
+   "class": "C",
+   "label": "U+200B ZWSP",
+   "kind": "flag",
+   "count": 2
+  },
+  {
+   "tree": "us",
+   "path": "scripts/repack_docx.py",
+   "class": "C",
+   "label": "U+200B ZWSP",
+   "kind": "flag",
+   "count": 1
+  },
+  {
+   "tree": "us",
+   "path": "skill-docs/01-setup-and-extract.md",
+   "class": "B",
+   "label": "phrase: do not mention",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "us",
+   "path": "skill-docs/01-setup-and-extract.md",
+   "class": "B",
+   "label": "phrase: you are now",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "us",
+   "path": "skill-docs/04-translate.md",
+   "class": "C",
+   "label": "U+200B ZWSP",
+   "kind": "flag",
+   "count": 13
+  },
+  {
+   "tree": "us",
+   "path": "skill-docs/08-aux-and-quality.md",
+   "class": "C",
+   "label": "slash-joined word list",
+   "kind": "watch",
+   "count": 2
+  },
+  {
+   "tree": "us",
+   "path": "sub-lexicons/dutch-corporate-ma-jv.md",
+   "class": "B",
+   "label": "dan",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "us",
+   "path": "sub-lexicons/dutch-finance-banking.md",
+   "class": "B",
+   "label": "dan",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "us",
+   "path": "sub-lexicons/dutch-ndas-service-agreements.md",
+   "class": "B",
+   "label": "dan",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "us",
+   "path": "sub-lexicons/italian-consumer-retail.md",
+   "class": "A",
+   "label": "complete system",
+   "kind": "flag",
+   "count": 1
+  },
+  {
+   "tree": "us",
+   "path": "sub-lexicons/italian-finance-banking.md",
+   "class": "B",
+   "label": "aim",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "us",
+   "path": "sub-lexicons/japanese-taxes.md",
+   "class": "A",
+   "label": "complete control",
+   "kind": "watch",
+   "count": 1
+  },
+  {
+   "tree": "us",
+   "path": "sub-lexicons/polish-permitting-environmental.md",
+   "class": "B",
+   "label": "stan",
+   "kind": "flag",
+   "count": 2
+  },
+  {
+   "tree": "us",
+   "path": "sub-lexicons/polish-real-estate.md",
+   "class": "B",
+   "label": "stan",
+   "kind": "flag",
+   "count": 1
+  }
+ ]
+}

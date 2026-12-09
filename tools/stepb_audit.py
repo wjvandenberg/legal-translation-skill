@@ -507,8 +507,12 @@ letters = sorted({re.match(r'[A-Z]+', f).group() for f in SKILL})
 for L in letters:
     ids = [f for f in SKILL if re.match(r'[A-Z]+', f).group() == L]
     owners = sorted({k.split()[0] for k in OPTIONS for i in ids if i in OPTIONS[k]}, key=int)
-    if not owners: fail("8b", f"cluster {L} owned by NO option")
-print(f"  every cluster has at least one owning option: {all(any(i in v for v in OPTIONS.values()) for i in SKILL)}")
+    # a cluster wholly declared closed by step 22, which is no option (stepb_verify's STEP_22_ONLY), is owned
+    # by that step - declared, as T2-T5 are, rather than forced into an option (Z1-Z3, 2026-12-09, sub-step 22.1)
+    if not owners and not set(ids) <= set(getattr(V, "STEP_22_ONLY", [])):
+        fail("8b", f"cluster {L} owned by NO option")
+print(f"  every cluster has at least one owning option or a declared step: "
+      f"{all(any(i in v for v in OPTIONS.values()) or i in getattr(V, 'STEP_22_ONLY', []) for i in SKILL)}")
 # 8c: the four OPEN instrument defects
 openi = [f for f in INSTR if "open" in rows[f]["text"].lower().split("|")[-1]]
 openi = [f for f in INSTR if re.search(r"\|\s*open\s*\|?\s*$", rows[f]["text"])]
