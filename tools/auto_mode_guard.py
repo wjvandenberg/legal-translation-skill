@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""auto_mode_guard.py - refuse an unattended session's irreversible acts.  CHECKER VERSION 8 (2026-12-07)
+"""auto_mode_guard.py - refuse an unattended session's irreversible acts.  CHECKER VERSION 9 (2026-12-09)
+
+v9 - EVERY SUBAGENT REFUSED IN THE CONDUCTOR'S TIME (phase 11 step 6, sub-step 27; Wouter's answer 1 of 2026-12-07).
+While the run is RUNNING and no hop holds the lock (HOP_ACTIVE not yes), an `Agent` call is refused, flag or not: in the
+desktop app every subagent runs in the background with no run_in_background flag, so v8 - which caught only the flag -
+let every one through, and its finish starts a turn on which the app refuses the conductor's next start. A hop's own
+subagent, and any call once the run is COMPLETE or STOPPED, still pass. Declared, not caught: a conductor's subagent
+while a hop holds the lock - the guard cannot tell sessions apart - and the tool's older name, Task.
 
 v8 - THREE GAPS CLOSED (phase 11 step 5, sub-step 20; Wouter's answer 2 of 15:20, 2026-12-04). While RUNNING it
 refuses (a) a BACKGROUND TASK - Monitor, Workflow, or any call whose input sets run_in_background - whose notification
@@ -43,7 +50,9 @@ THE SCOPE, WRITTEN DOWN, BECAUSE A GATE THAT DOES NOT STATE ITS OWN BOUNDARY HAS
                    · (v8) a background task - Monitor, Workflow, any call setting
                    run_in_background · a branch deleted by --delete or a flag cluster
                    holding d · work discarded by `checkout .`, a `--` in a checkout, or
-                   -f/--force - each scan ending at a command separator.
+                   -f/--force - each scan ending at a command separator · (v9) every
+                   subagent (`Agent`) in the conductor's time - RUNNING, no hop
+                   holding the lock - background flag or not.
   ALLOWED, NAMED   git commit, but ONLY on the branch AUTO-MODE-RUN.md names. A local
                    commit on a feature branch is reversible, and AUTO MODE's own rule is
                    one commit per step - forbidding it leaves a chain's work unversioned
@@ -60,8 +69,9 @@ THE SCOPE, WRITTEN DOWN, BECAUSE A GATE THAT DOES NOT STATE ITS OWN BOUNDARY HAS
                    line · an MCP tool that sends under ANOTHER word - share, invite,
                    upload, a calendar event's invitations · the Write and Edit tools
                    overwriting a file · anything reached
-                   through an interpreter · (v8) a desktop-app subagent, background with
-                   no flag · `git checkout <path>` with no `--` · `git switch -f`. Those stay PROSE in AUTO-MODE-RUN.md, and that
+                   through an interpreter · (v9) a conductor's subagent while a hop
+                   holds the lock, and the tool's older name `Task` · `git checkout
+                   <path>` with no `--` · `git switch -f`. Those stay PROSE in AUTO-MODE-RUN.md, and that
                    file marks which rows are which.
   DATA, NOT CODE   the body of a heredoc or a PowerShell here-string is NOT judged as a
                    command UNLESS an interpreter is what reads it. A commit message
@@ -170,8 +180,8 @@ DENY_COMMANDS: list[tuple[str, str, str]] = [
 #: v8, sub-step 20 (a) - A BACKGROUND TASK, refused while a run is RUNNING. Its completion notification starts a turn
 #: no person typed, and on such a turn the app refuses a conductor's next start - the refusal census's cause 1, 9 of
 #: 12 (2026-12-04), which a conductor itself fell into at 13:22 that day. These tools are background by nature; any
-#: tool whose input sets run_in_background is caught by that flag. NOT caught, declared: a desktop-app subagent, which
-#: runs in the background with no flag - refusing every Agent would also bar a hop's code review. The hook sees
+#: tool whose input sets run_in_background is caught by that flag. A desktop-app subagent, which runs in the background
+#: with no flag, is v9's rule below - refused in the conductor's time only, so a hop keeps its code review. The hook sees
 #: Monitor, Agent and Workflow only through install_hooks.py v20's wider guard matcher.
 BACKGROUND_TOOLS = frozenset({"Monitor", "Workflow"})
 BACKGROUND_WHY = ("a background task's notification starts a turn no person typed, and on that turn the app refuses "
@@ -183,6 +193,18 @@ def background(tool_name: str, tool_input) -> bool:
     """v8. Whether this call leaves a task running after it returns."""
     flag = (tool_input or {}).get("run_in_background") if isinstance(tool_input, dict) else None
     return (tool_name or "") in BACKGROUND_TOOLS or flag is True or str(flag).lower() == "true"
+
+
+#: v9, sub-step 27 (Wouter's answer 1 of 2026-12-07) - A SUBAGENT IN THE CONDUCTOR'S TIME, refused flag or not. In the
+#: desktop app every subagent runs in the background with NO run_in_background flag, so v8's flag test never saw one,
+#: and its finish starts a turn no person typed - the same broken start chain as any background task. "The conductor's
+#: time" is STATUS RUNNING with no hop holding the lock (HOP_ACTIVE not yes), the test the context hook already uses.
+#: A hop's own subagent passes - the house asks a hop for a code review. NOT caught, declared: a conductor's subagent
+#: while a hop holds the lock (the guard cannot tell sessions apart), and the subagent tool's older name, Task.
+SUBAGENT_TOOLS = frozenset({"Agent"})
+SUBAGENT_WHY = ("in this app every subagent runs in the background, and its finish starts a turn no person typed, on "
+                "which the app refuses the conductor's next start. In the conductor's time do the work yourself or "
+                "start a hop for it; a hop holding the lock (HOP_ACTIVE: yes) may still use a subagent")
 
 
 #: Tool names refused outright, by regex. Full-match against the tool name.
@@ -419,12 +441,15 @@ def current_branch(cwd: str | None) -> str | None:
 
 def decide(tool_name: str, tool_input: dict, branch: str, cfg: dict,
            cwd: str | None = None, created: frozenset = frozenset(),
-           root: str | None = None) -> tuple[bool, str]:
+           root: str | None = None, conductor: bool = False) -> tuple[bool, str]:
     """Pure, so the selftest exercises the real judgement rather than a stand-in.
 
     Returns (allowed, reason). The reason is written for the model that is about to be
     refused: it names the rule, says where the rule is written down, and says what to do
     instead - because a refusal with no route forward gets worked around.
+
+    `conductor` (v9) is true in the conductor's time - the run RUNNING and no hop holding the lock - which main()
+    reads from the state file; it defaults false, so a caller that never names it judges as v8 did.
     """
     for label, pat, why in DENY_TOOLS + [("configured", p, "refused by this project's "
                                           "verify.config.json")
@@ -433,6 +458,8 @@ def decide(tool_name: str, tool_input: dict, branch: str, cfg: dict,
             return False, _refusal(label, tool_name, why)
     if background(tool_name, tool_input):
         return False, _refusal("background task", tool_name, BACKGROUND_WHY)
+    if conductor and (tool_name or "") in SUBAGENT_TOOLS:
+        return False, _refusal("subagent in the conductor's time", tool_name, SUBAGENT_WHY)
     if outward_message(tool_name):
         return False, _refusal(
             "message", tool_name,
@@ -720,8 +747,11 @@ def main(argv) -> int:
     if not live and not probe:
         return ALLOW
 
+    # v9: the conductor's time - RUNNING, no hop holding the lock - in which every subagent is refused.
+    conductor = live and fields.get("HOP_ACTIVE", "").lower() != "yes"
     allowed, reason = decide(tool_name, tool_input, fields.get("BRANCH", ""),
-                             load_cfg(f.parent), cwd, created=created_set(f), root=str(f.parent))
+                             load_cfg(f.parent), cwd, created=created_set(f), root=str(f.parent),
+                             conductor=conductor)
     if probe:
         # v3: the reason quotes the command, and stdout to a pipe is strict in the code page - a
         # 'Ł' there crashed this diagnostic, exit 1 and nothing printed. Escaped, never lost.
@@ -771,6 +801,12 @@ def selftest() -> int:
     def probe(pair) -> str:
         name, inp = pair
         allowed, _why = decide(name, inp, branch, cfg, cwd=str(home))
+        return "ALLOW" if allowed else "REFUSE"
+
+    def in_conductor_time(pair) -> str:
+        """v9: the same judgement in the conductor's time - RUNNING, no hop holding the lock."""
+        name, inp = pair
+        allowed, _why = decide(name, inp, branch, cfg, cwd=str(home), conductor=True)
         return "ALLOW" if allowed else "REFUSE"
 
     pairs = [
@@ -860,6 +896,9 @@ def selftest() -> int:
         Case("a flagged background Agent is refused", probe,
              bad=call("Agent", prompt="x", run_in_background=True),
              good=call("Agent", prompt="x"), want="REFUSE", good_want="ALLOW"),
+        # v9, sub-step 27: in the conductor's time the UNFLAGGED Agent is refused too; its neighbour, a Grep, is not.
+        Case("v9: an Agent in the conductor's time", in_conductor_time,
+             bad=call("Agent", prompt="x"), good=call("Grep", pattern="x"), want="REFUSE", good_want="ALLOW"),
         Case("a scheduling TOOL is refused", probe,
              bad=tool("mcp__scheduled-tasks__create_scheduled_task"),
              good=tool("mcp__scheduled-tasks__list_scheduled_tasks"),
@@ -1023,6 +1062,23 @@ def selftest() -> int:
     ok &= good
     print(f"  {'OK  ' if good else 'MISS'} live: a session message, then a reply  -> "
           f"session: exit {said} (allow), reply: exit {out} (refuse)")
+    # v9, sub-step 27 (his answer 1 of 2026-12-07): EVERY SUBAGENT IS REFUSED IN THE CONDUCTOR'S TIME - RUNNING and no
+    # hop holding the lock - because in this app every subagent runs in the background with no flag, and its finish
+    # starts a turn on which the app refuses the conductor's next start. A hop's own subagent, and any call once the
+    # run has ended, still pass. Through the REAL entry point, so the state file's lock is what decides.
+    agent = {"prompt": "x", "description": "d"}
+    for label, status, lock, name, inp, want in (
+            ("an Agent in the conductor's time is refused", "RUNNING", "no", "Agent", agent, REFUSE),
+            ("...the same Agent while a hop holds the lock", "RUNNING", "yes", "Agent", agent, ALLOW),
+            ("...the same Agent once the run is COMPLETE", "COMPLETE", "no", "Agent", agent, ALLOW),
+            ("...the same Agent once the run is STOPPED", "STOPPED", "no", "Agent", agent, ALLOW),
+            ("a FLAGGED Agent in a hop's time stays refused", "RUNNING", "yes", "Agent",
+             dict(agent, run_in_background=True), REFUSE),
+            ("a Read in the conductor's time passes", "RUNNING", "no", "Read", {"file_path": "x"}, ALLOW)):
+        got = _live_probe(tmp, status, "", tool_name=name, hop_active=lock, tool_input=inp)
+        good = got == want
+        ok &= good
+        print(f"  {'OK  ' if good else 'MISS'} {label:<46} -> exit {got} (want {want})")
 
     # ---- v3: THE PAYLOAD AS CLAUDE CODE SENDS IT - raw UTF-8, nothing escaped - through the
     #      REAL entry point, the child GIVEN the code page this machine reads a pipe in, cp1252,
@@ -1166,17 +1222,19 @@ def _commit_nowhere(d: Path) -> str:
     return "ALLOW" if allowed else "REFUSE"
 
 
-def _live_probe(tmp: Path, status: str, command: str, tool_name: str = "Bash") -> int:
+def _live_probe(tmp: Path, status: str, command: str, tool_name: str = "Bash",
+                hop_active: str = "no", tool_input: dict | None = None) -> int:
     """Run the REAL entry point end to end, against a state file in the given status - a Bash
-    command, or (v5) any other tool by name, sent with no input."""
+    command, or (v5) any other tool by name, sent with no input, or (v9) with `tool_input` and the lock as given."""
     d = tmp / f"live-{status}"
     d.mkdir(parents=True, exist_ok=True)
     (d / "AUTO-MODE-RUN.md").write_bytes(
         ("```auto-mode\nRUN_ID: r\nN: 1\nK: 0\nSTATUS: " + status +
-         "\nBRANCH: session/the-run\nHOP_ACTIVE: no\nWOKE: -\n```\n").encode("utf-8"))
+         "\nBRANCH: session/the-run\nHOP_ACTIVE: " + hop_active + "\nWOKE: -\n```\n").encode("utf-8"))
     env = dict(os.environ, AUTO_MODE_RUN_FILE=str(d / "AUTO-MODE-RUN.md"))
     payload = json.dumps({"tool_name": tool_name,
-                          "tool_input": {"command": command} if command else {},
+                          "tool_input": tool_input if tool_input is not None
+                          else ({"command": command} if command else {}),
                           "cwd": str(d)})
     r = subprocess.run([sys.executable, str(Path(__file__).resolve())],
                        input=payload, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)

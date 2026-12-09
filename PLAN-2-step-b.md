@@ -12,7 +12,7 @@
 | **depends on** | `REGISTER-findings.md` for every claim · `EVIDENCE-a3-structure.md` for the measurements. **Nothing in the house templates** |
 | **size** | **BEYOND L — the overage is declared below** |
 
-**SESSION PURPOSE — 2026-10-09, the table checker and the F table, branch `feature/md-tables-void-f-table` — what · how · purpose:** make `tools/md_tables.py` check the project's documents when it is named no file, and say VOID rather than CLEAN when it opened none or cannot open one it was named; rejoin the register's F table and its instrument table by deleting the blank line that splits each, no row renumbered; file the false CLEAN as I-39 — red first, byte-exact on the CRLF register, VERIFY and TEST through `tools/cycle_evidence.py`, a pull request for Wouter — **so that every runner calling the checker bare really checks the documents and a broken table can no longer pass unseen** *(written immediately after the tag `rollback-2026-10-09-mdtables-start`; a line of its own, not the status row, so it merges beside the two sessions that rewrite that row — Wouter, 2026-10-09)*
+**SESSION PURPOSE 2026-12-09, hop LT - house phase 11.6, branch `chore/house-p11-step6` - what - how - purpose:** adopt the house's phase-11 step-6 copies, `house_common.py` v22 first and `auto_mode_guard.py` v9, byte for byte from the shared standard-scripts folder - fingerprints proved by `git hash-object`, `check_checkers.py` 0 needing a decision, `install_hooks.py --check` 0 problems, `cycle_evidence.py currency` CURRENT - in one small pull request of its own, so that this project's house copies are current before step 20.3 *(Wouter, Q17, 2026-12-09)*.
 
 **SESSION PURPOSE — 2026-10-22 (2), a side session: the full test run made faster without testing less, options A and B as Wouter chose them — what · how · purpose:** the house rollout's pre-push commit put through its own pull request first; then A, this project's own environment holding lxml on the signed Python, documented; then B, the confidentiality gate's call leaving out the committability scanner's temp/ arm, which never blocks — two full runs on the starting tree and two after each change, recorded through `cycle_evidence.py full` and compared suite by suite; B's new checks red first and all three confidentiality controls run; each its own git branch and pull request, `/code-review` green before the squash-merge · **so that every full run, which each push now waits for, takes minutes less while every suite still runs** *(written immediately after the tag `rollback-2026-10-22-build-start`; a line of its own, not the status row)*
 
@@ -5109,6 +5109,13 @@ blob hashes equal — `cycle_evidence.py` v10, `run_tests.py` v11, `auto_mode_gu
 `auto_mode.py` v9, `purpose_guard.py` v7, `verify_confidential.py` v6 — the whole phase, the brief's v6, v6 and v18
 being superseded; `install_hooks.py` re-run. From here a commit staging this file or the charter's section 3 needs
 section 7 in it, and step 20's closing push needs sections 2, 3 and 6 moved or re-read.
+
+**THE HOUSE'S PHASE 11 STEP 6 ADOPTED, hop LT - house phase 11.6, 2026-12-09** *(Wouter, Q17, about 13:30: its own
+short hop after the run)*: two shared scripts copied byte for byte from house main `af981d7`, 2 of 2 blob hashes equal —
+`house_common.py` v22 first, since the others import it (a timed-out process tree now ended without taskkill or
+tasklist), then `auto_mode_guard.py` v9 (an `Agent` call refused in a conductor's time); both selftests PASS;
+`check_checkers.py` 19 tracked, 0 needing a decision; `install_hooks.py` re-run, its `--check` clean, 19 of 19 backed-up
+hook files byte-identical. `PLAN-3-opus5-migration.md` given the status row the currency check reads. No tree edited.
 
 ### 3.20 Reconciling the two trees — step 20 · *option 7, its 7b* · **PLANNED 2026-12-04; APPROVED by Wouter 2026-12-04, Q1-Q8, every recommended option** *(`DECISIONS-LOG.md`, 2026-12-04)*
 
