@@ -248,7 +248,7 @@ GROUPS = {
  # E15 ADDED 2026-10-09 (fix/lexicon-table-widths): two shipped sub-lexicons carried table rows wider
  # or narrower than their header, and nothing read the shipped trees' tables -- the dictionary data's
  # shape differing from what its readers assume, E13's group.
- # Z1 Z2 Z3 ADDED 2026-12-09 (sub-step 22.1, build plan section 3.21): lawve.ai's word-matching security audit
+ # Z1 Z2 Z3 ADDED 2026-12-09 (sub-step 22.1, build plan section 3.22): lawve.ai's word-matching security audit
  # reads a lexicon row, a Polish headword and the seam's zero-width space as hazards. Nothing read the shipped
  # trees the way that checker does -- E15's shape, a property of the package's data nothing kept in check.
  "4 hard to keep correct": """
@@ -412,7 +412,7 @@ OPTIONS = {
 # code change closes them.
 EVIDENCE_ONLY = "T2 T3 T4 T5".split()
 # Findings closed by a STEP that is none of the eleven options, declared for the same reason: step 22, the
-# lawve.ai security flags (build plan section 3.21, Wouter's instruction of 2026-12-09), closes Z1 Z2 Z3, and
+# lawve.ai security flags (build plan section 3.22, Wouter's instruction of 2026-12-09), closes Z1 Z2 Z3, and
 # forcing them into an option would be the false completeness the 2026-08-05 audit removed.
 STEP_22_ONLY = "Z1 Z2 Z3".split()
 

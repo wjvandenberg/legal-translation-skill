@@ -1,5 +1,5 @@
 {
- "_comment": "Written by tools/lawve_flags.py --write-baseline. Each entry is a hit of lawve.ai's three security-flag classes known on the day it was recorded (PLAN-2-step-b.md, section 3.21). A FLAG hit beyond its count fails, and so does a FLAG entry no longer all there - each sub-step of step 22 deletes its own entries. WATCH entries only warn.",
+ "_comment": "Written by tools/lawve_flags.py --write-baseline. Each entry is a hit of lawve.ai's three security-flag classes known on the day it was recorded (PLAN-2-step-b.md, section 3.22). A FLAG hit beyond its count fails, and so does a FLAG entry no longer all there - each sub-step of step 22 deletes its own entries. WATCH entries only warn.",
  "entries": [
   {
    "tree": "uk",
