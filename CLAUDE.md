@@ -45,7 +45,7 @@ is one row of §3.1 *(this file said **step**, 0–5)*; a **step** is one row of
 *(said **branch**, 0–19 plus D1–D3, now 20–21, D2 cut)*; a **sub-step** is a step's slice, numbered 12.1 and never 12c;
 and **the skill's own eleven steps are written skill Step N**, so step 10 and skill Step 10 never meet. **Text
 dated before 2026-10-13 keeps its words**, read through this mapping; `DECISIONS-LOG.md`, 2026-10-13 (5), owns
-the four rulings.
+the four rulings. **The plan's sections, 2026-12-10:** old 3.21 (step 22) is 3.22, old 3.22 (Cowork intake) 3.23.
 
 ### 1.4 Reading order for a new session
 
@@ -175,9 +175,9 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | phase | what | status | blocked on |
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
-| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c)-(d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in the build plan's 3.14, 2026-10-26; 14.9 measured as #187; 14.9.1-14.11 as #188-#195: STEP 14 CLOSED · STEPS 15-17 CLOSED, #196 #199 #200 · STEP 18 CLOSED: 18.1-18.7 merged, #201-#204, 2026-12-01 · STEP 19 CLOSED: 19.1-19.7 merged, #205-#211, on the step's composed full run, no override, 2026-12-04 · house fast check #212, phase 11 ADOPTED to step 6 · 20 APPROVED, 3.20; 20.1-20.2 DONE; 20.3 assumed · claim audit cut · 21 not begun · 22 APPROVED, 3.21; 22.1 DONE** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
+| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c)-(d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in the build plan's 3.14, 2026-10-26; 14.9 measured as #187; 14.9.1-14.11 as #188-#195: STEP 14 CLOSED · STEPS 15-17 CLOSED, #196 #199 #200 · STEP 18 CLOSED: 18.1-18.7 merged, #201-#204, 2026-12-01 · STEP 19 CLOSED: 19.1-19.7 merged, #205-#211, on the step's composed full run, no override, 2026-12-04 · house fast check #212, phase 11 ADOPTED to step 6 · 20 APPROVED, 3.20; 20.1-20.2 DONE; 20.3 assumed · claim audit cut · 21 not begun · 22 APPROVED, 3.22; 22.1 DONE** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
 | **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **NOT STARTED**; its plan written when it starts | phase 2 |
-| **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED**; phase 3's and 4's intake from the 2026-12-09 Cowork run: build plan 3.22 | phase 3 |
+| **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED**; phase 3's and 4's intake from the 2026-12-09 Cowork run: build plan 3.23 | phase 3 |
 | **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
 
 **Re-read this table's status at a session's open, not only §7's** — a row here once stood stale for seven days
@@ -578,19 +578,19 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-09, HOP LT - COWORK FINDINGS PLAN: THE RUN PLACED IN PHASES 3 AND 4 — DOCUMENTATION ONLY, NO CODE
+### HANDOFF — 2026-12-10, HOP LT - SECTION NUMBERS: THE BUILD PLAN'S STEP SECTIONS MATCH THEIR STEPS — DOCS ONLY
 
-**PURPOSE: MET** — the 2026-12-09 Cowork run's eight findings (a privacy notice and a declaration, Italian, May version)
-re-measured on main `a302beb`, both trees, by synthetic probes, and placed with their source *(`DECISIONS-LOG.md`
-2026-12-09 (4))*: the build plan's new 3.22, six register rows and mechanism A-i, 3.1's phase-4 cell; nothing built.
-**NEXT ACTION:** log Wouter's Q20-Q29 answers (`temp/s1209-questions.md`, end) in `DECISIONS-LOG.md`, 3.20; then 20.4.
+**PURPOSE: MET** — the build plan's sections carry their step's number *(Wouter, 2026-12-10, "let it match")*: **3.21
+is step 21's**, pointing at its brief in 3.6; **3.22 is step 22's lawve.ai plan** (was 3.21); **3.23 the Cowork
+intake** (was 3.22), not a step. No code: comments, docstrings and a baseline's comment re-pointed, no check changed.
+**NEXT ACTION:** log Wouter's Q20-Q33 answers (`temp/s1209-questions.md`, end) in `DECISIONS-LOG.md`, 3.20; then 20.4.
 
-**LEARNED:** two fixed (#57, #97), one fixed as a device (#200), three partly (the symbol font; quality_check's italic;
-GDPR's post-positive form), two open (the boundary space; skill Step 1a). Charter section 3 is full: Q32.
+**LEARNED:** over 601 of 631 tracked files (30 binaries), 3.21 stood 23 times in 9: 15 now 3.22, 1 cut, 7 dated kept;
+3.22 15 in 4: 5 re-pointed, 10 dated kept — resolved by the mapping line in the plan's 3.21 and in section 1.3.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** copying the run's working-copy diff (evidence, not code); bringing the run's
-files into the repository (they name the client); reading 3.22 as a phase-2 step; the STOPPED 2026-11-16 run as live.
+**WHAT A NEW SESSION WOULD GET WRONG:** a pre-2026-12-10 "3.21" means step 22's plan, now 3.22; "21 and 22 in either
+order" is no leave to skip 21 (Q1 of 12-10); the Cowork run's diff or files into the repository; the 11-16 run as live.
 
-**Open, none blocking:** Q30-Q33; PLAN-3 to `archive/` (Q21); 22.2-22.4 after step 20; 19.7's review-nits PR; 14 Avoid
-phrases a tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of
-11-24; Q1-Q5 and Q1-Q3 of 11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30.
+**Open, none blocking:** Q1-Q2 of 12-10; Q30-Q33; PLAN-3 to `archive/` (Q21); 22.2-22.4 after step 20's edits and 21;
+19.7's review-nits PR; 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20);
+Q1-Q5 of 11-23; Q1-Q11 of 11-24; Q1-Q5 and Q1-Q3 of 11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30.

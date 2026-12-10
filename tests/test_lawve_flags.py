@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""TESTS FOR THE LOCAL LAWVE-FLAGS CHECK, tools/lawve_flags.py (PLAN-2-step-b.md, section 3.21, sub-step 22.1).
+"""TESTS FOR THE LOCAL LAWVE-FLAGS CHECK, tools/lawve_flags.py (PLAN-2-step-b.md, section 3.22, sub-step 22.1).
 
 Two halves. THE REAL TREES: the check run on this repository's index against tests/baselines/lawve-known.json must
 be green - so a NEW hit of the site's three classes in a skill tree fails this suite, which is in the fast check's

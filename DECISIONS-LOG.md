@@ -3977,3 +3977,19 @@ rows the measurements. **The run's offer to edit the installed skill was decline
 proposed wording for the gate is input to phase 4, not text to paste. **Where it is written:** the build plan's 3.22;
 register rows A5, A12, B1, B4, F27, G12 and mechanism A-i; the charter's section 3.1 phase-4 cell and section 7;
 Q30-Q32 of `temp/s1209-questions.md`. **Logged before Q20-Q29's answers of about 17:55**, which the next hop logs.
+
+## 2026-12-10, Wouter's ruling — the build plan's section numbers made to match the steps
+
+*"Can we please let it match ... It is very confusing, also as you are now saying that you will be working on
+22.2-22.5 after closing step 20, basically implying you are skipping step 21."* *(Wouter, 2026-12-10, relayed by
+the conductor.)* **What it decides:** a step's plan section carries the step's number — 3.20 step 20; **3.21 step
+21**, a pointer to its option brief in section 3.6 until its plan is written; **3.22 step 22**, the lawve.ai security
+flags, numbered 3.21 from 2026-12-09; and the 2026-12-09 Cowork run's intake, which is not a step, moves to **3.23**,
+numbered 3.22 on 2026-12-09 — there is no step 23, so the number cannot be read as one (Q2 of
+`temp/s1210-questions.md`, taken). **No step, sub-step or register row is renumbered.** Section 2's order stands at
+20, 21, 22: 22.2 to 22.4 follow step 20's edits and step 21, and 3.22's *"21 and 22 may run in either order"* (Q11,
+2026-12-09) records that no file stands between them, never leave to skip step 21 (Q1, taken). **Dated records keep
+their numbers:** this log's entries and the register's 2026-12-09 rows still say 3.21 and 3.22, resolved by the
+mapping line in the plan's 3.21 and in the charter's section 1.3. **Where it is written:** the plan's section 2, its
+sections 3.21 to 3.23 and its purpose line; the charter's sections 1.3, 3.1 and 7; the comments citing the section in
+`tools/lawve_flags.py`, its baseline and suite, `tools/stepb_verify.py` and `verify.config.json`.

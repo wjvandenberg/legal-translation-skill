@@ -4,7 +4,7 @@
 lawve.ai lists both published skills and shows a security audit of each: "Warn - 3 to review" on the UK and the US
 skill alike. Not one of its three findings is a real security problem, but each is exactly what its checker sees,
 because the checker matches WORDS, not meaning - and the test to pass is that checker's (PLAN-2-step-b.md, section
-3.21, step 22). This check reproduces the three classes from the site's own verdicts, so a hit is seen here first.
+3.22, step 22). This check reproduces the three classes from the site's own verdicts, so a hit is seen here first.
 It is a development tool: it never ships, the skill trees being at 198 of their 199 files.
 
 THE THREE CLASSES, each split into FLAG (what the site flagged, or would) and WATCH (near-misses it passed):
@@ -272,7 +272,7 @@ def write_baseline(path, counts):
                for (t, p, c, lab), (k, n) in sorted(counts.items())]
     doc = {
         "_comment": "Written by tools/lawve_flags.py --write-baseline. Each entry is a hit of lawve.ai's three "
-                    "security-flag classes known on the day it was recorded (PLAN-2-step-b.md, section 3.21). "
+                    "security-flag classes known on the day it was recorded (PLAN-2-step-b.md, section 3.22). "
                     "A FLAG hit beyond its count fails, and so does a FLAG entry no longer all there - each "
                     "sub-step of step 22 deletes its own entries. WATCH entries only warn.",
         "entries": entries,
