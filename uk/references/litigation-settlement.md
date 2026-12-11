@@ -59,7 +59,7 @@ them as one terminology system.
 | action / claim | Legal claim brought before a court | suit (archaic), cause of action |
 | counterclaim | Claim brought by defendant against claimant in same proceedings | cross-claim (procedural variant) |
 | third-party claim | Claim brought by one party against a third party in existing proceedings | third-party notice, interpleader |
-| defence / objection | Response to a claim denying liability or raising legal objection | answer (procedural variant, US) |
+| defence (UK default) / defense (US) / objection | Response to a claim denying liability or raising legal objection | answer (procedural variant, US) |
 | preliminary objection | Objection to jurisdiction, admissibility, or procedural defect raised before trial | jurisdictional objection |
 | jurisdiction | Power of a court to hear a case (substantive and personal) | competence (civil law term) |
 | competent court / forum | Court having jurisdiction over the dispute | proper forum, forum of competence |
@@ -91,7 +91,7 @@ them as one terminology system.
 | claim form / particulars of claim (UK) / complaint (US) | The document initiating civil proceedings setting out the claim | citation (civil law calque), petition (reserve for specific procedures) |
 | statement of case / pleadings | The formal written statements by which parties set out their case | memorials (investment treaty arbitration), briefs |
 | statement of claim | The claimant's formal statement of the claim | petition, request for judgment |
-| defence / statement of defence (UK) / answer (US) | The defendant's formal response | response, objection (preliminary only) |
+| defence (UK default) / defense (US) / statement of defence (UK) / answer (US) | The defendant's formal response | response, objection (preliminary only) |
 | reply | The claimant's response to the defence | rejoinder (see below — later stage) |
 | rejoinder | The defendant's further response to the reply | surrejoinder (US; rarely used) |
 | counterclaim / cross-claim | A claim brought by the defendant against the claimant in the same proceedings | counter-action, reconventional claim (civil law calque) |
@@ -216,7 +216,7 @@ them as one terminology system.
 | standing / sufficient interest / locus standi | Legal capacity to bring administrative proceedings | legitimate interest (civil law calque; may need translator's note) |
 | legitimate interest | Civil-law concept distinct from "right" — standing-like concept with no direct common-law equivalent; retain in English with a translator's note where technical precision is required. Sub-lexicons map source-language equivalents | legitimate expectation (distinct — different concept) |
 | tender challenge / procurement challenge | Challenge to a public procurement award | public bid recourse (calque) |
-| expropriation / compulsory purchase | State acquisition of private property for public purpose against compensation | eminent domain (US — recognisable but keep UK default) |
+| expropriation / compulsory purchase | State acquisition of private property for public purpose against compensation | "expropriation" is the most internationally recognised English term and works under both UK and US variants. "Eminent domain" is the US-specific term (use under --variant us only when the source jurisdiction is the US). "Compulsory purchase" is the UK-specific term (use under --variant uk only when the source jurisdiction is the UK). |
 | compensation for expropriation | Payment to the owner on compulsory acquisition | indemnity for expropriation |
 | public procurement proceedings | Administrative procedure for award of public contracts | public tender (narrower — refers to the call only) |
 | sanctions decision / administrative penalty | Administrative sanction imposed by a regulator (e.g., fine, disqualification) | administrative pecuniary sanction |
@@ -245,7 +245,7 @@ them as one terminology system.
 | detention / custody | Holding a person in custody (police or prison) | — |
 | pre-trial detention / remand in custody | Detention of the accused before trial | preventive detention (acceptable but broader) |
 | bail / release on bail | Conditional release of the accused pending trial | — |
-| recognisance / undertaking | Formal promise to appear, with or without sureties | — |
+| recognisance (UK default) / recognizance (US) / undertaking | Formal promise to appear, with or without sureties | — |
 | caution (UK) / Miranda warning (US) | Formal warning to a suspect of the right to silence / legal representation | — |
 | right to silence / privilege against self-incrimination | Constitutional / common-law right not to answer questions that might incriminate | — |
 | disclosure (criminal) | Prosecution's duty to disclose material to the defence | — |
@@ -278,7 +278,7 @@ them as one terminology system.
 | European Arrest Warrant (EAW) | EU instrument for arrest and surrender between member states | European detention mandate (calque) |
 | white-collar crime | Non-violent financial or business crime (fraud, bribery, insider dealing) | — |
 | corporate criminal liability | Liability of a company for criminal offences | — |
-| deferred prosecution agreement (DPA) | Agreement suspending prosecution in exchange for conditions (e.g., fine, compliance programme) — UK/US concept | — |
+| deferred prosecution agreement (DPA) | Agreement suspending prosecution in exchange for conditions (e.g., fine, compliance programme) — UK/US concept (UK default; US: "compliance program") | — |
 
 ## Release and Waiver Terms
 

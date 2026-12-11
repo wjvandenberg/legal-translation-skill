@@ -68,21 +68,21 @@ such concepts, determine which English standard is closest based on the context 
 weight of the obligation. If in doubt, use "reasonable efforts" (the least onerous standard)
 and flag it for the reviewing lawyer.
 
-When the user requests US English output, use "efforts" throughout. When the user requests
-UK English output, still default to "efforts" but note that "endeavours" is the traditional
-UK alternative. The documents produced should be consistent — do not mix "efforts" and
+In UK English output (the default), still default to "efforts" but note that "endeavours" is
+the traditional UK alternative. In US English output (on request), use "efforts" throughout.
+The documents produced should be consistent — do not mix "efforts" and
 "endeavours" in the same document.
 
 ## Boilerplate / Miscellaneous Provisions
 
 | Correct English term | Usage / meaning | Avoid |
 |---|---|---|
-| miscellaneous | Preferred heading for general/boilerplate provisions (UK). "General Provisions" or "General" is also acceptable. | "final provisions" |
+| miscellaneous | Preferred heading for general/boilerplate provisions. "General Provisions" or "General" is also acceptable. | "final provisions" |
 | governing law and jurisdiction | Standard heading for choice of law and dispute forum. May be split into separate "Governing Law" and "Jurisdiction" or "Dispute Resolution" clauses. | "applicable law and competent court" (calque) |
 | dispute resolution | Standard heading when a contract includes arbitration, mediation, or expert determination provisions alongside or instead of court jurisdiction | — |
 | service of process | Mechanism for delivering legal documents to a party | "election of domicile" (civil law calque) |
 | severability | Clause dealing with partial invalidity of provisions | "partial invalidity", "partial nullity" as heading |
-| amendment (UK) / modification (US) | Changes to the agreement. Default to "amendment" for UK-style drafting. | — |
+| amendment / modification | Changes to the agreement. Both are acceptable; "amendment" is the more common term in both UK and US legal English. Default to "amendment" unless the document context calls for "modification". | — |
 | notices | Clause specifying how formal communications are delivered | "communications", "contact details" as heading |
 | waiver | Relinquishment of a right; distinct from "release" or "discharge" under English law | — |
 | assignment | Transfer of rights/obligations under the agreement to a third party | — |
@@ -103,7 +103,7 @@ These appear across virtually all contract types:
 | force majeure | **Canonical definition** — unforeseeable events beyond the parties' control (natural disaster, war, pandemic, terrorism, government action) excusing performance where expressly provided for in the contract. English common law does not imply a force-majeure doctrine; it depends entirely on the contractual clause. Retain the French term "force majeure" — treated as an English legal term of art. Domain variants: in insurance and transport, usually narrower and often listed exhaustively; in energy/EPC, typically paired with a relief-event regime (FIDIC); in IT/SaaS, often excludes economic hardship and industrial action. | "act of God" (archaic, and narrower — limited to natural forces); "unforeseeable event" (imprecise); frustration (distinct English common-law doctrine applying in absence of force-majeure clause) |
 | limitation of liability | Contractual cap or exclusion on a party's liability | "limitation of damages" |
 | liability cap | The maximum aggregate liability under the agreement | — |
-| indemnity (UK) / indemnification (US) | An obligation to compensate for loss. Default to "indemnity" for UK drafting. | — |
+| indemnity (UK default) / indemnification (US) | An obligation to compensate for loss. Default to "indemnity" for UK drafting; "indemnification" for US drafting. | — |
 | confidentiality | Standard heading for the clause imposing secrecy obligations | "secrecy", "non-disclosure" (as a clause heading within a broader agreement) |
 | without prejudice | Reservation of rights; does not waive any right not expressly waived | — |
 | notwithstanding | Override language — "notwithstanding Clause X" means "despite what Clause X says" | — |
@@ -175,12 +175,15 @@ inter vivos, mortis causa, ipso facto, sine die
 
 When translating into English legal register from any source language, apply these rules:
 
-- **"Shall" vs "will" / "must"**: UK legal English traditionally uses "shall" for imposing
-  obligations ("the Borrower shall repay"). Modern plain-English drafting and some US
-  practice prefer "will" or "must". Match the drafting convention of the source document's
-  likely audience. If the source document is from a magic circle or top-tier City law firm
-  context, "shall" is expected. If the user has no preference, default to "shall" for UK
-  and "will" or "must" for US.
+- **"Shall" vs "will" / "must"**: Traditional legal English uses "shall" for imposing
+  obligations ("the Borrower shall repay"); this is the norm in UK legal drafting and
+  remains the dominant convention in US legal drafting as well. Modern plain-English
+  drafting (Bryan Garner, federal-court style guides) prefers "will" or "must". Match the
+  drafting convention of the source document's likely audience. If the source document is
+  from a magic circle, top-tier City or top-tier Wall Street law firm context, "shall" is
+  expected. If the user has no preference, default to "shall" — it reads correctly in both
+  US and UK legal English. Reach for "will"/"must" only when the user has explicitly asked
+  for plain-English drafting.
 - **Adjective placement**: English places adjectives before the noun ("existing and future
   plants", not "plants existing and future").
 - **Articles**: English uses articles consistently ("the Borrower", not just "Borrower").
@@ -233,9 +236,9 @@ For language-specific era tables, conversion details, and placeholder handling
 
 ## UK vs US English
 
-Default to **UK English** spelling and conventions for European legal documents. Use US
-English only if the user specifies or the document context clearly requires it (e.g.,
-documents governed by US law).
+Default to **UK English** spelling and conventions. Use US English only when the user
+has explicitly asked for it in the original request; never infer it from the document's
+governing law, audience or jurisdiction.
 
 Key differences to maintain consistently:
 
@@ -244,11 +247,10 @@ Key differences to maintain consistently:
 | favour, honour, colour | favor, honor, color |
 | organise, recognise | organize, recognize |
 | programme (but: program for software) | program |
-| defence, licence (noun), practice (noun) | defense, license (noun), practice (noun) |
+| defence, licence (noun) / license (verb), practice (noun) / practise (verb) | defense, license (noun and verb), practice (noun and verb) |
 | Clause | Section |
-| Schedule | Exhibit |
+| Schedule | Exhibit / Schedule |
 | completion | closing |
-| amendment | modification |
 | indemnity | indemnification |
 | best endeavours (traditional UK) / best efforts | best efforts |
 | whilst (traditional) | while |
@@ -298,7 +300,7 @@ checklist sends you here.
 | Execution line | `Signed at [place], [date]`, labelled or not | "Done at [place]" — the closing formula of EU acts and treaties, the wrong instrument class; "In [place], [date]" — a place's case ending translated as a preposition | FR *Fait à …, le …* · NL *Getekend te … op …* · DE *[Ort], den [Datum]* · IT *[luogo], lì [data]* · ES *En [lugar], a [fecha]* · PL *[miejscowość], dnia [data]* · HU *Kelt: [hely], [dátum]*, or the place with a locative ending and no label |
 | Attestation | An English testimonium: `IN WITNESS WHEREOF the Parties have signed this Agreement on the date stated above`, keeping any statement of the number of originals; an approval line: `Agreed and accepted` | "In faith whereof", "In witness of which", "For agreement" — the civil-law formula word for word | FR *En foi de quoi* · NL *Voor akkoord* · DE *Zum Zeichen ihres Einverständnisses* · IT *In fede* · ES *En prueba de conformidad* · PL *Na dowód czego* |
 | Signature-block labels | The rows above: *signatory* for the person, `Title:` for the role; `Name:`, `Date:` and `Place:` where the source has those labels. A block marked by grammar alone is still a signature block | "Signature" where the person is meant; "Position:", "Function:", "Role:" over the role | NL *Naam / Functie / Handtekening* · DE *Name / Funktion / Unterschrift* · IT *Nome / Qualifica / Firma* · ES *Nombre / Cargo / Firma* · HU *Név / Beosztás / Aláírás* |
-| Section symbols | In the document's own numbering, `§ 5` becomes `Clause 5` (the cross-reference row above); in a citation of legislation keep the symbol: `§ 433 BGB` | Keeping `§` in the document's own clause numbers (it reads as a statute); converting it in a statute citation | DE, PL, HU and the Nordic languages head clauses with `§`; statute citations use it in every language |
+| Section symbols | In the document's own numbering, `§ 5` becomes `Clause 5` (UK default) / `Section 5` (US) (the cross-reference row above); in a citation of legislation keep the symbol: `§ 433 BGB` | Keeping `§` in the document's own clause numbers (it reads as a statute); converting it in a statute citation | DE, PL, HU and the Nordic languages head clauses with `§`; statute citations use it in every language |
 | Numbering words | The document's own articles: `Clause` (UK) / `Section` (US); a numbered sub-unit: `paragraph`; a lettered or numbered point keeps the source's marker, `(a)` or `(1)` | "Article" for the document's own units; "comma" or "subsection" for a sub-unit | NL *artikel / lid / onder* · IT *articolo / comma / lettera* · ES *artículo / apartado / letra* · DE *Artikel / Absatz / Ziffer* · PL *artykuł / ustęp / punkt* |
 | Cross-references and statute names | Internal references by the cross-reference table above. A statute: its English name, then the original name in parentheses at first mention, the short form after — unless a domain reference for the document's subject prescribes otherwise | An English description with no original name (the reader cannot find the statute); the order changed between mentions | NL *Burgerlijk Wetboek (BW)* · DE *Bürgerliches Gesetzbuch (BGB)* · IT *Codice civile (c.c.)* · ES *Código Civil (CC)* · PL *Kodeks cywilny (k.c.)* |
 | Editorial notices | A non-operative notice YOU author — an English expansion of a terse source convention, such as *[Signature page follows]* or *The remainder of this page is intentionally left blank* — is italic, declared in `en_runs`: the one named exception to keeping the source's formatting. A notice the source wrote and formatted keeps the source's formatting | Italicising text the source authored (it re-opens the fidelity rule); a list of strings instead of the class (the next wording escapes it) | A short parenthetical marking a blank or following page: NL *(blanco)* · DE *(Leerseite)* · FR *(page laissée en blanc)* |

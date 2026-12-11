@@ -3,7 +3,7 @@
  "_what": "Files that DELIBERATELY differ from the rev44 publication archives. Branch 0 committed both trees unmodified so that every later change would be readable against a provable original; this is the register of those changes.",
  "_why_a_list_and_not_a_switch": "Deleting the byte comparison once the trees legitimately changed would have thrown the guarantee away to avoid the paperwork. Naming each divergence keeps it: anything NOT in this list is still an unexplained change and still fails.",
  "_on_changed_by": "changed_by is the branch for a change not yet merged, and the squash-merge commit once it is. A branch author cannot know its own merge hash, and inventing one would be worse than naming the branch.",
- "count": 79,
+ "count": 96,
  "divergences": {
   "uk/SKILL.md": {
    "changed_by": "build/20-5-three-drift-defects",
@@ -316,9 +316,9 @@
    "sha256_now": "69767c727c806f8dfae1df97be796f7d3d9248cca13a4db0e8583343633caa8e"
   },
   "uk/references/general-legal.md": {
-   "changed_by": "feature/step19-4",
-   "commit_subject": "Step 19.4 - the furniture conventions: nine statements in the general lexicon's cover-page section and a furniture checklist in skill Step 4's doc; both trees",
-   "sha256_now": "f1684cf7595aa848cde83aad1984922987d01f71b57d29fb5698b6d688ddef4e"
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "aecb95b9c4882e3ef08a23f4918d9a3f32f1ce7c15d9fa51a43d5af324f76420"
   },
   "uk/sub-lexicons/dutch-general-legal.md": {
    "changed_by": "feature/step19-3",
@@ -326,9 +326,9 @@
    "sha256_now": "a830933b29b9c532ab4c82ed9b88f068100fef240b3a87b5ad50655d79c76d78"
   },
   "us/references/general-legal.md": {
-   "changed_by": "feature/step19-4",
-   "commit_subject": "Step 19.4 - the furniture conventions: nine statements in the general lexicon's cover-page section and a furniture checklist in skill Step 4's doc; both trees",
-   "sha256_now": "105ffff4d26f89cac9a43321a4e17cb6017b34600b76273d476fa8125d63c13d"
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "9d0fe068c73ecfbb0b870c4394103829263713307bd66695ac9aa70ce596f4fd"
   },
   "us/sub-lexicons/dutch-general-legal.md": {
    "changed_by": "feature/step19-3",
@@ -341,9 +341,9 @@
    "sha256_now": "93854fde213094e3e4d7ecfe65d76bdd0d12b5f26ba343e93e00e1860d8549ad"
   },
   "uk/references/energy-infrastructure.md": {
-   "changed_by": "feature/step19-2",
-   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
-   "sha256_now": "00bbbafe0852b8071b716cfdcddea5f478b4042920b82011c948e0de018e9d3c"
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "c62494b5a11e2addce2f11cda558cac7f1d4a8b1d388626aaf5cfe10a5d70137"
   },
   "uk/sub-lexicons/dutch-energy-infrastructure.md": {
    "changed_by": "feature/step19-3",
@@ -399,6 +399,91 @@
    "changed_by": "feature/step19-7",
    "commit_subject": "Step 19.7 - the numeric-token report: source against output, counted by locale shape, printed, never a transform; step 19 closed; both trees",
    "sha256_now": "09cd2ca330abc7ab6ad355c74a1a3bae2a609480fb5517f3c9a1a9d9037e7ed0"
+  },
+  "uk/references/consumer-retail.md": {
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "cfbf9ba8265de3882fab0878bed5dea1a1b9f80ea616a08e0b31a4acf031e551"
+  },
+  "uk/references/corporate-ma-jv.md": {
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "c0e41d0718d91e3dc79ae7a80afa18264255675af80931a0d99ce3a7bae4013c"
+  },
+  "uk/references/employment.md": {
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "98290fa923a83e288789f9987e8b29112b168b51cd21cde4ed2e59734ae4ce85"
+  },
+  "uk/references/finance-banking.md": {
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "3043fa80336b6366bf73da55607a7af62ca4c83192f2d5c4095e8963ec3e9b03"
+  },
+  "uk/references/ip-it-technology.md": {
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "e84a0e38aff5e553046e904a51ff8516d45b44dc6aad8c64e5dd64a6d7ce5136"
+  },
+  "uk/references/litigation-settlement.md": {
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "f7e1399794ed98fe75126cb1b789978c781521b34485165ecd69181c7987e1d1"
+  },
+  "uk/references/ndas-service-agreements.md": {
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "b151075cbe110eb5bfaa464d14845848c6fb9a4e344c93e43a2dfd7c53389915"
+  },
+  "uk/references/permitting-environmental.md": {
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "d120960c4fffa49ce57c15b77ae0a9473c95511fed59eed1f6aafeb152ffef87"
+  },
+  "uk/references/taxes.md": {
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "eb8719bf8bb921e1bb1a367d6a7bdfe2768b1df097fc82c3c11ae865a7b4b2e9"
+  },
+  "uk/references/trading-capital-markets.md": {
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "cfc6f1c5238722390b8aaed34d2332a54ff0f8856b13ba171cfe18fb69f0c5a4"
+  },
+  "uk/references/transport-and-insurance.md": {
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "8d17a587122dba5e93fbf868f5451045f0d3277e40ad573a34629ef96700ef13"
+  },
+  "us/references/corporate-ma-jv.md": {
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "9e5f9d29c82dde5fc2e3d4d34fed5d29b9d343acdbc51b7fb2060884bf63f14e"
+  },
+  "us/references/finance-banking.md": {
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "5adfb95cef053f975f72ffaf071b41ee770a679d8c076258d63adeb54aee9868"
+  },
+  "us/references/ip-it-technology.md": {
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "d7e2b908d02ec492160fafb7742546951112db20bd5bad8ef43f2c4284f3153a"
+  },
+  "us/references/litigation-settlement.md": {
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "8f96e7bddd68f7d5e1d0b1b4603008005b46dc95db01de74e77945071bc7a8e5"
+  },
+  "us/references/ndas-service-agreements.md": {
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "4f0353e829e127668e95c1cde879f699f4714477537e48e012c7a6be613ba0f5"
+  },
+  "us/references/transport-and-insurance.md": {
+   "changed_by": "build/20-6-references",
+   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
+   "sha256_now": "1a3369bfc61b94f4d2619cc1660317c17e375df9a0d36f34401a9335004f12c5"
   }
  }
 }

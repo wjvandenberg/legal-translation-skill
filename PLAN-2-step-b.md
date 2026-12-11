@@ -12,6 +12,8 @@
 | **depends on** | `REGISTER-findings.md` for every claim · `EVIDENCE-a3-structure.md` for the measurements. **Nothing in the house templates** |
 | **size** | **BEYOND L — the overage is declared below** |
 
+**SESSION PURPOSE 2026-12-11 (4), hop LT - 20.6, branch `build/20-6-references` - what - how - purpose:** step 20.6 - the two copies' reference dictionaries brought to the same rows, each in its own spelling with both forms marked, Wouter's rulings Q8, Q9, Q22, Q24-Q26 and Q28 applied in the references, and the parity check taught the variant layer it was ruled to permit; every changed row journalled, one pull request - purpose: so that a term fixed in one copy's references is never missing from the other's.
+
 **SESSION PURPOSE 2026-12-11 (3), hop LT - 20.4 going on to 20.5, branch `build/20-5-three-drift-defects` - what - how - purpose:** step 20.5 - C21, U1 and F34 closed: the compliance scan's rule generator spelling-tolerant and the scan one text in both copies, the header script's attorney label by variant, the UK sentence's two verbs the right way round; each shown failing on main first, one pull request - purpose: so that the three drift defects A3 named no longer leave the UK copy blind or wrong where the US copy is right.
 
 **SESSION PURPOSE 2026-12-11 (2), hop LT - 20.4, branch `build/20-4-scripts-one-text` - what - how - purpose:** step 20.4 - the six scripts whose programs differ between the two copies made one program text in both, the variant an argument and the per-copy default kept in the command-line default only; proved by the parity check and the 20.1 drift probe, one pull request - purpose: so that a fix can no longer land in one copy and be forgotten in the other, changing no delivered file beyond the expected rule-table difference.
@@ -5177,7 +5179,7 @@ sub-lexicons, the largest sweep (20.7), then the close (20.8).
 | **20.3** · **DONE — batch 1 ruled 2026-12-09, Q22-Q29 ruled 2026-12-09 ~17:55, logged 2026-12-11**, RESULT and RULINGS below | so that every substance case is Wouter's ruling, not a tree's accident | **the input point**: the *substance* and *cannot classify* lists put to him through the question tool, A3's four first, each with both trees' text and a recommendation; his rulings logged in `DECISIONS-LOG.md` | LIGHT | every escalated item carries a ruling; none applied yet | VERIFY each ruling's row exists in the log · TEST N/A — a decision, no code |
 | **20.4** · **DONE 2026-12-11**, RESULT below | so that the default tree applies every spelling rule the other does, and the checker sees what the tidy-up misses | **the scripts parameterised** — the 4 rule tables, `fix_article_to_clause`'s signature and the 10 differing function bodies in the six scripts, **one program text in both trees** with the variant an argument, the per-tree default kept in the command-line default only, the one difference the parity check permits; the default flag values untouched | HEAVY | the parity check's 15 script items **0**; the probe re-run: every tree-against-tree difference at the same flag **0**; the UK tree's tables **60 · 91** and **59 · 40** | VERIFY parity and the probe; `baseline-divergences.json` re-recorded · TEST the covering suites both trees, `parity_check`, the five safety-guard suites |
 | **20.5** · **DONE 2026-12-11**, RESULT below | so that the three one-line drift defects close | **C21** — every literal in `lexicon_compliance`'s blocking rules spelling-tolerant in both trees, **and the script one program text in both, its 14 escalated lines with it** *(20.4's Q5, taken: only C21's own red-first probe can prove that change)*; **U1** — the header script's eight-language attorney rendering variant-aware; **F34** — `uk/SKILL.md`'s two verbs the right way round, **the variant-selection logic around it untouched** | HEAVY, small | a planted `-z-` phrase blocked on a UK run; the UK header run renders the UK term; the F34 sentence equals the US tree's modulo spelling | VERIFY those three probes, each red first · TEST the covering suites; `instruction_rules` |
-| **20.6** | so that the reference lexicons give one answer per term, with both forms marked | **the references**: the 187 missing dictionary rows in 14 reference files, the 1 row-count difference and the 5 single-variant reference rows, as both-forms-with-markers rows, and 20.3's rulings applied in `general-legal.md` and wherever 20.2 places them | HEAVY | parity's items in `references/` **0**; each ruling's row present as ruled in both trees | VERIFY parity; a ruling-by-ruling probe; sizes before and after · TEST `md_tables`, `shipped_tables`, `parity_check`, the gate-tree scan |
+| **20.6** · **DONE 2026-12-11**, RESULT below | so that the reference lexicons give one answer per term, with both forms marked | **the references**: the 187 missing dictionary rows in 14 reference files, the 1 row-count difference and the 5 single-variant reference rows, as both-forms-with-markers rows, and 20.3's rulings applied in `general-legal.md` and wherever 20.2 places them | HEAVY | parity's items in `references/` **0**; each ruling's row present as ruled in both trees | VERIFY parity; a ruling-by-ruling probe; sizes before and after · TEST `md_tables`, `shipped_tables`, `parity_check`, the gate-tree scan |
 | **20.7** | so that no sub-lexicon row renders a variant-controlled term in one form only | **the sub-lexicons**: the 257 single-variant rows over 80 sub-lexicon paths, both trees counted, and the 28 missing rows in 10 sub-lexicons, both forms with markers, each tree edited on its own, the three-layer separation kept *(section 6, Option 7's positives)*; **the sweep journals every row it changes** — Option 7: a blanket pass once broke fourteen sentences | HEAVY | parity's items in `sub-lexicons/` **0**; a planted marker-less row caught | VERIFY parity; the journal against the census, 285 of 285 · TEST as 20.6 |
 | **20.8** | so that the step closes on 3.3's acceptance, not on a count | **the close**: `known-divergences.json` empty; the probe re-run; the graded run of 3.3's *(iii)* — the fixed subset in both variants, Q2; register U1, V1, C21, F34 and Q1 closed or re-stated; the 7c number handed to Wouter | HEAVY | the parity check **PASS, 0 known**; the probe **0** untraced; no criterion regressed against v3 | VERIFY all three; the confidentiality controls · TEST **the step's ONE full run, on 20.8's pull request** — composed where only a part fails *(Wouter, 2026-12-04, 13:12)* |
 
@@ -5321,6 +5323,28 @@ and the v3 grade baselines — mechanical at every sub-step, graded once, at 20.
 > | no real document newly stopped | the drift probe re-run: every document-flag row identical to 20.4's, repack gates included; 0 of 26 pairs differ |
 >
 > Parity PASS, 478 known, none stale; the generator check IDENTICAL in both trees.
+
+> **20.6 RESULT — DONE 2026-12-11, from main `5e4e621`** *(hop LT - 20.6, branch `build/20-6-references`;
+> `temp/s1211-questions.md` Q10-Q12 of this hop, each the recommended answer, TAKEN; Q13 filed for 20.7)*. **The
+> references of both copies reconciled: 69 edits in 20 files, 50 UK and 19 US, each copy on its own, in its own
+> spelling, every one journalled in section 4.6 of `evidence/EVIDENCE-a3-structure.md`** — Q8, Q9, Q22-Q26 and Q28
+> applied where 4.5 places them in the references, the *missing marker* and *one tree behind* rows repaired as a class
+> (Q4 of 2026-12-09). **And the parity check taught what Wouter ruled permitted** (Q3 of 2026-12-04; Q3 of
+> 2026-12-09): a row each copy writes in its own spelling, own default first, is one row when the WHOLE row folds equal;
+> the within-tree arm reads the column headed English — a reference's FIRST, where it had read the meaning column —
+> and two rows naming one form by design are listed with their reasons (Q10).
+>
+> | Done when | measured |
+> | --- | --- |
+> | parity's items in `references/` 0 | **0 of 193** (187 missing rows, 1 row count, 5 single-form); PASS, **245 known**, every one a sub-lexicon single-form row, 20.7's |
+> | taken out of `known-divergences.json`, the writer proved | **478 → 245**, the original re-serialised byte for byte first; every entry new by key named (1, Q13) |
+> | each ruling's row present as ruled in both trees | **38 of 38** probes on the index, Q8, Q9, Q22-Q26, Q28; **12 of 38 on main**, red first |
+> | the checker's new reach, red first | on the unedited trees the corrected reader found **21 single-form reference rows main's reader never saw**, and retired its 5 flags on meaning and Avoid text; negative tests **9 of 9**, four new |
+> | model-read sizes before and after | references, UK **450,811 → 453,378** bytes, US **453,118 → 453,302** — the rise is the markers and the rulings' fuller text |
+>
+> **What it changes for 20.7:** its population is now **245 single-form rows** — 13 left with Q26's pairing, 1
+> entered (Q13), 4 re-worded — and **its 28 missing sub-lexicon rows are gone**, paired as the variant layer, so 20.7
+> edits single-form rows only.
 
 ### 3.21 Coverage and manifest, and the size discipline — step 21 · *option 8, its items 1, 4, 5, 6 and 7* · **NOT YET PLANNED: written when step 21 starts**
 

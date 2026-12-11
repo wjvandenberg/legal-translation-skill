@@ -29,7 +29,7 @@ For tax-specific terminology (tax indemnities at the M&A interface, transfer pri
 | consideration | The value given in exchange (may be cash, shares, or other) | — |
 | deferred consideration | Consideration payable after completion | — |
 | earn-out | Contingent consideration based on future performance | — |
-| completion (UK) / closing (US) | The moment when the transaction is consummated | Default to "completion" for European transactions |
+| completion (UK default) / closing (US) | The moment when the transaction is consummated | Default to "completion" under UK English; "closing" under US English |
 | signing / exchange | The moment when the agreement is executed | — |
 | conditions to completion / conditions precedent (CPs) | Conditions that must be satisfied before completion | "suspensive conditions to closing" |
 | interim period | The period between signing and completion | — |
@@ -183,7 +183,7 @@ These are standard English formulations for corporate minutes:
 - "the Chairman submits for discussion" (introducing agenda items)
 - "after extensive discussion" (transitional phrase)
 - "unanimously / by majority vote" (voting result)
-- "with the favourable vote of all those present" (unanimous confirmation)
+- "with the favourable vote of all those present" (unanimous confirmation; UK default. US: "favorable")
 - "the Board resolves" / "the Meeting resolves" (resolution — NOT "decides")
 - "there being no further business" (closing)
 - "the Chairman declares the meeting closed" (closing)
@@ -475,7 +475,7 @@ In civil-law jurisdictions, the same source-language word frequently covers both
 ### Verbal Anchors for POAs and Proxies
 
 - "by virtue of the power of attorney granted on [date]"
-- "duly authorised under [a] [special / general] power of attorney"
+- "duly authorised under [a] [special / general] power of attorney" (UK default; US: "authorized")
 - "acting in the name and on behalf of"
 - "in the exercise of the powers conferred"
 - "the present power of attorney is granted for an indefinite period / for [period]"
@@ -495,11 +495,11 @@ In civil-law jurisdictions, the same source-language word frequently covers both
 | CONTRIBUTIONS | — |
 | COMPLETION ACCOUNTS / LOCKED BOX | — |
 | CONDITIONS TO COMPLETION | "CONDITIONS TO CLOSING" (acceptable in US) |
-| COMPLETION | "CLOSING" (acceptable in US) |
+| COMPLETION (UK default) / CLOSING (US) | — |
 | INTERIM PERIOD / CONDUCT OF BUSINESS | — |
 | REPRESENTATIONS AND WARRANTIES | "DECLARATIONS AND WARRANTIES" |
 | SPECIFIC INDEMNITIES | — |
-| INDEMNIFICATION | — |
+| INDEMNITY (UK default) / INDEMNIFICATION (US) | — |
 | LIMITATIONS ON CLAIMS | — |
 | TAX INDEMNITY / TAX COVENANT | — |
 | GOVERNANCE | — |
@@ -533,7 +533,7 @@ In civil-law jurisdictions, the same source-language word frequently covers both
 ## Notes
 
 - **"Completion" vs "Closing"**: UK practice uses "completion"; US practice uses "closing".
-  Default to UK for European transactions unless the document context indicates US style.
+  Default to UK English. Only switch to US on an explicit user instruction in the original prompt (e.g. 'use US English'); do NOT infer from governing law, audience, or jurisdiction.
 
 - **SPAs**: Defined terms typically include "Seller", "Buyer", "Target", "Shares",
   "Purchase Price", "Completion Date".
@@ -599,7 +599,8 @@ In civil-law jurisdictions, the same source-language word frequently covers both
 - **"Legal representative"**: In many civil-law jurisdictions, the "legal representative"
   is the person empowered by law or the articles to bind the company. In English corporate
   documents, "authorised signatory" or "authorised representative" may be more natural
-  depending on context.
+  depending on context (UK default; under --variant us: "authorized signatory" /
+  "authorized representative").
 
 - **"Majority decision" vs "ordinary/special resolution"**: Use "majority decision" and
   "super-majority decision" as the default (jurisdiction-neutral). UK-specific terms like

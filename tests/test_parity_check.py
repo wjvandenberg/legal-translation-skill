@@ -118,6 +118,45 @@ case("a new divergence in a file that already has baselined ones",
      lambda t: t.replace("def check(", "def check_renamed_probe(", 1),
      "function-missing")
 
+# 6. THE VARIANT LAYER IS TAUGHT, NOT A BLANKET (sub-step 20.6): a row the two copies write each in its own
+#    spelling is one row - but only while the WHOLE row folds equal. One word changed in one copy's gloss, and
+#    both copies' rows must be reported again.
+case("a variant-layer twin that differs in one word of its gloss (cross-tree)",
+     "uk/references/consumer-retail.md",
+     lambda t: t.replace("| catalogue (UK default) / catalog (US) | Printed or digital document",
+                         "| catalogue (UK default) / catalog (US) | Printed or zzzprobe document", 1),
+     "dictionary-row-missing")
+
+
+# 7. THE RENDERING COLUMN OF A REFERENCE IS ITS FIRST (sub-step 20.6): "Correct English term | Usage / meaning".
+#    Until 20.6 the arm read the meaning column, so a reference row rendering one form was never seen.
+def add_reference_row(row):
+    def mutate(t):
+        head = "| Correct English term | Usage / meaning | Avoid |\n|---|---|---|\n"
+        assert head in t, "the probe's table header is not in the file"
+        return t.replace(head, head + row + "\n", 1)
+    return mutate
+
+
+case("a reference row rendering a variant-controlled term in ONE form only (within-tree)",
+     "uk/references/consumer-retail.md",
+     add_reference_row("| indemnity | zzzprobe meaning | — |"),
+     "single-variant-row")
+
+# 8. A ROW PERMITTED BY DESIGN IS PERMITTED IN ITS OWN FILE ONLY: the ISDA "schedule" row is exempt in the
+#    capital-markets reference, and the same first cell anywhere else is still a single-form row.
+case("the by-design exemption does not reach another file (within-tree)",
+     "uk/references/consumer-retail.md",
+     add_reference_row("| schedule | zzzprobe meaning | — |"),
+     "single-variant-row")
+
+# 9. AND NOT TO ANOTHER TERM OF ITS OWN ROW: the exemption names the one form it permits ("schedule"); a second
+#    single-form term put into the same ISDA row is still reported.
+case("the by-design exemption does not reach another term of its own row (within-tree)",
+     "uk/references/trading-capital-markets.md",
+     lambda t: t.replace("| schedule | Standard terms", "| schedule / indemnity | Standard terms", 1),
+     "single-variant-row")
+
 print()
 print("=" * 96)
 ok = sum(1 for _, c in results if c)

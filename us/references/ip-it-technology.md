@@ -240,7 +240,7 @@ Standard English terminology for intellectual property and information technolog
 | concurrent users | Number of simultaneous users permitted; not tied to specific individuals | Simultaneous users; Concurrent access |
 | enterprise license | License covering entire organization; typically volume/site licensing | Organization license; Wide license |
 | right to use | Permission granted to licensee to use software (core license right) | License right; Usage right |
-| sublicense (US default) / sub-licence (UK) | License granted by licensee to third party (typically requires licensor consent); default to US "sublicense" (one word) under the skill's US default, UK "sub-licence" (hyphenated) under --variant uk | Second-tier license |
+| sublicense (US default) / sub-licence (UK) | License granted by licensee to third party (typically requires licensor consent); default to the US form under the skill's US default, the UK form under --variant uk | Second-tier license |
 | open-source component | Software component distributed under open-source license | Third-party open-source; FOSS component |
 | copyleft license | Open-source license requiring derivative works use same license (e.g., GPL) | Viral license (informal); Reciprocal license |
 | permissive license | Open-source license permitting proprietary use without reciprocity (e.g., MIT, Apache 2.0) | Non-viral license (informal); Permissive open-source |
@@ -260,8 +260,8 @@ Standard English terminology for intellectual property and information technolog
 | sub-processor | Processor retained by processor to process personal data (GDPR concept) | Sub-contractor; Secondary processor |
 | personal data | Information relating to identified or identifiable natural person | Private data; User data (may include non-personal) |
 | customer data | Data owned/controlled by customer and stored in service (may include personal data) | User data; Business data |
-| anonymization (US default) / anonymisation (UK / GDPR text) | Irreversible process rendering data unable to identify individuals (GDPR concept; the GDPR itself uses the UK spelling "anonymisation") | De-identification (US legal term; technically distinct from GDPR-grade anonymization) |
-| pseudonymization (US default) / pseudonymisation (UK / GDPR text) | Processing rendering data unidentifiable without additional information (GDPR concept; the GDPR itself uses the UK spelling "pseudonymisation") | Tokenization (different concept) |
+| anonymization (US default) / anonymisation (UK) | Irreversible process rendering data unable to identify individuals (GDPR concept; the GDPR itself uses the UK spelling "anonymisation") | De-identification (US legal term; technically distinct from GDPR-grade anonymization) |
+| pseudonymization (US default) / pseudonymisation (UK) | Processing rendering data unidentifiable without additional information (GDPR concept; the GDPR itself uses the UK spelling "pseudonymisation") | Tokenization (different concept) |
 | data breach | Unauthorized access/disclosure of personal data compromising security/privacy | Security breach; Breach of data security |
 | breach notification | Obligation to notify individuals/authorities of data breach within legal timeframe | Notification requirement; Breach reporting |
 | data breach notification timeline | Required timeframe for notifying authorities after breach discovery (e.g., 72 hours under GDPR) | Notification deadline; Breach timeline |
@@ -310,7 +310,7 @@ Standard English terminology for intellectual property and information technolog
 | source code escrow | Third-party holding of source code released to customer if developer fails obligations | Code escrow; Source escrow |
 | developed IP / developed intellectual property | Intellectual property created during development engagement | Project IP; Ownership of developed IP |
 | work made for hire | Creation where author/developer is hired specifically to create work (ownership typically vests with hirer) | Made-for-hire; Commissioned work |
-| indemnity (IP infringement) | Developer's promise to protect customer from third-party IP infringement claims arising from developed software | Infringement indemnity; IP indemnification |
+| indemnification (US default) / indemnity (UK) | Developer's promise to protect customer from third-party IP infringement claims arising from developed software (IP infringement) | Infringement indemnity |
 | force majeure | See canonical definition in general-legal.md. IT/SaaS context: commonly excludes economic hardship, industrial action, and vendor/sub-processor failures. | — |
 | change of control | See canonical definition in finance-banking.md. IT development/outsourcing context: often triggers re-negotiation or termination rights due to security/confidentiality concerns. | — |
 | right to audit | Customer's right to inspect/verify service provider's compliance with contract terms | Audit right; Verification right |

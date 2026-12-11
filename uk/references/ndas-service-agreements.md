@@ -205,7 +205,7 @@ lexicon and general-legal.
 | limitation of liability | Contractual cap or exclusion on a party's liability | — |
 | liability cap | The maximum aggregate liability under the agreement | — |
 | excluded losses | Categories of loss carved out of recoverability (often indirect/consequential) | — |
-| indemnity | An obligation to compensate the other party for specified losses | — |
+| indemnity (UK default) / indemnification (US) | An obligation to compensate the other party for specified losses | — |
 | warranty period | Period after completion of services during which the provider must remedy defects | — |
 | defects liability | The provider's obligation to remedy defects in services performed | — |
 | professional indemnity insurance | Insurance covering the provider against claims for professional negligence | — |

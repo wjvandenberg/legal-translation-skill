@@ -45,7 +45,7 @@ load it alongside this file. See the main SKILL.md for sub-lexicon instructions.
 | enter into (an agreement) | Standard verb for forming a contract | "stipulate", "constitute" |
 | create / grant (a right, a security interest) | Standard verb for establishing rights or security interests. Note: "establish a security interest" is also acceptable. | "constitute (a right)" (calque) |
 | representations and warranties | Standard formulation for statements of fact and promises by a party | "declarations and warranties", "declarations and guarantees" |
-| undertakings (UK finance) / covenants (M&A/US) / obligations (FIDIC/construction) | Contractual promises a party commits to. Use the term that matches the document's domain and drafting tradition. | — |
+| undertakings (UK finance/LMA) / covenants (M&A/US) / obligations (FIDIC/construction) | Contractual promises a party commits to. Use the term that matches the document's domain and drafting tradition. | — |
 | consideration | The thing of value exchanged; a common law concept. Include only where the English-law concept applies. | — |
 | conditions precedent | Conditions that must be satisfied before obligations become effective | "suspensive condition(s)" (civil law calque) |
 | recitals | The introductory "whereas" section of a contract | "preambles" or "premises" as clause headings |
@@ -103,7 +103,7 @@ These appear across virtually all contract types:
 | force majeure | **Canonical definition** — unforeseeable events beyond the parties' control (natural disaster, war, pandemic, terrorism, government action) excusing performance where expressly provided for in the contract. English common law does not imply a force-majeure doctrine; it depends entirely on the contractual clause. Retain the French term "force majeure" — treated as an English legal term of art. Domain variants: in insurance and transport, usually narrower and often listed exhaustively; in energy/EPC, typically paired with a relief-event regime (FIDIC); in IT/SaaS, often excludes economic hardship and industrial action. | "act of God" (archaic, and narrower — limited to natural forces); "unforeseeable event" (imprecise); frustration (distinct English common-law doctrine applying in absence of force-majeure clause) |
 | limitation of liability | Contractual cap or exclusion on a party's liability | "limitation of damages" |
 | liability cap | The maximum aggregate liability under the agreement | — |
-| indemnification / indemnity | An obligation to compensate for loss. Default to "indemnification" for US drafting; "indemnity" for UK drafting. | — |
+| indemnification (US default) / indemnity (UK) | An obligation to compensate for loss. Default to "indemnification" for US drafting; "indemnity" for UK drafting. | — |
 | confidentiality | Standard heading for the clause imposing secrecy obligations | "secrecy", "non-disclosure" (as a clause heading within a broader agreement) |
 | without prejudice | Reservation of rights; does not waive any right not expressly waived | — |
 | notwithstanding | Override language — "notwithstanding Clause X" means "despite what Clause X says" | — |
@@ -236,9 +236,9 @@ For language-specific era tables, conversion details, and placeholder handling
 
 ## US vs UK English
 
-Default to **US English** spelling and conventions. Use UK English only if the user
-specifies or the document context clearly requires it (e.g., documents governed by
-English law or addressed to a UK-based audience).
+Default to **US English** spelling and conventions. Use UK English only when the user
+has explicitly asked for it in the original request; never infer it from the document's
+governing law, audience or jurisdiction.
 
 Key differences to maintain consistently:
 
@@ -247,11 +247,10 @@ Key differences to maintain consistently:
 | favor, honor, color | favour, honour, colour |
 | organize, recognize | organise, recognise |
 | program | programme (but: program for software) |
-| defense, license (noun), practice (noun) | defence, licence (noun), practise (verb) |
+| defense, license (noun and verb), practice (noun and verb) | defence, licence (noun) / license (verb), practice (noun) / practise (verb) |
 | Section | Clause |
 | Exhibit / Schedule | Schedule |
 | closing | completion |
-| amendment (also "modification") | amendment |
 | indemnification | indemnity |
 | best efforts | best endeavours (traditional UK) / best efforts |
 | while | whilst (traditional) |

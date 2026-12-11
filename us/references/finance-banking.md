@@ -215,7 +215,7 @@ These terms are specific to English-law finance documents. Use them only when th
 | prohibition on making funds available | Sanctions restriction preventing financial transfers to/for sanctioned party | "payment prohibition" |
 | sanctioned person / designated person | Individual or entity subject to sanctions measures | "listed person" |
 | sanctions screening | Process of checking counterparties against sanctions lists | "sanctions check" |
-| license / authorization (sanctions context) | OFAC/government permission to conduct otherwise prohibited transaction | — |
+| license (US default) / licence (UK) / authorization (sanctions context) | OFAC/government permission to conduct otherwise prohibited transaction | — |
 | Office of Foreign Assets Control (OFAC) | US Treasury agency implementing US sanctions | "US OFAC" (redundant) |
 | EU Sanctions Regulation | EU Regulation implementing sanctions | "EU sanctions" (too generic) |
 
@@ -326,4 +326,4 @@ The three-stage design hierarchy must be translated correctly. Getting these wro
 
 - **Passporting and ring-fencing**: "Passporting" = EU banking license right (post-Brexit, applies within EU only, not UK). "Ring-fencing" = UK Vickers Report recommendation (implemented in UK, differs from EU structural separation proposals).
 
-- **US vs UK English**: This lexicon uses US conventions by default (e.g., "recognized", "license", "organization", "utilization"). UK alternatives noted where material (e.g., US "authorization" vs UK "authorisation").
+- **US vs UK English**: This lexicon uses US conventions by default (e.g., "recognized", "license" as noun and verb, "organization", "utilization"). UK alternatives noted where material (e.g., US "authorization" vs UK "authorisation").

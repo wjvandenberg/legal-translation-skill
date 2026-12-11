@@ -215,7 +215,7 @@ These terms are specific to English-law finance documents. Use them only when th
 | prohibition on making funds available | Sanctions restriction preventing financial transfers to/for sanctioned party | "payment prohibition" |
 | sanctioned person / designated person | Individual or entity subject to sanctions measures | "listed person" |
 | sanctions screening | Process of checking counterparties against sanctions lists | "sanctions check" |
-| licence / authorisation (sanctions context) | OFAC/government permission to conduct otherwise prohibited transaction | — |
+| licence (UK default) / license (US) / authorisation (sanctions context) | OFAC/government permission to conduct otherwise prohibited transaction | — |
 | Office of Foreign Assets Control (OFAC) | US Treasury agency implementing US sanctions | "US OFAC" (redundant) |
 | EU Sanctions Regulation | EU Regulation implementing sanctions | "EU sanctions" (too generic) |
 
@@ -310,7 +310,7 @@ The three-stage design hierarchy must be translated correctly. Getting these wro
 
 - **Project finance specifics**: In PF documentation, "Facility" always refers to a specific credit line (Term Facility, VAT Facility, DSR Facility). Never use "Loan" — "Facility" is the market standard.
 
-- **"Article" vs "Clause"**: Use "Clause" for internal cross-references within the document. Keep "Article" only when referring to legislation.
+- **"Article" vs "Clause" vs "Section"**: Use "Clause" (UK default / LMA tradition) or "Section" (US) for internal cross-references within the document. Keep "Article" only when referring to legislation.
 
 - **Civil law vs common law security**: Many civil law security concepts (e.g., the Italian "privilegio speciale", the French "nantissement", the German "Sicherungsübereignung") do not map neatly to English-law categories. When translating, use the closest English-law term only if the concepts are genuinely equivalent. If not, use a descriptive English translation and consider a translator's note. Never force-fit a common law term onto a fundamentally different civil law concept.
 
@@ -326,4 +326,4 @@ The three-stage design hierarchy must be translated correctly. Getting these wro
 
 - **Passporting and ring-fencing**: "Passporting" = EU banking licence right (post-Brexit, applies within EU only, not UK). "Ring-fencing" = UK Vickers Report recommendation (implemented in UK, differs from EU structural separation proposals).
 
-- **UK vs US English**: This lexicon uses UK conventions by default (e.g., "recognised", "licence" as noun, "organisation", "utilisation"). US alternatives noted where material (e.g., "authorization" vs "authorisation").
+- **UK vs US English**: This lexicon uses UK conventions by default (e.g., "recognised", "licence" as noun and "license" as verb, "organisation", "utilisation"). US alternatives noted where material (e.g., UK "authorisation" vs US "authorization").
