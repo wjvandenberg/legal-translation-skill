@@ -3993,3 +3993,69 @@ their numbers:** this log's entries and the register's 2026-12-09 rows still say
 mapping line in the plan's 3.21 and in the charter's section 1.3. **Where it is written:** the plan's section 2, its
 sections 3.21 to 3.23 and its purpose line; the charter's sections 1.3, 3.1 and 7; the comments citing the section in
 `tools/lawve_flags.py`, its baseline and suite, `tools/stepb_verify.py` and `verify.config.json`.
+
+## 2026-12-11, logged — Wouter's answers Q20-Q33, given 2026-12-09 at about 17:55 and 2026-12-10 at about 10:35
+
+**Through the question tool, at the conductor's close of 2026-12-09 (Q20-Q29) and its round of 2026-12-10 (Q30-Q33),
+each quoted as he chose it** — the questions, with both copies' text, are `temp/s1209-questions.md`'s; recorded here
+by hop LT - log Q20-Q33, so that step 20's edits rest on a logged ruling, not on a temp file. **Every one is the
+recommended option, the one a hop had already taken, except Q33, answered in his own words.**
+
+- **Q20** *"Yes, fixed in 22.1 (Recommended)"* — the local lawve-flags check's suite sped up inside 22.1 before it
+  landed, as built: one `git cat-file --batch` a tree and one compiled character class, every output byte-identical.
+- **Q21** *"Move it at phase 4 (Recommended)"* — `PLAN-3-opus5-migration.md` stays in the root with its status row
+  until phase 4's polish moves it to `archive/`, its tracked citations swept in the same commit.
+- **Q22** *"Match the main file (Recommended)"* — every lexicon line in either copy that decides the UK/US variant
+  says what both `SKILL.md` files say: the copy's own default, switched only by an explicit instruction, never
+  inferred from governing law, audience or jurisdiction; *completion/closing* keyed to the variant, UK *completion*,
+  US *closing*, never to where the deal is.
+- **Q23** *"Both forms, by variant (Recommended)"* — an internal cross-reference is *Clause* under UK English and
+  *Section* under US English, each copy's own default first, *Article* never.
+- **Q24** *"The whole rule everywhere (Recommended)"* — UK *licence* (noun) / *license* (verb), US *license*; UK
+  *trade mark*, US *trademark*; UK *sub-licence*, US *sublicense* — the whole rule in every line that repeats it, each
+  copy's own default first, *"unless user requests"* replaced by Q22's explicit-instruction rule.
+- **Q25** *"US copy's text in both (Recommended)"* — *shall* the default for an obligation in both variants; *will* or
+  *must* only when the user has explicitly asked for plain-English drafting.
+- **Q26** *"US copy's row in both (Recommended)"* — *amendment* the default in both; the word-table pairing of UK
+  *amendment* with US *modification* removed, not being a variant difference.
+- **Q27** *"Keep, as permitted (Recommended)"* — the five lines that differ only by naming each copy's own default or
+  word stay, each taught to the parity check as a permitted difference with its reason, so the list still ends empty.
+- **Q28** *"Bring each up (Recommended)"* — the eight fuller entries brought into the other copy, in its own spelling
+  with its own default first, and the US copy's mixed *authorised/authorized* line corrected.
+- **Q29** *"'applied' in both (Recommended)"* — the Spanish tax lexicon's withholding line reads *applied* in both.
+- **Q30** *"When phase 4 opens (Recommended)"* — skill Step 1a's detection and the run's process deviations get no
+  register id now; Step 1a's is filed when phase 4 opens, where the tool's lists may change.
+- **Q31** *"Keep in phase 3 (Recommended)"* — the symbol-font residue in apply and the GDPR forms in
+  lexicon_compliance's legislation tail stay phase 3's repairs, folded into neither step 20 (a reconciliation proved
+  byte for byte) nor step 22.
+- **Q32** *"Shared pointer, phase-4 row (Recommended)"* — charter section 3 keeps one pointer in phase 4's row for
+  phase 3's and 4's intake; section 3's cap is not raised.
+- **Q33**, in his own words in the question's free-text box, named where the Italian original of the 2026-12-09 Cowork
+  run sits on his own machine — **that location is recorded in no committed file** *(charter section 5.6)*. The
+  conductor has since COPIED it, never moved *(charter section 4)*, into the test-document folder, its sha256 equal to
+  the original's, the first copy left where it was. **Phase 3's re-run reads the source from the test-document
+  folder**, referred to by class and language only — the plan's wording of 2026-12-09 stands, now with its source.
+
+**What it decides:** 20.3's *Done when* is met — **every one of the 87 escalated items carries Wouter's ruling**
+(batch 1, Q7-Q10, the ~13:30 round of 2026-12-09; Q22-Q29 here), none yet applied; **20.4 to 20.7 apply them,
+journalled, and nothing a hop assumed is reversed.** **Where it is written:** the build plan's 3.20 (Q22-Q29), 3.22's
+22.1 record (Q20) and 3.23 (Q21, Q30-Q33); the charter's sections 3.1 and 7.
+
+## 2026-12-11, Wouter's rulings at about 09:55 — phase 2 finished today, step 21 built on the recommended answers
+
+**Through the question tool, to the conductor, before he left at 10:20; each quoted** (`temp/s1211-questions.md`). He
+said first: *"I meant finishing this current phase 2 rather than 3."* — **today's goal is phase 2 closed: steps 20,
+21 and 22, in that order.**
+
+1. **Step 21 go** — *"Yes, build on (Recommended)"*: the step-21 hop writes step 21's plan into the build plan's 3.21
+   before any code, takes the recommended answer to each question it files, marked *(RECOMMENDED, TAKEN)*, and builds
+   straight on; Wouter may reverse any of them later. **It overturns, for this step only,** 3.21's *"explored and put
+   to Wouter, as 3.20 was for step 20"*: the plan is still written first, but not waited on.
+2. **The order** — *"Yes, 20-21-22 (Recommended)"*: Q1 of `temp/s1210-questions.md`, taken on 2026-12-10, now his.
+3. **The intake's number** — *"Keep 3.23 (Recommended)"*: Q2 of `temp/s1210-questions.md`, likewise now his.
+4. **19.7's four review findings** — *"Yes, after step 22 (Recommended)"*: the four numeric-token report fixes he
+   deferred on 2026-12-04 at 11:53 (*"Fix later, own PR"*) go into one pull request today after step 22, **only if it
+   can finish before the 19:50 cut**; otherwise before phase 3, as ruled then.
+
+**Where it is written:** the build plan's 3.21 (1, 2), 3.23 (3) and 3.19's record of 19.7 (4); the charter's
+sections 3.1 and 7.
