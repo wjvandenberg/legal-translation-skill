@@ -51,14 +51,6 @@
   },
   {
    "tree": "uk",
-   "path": "skill-docs/04-translate.md",
-   "class": "C",
-   "label": "U+200B ZWSP",
-   "kind": "flag",
-   "count": 13
-  },
-  {
-   "tree": "uk",
    "path": "skill-docs/08-aux-and-quality.md",
    "class": "C",
    "label": "slash-joined word list",
@@ -176,14 +168,6 @@
    "label": "phrase: you are now",
    "kind": "watch",
    "count": 1
-  },
-  {
-   "tree": "us",
-   "path": "skill-docs/04-translate.md",
-   "class": "C",
-   "label": "U+200B ZWSP",
-   "kind": "flag",
-   "count": 13
   },
   {
    "tree": "us",

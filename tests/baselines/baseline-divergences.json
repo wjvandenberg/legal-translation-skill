@@ -7,15 +7,15 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "build/22-2-scripts-zwsp",
-   "commit_subject": "Sub-step 22.2 - the scripts' zero-width spaces written as the escape: three literals a tree, the parsed programs identical",
-   "sha256_now": "2391eced2afc3b91940a868ef2dd3d7d139b574c0ea649ecbc102604878d27b0"
+   "changed_by": "build/22-3-guide-zwsp",
+   "commit_subject": "Sub-step 22.3 - the translation guide's zero-width spaces written as the JSON code, every example proved to decode to its old string",
+   "sha256_now": "487c2af9cecec521d16d288645a959924aa8abd4612263d66127c435d0bc2d6e"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "build/22-2-scripts-zwsp",
-   "commit_subject": "Sub-step 22.2 - the scripts' zero-width spaces written as the escape: three literals a tree, the parsed programs identical",
-   "sha256_now": "efe06183302c539ab81f9896b03edbfa1455c67482916ac3210fae3e3156d82b"
+   "changed_by": "build/22-3-guide-zwsp",
+   "commit_subject": "Sub-step 22.3 - the translation guide's zero-width spaces written as the JSON code, every example proved to decode to its old string",
+   "sha256_now": "bbd2df31e0f84838fd3d2bd2d0a3a0c72ed1ef07b28096f8f0964e29acfb7d84"
   },
   "uk/SKILL.md": {
    "changed_by": "build/21-2-size-budget",
@@ -243,9 +243,9 @@
    "sha256_now": "4d9c2a883f53d8fbe48c1ac6acb8027ab01a79544f5bbd5d8013c8b879f204f5"
   },
   "uk/skill-docs/04-translate.md": {
-   "changed_by": "build/20-7-sub-lexicons",
-   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
-   "sha256_now": "f1879f141b281b58392f8aba7e32c31594a233fd91e2a6d63ab3725610d404da"
+   "changed_by": "build/22-3-guide-zwsp",
+   "commit_subject": "Sub-step 22.3 - the translation guide's zero-width spaces written as the JSON code, every example proved to decode to its old string",
+   "sha256_now": "7c39e19ea0816ef8328e167427c32d48c105d4d5e5ac6daf0b7ec440ca185279"
   },
   "us/scripts/coalesce_fragmented_tcs.py": {
    "changed_by": "build/20-4-scripts-one-text",
@@ -263,9 +263,9 @@
    "sha256_now": "f2d0c1a48fed1a002194cdbda789ebd6af9da25dd22d9394947aebde71ff6e9d"
   },
   "us/skill-docs/04-translate.md": {
-   "changed_by": "feature/step19-4",
-   "commit_subject": "Step 19.4 - the furniture conventions: nine statements in the general lexicon's cover-page section and a furniture checklist in skill Step 4's doc; both trees",
-   "sha256_now": "9247d9b582ef926ef83e388c98dc031579af769fdc57108913a8806af6718e5a"
+   "changed_by": "build/22-3-guide-zwsp",
+   "commit_subject": "Sub-step 22.3 - the translation guide's zero-width spaces written as the JSON code, every example proved to decode to its old string",
+   "sha256_now": "64c02497e20aaafc62ed8c7d158d3fcf0ace9456068a0f0aa1573d9fafc5afc6"
   },
   "uk/scripts/translate_comments.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",

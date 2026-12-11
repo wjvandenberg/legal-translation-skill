@@ -43,6 +43,9 @@ TREES = ("uk", "us")
 HEAD_TWO_STEP = "Confirm each item once the step it names has run, one naming no step at the first step's close:"
 # Two characters no needle may type: a zero-width space (U+200B) and a backslash. Built, never typed.
 ZW, BS = chr(0x200B), chr(92)
+# Since sub-step 22.3 (2026-12-11) the guide SHOWS the character as the JSON code, six visible characters a
+# JSON reader decodes to it (tests/test_guide_escapes.py proves the decoding); its needles are re-pointed to that.
+ZWE = BS + "u200B"
 REQUIRED = [
     # K1 + X3 — the scope rule. The cheapest fix in the project, and the one X3 says must
     # ADD a rule rather than soften one.
@@ -195,8 +198,8 @@ REQUIRED = [
     ("F2", "skill-docs/04-translate.md",
      "So bookend only the regular segment BEFORE it, put the space after"),
     ("F2", "skill-docs/04-translate.md", "Worked example for a lone alpha ins between alpha regulars:"),
-    ("F2", "skill-docs/04-translate.md", '{"type": "ins",     "en": "Investment ' + ZW + '"},'),
-    ("F2", "skill-docs/04-translate.md", '{"type": "regular", "en": "' + ZW + 'Insurance"}'),
+    ("F2", "skill-docs/04-translate.md", '{"type": "ins",     "en": "Investment ' + ZWE + '"},'),
+    ("F2", "skill-docs/04-translate.md", '{"type": "regular", "en": "' + ZWE + 'Insurance"}'),
     # /code-review: punctuation after a lone change needs no space; and the general rule every
     # tracked-change operator reads, appendix or not, carries the lone change's space too.
     ("F2", "skill-docs/04-translate.md",
@@ -423,8 +426,8 @@ FORBIDDEN = [
     ("F20", "skill-docs/10-repack-and-validate.md", "No tracked changes visible"),
     # Step 14.9.3. F2: the example that IS the defect, a lone insertion bookended on both sides.
     ("F2", "skill-docs/04-translate.md", "Worked example for alpha ins/del abutting alpha regular"),
-    ("F2", "skill-docs/04-translate.md", '{"type": "ins",     "en": "' + ZW + "Investment" + ZW + '"}'),
-    ("F2", "skill-docs/04-translate.md", '{"type": "regular", "en": "' + ZW + ' Insurance"}'),
+    ("F2", "skill-docs/04-translate.md", '{"type": "ins",     "en": "' + ZWE + "Investment" + ZWE + '"}'),
+    ("F2", "skill-docs/04-translate.md", '{"type": "regular", "en": "' + ZWE + ' Insurance"}'),
     # F3, and Rule 2 of its class: both contradicted by Rule 1's own first example.
     ("F3", "skill-docs/04-translate.md", "Never end a regular segment with a preposition"),
     ("F3", "skill-docs/04-translate.md", "Never end a segment with a digit"),

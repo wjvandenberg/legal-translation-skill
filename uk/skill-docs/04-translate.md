@@ -657,8 +657,8 @@ have spaces. Non-Latin source elements have no inter-character whitespace,
 so nothing was restored — the rendered output read `"theInvestment"`, `"of500MW"`, `"Clause3Insurance"`. Apply now
 places a segment's text as written, so a space you write survives apply,
 but the fix is still the one device proved through the whole pipeline, the
-visible-space + ZWSP hybrid in Rule 1: `" ​"` after a
-regular segment, `"​ "` before a regular segment that follows an
+visible-space + ZWSP hybrid in Rule 1: `" \u200B"` after a
+regular segment, `"\u200B "` before a regular segment that follows an
 ins/del. The ZWSP (U+200B) is Unicode category `Cf` (Format), NOT whitespace
 per `.isspace()`, so the old `.strip()` stopped at the ZWSP and the
 adjacent literal space survived. **Read Rule 1 in full before authoring the first non-Latin
@@ -678,9 +678,9 @@ collides two words.
 Four rules, applied to every `en_segments` array:
 
 1. **Bookend every regular↔ins/del seam with the visible-space + ZWSP hybrid — a LONE ins or del on one side only, as below (this is the default — read carefully, both failure modes below have been observed in production).** At the
-   *trailing* edge of a regular segment that abuts an ins/del, append `" ​"`
+   *trailing* edge of a regular segment that abuts an ins/del, append `" \u200B"`
    (one literal space, then U+200B ZWSP). At the *leading* edge of a regular
-   segment that follows an ins/del, prepend `"​ "` (ZWSP, then one literal
+   segment that follows an ins/del, prepend `"\u200B "` (ZWSP, then one literal
    space). The visible space gives the reader a real separator in the rendered
    docx; the ZWSP anchored the space through apply's `.strip()` until rev42
    removed that call (ZWSP is Unicode category `Cf`, not whitespace), and
@@ -704,7 +704,7 @@ Four rules, applied to every `en_segments` array:
    — the regular sides handle the separator. For ins/del segments containing
    alpha text that abut another ins/del directly (no regular between them,
    e.g., `ins("Loan")` immediately followed by `del("Investment")`),
-   bookend the inner edges with `"​"` (ZWSP only). **The reason
+   bookend the inner edges with `"\u200B"` (ZWSP only). **The reason
    is NOT that no view shows the two side by side — the markup view shows
    both.** Accepting keeps an insertion and drops a deletion, rejecting does
    the reverse, so at an insertion beside a deletion only one of the two is
@@ -722,27 +722,27 @@ Four rules, applied to every `en_segments` array:
    as in the second example below.** In the view that drops it the two bookends
    would meet as a double space, unseen by `validate_reject_all.py` (a ZWSP is not
    whitespace). So bookend only the regular segment BEFORE it, put the space after
-   it inside the change (`"Investment ​"`), and a ZWSP alone on the regular after
-   it (`"​Insurance"`): `the Investment Insurance` with it, `the Insurance` without.
+   it inside the change (`"Investment \u200B"`), and a ZWSP alone on the regular after
+   it (`"\u200BInsurance"`): `the Investment Insurance` with it, `the Insurance` without.
    Where the regular after it opens with punctuation, the change carries a ZWSP alone.
 
    Worked example (verified on a Japanese sponsor-guarantee MOU re-run,
    the case that produced "of500262.5MW on" before the hybrid was applied):
    ```json
-   {"type": "regular", "en": "with installed capacity of ​"},
+   {"type": "regular", "en": "with installed capacity of \u200B"},
    {"type": "ins",     "en": "500"},
    {"type": "del",     "en": "262.5"},
-   {"type": "regular", "en": "​ MW on the Commercial Operation Date"}
+   {"type": "regular", "en": "\u200B MW on the Commissioning Date"}
    ```
 
    Worked example for a lone alpha ins between alpha regulars:
    ```json
-   {"type": "regular", "en": "the ​"},
-   {"type": "ins",     "en": "Investment ​"},
-   {"type": "regular", "en": "​Insurance"}
+   {"type": "regular", "en": "the \u200B"},
+   {"type": "ins",     "en": "Investment \u200B"},
+   {"type": "regular", "en": "\u200BInsurance"}
    ```
 
-   Pure ZWSP bookend (`"​"` only, no visible space) is acceptable
+   Pure ZWSP bookend (`"\u200B"` only, no visible space) is acceptable
    only when at least one side already has natural punctuation — period,
    comma, semicolon, opening or closing paren, em-dash — so the rendered
    text has a real visual separator from the punctuation itself. For
