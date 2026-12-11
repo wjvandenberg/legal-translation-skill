@@ -10,7 +10,7 @@ to their correct English equivalents.
 | 合同 / 协议 | contract / agreement |
 | 合同方 / 当事人 | party |
 | 条款 / 规定 | Section (US default) / Clause (UK) / provision |
-| 条 | article / section |
+| 条 | article / section (both variants) |
 | 款 | paragraph / sub-section |
 | 项 | item / sub-paragraph |
 | 鉴于条款 / 前言 | recitals / preamble |
@@ -29,7 +29,7 @@ to their correct English equivalents.
 | 权利 | right |
 | 责任 | duty / liability |
 | 民事责任 | civil liability |
-| 赔偿 / 补偿 | indemnity / compensation |
+| 赔偿 / 补偿 | indemnification (US default) / indemnity (UK) / compensation |
 | 损害赔偿 | damages |
 | 预期利润损失 | loss of profit |
 | 直接损失 | direct loss / actual loss |

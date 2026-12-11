@@ -222,7 +222,7 @@ to their correct English equivalents.
 | Chinese | English |
 |---|---|
 | 服务范围 | SCOPE OF SERVICES |
-| 使用权 / 许可 | RIGHT OF USE / LICENCE |
+| 使用权 / 许可 | RIGHT OF USE / LICENCE (UK default) / LICENSE (US) |
 | 服务水平 | SERVICE LEVELS |
 | 托管与基础设施 | HOSTING AND INFRASTRUCTURE |
 | 维护与支持 | MAINTENANCE AND SUPPORT |

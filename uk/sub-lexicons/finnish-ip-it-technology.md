@@ -95,7 +95,7 @@ technology legal terms to their correct English equivalents.
 | Finnish | English |
 |---|---|
 | määritelmät | DEFINITIONS |
-| lisenssin myöntäminen | GRANT OF LICENCE / LICENSE |
+| lisenssin myöntäminen | GRANT OF LICENCE (UK default) / GRANT OF LICENSE (US) |
 | rojaltit / lisenssimaksut | ROYALTIES |
 | immateriaalioikeuksien omistajuus | OWNERSHIP OF IP |
 | salassapito | CONFIDENTIALITY |
@@ -224,7 +224,7 @@ correct English equivalents.
 | Finnish | English |
 |---|---|
 | palvelujen laajuus | SCOPE OF SERVICES |
-| käyttöoikeus / lisenssi | LICENCE / LICENSE |
+| käyttöoikeus / lisenssi | RIGHT OF USE / LICENCE (UK default) / LICENSE (US) |
 | palvelutasot / SLA | SERVICE LEVELS |
 | hinnat ja maksaminen | FEES AND PAYMENT |
 | immateriaalioikeudet | INTELLECTUAL PROPERTY |

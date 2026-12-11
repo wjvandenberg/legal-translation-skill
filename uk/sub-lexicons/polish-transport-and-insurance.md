@@ -355,7 +355,7 @@ non-life lines, reinsurance, brokers and regulatory framework.
 | zgłoszenie szkody | claim notification |
 | postępowanie likwidacyjne | claims handling / adjustment |
 | likwidacja szkody | claims settlement |
-| odszkodowanie | indemnity / compensation |
+| odszkodowanie | indemnity (UK default) / indemnification (US) / compensation |
 | wypłata świadczenia | payment of benefit |
 | regres | subrogation / recourse |
 | roszczenie regresowe | subrogation claim |

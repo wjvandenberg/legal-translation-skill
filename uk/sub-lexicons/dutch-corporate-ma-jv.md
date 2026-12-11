@@ -99,7 +99,7 @@ tax-related terminology (tax indemnities, tax warranties, tax authorities), see
 | specifieke openbaarmaking | specific disclosure |
 | data room | data room |
 | deemed disclosure | deemed disclosure |
-| schadevergoeding op basis van vrijwaring | indemnity |
+| schadevergoeding op basis van vrijwaring | indemnity (UK default) / indemnification (US) |
 | fiscale vrijwaring | tax indemnity / tax covenant |
 | schadeposten | heads of loss |
 | directe schade / gevolgschade | direct damage / consequential damage |
@@ -475,7 +475,7 @@ tax-related terminology (tax indemnities, tax warranties, tax authorities), see
 | ONDERWERP | SUBJECT MATTER |
 | KOOPPRIJS EN BETALING | PRICE AND PAYMENT |
 | INTERIM PERIODE | INTERIM PERIOD |
-| VRIJWARING | INDEMNIFICATION |
+| VRIJWARING | INDEMNITY (UK default) / INDEMNIFICATION (US) |
 | NON-CONCURRENTIE | NON-COMPETE |
 | GEHEIMHOUDING | CONFIDENTIALITY |
 | ALGEMENE BEPALINGEN | MISCELLANEOUS |

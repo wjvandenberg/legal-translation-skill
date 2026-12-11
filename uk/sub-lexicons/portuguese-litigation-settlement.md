@@ -52,7 +52,7 @@ Procedure Code (CPP) and Criminal Code (CP), the 2011 Voluntary Arbitration Act
 | processo comum | common proceedings | |
 | processo especial | special proceedings | |
 | petição inicial | statement of claim / initial petition | |
-| contestação | answer / defence | |
+| contestação | answer / defence (UK default) / defense (US) | |
 | reconvenção | counterclaim | |
 | réplica | reply | |
 | articulados | pleadings | |
@@ -209,7 +209,7 @@ Procedure Code (CPP) and Criminal Code (CP), the 2011 Voluntary Arbitration Act
 | cláusula de não-concorrência | non-compete clause | |
 | confidencialidade | confidentiality | |
 | cláusula penal | penalty clause / liquidated damages | Civil Code Arts. 810–812 |
-| indemnização | indemnity / damages | |
+| indemnização | indemnity (UK default) / indemnification (US) / damages | |
 | danos patrimoniais / não patrimoniais | pecuniary / non-pecuniary damages | |
 
 ## Alternative Dispute Resolution

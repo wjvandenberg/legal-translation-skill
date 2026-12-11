@@ -157,7 +157,7 @@ correct English equivalents.
 | vakuutettu | insured / assured |
 | edunsaaja | beneficiary |
 | vakuutusmaksu | premium |
-| vakuutuskorvaus | insurance proceeds / indemnity |
+| vakuutuskorvaus | insurance proceeds / indemnity (both variants) |
 | vakuutusmäärä / vakuutussumma | sum insured / insured amount |
 | vakuutusarvo | insurable value |
 | ylivakuutus | over-insurance |

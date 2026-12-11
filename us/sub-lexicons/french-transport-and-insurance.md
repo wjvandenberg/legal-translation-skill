@@ -169,7 +169,7 @@ correct English equivalents.
 | période de couverture / période de garantie | policy period / period of cover |
 | sinistre | claim / loss |
 | déclaration de sinistre | notice of claim / loss notification |
-| indemnité / indemnisation | indemnity / claim payment |
+| indemnité / indemnisation | indemnity (both variants) / claim payment |
 | expertise | loss adjustment / survey |
 | expert (d'assurance) | loss adjuster / surveyor |
 | subrogation | subrogation |

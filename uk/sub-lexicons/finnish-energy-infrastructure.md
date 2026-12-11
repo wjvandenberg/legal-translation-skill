@@ -184,7 +184,7 @@ correct English equivalents.
 | YVA-laki | Act on Environmental Impact Assessment |
 | ympäristölupa | environmental permit |
 | tuulivoimakaava | wind power zoning plan |
-| sähkön tuotantolupa | electricity production licence (UK) / license (US) |
+| sähkön tuotantolupa | electricity production licence (UK default) / electricity production license (US) |
 | verkkoon liittäminen | grid connection |
 | verkkoon liittymishakemus | grid connection application |
 | tuotannon rajoitus / leikkaus | curtailment / output reduction |

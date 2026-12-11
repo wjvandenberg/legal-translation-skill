@@ -382,7 +382,7 @@ are the substantive tax concepts that recur in deal documents.
 | el precio se entiende IVA incluido | the price is inclusive of VAT |
 | con aplicación del mecanismo de inversión del sujeto pasivo | with application of the reverse-charge mechanism |
 | operación exenta del IVA en virtud del artículo … de la Ley 37/1992 | supply VAT-exempt pursuant to Article … of Law 37/1992 |
-| la retención se practica a cuenta / con carácter definitivo | the withholding is practised on account / as a final tax |
+| la retención se practica a cuenta / con carácter definitivo | the withholding is applied on account / as a final tax |
 | el Vendedor indemnizará y mantendrá indemne al Comprador | the Seller shall indemnify and hold the Purchaser harmless |
 | respecto de cualquier contingencia fiscal | in respect of any tax contingency |
 | de los períodos impositivos anteriores a la fecha de cierre | for tax periods prior to the closing date |

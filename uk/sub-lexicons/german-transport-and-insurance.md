@@ -175,7 +175,7 @@ correct English equivalents.
 | Versicherungszeitraum / Deckungszeitraum | policy period / period of cover |
 | Schadensfall / Versicherungsfall | claim / loss |
 | Schadensmeldung / Schadensanzeige | notice of claim / loss notification |
-| Versicherungsleistung / Entschädigung | indemnity / claim payment |
+| Versicherungsleistung / Entschädigung | indemnity (both variants) / claim payment |
 | Schadensregulierung / Schadensfeststellung | loss adjustment |
 | Sachverständiger / Schadensgutachter | loss adjuster / surveyor |
 | Regress / Subrogation | subrogation |

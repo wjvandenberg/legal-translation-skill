@@ -57,7 +57,7 @@ and `references/taxes.md`.
 | 企業価値 | enterprise value |
 | 株式価値 | equity value |
 | 価格調整 | purchase price adjustment |
-| クロージング調整 | completion (UK) / closing (US) adjustment |
+| クロージング調整 | completion adjustment (UK default) / closing adjustment (US) |
 | 完了時調整方式 / 完了計算書方式 | completion accounts mechanism |
 | ロックド・ボックス方式 | locked box mechanism |
 | ロックド・ボックス基準日 | locked box date |
@@ -442,7 +442,7 @@ sub-lexicon.
 | 前提条件 | CONDITIONS PRECEDENT |
 | クロージング | COMPLETION / CLOSING |
 | 誓約事項 | COVENANTS |
-| 補償 | INDEMNIFICATION |
+| 補償 | INDEMNITY (UK default) / INDEMNIFICATION (US) |
 | 解除 | TERMINATION |
 | 一般条項 | MISCELLANEOUS |
 | 定義 | DEFINITIONS |

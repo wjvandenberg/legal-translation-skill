@@ -306,7 +306,7 @@ Italian source terminology and mappings for IT/SaaS agreements. Use with main En
 | escrow del codice sorgente | source code escrow | Third-party source code holding |
 | proprietà intellettuale sviluppata | developed IP / developed intellectual property | IP created in development |
 | opera fatta su commissione | work made for hire | Commission where hirer owns output |
-| indennità per violazione IP | indemnity (IP infringement) | Developer indemnity for IP claims |
+| indennità per violazione IP | indemnification (US default; IP infringement) / indemnity (UK) | Developer indemnity for IP claims |
 | forza maggiore | force majeure | Unforeseeable event relief clause |
 | cambio di controllo | change of control | Ownership/control change |
 | diritto di revisione / audit | right to audit | Customer verification/inspection right |

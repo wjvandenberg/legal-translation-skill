@@ -208,7 +208,7 @@ See also `french-corporate-ma-jv.md` and `french-ip-it-technology.md`.
 | limitation de responsabilité | limitation of liability |
 | plafond de responsabilité | liability cap |
 | dommages exclus / indirects | excluded losses / indirect and consequential damages |
-| indemnité / clause d'indemnisation | indemnity |
+| indemnité / clause d'indemnisation | indemnity (UK default) / indemnification (US) |
 | période de garantie | warranty period |
 | garantie des vices | defects liability |
 | assurance responsabilité civile professionnelle (RC Pro) | professional indemnity insurance |

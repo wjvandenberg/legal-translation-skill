@@ -199,7 +199,7 @@ legal terms to their correct English equivalents.
 | sijoituspalveluyritys | investment firm |
 | maksulaitos | payment institution |
 | sähköisen rahan liikkeeseenlaskija | electronic money institution |
-| toimilupa | authorisation / licence |
+| toimilupa | authorisation / licence (UK default) / license (US) |
 | rahanpesulaki — 444/2017 | Anti-Money Laundering Act |
 | tosiasiallinen edunsaaja (UBO) | ultimate beneficial owner (UBO) |
 | epäilyttävä liiketoimi | suspicious transaction |

@@ -339,7 +339,7 @@ See also `dutch-corporate-ma-jv.md` and `dutch-ip-it-technology.md`.
 | vertragingsboete | delay penalty |
 | boete / contractuele boete | liquidated damages / contractual penalty (BW 6:91 — may be reduced by court, BW 6:94) |
 | matiging van boete | reduction of penalty |
-| vrijwaring | indemnity |
+| vrijwaring | indemnification (US default) / indemnity (UK) |
 | vrijwaring voor claims van derden | indemnity for third-party claims |
 | garantie | warranty |
 | garantieperiode | warranty period |
@@ -355,7 +355,7 @@ See also `dutch-corporate-ma-jv.md` and `dutch-ip-it-technology.md`.
 | voorgrond-IP / resultaat-IP | foreground IP / result IP |
 | werkgeversauteursrecht | employer copyright / work-made-for-hire (Auteurswet Art. 7) |
 | maakrecht / inhuur | made-for-hire in services (no automatic transfer to opdrachtgever — express assignment required) |
-| licentie / gebruiksrecht | license / right of use |
+| licentie / gebruiksrecht | license (US default) / licence (UK) / right of use |
 | niet-exclusieve / exclusieve licentie | non-exclusive / exclusive license |
 | royaltyvrij | royalty-free |
 | licentie-terug | license-back |

@@ -288,7 +288,7 @@ terms to their correct English equivalents.
 |---|---|
 | contrato marco ISDA | ISDA Master Agreement |
 | contrato marco CMOF | CMOF Master Agreement (Spanish derivatives) |
-| suplemento / anexo | schedule / supplement |
+| suplemento / anexo | schedule (UK default) / exhibit (US) / supplement |
 | confirmación | confirmation |
 | operación / transacción | transaction |
 | instrumento derivado / producto derivado | derivative / derivative instrument |

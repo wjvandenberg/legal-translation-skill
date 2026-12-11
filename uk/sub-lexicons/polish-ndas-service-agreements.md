@@ -232,7 +232,7 @@ See also `polish-corporate-ma-jv.md` and `polish-ip-it-technology.md`.
 | rękojmia | statutory warranty for defects |
 | gwarancja jakości | quality guarantee |
 | okres rękojmi / okres gwarancji | warranty period |
-| zwolnienie z odpowiedzialności (indemnity) | indemnity |
+| zwolnienie z odpowiedzialności (indemnity) | indemnity (UK default) / indemnification (US) |
 | ubezpieczenie odpowiedzialności zawodowej (OC zawodowe) | professional indemnity insurance |
 | ubezpieczenie OC ogólnej | public liability insurance |
 | cyberubezpieczenie | cyber liability insurance |

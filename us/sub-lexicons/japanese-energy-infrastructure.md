@@ -191,7 +191,7 @@ correct English equivalents.
 | 農地法 | Agricultural Land Act |
 | 開発許可 | development permit |
 | 林地開発許可 | forest development permit |
-| 電気事業許可 | electricity business licence (UK) / license (US) |
+| 電気事業許可 | electricity business license (US default) / electricity business licence (UK) |
 | 系統連系申込み | grid connection application |
 | 出力抑制 | curtailment / output reduction |
 | 再エネ特措法 | Act on Special Measures Concerning Procurement of Electricity from Renewable Energy Sources |

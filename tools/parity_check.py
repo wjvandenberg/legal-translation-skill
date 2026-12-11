@@ -346,6 +346,36 @@ SINGLE_BY_DESIGN = {
         "program", "the same row in the US copy, which spells FIDIC's term 'program' (filed, Q10)"),
 }
 INHERITED = []       # header-less rows read through the file's previous table's column - printed, never silent
+BOTH_MARKED = []     # single-form alternatives the ROW ITSELF marks "(both variants ...)" - printed every run
+
+# A FORM THE ROW ITSELF SAYS IS THE SAME IN BOTH VARIANTS (sub-step 20.7; filed for Wouter, temp/s1211-questions.md,
+# hop LT - 20.7, Q14). Some rows render a variant-controlled WORD in a sense the variant choice does not govern: a
+# statute's "Section" (never a "Clause", in either variant), an insurer's "indemnity" (never "indemnification"), a
+# timetable's "schedule" (never an "exhibit"). Adding the other form there would tell the translator something false.
+# The marker lives IN THE ROW, where the translating model reads it, never in a list here - and it covers only the
+# ALTERNATIVE it glosses: "Article / Section (both variants)" permits "section"; "Section / Article (both variants)"
+# does not. It must OPEN its parenthesis, so a gloss that merely mentions both variants is not a marker.
+BOTH_VARIANTS = re.compile(r"\(\s*both variants\b[^()]*\)", re.I)
+
+
+def alternatives(cell):
+    """A rendering cell's alternatives, each compared WHOLE: (the forms, those the row marks as both variants').
+    PARENTHESES ARE DROPPED BEFORE THE CELL IS SPLIT on "/" and ";" (sub-step 20.7). Until then the split came
+    first, so a marker holding a slash - "Schedule (US/UK) / Annex" - was cut into "Schedule (US" and "UK)", the
+    gloss was never removed, and the row was never read: 8 single-form rows hid that way, 6 of them a US copy's
+    "Schedule" with no "Exhibit"."""
+    c = BOTH_VARIANTS.sub(" \x00 ", cell)
+    while re.search(r"\([^()]*\)", c):     # innermost first, until none is left: "(Directive (EU) 2016/943)"
+        c = re.sub(r"\([^()]*\)", " ", c)   # stripped once would leave "(Directive  2016/943)" behind
+    forms, marked = [], set()
+    for a in re.split(r"\s*/\s*|\s*;\s*", c):
+        both = "\x00" in a
+        a = re.sub(r"\s+", " ", a.replace("\x00", " ")).strip().lower()
+        if a:
+            forms.append(a)
+            if both:
+                marked.add(a)
+    return forms, marked
 EXEMPT = []          # the single-form rows SINGLE_BY_DESIGN exempted, printed every run
 UNREAD = []          # tables the within-tree arm could not read: (tree, path, header) - printed, never silent
 
@@ -419,9 +449,7 @@ def within_tree(tree_root, label):
                 # it: "non-compete clause", "warranty and indemnity insurance" and
                 # "completion accounts" are the same in both variants. So the rendering is
                 # split into its alternatives and each is compared WHOLE.
-                alts = [re.sub(r"\s*\(.*?\)\s*", " ", a).strip().lower()
-                        for a in re.split(r"\s*/\s*|\s*;\s*", row[1])]
-                alts = [a for a in alts if a]
+                alts, marked = alternatives(row[1])
                 # SYMMETRIC, IN BOTH DIRECTIONS. The assertion is that a row rendering a
                 # variant-controlled term carries BOTH forms -- so a US-only rendering is a
                 # defect exactly as a UK-only one is.
@@ -440,6 +468,9 @@ def within_tree(tree_root, label):
                     by_design = SINGLE_BY_DESIGN.get((f"{folder}/{p.name}", first))
                     if by_design and by_design[0] == present:
                         EXEMPT.append(f"{label}/{folder}/{p.name}::{first} ({present})")
+                        continue
+                    if present in marked:
+                        BOTH_MARKED.append(f"{label}/{folder}/{p.name}::{first} ({present})")
                         continue
                     wrong_tree = (label == "uk" and has_us) or (label == "us" and has_uk)
                     note("within-tree", "single-variant-row",
@@ -495,6 +526,10 @@ def main():
           f"references {TAUGHT['references']} · sub-lexicons {TAUGHT['sub-lexicons']}")
     print(f"  single-form rows permitted by design, each with its reason in SINGLE_BY_DESIGN: {len(EXEMPT)}")
     for x in EXEMPT:
+        print(f"      {x}")
+    print(f"  single-form alternatives the row itself marks '(both variants)' - a sense, not a variant choice: "
+          f"{len(BOTH_MARKED)}")
+    for x in BOTH_MARKED:
         print(f"      {x}")
     print(f"  header-less tables read through the file's previous table's column: {len(INHERITED)}")
     for tree, where, at, col in INHERITED:

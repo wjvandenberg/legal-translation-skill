@@ -22,7 +22,7 @@ legal terms to their correct English equivalents.
 | 施工图设计 | detailed design / construction drawings |
 | 初步设计 | preliminary design |
 | 发包人要求 / 技术规范 | employer's requirements / specification |
-| 施工进度计划 | programme (UK) / program (US) of works |
+| 施工进度计划 | program of works (US default) / programme of works (UK) |
 | 工期 | construction period / time for completion |
 | 质量计划 | quality plan |
 | 开工令 / 开工通知 | notice to proceed / commencement order |

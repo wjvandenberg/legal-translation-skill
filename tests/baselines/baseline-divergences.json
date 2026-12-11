@@ -3,7 +3,7 @@
  "_what": "Files that DELIBERATELY differ from the rev44 publication archives. Branch 0 committed both trees unmodified so that every later change would be readable against a provable original; this is the register of those changes.",
  "_why_a_list_and_not_a_switch": "Deleting the byte comparison once the trees legitimately changed would have thrown the guarantee away to avoid the paperwork. Naming each divergence keeps it: anything NOT in this list is still an unexplained change and still fails.",
  "_on_changed_by": "changed_by is the branch for a change not yet merged, and the squash-merge commit once it is. A branch author cannot know its own merge hash, and inventing one would be worse than naming the branch.",
- "count": 96,
+ "count": 234,
  "divergences": {
   "uk/SKILL.md": {
    "changed_by": "build/20-5-three-drift-defects",
@@ -81,9 +81,9 @@
    "sha256_now": "08451e6f7592874f72e60de08d78bbd5a6a8d1516f7d3a9522d5265d6c1556ab"
   },
   "uk/skill-docs/04b-translate-gates.md": {
-   "changed_by": "feature/step19-1",
-   "commit_subject": "Step 19.1 - the false prohibition instructions reworded: eleven passages per tree that sent the translator to sub-lexicon Avoid rows that do not exist; both trees",
-   "sha256_now": "94c90a54c25e559239fe8dcff39e0b9b8cb41e838478aa81fa0bf0181a262b70"
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "b5fe4b2090368e63c9bb9794c9430e01176535f9ae3dc7c5b575045e1acda4a0"
   },
   "uk/skill-docs/05-apply.md": {
    "changed_by": "feature/step14-9-6-small-loose-ends",
@@ -226,14 +226,14 @@
    "sha256_now": "72d9b6afb3ed5ba3288a3bc085f04e813b8b61ecd991c375555b42bdf67f26bf"
   },
   "uk/skill-docs/03-lexicons-and-segments.md": {
-   "changed_by": "feature/step19-6",
-   "commit_subject": "Step 19.6 - the coverage half: a whole-language search for a document's prominent terms at skill Step 3, and one same-layer precedence rule beside the lexicon priority rule; both trees",
-   "sha256_now": "4a696406d7d33902ca4949bc1d7fc9eef1bcfe3b6680ccd1f1f9f5b20ed0286a"
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "4d9c2a883f53d8fbe48c1ac6acb8027ab01a79544f5bbd5d8013c8b879f204f5"
   },
   "uk/skill-docs/04-translate.md": {
-   "changed_by": "feature/step19-4",
-   "commit_subject": "Step 19.4 - the furniture conventions: nine statements in the general lexicon's cover-page section and a furniture checklist in skill Step 4's doc; both trees",
-   "sha256_now": "ae45e15c4a378967506e1a91fd159fdb8c2bff23ff0ceab9f3b42ce8e1ab201e"
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "f1879f141b281b58392f8aba7e32c31594a233fd91e2a6d63ab3725610d404da"
   },
   "us/scripts/coalesce_fragmented_tcs.py": {
    "changed_by": "build/20-4-scripts-one-text",
@@ -266,9 +266,9 @@
    "sha256_now": "e544a18fd6d3d50bb1b0ccacbb1c671da11220761fa77831faadaa48aae9f4f6"
   },
   "uk/sub-lexicons/italian-finance-banking.md": {
-   "changed_by": "feature/step19-3",
-   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
-   "sha256_now": "2685dcdf1d6dd612a3a754e495a3e0240fb111d24e5c056abc5ee106af5539b6"
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "50a49ee13e17ad4e4ba71021d845d2e2887cf1c3977f371bab4c6e6c7bc9e10c"
   },
   "uk/sub-lexicons/italian-transport-and-insurance.md": {
    "changed_by": "fix/lexicon-table-widths",
@@ -276,9 +276,9 @@
    "sha256_now": "fcda752d60be096561dca5b934129dfffa56270ab7ec16ea6600c0117f92ce10"
   },
   "us/sub-lexicons/italian-finance-banking.md": {
-   "changed_by": "feature/step19-3",
-   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
-   "sha256_now": "1608318383c995d6e3fa9f315e750595cf93b68e4a9953702d88c2e6ca68ff1f"
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "b22d180064e205287fae182d39ef559afd0361fd143a9e26aa42ccd60d10b292"
   },
   "us/sub-lexicons/italian-transport-and-insurance.md": {
    "changed_by": "fix/lexicon-table-widths",
@@ -321,9 +321,9 @@
    "sha256_now": "aecb95b9c4882e3ef08a23f4918d9a3f32f1ce7c15d9fa51a43d5af324f76420"
   },
   "uk/sub-lexicons/dutch-general-legal.md": {
-   "changed_by": "feature/step19-3",
-   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
-   "sha256_now": "a830933b29b9c532ab4c82ed9b88f068100fef240b3a87b5ad50655d79c76d78"
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "c7038e45c309354d8077a1ee93069fc11c28f7555fab57b783d3d4c98a61bb29"
   },
   "us/references/general-legal.md": {
    "changed_by": "build/20-6-references",
@@ -331,14 +331,14 @@
    "sha256_now": "9d0fe068c73ecfbb0b870c4394103829263713307bd66695ac9aa70ce596f4fd"
   },
   "us/sub-lexicons/dutch-general-legal.md": {
-   "changed_by": "feature/step19-3",
-   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
-   "sha256_now": "56d34602dde90b2e41d4370ba22feaa345e8ac08b656ef0c13921a48ff7e563d"
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "222b8dc3372f3d5ecc3303daba710dce4a9237b99f70970e54b51b3cf163c37b"
   },
   "us/sub-lexicons/japanese-general-legal.md": {
-   "changed_by": "feature/step14-9-3-step-4-rules",
-   "commit_subject": "Step 14.9.3 - skill Step 4's rules say what is true: a lone tracked change, seams without whitespace, tabs and breaks, the WARN, one date rule (F2, F3, F14, F18, F32, F4, F8)",
-   "sha256_now": "93854fde213094e3e4d7ecfe65d76bdd0d12b5f26ba343e93e00e1860d8549ad"
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "8fdac0b286a97207fdc0b38177864316655295cc4b123ad37452e527dc08ab7b"
   },
   "uk/references/energy-infrastructure.md": {
    "changed_by": "build/20-6-references",
@@ -346,19 +346,19 @@
    "sha256_now": "c62494b5a11e2addce2f11cda558cac7f1d4a8b1d388626aaf5cfe10a5d70137"
   },
   "uk/sub-lexicons/dutch-energy-infrastructure.md": {
-   "changed_by": "feature/step19-3",
-   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
-   "sha256_now": "89ef191bae766c00171bbe2434aa1bb9bf9baf843babcbe485cd9cb2e7281dfb"
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "df973204b9dc16cfdf683cacf1816c45776b0f0945af16f91ca01e00aeba5bc5"
   },
   "uk/sub-lexicons/dutch-corporate-ma-jv.md": {
-   "changed_by": "feature/step19-2",
-   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
-   "sha256_now": "104a537b9e54d0c1d553d0df3e5d72adb6e427b266d1dbebf772d4f6cc693622"
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "724c91099411842d05faa0db4ffabf3bd2e3d2500bf5c47461556e2f65c2c249"
   },
   "uk/sub-lexicons/spanish-general-legal.md": {
-   "changed_by": "feature/step19-2",
-   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
-   "sha256_now": "d59dea974f4ae7689710de8b0ef477be36db6d6b4d14b348148d476693112c8e"
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "6227d92140f0568481e9f5fe1caa698fec46e5417ee23ce48db6be57dba52138"
   },
   "us/references/energy-infrastructure.md": {
    "changed_by": "feature/step19-2",
@@ -366,19 +366,19 @@
    "sha256_now": "f86616248c2d568062c267589f75f51cdca670e5b64e2652ab9b03f4df72ef8b"
   },
   "us/sub-lexicons/dutch-energy-infrastructure.md": {
-   "changed_by": "feature/step19-3",
-   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
-   "sha256_now": "4555d064787b44d052cb01d951bd675cd48c5e477236f1560dc0be6cb402b8a9"
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "07cebdf44c05543760ee236ba6bdb6952d00c116c55d9df3026bf626fd8a5399"
   },
   "us/sub-lexicons/dutch-corporate-ma-jv.md": {
-   "changed_by": "feature/step19-2",
-   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
-   "sha256_now": "37e2432e9704ba4b55b351e36588c29307c4454a2b06fcf4f80eeb03f34035fc"
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "9f5f41085b7accb6973d6a2cf6cf0fc133377c475505538593bc6f9f5609c759"
   },
   "us/sub-lexicons/spanish-general-legal.md": {
-   "changed_by": "feature/step19-2",
-   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
-   "sha256_now": "ddb721f552da1d8a7f23aa3f4da093f1d1e19035e9e86b21f491c3e6957f79e6"
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "4b7a3c5d631a285b75ca7b073615f11bb7b56ef344f92cc28adbe3207e90c9fc"
   },
   "uk/sub-lexicons/italian-energy-infrastructure.md": {
    "changed_by": "feature/step19-3",
@@ -391,14 +391,14 @@
    "sha256_now": "46922567c36b93ec27c70c201dd0db00a56ed3eaf8e8650491b8a4676a100797"
   },
   "uk/sub-lexicons/italian-general-legal.md": {
-   "changed_by": "feature/step19-7",
-   "commit_subject": "Step 19.7 - the numeric-token report: source against output, counted by locale shape, printed, never a transform; step 19 closed; both trees",
-   "sha256_now": "f2f90bb39c186a295592d974732b9da2fcc8975c68fe071ee6910aba98feff44"
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "9c5f5c5bfa6177513f77e9a69f2c1fe4dc736d99f758d72780fddef60c0f062b"
   },
   "us/sub-lexicons/italian-general-legal.md": {
-   "changed_by": "feature/step19-7",
-   "commit_subject": "Step 19.7 - the numeric-token report: source against output, counted by locale shape, printed, never a transform; step 19 closed; both trees",
-   "sha256_now": "09cd2ca330abc7ab6ad355c74a1a3bae2a609480fb5517f3c9a1a9d9037e7ed0"
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "4dca26e38b2ef1a4ddd9d2fc67e89bf0b9aac7a4818ac0b6e55a73540ef05e16"
   },
   "uk/references/consumer-retail.md": {
    "changed_by": "build/20-6-references",
@@ -484,6 +484,696 @@
    "changed_by": "build/20-6-references",
    "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
    "sha256_now": "1a3369bfc61b94f4d2619cc1660317c17e375df9a0d36f34401a9335004f12c5"
+  },
+  "uk/sub-lexicons/chinese-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "be893a3a76ffaa1d788ec747521811b0450e538e036604df97518a87d4c1d7a3"
+  },
+  "uk/sub-lexicons/chinese-energy-infrastructure.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "e95fd718cb512396bb2728a3af18f9f17eab8464ca369ed36b4bdb5952191e4c"
+  },
+  "uk/sub-lexicons/chinese-general-legal.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "22ffd0ace91866688cba19eed86a6c7d7e2f562ddbe4c659dcbd00dc56fd0b33"
+  },
+  "uk/sub-lexicons/chinese-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "748fd1296631323312750275a5c362d86fb4d4d1ee6a8fdeeaab37f4ce594a1e"
+  },
+  "uk/sub-lexicons/chinese-litigation-settlement.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "864c123223dfa79490a87b9dd1f7b3ac952e3e26be1c97871ba4cb89fc6c65f6"
+  },
+  "uk/sub-lexicons/chinese-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "6e686ee153df049578c5f2f6fdf35c57e83c2f458750f14b97bbe3d82145746b"
+  },
+  "uk/sub-lexicons/chinese-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "77591b687d04a34d5c33c669de4bafa6c18ba6ea1a94574351fae2112c3b8c12"
+  },
+  "uk/sub-lexicons/dutch-finance-banking.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "2744564f3c71c381a67c3e4aa1ea0417c518a2d07ed23c34e70aa4b8c4ab3dbf"
+  },
+  "uk/sub-lexicons/dutch-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "1c88b854314d8065099733d5f9c654fdfa7aa0ef11ad17b7b39f064c3ca36775"
+  },
+  "uk/sub-lexicons/dutch-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "3164a69255b5c04a0ef702fb267cf21db926401e5f5f0d2aea691fe5e3566305"
+  },
+  "uk/sub-lexicons/dutch-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "a74dea948660d3e64247a977dad94818fe7e3c8e0bb751858572ab4b47af9f8c"
+  },
+  "uk/sub-lexicons/finnish-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "e6fc7aff88d9095d5d5fb32cf2e5213dd5f3714472c5c040f1addef1e7fd91b5"
+  },
+  "uk/sub-lexicons/finnish-employment.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "407696de522802aec99c1a8e368e95043df85417709aa5acf4782e873d3181ee"
+  },
+  "uk/sub-lexicons/finnish-energy-infrastructure.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "8906912b2e77ae48b344d24979799025f2070b9d05e6e2f95e19952a4a499b98"
+  },
+  "uk/sub-lexicons/finnish-finance-banking.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "7521040921fd7146722cca6bc37f9fbfd808361d55ad49c7f79045de9c93e9b0"
+  },
+  "uk/sub-lexicons/finnish-general-legal.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "8a31ac10109c7bb677bd1f4f8b1465480ab705ea9c4eec9f86a708f67c60fe4f"
+  },
+  "uk/sub-lexicons/finnish-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "a6a2b1a92e30aa687397c61502ddca613e1a36732651cdc46c6c3c1772cb891f"
+  },
+  "uk/sub-lexicons/finnish-litigation-settlement.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "93dcf43fc52d0ef6bc2dc729c4f1f034181ddf9f2ef178860fdc86689b6959b7"
+  },
+  "uk/sub-lexicons/finnish-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "16c3cb2f218ef1dee1f5d255d67e69a96fe9482e47ffec57db76591a90faa329"
+  },
+  "uk/sub-lexicons/finnish-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "dd982bd61781b85046e238accc6dcb7fc9b56e660043547367bed64144f6cbbd"
+  },
+  "uk/sub-lexicons/french-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "f02b6eace419f62bb863c8f28e59a90d9df51d23de155ff2824d358bc297bdd0"
+  },
+  "uk/sub-lexicons/french-finance-banking.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "786aaa15e82e98f913025f350147169c6d33f5ebb4003166bdb171f1219747e0"
+  },
+  "uk/sub-lexicons/french-general-legal.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "bc3abd1f76158895b93bacdff88d4b1ed56e453509f90654f87b641faee9a877"
+  },
+  "uk/sub-lexicons/french-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "51460bf112061948393667b0cd478bd4a72bd22f91f7a94b9591a40d87157fb9"
+  },
+  "uk/sub-lexicons/french-litigation-settlement.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "cdf4f299a82cd48446945a2880abae2efcfb0b4e7245acbf6d94e124d2382fa8"
+  },
+  "uk/sub-lexicons/french-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "57903f62ee4fccf7315fcd0b1eb0f8685ce1e5308ddc768a95e2724765c296d5"
+  },
+  "uk/sub-lexicons/french-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "4c41e0936bb0da9826bc948e258269ca3b62166aaddf8839fdc04bfacce7a38c"
+  },
+  "uk/sub-lexicons/german-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "9c57438a786702dd946c413175a13a678004ebaab2770539fcecfbf650140eff"
+  },
+  "uk/sub-lexicons/german-employment.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "800c94a08369e9e82d0d88e516ed0e263bb68af7421b250d084633d930c1df76"
+  },
+  "uk/sub-lexicons/german-general-legal.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "6aa473a1e10f55b05ff3fa1ff041bb6c53c060574cbec7c87cc10db3cd34cff3"
+  },
+  "uk/sub-lexicons/german-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "6b9f31ec119deb407a16b8a6e486a8e692813ffd9f3809561450f028e4888428"
+  },
+  "uk/sub-lexicons/german-litigation-settlement.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "0d09fa98037b99633688740583478bd99dec6e595021e77a6956534b556a4e28"
+  },
+  "uk/sub-lexicons/german-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "424fa9195d77ea04413cd943b9a6d750f1399bcdf30c223cf961113b20c9ae3c"
+  },
+  "uk/sub-lexicons/german-permitting-environmental.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "6d6f7bc755808c96940c43f79728a304bf35cf4508ebce3f8885a1deaae47fd5"
+  },
+  "uk/sub-lexicons/german-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "193ff5d18941b86ae6eaac85f3d67628d98534540ae470ca481035db3cc0e1b1"
+  },
+  "uk/sub-lexicons/hungarian-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "e27d1ea6848c5c9955c55e694014fb788b5e11a95c90d2703c283f43f52b12a3"
+  },
+  "uk/sub-lexicons/hungarian-energy-infrastructure.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "6366adf3ae22e37d593712f49b40f2a4659b101b399cdc421621647ca89988f1"
+  },
+  "uk/sub-lexicons/hungarian-general-legal.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "502c4660b0b6fa724e60ac38d945e0938f921f28b9afe1f607e2b25cbfb2e08a"
+  },
+  "uk/sub-lexicons/hungarian-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "91252625334a1314fd27f00ee190d75c72ab82fa61b18c129006b31ebc4e4163"
+  },
+  "uk/sub-lexicons/hungarian-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "3cd0ad590fabb15696caf9572dc34335103bf1adcba30f7ea48ca7082ee5683d"
+  },
+  "uk/sub-lexicons/hungarian-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "8313fe7781ca2e5a2dda01f9f8570315ea674a2a4626189485b949bf91d45ff0"
+  },
+  "uk/sub-lexicons/italian-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "0f38080ec3f0b221d1784835f27ec06af54d59b09d9a565ae72e24c18ec9f888"
+  },
+  "uk/sub-lexicons/italian-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "97f50ad9083215e0a737aaa78b6dc18c1ac7d5f5fb21a91e171cbdd9389f7494"
+  },
+  "uk/sub-lexicons/italian-litigation-settlement.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "96728967326d9367b63a1e008f231adf3bebe93b38cb52c9a04e8884c01cd271"
+  },
+  "uk/sub-lexicons/italian-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "14913b6af608fb6c223f5144e9d411089edf17bbdaf2ebeef2f303adddfbff95"
+  },
+  "uk/sub-lexicons/japanese-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "dc351303ff751a8172f203a6073950983c9d863ac98d3ec0557820469082ba17"
+  },
+  "uk/sub-lexicons/japanese-energy-infrastructure.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "9ba6bfd8091c585e5d6de090c45dd5ab907cdd6b5bfe933d2818ff4b4fe4ed31"
+  },
+  "uk/sub-lexicons/japanese-finance-banking.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "f16c9b270c630d350e11ac4f66f399d27a13560df51b4f72a9aab4df6d1909d8"
+  },
+  "uk/sub-lexicons/japanese-general-legal.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "4bd655df3adb8d4fe0f63a55f3b2cfd4b60cdda3182aa23113aeae8358fe7eca"
+  },
+  "uk/sub-lexicons/japanese-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "2bfd7f34a050d6b7fa7f6d0127e37e402208b27d38a55897480cda3c51c6e6e8"
+  },
+  "uk/sub-lexicons/japanese-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "9a9fd49380ce33d75a77ed09c1bd387312faa6d39e0e66042284d12599bd125a"
+  },
+  "uk/sub-lexicons/polish-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "545efd5a96c336578db57d48d6be2da08ab8fa05d520bae6bcaefa4b99e7ea43"
+  },
+  "uk/sub-lexicons/polish-energy-infrastructure.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "202a9dd85f4a59b388013420d44068c65e8d5a01bf5d5847c527feae667d234e"
+  },
+  "uk/sub-lexicons/polish-general-legal.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "7d835a083ac4dc1d87ee06ba30a9d6baaa228944189c00450d89b229fec9b239"
+  },
+  "uk/sub-lexicons/polish-litigation-settlement.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "65ae39ed59c23ab7af4999a5abdfb4f1c058a473463f0d11f27f273725d9e9da"
+  },
+  "uk/sub-lexicons/polish-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "b31a397838f0bb5716a24ab75cd0ffda9c56ad8083d9685cff670484b6ebb45a"
+  },
+  "uk/sub-lexicons/polish-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "1f365649d5f0b6dd3b09300f72008bfc6cefeaa476e7503c102cb210b808bc33"
+  },
+  "uk/sub-lexicons/portuguese-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "81242bd24e05eb3af1810775055c7bcc6498bd459474611ac4aea93d06cf00ee"
+  },
+  "uk/sub-lexicons/portuguese-energy-infrastructure.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "46e1ab88b0ec668ded52b5f61d81e466f8719771ce37183079131e9be76fabd3"
+  },
+  "uk/sub-lexicons/portuguese-general-legal.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "bc3e1ce2fa45f286b743cf9b0dd4b40a277672ae9d305ed2d0bcaac1cbc60566"
+  },
+  "uk/sub-lexicons/portuguese-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "9ddcb1195b210095ab84b09e800178f755d7611fc78baa45172ab0b3cd82ca3e"
+  },
+  "uk/sub-lexicons/portuguese-litigation-settlement.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "5f34fe0e71ccfbd900f50f220709bf690d530931aeac1cfbdb41326e9509c073"
+  },
+  "uk/sub-lexicons/portuguese-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "4a891d2649937632cb5a6ef7c82ae7a424edcaa041d13eb06b72aa669057684e"
+  },
+  "uk/sub-lexicons/portuguese-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "4c481cc15d79722b8b5c8b7f4c4b59058f73549be1e46f75f07296b29f48ecf7"
+  },
+  "uk/sub-lexicons/spanish-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "7c9e66d243612ac0e175f2bbbc1c8c0ba54dcea4ad5d8ed0757f1ef2d38bb5f5"
+  },
+  "uk/sub-lexicons/spanish-finance-banking.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "d51e9c674db3fdfbee324c1be4d851d48d2d3a13847151e73af8b9e67c69a94d"
+  },
+  "uk/sub-lexicons/spanish-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "3ec07651a101661bd4ab079a3a2064475d353738babc1dcff09d98b67042fcd8"
+  },
+  "uk/sub-lexicons/spanish-litigation-settlement.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "3c6bda14341fcf072f6f38baa42a5e65d1042187dbec37f98b357723bf4b4add"
+  },
+  "uk/sub-lexicons/spanish-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "569d864c581e0182a4e1712461a01d5323440fe622006c07b25c1c584b35a11a"
+  },
+  "uk/sub-lexicons/spanish-taxes.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "3fdff581240917379e4c82116d9b7b3667bf9db9f62b4985e82dd05cfd7a0fa2"
+  },
+  "uk/sub-lexicons/spanish-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "96b788abd7dec035366fc4a546358631f420649ec82beea1eba0a09152c9ac4a"
+  },
+  "us/sub-lexicons/chinese-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "5e463df599d4818ebda4ccce9709310c5f53954c4f388c6bc20748a4a0878034"
+  },
+  "us/sub-lexicons/chinese-energy-infrastructure.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "31c8485753fa479004d8d0962c0d692fd802cded9111ac9147ae542263fc50e9"
+  },
+  "us/sub-lexicons/chinese-general-legal.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "c8f149dde99713d95ea302d0624a2faa4de69869a88648737670114124d80617"
+  },
+  "us/sub-lexicons/chinese-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "960e7e3211da775e52474a1a6212fb7c66a280bfa87a4e4729912c1e8cade38a"
+  },
+  "us/sub-lexicons/chinese-litigation-settlement.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "467c9274de11dddcd7fa5f4afcb0307907ef36aec5846686d34891213d5dd0ba"
+  },
+  "us/sub-lexicons/chinese-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "ce4d97576173246561fcefba97d9cf73794b9e9b9982919c6d0187a74658757a"
+  },
+  "us/sub-lexicons/chinese-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "77591b687d04a34d5c33c669de4bafa6c18ba6ea1a94574351fae2112c3b8c12"
+  },
+  "us/sub-lexicons/dutch-finance-banking.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "a910f63401c512a6364ec92ae1ad0045b3babd435020b2de8a78bb32357f68ec"
+  },
+  "us/sub-lexicons/dutch-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "83c587f1d026abe1214b7dbbd761932ea77c54703a23dc85d3dcc4af9655ce62"
+  },
+  "us/sub-lexicons/dutch-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "e052473b35da7dcb9eb44458f4e3bd9276a9a38794ea84848a528a7be44210f8"
+  },
+  "us/sub-lexicons/dutch-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "414ef4b171a46848decfadc986b532aa45e689ee6090ae63ec4cccfd5b74a438"
+  },
+  "us/sub-lexicons/finnish-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "4deae48f0b0df5451d607f7de11cfb5159adaff06004e7adfe1344937498bd6e"
+  },
+  "us/sub-lexicons/finnish-employment.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "adb303341856be021a891ca2cafbcc6395549c99caf99b754d6f1e453e02ba6f"
+  },
+  "us/sub-lexicons/finnish-energy-infrastructure.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "8394832ed975b4bfc071850c622019f8e7ce09e12f16e6b8649a92adb3b241d9"
+  },
+  "us/sub-lexicons/finnish-finance-banking.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "c37db06fe3f9bd1734ace320b1e6c191eab3b3a215ea1f85ac500708fe4151a6"
+  },
+  "us/sub-lexicons/finnish-general-legal.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "2bf235abcb0ae84ed43cc8958d50731bc468240cfbe16e4696197f60aea0f39c"
+  },
+  "us/sub-lexicons/finnish-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "86aec9cb4c9a394e66dd41b96d5560a163b9bec51383ef303305c454d16af0a1"
+  },
+  "us/sub-lexicons/finnish-litigation-settlement.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "63226558c685d0c51a0b03801562da83b832bc964723d769410a0c2353c493bc"
+  },
+  "us/sub-lexicons/finnish-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "16ef85489af932ea19c569aeeed29adf28907c5dd12680a49e5e57154b9956a2"
+  },
+  "us/sub-lexicons/finnish-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "35b76b8675bd1232d6c2026066cdd6fd3fd68c3f7ebe922fc7f5953cfca033f8"
+  },
+  "us/sub-lexicons/french-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "7107e4bd88fc52e04eee529e651c1784a4ac1cc9ea21deac3a44745c75cae55a"
+  },
+  "us/sub-lexicons/french-finance-banking.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "73103267e6eac50d84ba9cbd05b28ba60c329ddc87e4385ce3c5502d4073ab3b"
+  },
+  "us/sub-lexicons/french-general-legal.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "d075f5c6ed83b147432bd32f4e2fda537fe1256601e644dc8e2ca454d846d9f7"
+  },
+  "us/sub-lexicons/french-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "c2a1fc8226495ad145e25d99c490bdabe0982f0ebff201a92a097b4c766f4db4"
+  },
+  "us/sub-lexicons/french-litigation-settlement.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "9717a49518565114965d44115d5e56600e71c584c3254d3f3acf1944b137321f"
+  },
+  "us/sub-lexicons/french-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "445c3ae1c771d33765aca9618271b7bc51bd429f8e10836ea7389e0a440661f4"
+  },
+  "us/sub-lexicons/french-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "50cac03f8d90b8c3feeb3380b02470874703453cf6356e1a892609b70d875a20"
+  },
+  "us/sub-lexicons/german-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "21fc12677d0a727aac4bac2a216a6960ca1598c6fd1dc2883e6c49993abcd2bf"
+  },
+  "us/sub-lexicons/german-general-legal.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "28c9e958a518b68e55ce20a7910e48492cb3f501b6687de3077b02aa749a3214"
+  },
+  "us/sub-lexicons/german-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "5f60583bd7d83a9c2168b39432af994837f52e9d400eb8a62137ed7ce7a0fcf0"
+  },
+  "us/sub-lexicons/german-litigation-settlement.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "fcb3153919fdf038bd9f1a73e04a9e425e9db52e664849412a527754f42c2149"
+  },
+  "us/sub-lexicons/german-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "40dc7b528f730fa37673f9d23a007c1af77532b12d2002ac29da27a3e1ee1612"
+  },
+  "us/sub-lexicons/german-permitting-environmental.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "64e2a8a4c1a7edd78cef9c009a06c72c1ccb3b6b4642be3d2a2e7b7c65e8d1f5"
+  },
+  "us/sub-lexicons/german-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "61caccec718dd776db0b982c75ab1ab708bc44b1aed07514c4484095a91541c1"
+  },
+  "us/sub-lexicons/hungarian-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "243e581e0ef3f45ff7a5f428d59279b8537a5de24d579ffbf8303ffee657cb85"
+  },
+  "us/sub-lexicons/hungarian-energy-infrastructure.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "6e24a4f6b75334ce921459d03d72c2d3112732beaa5ea4fb65865e0cb734e70c"
+  },
+  "us/sub-lexicons/hungarian-general-legal.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "9a7c0cdb8ec129cb727a6995337cfd0740f790f9b4026c6ab8f2793e933798c7"
+  },
+  "us/sub-lexicons/hungarian-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "4dd6afd5233b2abee7c437e4cee282c0f8637a7ed3c142d7c63acb98f8db6d8a"
+  },
+  "us/sub-lexicons/hungarian-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "59c4ccee1898222df5d18dd47b7b8cdf39bcf96b3127a2f067fadb53674b6162"
+  },
+  "us/sub-lexicons/hungarian-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "80f26288c38abfc12b9181bfad0abb78e1fe9e75c60d780f083bf0dfcaa0a430"
+  },
+  "us/sub-lexicons/italian-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "0a32df16f375b1bd95dc5b7ed9644dc91ec758cbeea974a6b52e0576382e6374"
+  },
+  "us/sub-lexicons/italian-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "8fb949b4e74676604896d7a579c5de42eae2fa95ad49660e19394b6e4da61b4b"
+  },
+  "us/sub-lexicons/italian-litigation-settlement.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "904c4f112a2187354ec51156b5291a92aa74e75e3b35b6888811c5d4a56e634e"
+  },
+  "us/sub-lexicons/italian-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "c6468f20a2553f7ecd166367f4915816e35eb03fd46ec3905bfc831be5cf478d"
+  },
+  "us/sub-lexicons/japanese-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "5b08dff46ca8b403faa1a1b30b4090dd4f7489953685bd68e402e4b2733c4bd6"
+  },
+  "us/sub-lexicons/japanese-energy-infrastructure.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "2328be5a3f9a87f7f9ba7ca2c9145c4593496f1b64f6892123d6c6620ae1d027"
+  },
+  "us/sub-lexicons/japanese-finance-banking.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "ac1118499ba33ee0fce6ba625b93f3f98a42007e39d414962e48782c440fb1b0"
+  },
+  "us/sub-lexicons/japanese-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "d55e91ee6ebaef21cf6f39a617f656c51140b8e2aaed6f647cf383abf9eae963"
+  },
+  "us/sub-lexicons/polish-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "fea0c3e5421914f29e7fb79444d3d1a96d9d37cb9c239645538cc0a932925600"
+  },
+  "us/sub-lexicons/polish-energy-infrastructure.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "481e3f8f2279a295e554384e44799dfcb8cd602bff338d9709a1af45bda57814"
+  },
+  "us/sub-lexicons/polish-general-legal.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "622ebe2180283fe09a2a991daf1d560785a42db32c2daf685e98cf852cff05c7"
+  },
+  "us/sub-lexicons/polish-litigation-settlement.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "1ab65ace76067c4735c5909b95f9280bbf113dc020e846a32a679565e3aaabd9"
+  },
+  "us/sub-lexicons/polish-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "32a68eae67849b737009942ffb0f0dbfcbf3bc833ffdc6dc5d0ea3248050000a"
+  },
+  "us/sub-lexicons/polish-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "b796a007e48a9344714e314a21fd1233d7a703fc7aea159f241ca9557b9bf1d9"
+  },
+  "us/sub-lexicons/portuguese-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "2ff806da3e9d99d720dd2573a954fde43ae5ef2090f72a3a8c7dec18c4cc1fee"
+  },
+  "us/sub-lexicons/portuguese-energy-infrastructure.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "4b2838c971eeb0dbeb623f22569cb19016485baf22f6ea05360c2aef6f5ce170"
+  },
+  "us/sub-lexicons/portuguese-general-legal.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "7b16c8bd3f58c765608905748ff82b2837ca0d09dab6c2f47f2bc9997ed6e3d1"
+  },
+  "us/sub-lexicons/portuguese-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "8bd4fa0844d89a0aaa131ada2e3eeef63877f1ec5addf5dc754371a1f98e7f85"
+  },
+  "us/sub-lexicons/portuguese-litigation-settlement.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "710e642f1dafc648cbbe80fb7cc642bde051b03c5030f6483704e0c494df7a20"
+  },
+  "us/sub-lexicons/portuguese-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "3df28c5b4626b154a25ac1baf15b41a5eec5f7914e5e7180ab7fd4c7da2a3814"
+  },
+  "us/sub-lexicons/portuguese-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "4c481cc15d79722b8b5c8b7f4c4b59058f73549be1e46f75f07296b29f48ecf7"
+  },
+  "us/sub-lexicons/spanish-corporate-ma-jv.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "8767f00305a34242edb96139324dfe134497d562e395cfd5ae1be22ae5d39a53"
+  },
+  "us/sub-lexicons/spanish-finance-banking.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "0cb3116513a4950bcfea817caf730ee2f6f26f86c94a0a4344ea3302135caba1"
+  },
+  "us/sub-lexicons/spanish-ip-it-technology.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "116f0dd047c5ef761069e2cefaef21600e4074cd4c66ba0f71f0a2853d1b0837"
+  },
+  "us/sub-lexicons/spanish-litigation-settlement.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "a92e882f022a4e499f90a5bdea15a15362487c207f1060ea796fcb88926fcc12"
+  },
+  "us/sub-lexicons/spanish-ndas-service-agreements.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "acc3a02f3900d7fa272d28f913331a3ce59c5143e1bfc2ba3c59719b5003c498"
+  },
+  "us/sub-lexicons/spanish-transport-and-insurance.md": {
+   "changed_by": "build/20-7-sub-lexicons",
+   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
+   "sha256_now": "0e8f51f8e45570a3badbeb575ef4e6cc548aaf1d6b1ce157a2d8936b5491d437"
   }
  }
 }

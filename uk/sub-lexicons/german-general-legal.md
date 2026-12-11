@@ -62,9 +62,9 @@ This file grows over time as new translations are performed.
 
 | German | English |
 |---|---|
-| Ziffer / Klausel (internal) | Clause |
-| Artikel / § / Paragraph (legislation) | Article / Section |
-| Anlage | Schedule (UK) / Annex (EU/international) |
+| Ziffer / Klausel (internal) | Clause (UK default) / Section (US) |
+| Artikel / § / Paragraph (legislation) | Article / Section (both variants) |
+| Anlage | Schedule (UK default) / Exhibit (US) / Annex (EU/international) |
 | Präambel / Vorbemerkung | Recital |
 | vorstehend / nachstehend | above / below |
 | dieser Vertrag / diese Vereinbarung | this Agreement |

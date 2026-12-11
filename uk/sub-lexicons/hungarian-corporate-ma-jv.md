@@ -50,7 +50,7 @@ joint ventures, shareholders' agreements and related collateral, and powers of a
 | vállalkozási érték | enterprise value |
 | részvényérték / sajáttőke-érték | equity value |
 | vételár-kiigazítás | purchase price adjustment |
-| closing-kiigazítás | completion / closing adjustment |
+| closing-kiigazítás | completion adjustment (UK default) / closing adjustment (US) |
 | forgótőke-kiigazítás | working capital adjustment |
 | nettó adósság kiigazítás | net debt adjustment |
 | earn-out / teljesítményalapú vételárrész | earn-out |
@@ -94,7 +94,7 @@ joint ventures, shareholders' agreements and related collateral, and powers of a
 | üzletág-átruházási szerződés | business transfer agreement / asset purchase agreement |
 | aláírás / signing | signing |
 | zárás / closing | completion (UK) / closing (US) |
-| zárás napja | completion / closing date |
+| zárás napja | completion date (UK default) / closing date (US) |
 | teljesítési előfeltételek | conditions precedent |
 | előfeltételekről való lemondás | waiver of conditions |
 | végső határidő | long-stop date |
@@ -323,7 +323,7 @@ joint ventures, shareholders' agreements and related collateral, and powers of a
 | FOGALOMMEGHATÁROZÁSOK ÉS ÉRTELMEZÉS | DEFINITIONS AND INTERPRETATION |
 | ADÁSVÉTEL | SALE AND PURCHASE |
 | ELŐFELTÉTELEK | CONDITIONS PRECEDENT |
-| KÁRTALANÍTÁS | INDEMNIFICATION |
+| KÁRTALANÍTÁS | INDEMNITY (UK default) / INDEMNIFICATION (US) |
 | MEGSZÜNTETÉS / FELMONDÁS | TERMINATION |
 | EGYÉB RENDELKEZÉSEK | MISCELLANEOUS |
 | A TÁRSASÁG LÉTREHOZÁSA ÉS CÉLJA | ESTABLISHMENT AND PURPOSE |

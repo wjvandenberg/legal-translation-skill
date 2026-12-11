@@ -309,7 +309,7 @@ legal terms to their correct English equivalents.
 | 地方債 | local government bond / municipal bond |
 | 転換社債型新株予約権付社債 (CB) | convertible bond (CB) |
 | コマーシャルペーパー (CP) | commercial paper (CP) |
-| 中期社債プログラム (MTN) | medium-term note programme (UK) / program (US) (MTN) |
+| 中期社債プログラム (MTN) | medium-term note program (US default) / medium-term note programme (UK) (MTN) |
 | 額面 / 額面金額 | nominal value / face value / par value |
 | 発行総額 | aggregate principal amount |
 | 利率 / クーポン | coupon / interest rate |

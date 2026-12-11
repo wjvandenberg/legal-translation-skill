@@ -97,8 +97,8 @@ legal terms to their correct English equivalents.
 
 ## Notes
 
-- **"Marque" spelling**: Use "trade mark" (two words, UK) or "trademark" (one word, US)
-  depending on target audience. Default to UK (two words).
+- **"Marque" spelling**: Use "trade mark" (two words, UK default) or "trademark" (one word, US)
+  under --variant us. Default to UK (two words).
 - **"Droit d'auteur" vs "copyright"**: French droit d'auteur includes moral rights
   (attribution, integrity) that are perpetual and non-transferable. Common law copyright is
   primarily economic. Translate as "copyright" but flag the moral rights distinction.
@@ -216,7 +216,7 @@ correct English equivalents.
 | French | English |
 |---|---|
 | OBJET / ÉTENDUE DES SERVICES | SCOPE OF SERVICES |
-| DROIT D'UTILISATION / LICENCE | RIGHT OF USE / LICENCE |
+| DROIT D'UTILISATION / LICENCE | RIGHT OF USE / LICENCE (UK default) / LICENSE (US) |
 | NIVEAUX DE SERVICE | SERVICE LEVELS |
 | HÉBERGEMENT ET INFRASTRUCTURE | HOSTING AND INFRASTRUCTURE |
 | MAINTENANCE ET SUPPORT | MAINTENANCE AND SUPPORT |
@@ -228,8 +228,8 @@ correct English equivalents.
 ## Notes
 
 - **"Licence"**: French uses "licence" for both noun and verb. UK English uses
-  "licence" (noun) / "license" (verb). US English uses "license" for both. Default
-  to UK noun form.
+  "licence" (noun) / "license" (verb). US English uses "license" for both noun and verb. Default
+  to UK "licence" (noun) and "license" (verb).
 - **"Infogérance"**: A specifically French term for IT outsourcing / managed services.
   No single English equivalent — translate based on the specific services being provided.
 - **"Recette"**: In French IT contracts, "recette" refers to acceptance testing (UAT).

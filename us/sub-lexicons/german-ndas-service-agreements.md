@@ -205,7 +205,7 @@ See also `german-corporate-ma-jv.md` and `german-ip-it-technology.md`.
 | Haftungsbeschränkung | limitation of liability |
 | Haftungshöchstgrenze / Haftungscap | liability cap |
 | ausgeschlossene Schäden / mittelbare Schäden / Folgeschäden | excluded losses / indirect and consequential damages |
-| Freistellung | indemnity |
+| Freistellung | indemnification (US default) / indemnity (UK) |
 | Gewährleistungsfrist / Garantiezeit | warranty period |
 | Mängelhaftung / Sachmängelhaftung | defects liability |
 | Berufshaftpflichtversicherung | professional indemnity insurance |

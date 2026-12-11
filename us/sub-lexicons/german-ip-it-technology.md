@@ -94,8 +94,8 @@ legal terms to their correct English equivalents.
 
 ## Notes
 
-- **"Marke" spelling**: Use "trade mark" (two words, UK) or "trademark" (one word, US)
-  depending on target audience. Default to US (one word: trademark).
+- **"Marke" spelling**: Use "trademark" (one word, US default) or "trade mark" (two words, UK)
+  under --variant uk. Default to US (one word: trademark).
 - **"Urheberrecht" vs common law copyright**: German Urheberrecht includes non-transferable
   moral rights (Urheberpersönlichkeitsrecht). Copyright cannot be assigned in Germany —
   only usage rights (Nutzungsrechte) can be granted. Flag in translation.
@@ -213,7 +213,7 @@ correct English equivalents.
 | German | English |
 |---|---|
 | GEGENSTAND / LEISTUNGSUMFANG | SCOPE OF SERVICES |
-| NUTZUNGSRECHT / LIZENZ | RIGHT OF USE / LICENSE |
+| NUTZUNGSRECHT / LIZENZ | RIGHT OF USE / LICENSE (US default) / LICENCE (UK) |
 | SERVICE LEVELS | SERVICE LEVELS |
 | HOSTING UND INFRASTRUKTUR | HOSTING AND INFRASTRUCTURE |
 | WARTUNG UND SUPPORT | MAINTENANCE AND SUPPORT |

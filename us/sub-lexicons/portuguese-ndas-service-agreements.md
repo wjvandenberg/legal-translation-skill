@@ -224,7 +224,7 @@ See also `portuguese-corporate-ma-jv.md` and `portuguese-ip-it-technology.md`.
 | danos excluídos / indiretos / consequenciais | excluded losses / indirect and consequential damages |
 | danos diretos | direct damages |
 | lucros cessantes | loss of profits |
-| indemnização / compensação | indemnity / compensation |
+| indemnização / compensação | indemnification (US default) / indemnity (UK) / compensation |
 | obrigação de indemnizar terceiros | indemnity against third-party claims |
 | seguro de responsabilidade civil profissional | professional indemnity insurance |
 | seguro de responsabilidade civil | public liability insurance |

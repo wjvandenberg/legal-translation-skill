@@ -186,7 +186,7 @@ and syndicated/project finance concepts under Dutch law.
 | break costs / vergoeding bij vervroegde aflossing | break costs | |
 | hoofdelijk debiteur | joint and several debtor | |
 | borg | surety | Narrow sense — personal guarantor under BW 7:850 |
-| regres | recourse / indemnity | |
+| regres | recourse / indemnity (UK default) / indemnification (US) | |
 | subrogatie | subrogation | BW 6:150 |
 
 ## Insolvency and Restructuring (Finance Context)
@@ -292,7 +292,7 @@ governance).
 | ACM | ACM | Authority for Consumers & Markets |
 | financieel toezicht | financial supervision | |
 | twin peaks-model | twin-peaks model | Dutch supervisory architecture |
-| vergunning | licence / authorisation | |
+| vergunning | licence (UK default) / license (US) / authorisation | |
 | Wft-vergunning | Wft authorisation | |
 | MiFID-vergunning | MiFID authorisation | |
 | paspoort-regeling | passporting regime | EU cross-border activities |

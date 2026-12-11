@@ -204,7 +204,7 @@ See also `italian-corporate-ma-jv.md` (transactional NDAs) and `italian-ip-it-te
 | limitazione di responsabilità | limitation of liability |
 | massimale di responsabilità | liability cap |
 | danni esclusi / indiretti / consequenziali | excluded losses / indirect and consequential losses |
-| manleva / indennizzo | indemnity |
+| manleva / indennizzo | indemnity (UK default) / indemnification (US) |
 | periodo di garanzia | warranty period |
 | garanzia per i difetti | defects liability |
 | polizza di responsabilità professionale | professional indemnity insurance |

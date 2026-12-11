@@ -68,9 +68,11 @@ equivalent). For each occurrence:
 
 1. **Identify the intended target from context.** In definition paragraphs the pattern
    is "`[Defined Term]` has the meaning set out in Clause Error: Reference source not
-   found" — the target clause is usually inferable from the term itself (e.g. "FAC" →
+   found" (UK default) / "...in Section Error: Reference source not found" (US) — the
+   target clause is usually inferable from the term itself (e.g. "FAC" →
    the Final Acceptance clause, "Liquidated Damages" → the delay damages clause).
-2. **Replace in the `en` field only** with the correct clause number (e.g. "Clause 8.1").
+2. **Replace in the `en` field only** with the correct clause number (e.g. "Clause 8.1"
+   under UK default; "Section 8.1" under --variant us).
    Do NOT modify the `text` field — text matching depends on it staying intact.
 3. **RE-DERIVE `en_runs` FOR THAT PARAGRAPH — MANDATORY, and it is the step this instruction
    used to omit.** Replacing a 33-character error marker with a 3-character clause number

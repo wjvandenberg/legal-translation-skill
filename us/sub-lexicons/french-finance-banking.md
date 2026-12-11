@@ -288,7 +288,7 @@ terms to their correct English equivalents.
 |---|---|
 | contrat-cadre ISDA | ISDA Master Agreement |
 | contrat-cadre FBF | FBF Master Agreement |
-| annexe / supplément | schedule / supplement |
+| annexe / supplément | exhibit (US default) / schedule (UK) / supplement |
 | confirmation | confirmation |
 | transaction / opération | transaction |
 | instrument dérivé / produit dérivé | derivative / derivative instrument |

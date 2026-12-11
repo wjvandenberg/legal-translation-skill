@@ -114,7 +114,7 @@ grid code, offshore wind, heating networks, and broader infrastructure concessio
 
 | Dutch | English | Notes |
 |---|---|---|
-| planning / uitvoeringsplanning | programme / construction schedule | |
+| planning / uitvoeringsplanning | programme (UK default) / program (US) / construction schedule | |
 | kritieke pad | critical path | |
 | mijlpalen | milestones | |
 | einddatum / bouwtijd | completion date / construction period | |
@@ -174,7 +174,7 @@ grid code, offshore wind, heating networks, and broader infrastructure concessio
 | producent | producer | |
 | leverancier | supplier | |
 | vergunninghouder | licence holder | |
-| vergunning (Energiewet) | licence / permit (Energy Act) | |
+| vergunning (Energiewet) | licence (UK default) / license (US) / permit (Energy Act) | |
 | netbeheerder | grid operator / network operator | TenneT (transmission), regional DSOs (Stedin, Liander, Enexis) |
 | transportnetbeheerder (TSO) | transmission system operator / TSO | TenneT |
 | distributienetbeheerder (DSO) | distribution system operator / DSO | |

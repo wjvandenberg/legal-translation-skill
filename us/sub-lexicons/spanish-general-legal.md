@@ -66,9 +66,9 @@ This file grows over time as new translations are performed.
 | Spanish | English |
 |---|---|
 | Cláusula / Artículo (internal) | Section (US default) / Clause (UK) |
-| Artículo (legislation) | Article / Section |
+| Artículo (legislation) | Article / Section (both variants) |
 | apartado | paragraph |
-| Anexo | Schedule (US/UK) / Annex (EU/international) |
+| Anexo | Exhibit (US default) / Schedule (UK; also US) / Annex (EU/international) |
 | Expositivo / Antecedente | Recital |
 | anterior / posterior | above / below |
 | el presente contrato / la presente escritura | this Agreement / this Deed |

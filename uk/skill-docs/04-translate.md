@@ -80,8 +80,9 @@ Translate **every non-empty paragraph** by filling in the `"en"` field in the JS
 6. **Natural English word order**: "all existing and future plants" not "plants existing
    and future".
 
-7. **English legal cross-reference conventions**: "this Deed", "Clause 2" (not "Article 2"
-   for internal refs), "above"/"below" (not "that precedes"/"that follows").
+7. **English legal cross-reference conventions**: "this Deed", "Clause 2" (UK default) or
+   "Section 2" (US) — never "Article 2" for internal refs; "above"/"below" (not "that
+   precedes"/"that follows").
 
 8. **English variant: UK by default.** US English only when the user's original prompt
    explicitly requested it. See "Target English variant" section below for the full

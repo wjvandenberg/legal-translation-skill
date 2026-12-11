@@ -56,7 +56,7 @@ and EU-harmonized (copyright, patents via EPO, SPC, database, trade secrets).
 | omroeporganisatie | broadcasting organization | |
 | overdraagbaarheid | transferability | Aw Art. 2 — written deed required for assignment |
 | akte van overdracht | deed of assignment | |
-| licentie | license | Non-exclusive license — no statutory form; exclusive license requires written agreement |
+| licentie | license (US default) / licence (UK) | Non-exclusive license — no statutory form; exclusive license requires written agreement |
 | uitgeefcontract | publishing agreement | |
 
 ## Wet Auteurscontractenrecht (WAC)
@@ -173,7 +173,7 @@ and EU-harmonized (copyright, patents via EPO, SPC, database, trade secrets).
 
 | Dutch | English | Notes |
 |---|---|---|
-| licentie / licentieovereenkomst | license / license agreement | |
+| licentie / licentieovereenkomst | license (US default) / licence (UK) / license agreement | |
 | exclusieve licentie | exclusive license | |
 | niet-exclusieve licentie | non-exclusive license | |
 | sole license | sole license | |
@@ -428,7 +428,7 @@ and sector-specific rules (Wbni/NIS, DORA for financial services).
 |---|---|---|
 | IE-rechten op maatwerk | IP rights in custom development | |
 | eigendom van maatwerk / custom IP | ownership of bespoke/custom IP | No automatic transfer — express assignment needed (Aw Art. 2) |
-| gebruiksrecht / licentie | right of use / license | |
+| gebruiksrecht / licentie | right of use / license (US default) / licence (UK) | |
 | eeuwigdurende licentie | perpetual license | |
 | onherroepelijke licentie | irrevocable license | |
 | royaltyvrij | royalty-free | |

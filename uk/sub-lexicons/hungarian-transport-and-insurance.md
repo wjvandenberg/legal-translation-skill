@@ -184,7 +184,7 @@ their correct English equivalents.
 | kárfelmérés | loss adjustment / loss assessment |
 | kárszakértő / kárrendező | loss adjuster / claims adjuster |
 | kifizetés | indemnity payment / claims payment |
-| kártérítés | indemnification / compensation |
+| kártérítés | indemnity (UK default) / indemnification (US) / compensation |
 | kizárás | exclusion |
 | fedezetmegtagadás | denial of cover (UK) / denial of coverage (US) |
 | elévülési idő (biztosítási igény) | limitation period (insurance claim) |

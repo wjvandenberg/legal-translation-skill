@@ -22,8 +22,8 @@ to their correct English equivalents.
 | projeto de execução | detailed design / construction drawings |
 | projeto de licenciamento | planning design / permit design |
 | caderno de encargos | specification / employer's requirements |
-| programa de trabalhos | programme (UK) / program (US) of works |
-| cronograma | schedule / timeline |
+| programa de trabalhos | programme of works (UK default) / program of works (US) |
+| cronograma | schedule (both variants) / timeline |
 | plano de qualidade | quality plan |
 | auto de consignação | notice to proceed / site handover certificate |
 | conclusão dos trabalhos | completion of the works |

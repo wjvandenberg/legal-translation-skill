@@ -10,7 +10,7 @@ Maps Polish general legal terms to their correct English equivalents.
 | strona umowy / strona | party |
 | postanowienie / klauzula | Section (US default) / Clause (UK) / provision |
 | artykuł / art. | article |
-| paragraf / § | section / paragraph |
+| paragraf / § | Section (US default) / Clause (UK) / paragraph (a statute's §) |
 | ustęp / ust. | subsection |
 | punkt / pkt | item / point |
 | litera / lit. | sub-item (letter) |

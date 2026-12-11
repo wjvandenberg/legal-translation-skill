@@ -169,14 +169,14 @@ This file grows over time as new translations are performed.
 | procedimento civile | civil proceeding (the individual case) |
 | domanda / pretesa | claim / demand |
 | azione collettiva risarcitoria / class action | class action (Art. 840-bis CPC) |
-| clausola | clause / term / condition / provision / article (contract drafting) |
+| clausola | Clause (UK default) / Section (US) / term / condition / provision / article (contract drafting) |
 | sdoganamento | clearance / custom clearance |
 | praticantato legale | clerkship / internship / legal apprenticeship |
 | codice | code |
 | convivenza more uxorio / famiglia di fatto / unione civile | cohabitation / common-law couple / civil union (Italian law: "unione civile" was introduced between same-sex couples by Law 76/2016) |
 | contratto collegato | collateral / linked contract |
 | garanzia reale / garanzia personale | collateral security (in rem) / personal security / personal guarantee |
-| apparenza | color / appearance (apparent legal claim) |
+| apparenza | colour (UK default) / color (US) / appearance (apparent legal claim) |
 | lettera di patronage | comfort letter |
 | diritto commerciale | commercial law / business law / trade law |
 | effetti (commerciali) | commercial papers |
@@ -239,7 +239,7 @@ This file grows over time as new translations are performed.
 | esecutore testamentario | executor |
 | beni impignorabili | exempt property / goods not subject to attachment |
 | esaurimento (del diritto) | exhaustion (of rights) — EU IP doctrine |
-| produzione documentale | exhibit (document adduced as evidence) |
+| produzione documentale | exhibit (both variants; document adduced as evidence) |
 | Consulenza Tecnica d'Ufficio (CTU) / perizia | expert opinion / expertise (court-appointed expert; CTU is the Italian court-appointed expert witness) |
 | scaduto | expired / matured |
 | decorso | expiry / lapse of time |
@@ -312,7 +312,7 @@ This file grows over time as new translations are performed.
 | carta intestata | letterhead |
 | responsabile | liable |
 | responsabilità | liability |
-| licenza (esclusiva / non esclusiva) | licence (exclusive / non-exclusive) |
+| licenza (esclusiva / non esclusiva) | licence (UK default; exclusive / non-exclusive) / license (US) |
 | usufrutto | usufruct (NOT "life estate" — the two are distinct civil-law and common-law concepts) |
 | fumus boni juris / periculum in mora | prima facie case on the merits / irreparable injury risk (retained Latin in Italian practice) |
 | massimale | cap / ceiling / maximum |
@@ -389,9 +389,9 @@ This file grows over time as new translations are performed.
 
 | Italian | English |
 |---|---|
-| Articolo (internal) | Clause |
+| Articolo (internal) | Clause (UK default) / Section (US) |
 | Articolo (legislation) | Article |
-| Allegato | Schedule (UK) / Annex (EU/international) |
+| Allegato | Schedule (UK default) / Exhibit (US) / Annex (EU/international) |
 | Premessa | Recital |
 | che precede / che segue | above / below |
 | il presente atto / il presente contratto | this Deed / this Agreement |

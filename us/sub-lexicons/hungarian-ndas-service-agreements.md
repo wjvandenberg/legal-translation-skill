@@ -224,7 +224,7 @@ See also `hungarian-corporate-ma-jv.md` and `hungarian-ip-it-technology.md`.
 | szavatosság / jótállás | warranty / guarantee |
 | kellékszavatosság / hibás teljesítés | defect warranty / defects liability (Ptk. 6:159–6:167) |
 | szavatossági idő | warranty period |
-| mentesítési kötelezettség | indemnity |
+| mentesítési kötelezettség | indemnification (US default) / indemnity (UK) |
 | szakmai felelősségbiztosítás | professional indemnity insurance |
 | általános felelősségbiztosítás | public liability insurance |
 | kiberbiztosítás | cyber liability insurance |

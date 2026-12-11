@@ -157,6 +157,37 @@ case("the by-design exemption does not reach another term of its own row (within
      lambda t: t.replace("| schedule | Standard terms", "| schedule / indemnity | Standard terms", 1),
      "single-variant-row")
 
+
+# 10. A GLOSS HOLDING A SLASH NO LONGER HIDES A ROW (sub-step 20.7): the reader split the cell on "/" before it
+#     dropped the parentheses, so "Schedule (US/UK) / Annex" was never read - 8 single-form rows hid that way.
+case("a single-form row whose gloss holds a slash (within-tree)",
+     "us/sub-lexicons/dutch-general-legal.md",
+     lambda t: add_single_variant_row(t).replace("| zzz_probe_term | indemnity | probe row |",
+                                                 "| zzz_probe_term | Schedule (US/UK) / Annex (EU/international) | |"),
+     "single-variant-row")
+
+# 11. A STATUTE ROW WITHOUT ITS MARKER IS CAUGHT (sub-step 20.7): the statute rows pass only because each row says
+#     "(both variants)" itself; the same rendering without it is a single-form row.
+case("a statute row rendering 'Section' without its '(both variants)' marker (within-tree)",
+     "uk/sub-lexicons/german-general-legal.md",
+     lambda t: add_single_variant_row(t).replace("| zzz_probe_term | indemnity | probe row |",
+                                                 "| zzz_probe_term | Article / Section |"),
+     "single-variant-row")
+
+# 12. THE MARKER COVERS ONLY THE ALTERNATIVE IT GLOSSES: "(both variants)" on "Article" does not permit "Section".
+case("the '(both variants)' marker does not reach another alternative of its cell (within-tree)",
+     "uk/sub-lexicons/german-general-legal.md",
+     lambda t: add_single_variant_row(t).replace("| zzz_probe_term | indemnity | probe row |",
+                                                 "| zzz_probe_term | Section / Article (both variants) |"),
+     "single-variant-row")
+
+# 13. AND A GLOSS THAT MERELY MENTIONS BOTH VARIANTS IS NOT A MARKER: it must open its parenthesis.
+case("a gloss that only mentions both variants is not the marker (within-tree)",
+     "uk/sub-lexicons/german-general-legal.md",
+     lambda t: add_single_variant_row(t).replace("| zzz_probe_term | indemnity | probe row |",
+                                                 "| zzz_probe_term | indemnity (used in both variants) |"),
+     "single-variant-row")
+
 print()
 print("=" * 96)
 ok = sum(1 for _, c in results if c)

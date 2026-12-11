@@ -84,10 +84,10 @@ Belgian Civil Code (Burgerlijk Wetboek / Code civil) and Gerechtelijk Wetboek.
 | Dutch | English | Notes |
 |---|---|---|
 | Artikel (intern in contract) | Section (US default) / Clause (UK) | English drafting convention |
-| Artikel (wetgeving) | Article / Section | |
+| Artikel (wetgeving) | Article / Section (both variants) | |
 | lid | paragraph | Subdivision of an article |
 | sub (a, b, c) | sub-paragraph / sub-clause | Further subdivision |
-| Bijlage | Schedule (US/UK) / Annex (EU/international) | |
+| Bijlage | Exhibit (US default) / Schedule (UK; also US) / Annex (EU/international) | |
 | Aanhangsel | Appendix | |
 | Considerans / Preambule | Recitals / Preamble | |
 | hierboven / hieronder | above / below | |

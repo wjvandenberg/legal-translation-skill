@@ -63,7 +63,7 @@ see `chinese-taxes.md` and `references/taxes.md`.
 | 托管账户 | escrow account |
 | 托管代理人 | escrow agent |
 | 交割 | completion (UK) / closing (US) |
-| 交割日 | completion / closing date |
+| 交割日 | completion date (UK default) / closing date (US) |
 | 交割前提条件 | conditions precedent |
 | 过渡期 / 交割前期间 | interim period |
 | 重大不利变化 (MAC) | material adverse change (MAC) |
@@ -79,7 +79,7 @@ see `chinese-taxes.md` and `references/taxes.md`.
 | 最低索赔额 | de minimis threshold |
 | 保证期间 | warranty period |
 | 索赔期限 | claims period |
-| 赔偿 / 补偿 | indemnity |
+| 赔偿 / 补偿 | indemnity (UK default) / indemnification (US) |
 | 赔偿义务 | indemnification obligation |
 | W&I 保险 / 陈述与保证保险 | warranty and indemnity (W&I) insurance |
 
@@ -369,7 +369,7 @@ see `chinese-taxes.md` and `references/taxes.md`.
 | 价格与支付 | PRICE AND PAYMENT |
 | 先决条件 | CONDITIONS PRECEDENT |
 | 过渡期承诺 | INTERIM PERIOD COVENANTS |
-| 赔偿 | INDEMNIFICATION |
+| 赔偿 | INDEMNITY (UK default) / INDEMNIFICATION (US) |
 | 竞业限制 | NON-COMPETE |
 | 保密 | CONFIDENTIALITY |
 | 一般条款 | MISCELLANEOUS |

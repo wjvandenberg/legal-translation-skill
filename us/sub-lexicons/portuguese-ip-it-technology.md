@@ -109,8 +109,8 @@ technology legal terms to their correct English equivalents.
   Portuguese copyright (direito de autor) cannot be fully assigned — only exploitation
   rights (direitos patrimoniais) can be transferred. Moral rights are non-transferable. Flag
   this distinction in translation.
-- **"Marca" spelling**: Use "trade mark" (two words, UK) or "trademark" (one word, US)
-  depending on target audience. Default to US (one word: trademark).
+- **"Marca" spelling**: Use "trademark" (one word, US default) or "trade mark" (two words, UK)
+  under --variant uk. Default to US (one word: trademark).
 
 ---
 
@@ -217,7 +217,7 @@ correct English equivalents.
 | Portuguese | English |
 |---|---|
 | OBJETO / ÂMBITO DOS SERVIÇOS | SCOPE OF SERVICES |
-| DIREITO DE UTILIZAÇÃO / LICENÇA | RIGHT OF USE / LICENSE |
+| DIREITO DE UTILIZAÇÃO / LICENÇA | RIGHT OF USE / LICENSE (US default) / LICENCE (UK) |
 | NÍVEIS DE SERVIÇO | SERVICE LEVELS |
 | ALOJAMENTO E INFRAESTRUTURA | HOSTING AND INFRASTRUCTURE |
 | MANUTENÇÃO E SUPORTE | MAINTENANCE AND SUPPORT |

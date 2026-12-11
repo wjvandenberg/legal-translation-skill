@@ -222,7 +222,7 @@ See also `chinese-corporate-ma-jv.md` and `chinese-ip-it-technology.md`.
 | 排除的损失 / 间接损失 / 后果性损失 | excluded losses / indirect and consequential damages |
 | 直接损失 | direct damages |
 | 利润损失 / 预期利益损失 | loss of profits |
-| 赔偿 / 补偿 | indemnity / compensation |
+| 赔偿 / 补偿 | indemnity (UK default) / indemnification (US) / compensation |
 | 第三方索赔赔偿 | indemnity against third-party claims |
 | 职业责任保险 | professional indemnity insurance |
 | 公共责任保险 | public liability insurance |

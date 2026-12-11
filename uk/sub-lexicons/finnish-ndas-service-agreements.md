@@ -219,7 +219,7 @@ See also `finnish-corporate-ma-jv.md` and `finnish-ip-it-technology.md`.
 | suorat vahingot | direct damages |
 | menetetyt voitot | loss of profits |
 | vahingonkorvaus | damages |
-| vahingonkorvausvelvollisuus / vapauttamisvelvollisuus | indemnity |
+| vahingonkorvausvelvollisuus / vapauttamisvelvollisuus | indemnity (UK default) / indemnification (US) |
 | takuuaika | warranty period |
 | virhevastuu | defect liability / non-conformity liability |
 | ammatillinen vastuuvakuutus | professional indemnity insurance |

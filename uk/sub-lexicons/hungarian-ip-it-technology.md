@@ -51,7 +51,7 @@ to their correct English equivalents.
 | megkülönböztető képesség | distinctiveness |
 | elsőbbségi jog | right of priority |
 | jóhírű védjegy | well-known trade mark (UK) / well-known trademark (US) |
-| védjegylicencia / védjegyhasználati szerződés | trade mark (UK) / trademark (US) licence (UK) / license (US) |
+| védjegylicencia / védjegyhasználati szerződés | trade mark licence (UK default) / trademark license (US) |
 
 ## Copyright Terms
 
@@ -68,7 +68,7 @@ to their correct English equivalents.
 | terjesztési jog | right of distribution |
 | átdolgozási jog | right of adaptation |
 | szabad felhasználás | fair dealing (UK) / fair use (US) / exceptions and limitations |
-| szerzői jogi licencia / felhasználási szerződés | copyright licence (UK) / license (US) |
+| szerzői jogi licencia / felhasználási szerződés | copyright licence (UK default) / copyright license (US) |
 | kizárólagos felhasználási jog | exclusive licence (UK) / exclusive license (US) |
 | nem kizárólagos felhasználási jog | non-exclusive licence (UK) / non-exclusive license (US) |
 
@@ -111,7 +111,7 @@ to their correct English equivalents.
 | titoktartás | CONFIDENTIALITY |
 | szellemi tulajdon védelme | IP PROTECTION |
 | jogsértés | INFRINGEMENT |
-| kártalanítás | INDEMNIFICATION |
+| kártalanítás | INDEMNITY (UK default) / INDEMNIFICATION (US) |
 
 ## Notes
 
