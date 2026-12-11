@@ -97,7 +97,7 @@ Not a feature-add project — four goals, in priority order:
 | | goal | where it stands |
 |---|---|---|
 | **(i)** | **Deep structural review** — the scaffolding and files, for redundancy and *better translations* | **Delivered** by Step A: `EVIDENCE-a3-structure.md`, all eleven structural questions settled (**§6.1**) |
-| **(ii)** | **Close the known quality and formatting defects** — bold, signature blocks and layout, tracked changes | **Planned, not built:** all three turned out to be classes rather than defects (§2.4); phase 2 builds the plan |
+| **(ii)** | **Close the known quality and formatting defects** — bold, signature blocks and layout, tracked changes | **Being built:** all three turned out to be classes rather than defects (§2.4); phase 2, steps 3–20 closed |
 | **(iii)** | **Make the skill Opus 5-ready** — **never touching the anti-drift and anti-deviation safeguards in its name** | **DROPPED, 2026-10-13** *(Wouter)*: phase 3 is the full Cowork test instead; the batch cap stays, on evidence |
 | **(iv)** | **Minimise install-truncation risk and repair its detection** — a truncated install degrades every user's translation | **Two pieces:** the size discipline *lapsed*, a regression; the coverage **never built**; options 8 and 9 |
 
@@ -175,7 +175,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | phase | what | status | blocked on |
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
-| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c)-(d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in the build plan's 3.14, 2026-10-26; 14.9 measured as #187; 14.9.1-14.11 as #188-#195: STEP 14 CLOSED · STEPS 15-17 CLOSED, #196 #199 #200 · STEP 18 CLOSED: 18.1-18.7 merged, #201-#204, 2026-12-01 · STEP 19 CLOSED: 19.1-19.7 merged, #205-#211, on the step's composed full run, no override, 2026-12-04 · house fast check #212, phase 11 ADOPTED to step 6 · 20 APPROVED, 3.20; 20.1-20.7 DONE · claim audit cut · 21 GO 12-11, not begun · 22 APPROVED, 3.22; 22.1 DONE** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
+| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: STEPS 3–20 CLOSED** — 13 but for the runtime problem, open until phase 3's timing; 20 at 20.8, but for its graded run, carried to phase 3 · claim audit cut · 21 GO 12-11, not begun · 22 APPROVED, 3.22; 22.1 DONE — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
 | **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **NOT STARTED**; its plan written when it starts | phase 2 |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED**; phase 3's and 4's intake from the 2026-12-09 Cowork run: build plan 3.23 | phase 3 |
 | **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
@@ -196,7 +196,7 @@ work's second sub-step cannot begin before that check exists, and carries the of
 
 #### Phase 3 — the full Cowork test, and its repairs
 **Opus 5 is DROPPED** *(Wouter, 2026-10-13; `DECISIONS-LOG.md` owns it)*. **After every step of phase 2:** every
-document through Cowork, all recorded, each failure repaired here; one short document timed with no harness notes, the gear designed on it *(Wouter, 2026-10-19 (2))*; and **the first documents also through the Chat-Cowork integration** — load, run, delivery and the Chat-mode warning recorded, the plan first finding out what it does *(Wouter, 2026-12-02)*.
+document through Cowork, all recorded, each failure repaired here; one short document timed with no harness notes, the gear designed on it *(Wouter, 2026-10-19 (2))*; and **the first documents also through the Chat-Cowork integration** — load, run, delivery and the Chat-mode warning recorded, the plan first finding out what it does *(Wouter, 2026-12-02)*. **First: step 20's graded run**, the fixed subset in both variants *(Q18 of 2026-12-11)*.
 
 #### Phase 4 — Polish, then publish
 The skill's steps renumbered, as §6.3 allows, and smaller repairs; step 21 and the publish step are the build
@@ -524,9 +524,9 @@ flip records are `DECISIONS-LOG.md`'s, 2026-08-06 and 2026-08-07)*.
 shipped skill. **`.gitignore` is BY PATH, never by extension** — a blanket `*.docx` blocks the synthetic
 fixtures and does nothing about a renamed client document.
 
-**The duplication is deliberate and its removal is DEFERRED** until the reconciliation classifies the
-618-pair residue — one PR touches both trees, so a fix cannot land in one variant and be forgotten
-*(`DECISIONS-LOG.md`, 2026-09-11)*.
+**The duplication is deliberate and its removal is DEFERRED** — step 20 reconciled the trees, its residue 184 of
+1,762 line-pairs on 2026-12-11, every escalated one ruled, 7c Wouter's to decide — one PR touches both trees, so a
+fix cannot land in one variant and be forgotten *(`DECISIONS-LOG.md`, 2026-09-11)*.
 
 #### What never enters the repository
 
@@ -578,19 +578,21 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-11, HOP LT - 20.7: THE SUB-LEXICONS RECONCILED — LEXICON TEXT AND CHECK CODE
+### HANDOFF — 2026-12-11, HOP LT - 20.8: STEP 20 CLOSED, BUT FOR ITS GRADED RUN — DOCUMENTS ONLY, NO CODE
 
-**PURPOSE: MET** — 20.7: every sub-lexicon row both forms, own default first, or a sense marked "(both variants)";
-Q22, Q24, Q28, Q29 and Q23's skill-doc lines applied, 62 of 62 probes; 281 edits journalled (4.7 of the A3 evidence);
-`known-divergences.json` 245 → 0, EMPTY. **NEXT ACTION:** 20.8 — step 20's close, its ONE full run.
+**PURPOSE: MET, but for the graded run** — parity PASS, 0 known; the probe 0 of 26, untraced 0, controls fired;
+V1, C21, U1, F34 closed, Q1 re-stated to step 21; the 7c residue 184 of 1,762 (459 of 1,919 at 20.2), Q17; the
+step's ONE full run on this content (a commit on main means it passed). **NEXT ACTION:** step 21 — its plan into
+3.21 from 3.6, then build, under Wouter's go of 2026-12-11.
 
-**LEARNED:** the reader split a cell on "/" before dropping its parentheses — "Schedule (US/UK)" hid 8 rows.
+**LEARNED:** the step-close push check reads every root plan as live, so PLAN-3 (kept by Q21) refuses every close —
+no `Step-Closed:` line here (Q16); the house checker's fix is a house session's, a step closing in ONE plan.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** adding the other form to a "(both variants)" row (a statute's Section, an
-insurer's indemnity: Q14); the parity check now has NO baseline — any divergence it reports is new, never baselined.
+**WHAT A NEW SESSION WOULD GET WRONG:** treating step 20 as fully graded — its graded run (Q18) runs FIRST in phase
+3; and adding a `Step-Closed:` line to a close before that house fix lands, which the push refuses.
 
-**Open, none blocking:** Wouter's ~12:20 quick-check ruling not in DECISIONS-LOG or 5.2 (refused twice; the conductor's
-at 20:00); Q14-Q15 of 20.7 and Q10-Q12 of 20.6, taken; Q23's SKILL.md lines to step 21 (Q15);
-the three stale house copies, own hop after the run; 19.7's four findings, after 22 if the clock allows; PLAN-3 to
-`archive/` at phase 4 (Q21); 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of
-11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; Q1-Q5, Q1-Q3 of 11-30; L2; 17.4's six rows (phase 3); corpus pages; F18, F30.
+**Open, none blocking:** Q16-Q18 of 20.8; Wouter's ~12:20 quick-check ruling not in DECISIONS-LOG or 5.2 (refused
+twice; the conductor's at 20:00); Q14-Q15 of 20.7 and Q10-Q12 of 20.6, taken; Q23's SKILL.md lines to step 21 (Q15);
+the three stale house copies, own hop; 19.7's four findings, after 22 if the clock allows; PLAN-3 to `archive/` at
+phase 4 (Q21); 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5
+of 11-23; Q1-Q11 of 11-24; Q1-Q5, Q1-Q3 of 11-30; L2; 17.4's six rows (phase 3); corpus pages; F18, F30.
