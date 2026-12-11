@@ -525,11 +525,13 @@ def audit_b1():
 
 
 # =========================================================================== STEP 2
-def table_entries(path, name):
+STEP2_MERGE = "75d0029"   # Branch 2 — the parity check (#5), 2026-08-07: the drift its B2 rows record
+
+
+def table_entries(source, name):
     """Entry count by COUNTING ELEMENTS, not separators. FIXED: counting top-level commas
-    was +1 on every table because the source uses trailing commas."""
-    t = path.read_text(encoding="utf-8")
-    tree = ast.parse(t)
+    was +1 on every table because the source uses trailing commas. `source` is the text."""
+    tree = ast.parse(source)
     for n in tree.body:
         if isinstance(n, ast.Assign) and any(
                 isinstance(x, ast.Name) and x.id == name for x in n.targets):
@@ -550,22 +552,32 @@ def audit_b2():
         return
     print(f"  reading from: {ref}")
 
-    for name, want in (("UK_SPELLING", (37, 60)), ("US_SPELLING", (34, 91))):
-        claim(f"B2.{name}", f"{name} entry counts",
-              (table_entries(ROOT / "uk" / "scripts" / "post_process.py", name),
-               table_entries(ROOT / "us" / "scripts" / "post_process.py", name)), want)
+    # PINNED to the revision the claims describe. These three rows record the drift the parity
+    # check was BUILT to hold; step 20.4 (2026-12-11) made the two trees' scripts one program
+    # text, so read from today's tree they turned false for the right reason. Read from step 2's
+    # own merge commit they stay what they always claimed: the drift as it stood then.
+    def at_step2(tree):
+        return git("show", f"{STEP2_MERGE}:{tree}/scripts/post_process.py")
+
+    pinned = bool(at_step2("uk") and at_step2("us"))
+    if not pinned:
+        SKIP.append(f"step 2: revision {STEP2_MERGE} not in this clone (shallow?) - the pinned rows cannot be read")
+        print(f"  SKIPPED the three pinned rows - {STEP2_MERGE} is not in this clone.")
+    for name, want in (("UK_SPELLING", (37, 60)), ("US_SPELLING", (34, 91))) if pinned else ():
+        claim(f"B2.{name}", f"{name} entry counts at step 2's merge {STEP2_MERGE}",
+              (table_entries(at_step2("uk"), name), table_entries(at_step2("us"), name)), want)
 
     # FIXED: the earlier version expected `root, variant` and the source says
     # `root, variant='us'`, so a correct tool was reported as wrong. Compare the PARAMETER
     # COUNT, which is the claim being made.
-    def params(tree_root):
-        t = (tree_root / "scripts" / "post_process.py").read_text(encoding="utf-8")
-        for n in ast.walk(ast.parse(t)):
+    def params(source):
+        for n in ast.walk(ast.parse(source)):
             if isinstance(n, ast.FunctionDef) and n.name == "fix_article_to_clause":
                 return len(n.args.args)
         return None
-    claim("B2.sig", "the tidy-up function takes one MORE parameter in one tree",
-          (params(ROOT / "uk"), params(ROOT / "us")), (1, 2))
+    if pinned:
+        claim("B2.sig", f"the tidy-up function took one MORE parameter in one tree at {STEP2_MERGE}",
+              (params(at_step2("uk")), params(at_step2("us"))), (1, 2))
 
     bl = ROOT / "tests" / "baselines" / "known-divergences.json"
     if not bl.exists():

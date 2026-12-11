@@ -6,10 +6,10 @@ Runs all quality fixes in a single pass:
 3. Double punctuation fixes (::, .., ,,, ;;)
 4. Terminology/lexicon fixes (including standalone "Financing", Italian remnants, word order)
    -- never where a lexicon in this skill sanctions the string (LEXICON_SANCTIONED)
-5. UK spelling
-6. Annex -> Schedule -- a DETECTOR since branch 10 slice 3b: the lexicon offers Annex as a
-   free choice, so the pass reports what it finds and rewrites nothing
-7. Article -> Clause for internal cross-references
+5. Spelling normalisation (variant-aware: UK spellings under variant uk, US under variant us)
+6. Annex -> Schedule (variant-agnostic) -- a DETECTOR since branch 10 slice 3b: the lexicon
+   offers Annex as a free choice, so the pass reports what it finds and rewrites nothing
+7. Article -> Clause (variant uk) / Section (variant us) for internal cross-references
 8. Double-word deduplication (within and across elements)
 9. Quote balancing on defined terms
 10. Definition line-break removal (w:br in definition paragraphs)
@@ -731,7 +731,7 @@ TERM_REPLACEMENTS = [
     ('to stipulate', 'to enter into', False),
     ('to Stipulate', 'to enter into', False),
 
-    # --- Finance / LMA ---
+    # --- Finance ---
     ('cash line', 'term facility', False),
     ('Cash line', 'Term facility', False),
     ('revolving line', 'revolving facility', False),
@@ -790,7 +790,8 @@ TERM_REGEX_REPLACEMENTS = [
     (r'\bciascun\b', 'each'),
 ]
 
-# UK SPELLING
+# UK SPELLING — applied by fix_uk_spelling when the variant is 'uk'; its inverse is
+# US_SPELLING below. Which one runs is the caller's variant, never a guess.
 UK_SPELLING = [
     (r'\bauthorize\b', 'authorise'),
     (r'\bauthorized\b', 'authorised'),
@@ -829,6 +830,35 @@ UK_SPELLING = [
     (r'\bpractise\b', 'practise'),  # verb form
     (r'\banalyze\b', 'analyse'),
     (r'\banalyzed\b', 'analysed'),
+    # Long-tail US→UK doublets (added rev45b after the 'ploughing' post-mortem).
+    # Limited to TRULY bidirectional doublets. False friends (check, tire, curb,
+    # story) are excluded — converting them under --variant uk would corrupt
+    # legitimate US homographs ("check" verb, "tire" verb, "curb" verb,
+    # narrative "story"). "while"/"among"/"learned"/"inquire"/"aging" are also
+    # valid UK so are not over-flipped here.
+    (r'\bplow\b', 'plough'),
+    (r'\bplows\b', 'ploughs'),
+    (r'\bplowing\b', 'ploughing'),
+    (r'\bplowings\b', 'ploughings'),
+    (r'\bplowed\b', 'ploughed'),
+    (r'\bPlow\b', 'Plough'),
+    (r'\bPlowing\b', 'Ploughing'),
+    (r'\bPlowings\b', 'Ploughings'),
+    (r'\baluminum\b', 'aluminium'),
+    (r'\bAluminum\b', 'Aluminium'),
+    (r'\bmaneuver\b', 'manoeuvre'),
+    (r'\bmaneuvers\b', 'manoeuvres'),
+    (r'\bmaneuvered\b', 'manoeuvred'),
+    (r'\bmaneuvering\b', 'manoeuvring'),
+    (r'\bManeuver\b', 'Manoeuvre'),
+    (r'\bmold\b', 'mould'),
+    (r'\bmolds\b', 'moulds'),
+    (r'\bmolded\b', 'moulded'),
+    (r'\bMold\b', 'Mould'),
+    (r'\bskeptic\b', 'sceptic'),
+    (r'\bskeptical\b', 'sceptical'),
+    (r'\bskepticism\b', 'scepticism'),
+    (r'\bSkepticism\b', 'Scepticism'),
 ]
 
 # Legislation references fix_annex never considers. Since branch 10 slice 3b that pass rewrites
@@ -1537,7 +1567,9 @@ def fix_terminology(root, notes=None):
     return fixes
 
 def fix_uk_spelling(root):
-    """Replace US spellings with UK equivalents (UK is the hardcoded default variant)."""
+    """Replace US spellings with UK equivalents, when the variant is 'uk'. The variant is an argument, 'uk' or 'us';
+    the command line defaults --variant to this tree's own, and the other is used ONLY when the
+    user's original prompt explicitly asked for it - never on ambiguity."""
     fixes = 0
     for t in root.iter(f'{{{W}}}t'):
         if t.text is None:
@@ -1549,9 +1581,10 @@ def fix_uk_spelling(root):
             fixes += 1
     return fixes
 
-# US_SPELLING is the inverse mapping, used ONLY when the user has explicitly
-# requested US English in their original prompt. UK is the hardcoded default;
-# never fall back to this list on ambiguity.
+# US_SPELLING is the inverse mapping, applied by fix_us_spelling when the variant is
+# 'us'. Each tree's command line defaults --variant to its own variant; the other is
+# used ONLY when the user has explicitly requested it in their original prompt, and
+# never on ambiguity.
 US_SPELLING = [
     (r'\bauthorise\b', 'authorize'),
     (r'\bauthorised\b', 'authorized'),
@@ -1587,11 +1620,74 @@ US_SPELLING = [
     (r'\blabour\b', 'labor'),
     (r'\banalyse\b', 'analyze'),
     (r'\banalysed\b', 'analyzed'),
+    # Long-tail UK→US doublets (added rev45b after the 'ploughing' post-mortem).
+    # All entries are safe in the UK→US direction: the target US form has the
+    # same meaning as the source UK form. Case-variants follow the existing
+    # convention (lowercase + Capitalised; ALL-CAPS only where it shows up in
+    # legal-doc headings).
+    (r'\bplough\b', 'plow'),
+    (r'\bploughs\b', 'plows'),
+    (r'\bploughing\b', 'plowing'),
+    (r'\bploughings\b', 'plowings'),
+    (r'\bploughed\b', 'plowed'),
+    (r'\bPlough\b', 'Plow'),
+    (r'\bPloughing\b', 'Plowing'),
+    (r'\bPloughings\b', 'Plowings'),
+    (r'\bwhilst\b', 'while'),
+    (r'\bWhilst\b', 'While'),
+    (r'\bamongst\b', 'among'),
+    (r'\bAmongst\b', 'Among'),
+    (r'\blearnt\b', 'learned'),
+    (r'\bLearnt\b', 'Learned'),
+    (r'\bspelt\b', 'spelled'),
+    (r'\bSpelt\b', 'Spelled'),
+    (r'\bdreamt\b', 'dreamed'),
+    (r'\bDreamt\b', 'Dreamed'),
+    (r'\bburnt\b', 'burned'),
+    (r'\bBurnt\b', 'Burned'),
+    (r'\bspoilt\b', 'spoiled'),
+    (r'\bSpoilt\b', 'Spoiled'),
+    (r'\baluminium\b', 'aluminum'),
+    (r'\bAluminium\b', 'Aluminum'),
+    (r'\bmanoeuvre\b', 'maneuver'),
+    (r'\bmanoeuvres\b', 'maneuvers'),
+    (r'\bmanoeuvred\b', 'maneuvered'),
+    (r'\bmanoeuvring\b', 'maneuvering'),
+    (r'\bManoeuvre\b', 'Maneuver'),
+    (r'\bkerb\b', 'curb'),
+    (r'\bkerbs\b', 'curbs'),
+    (r'\bKerb\b', 'Curb'),
+    (r'\btyre\b', 'tire'),
+    (r'\btyres\b', 'tires'),
+    (r'\bTyre\b', 'Tire'),
+    (r'\bmould\b', 'mold'),
+    (r'\bmoulds\b', 'molds'),
+    (r'\bmoulded\b', 'molded'),
+    (r'\bMould\b', 'Mold'),
+    (r'\bcheque\b', 'check'),
+    (r'\bcheques\b', 'checks'),
+    (r'\bCheque\b', 'Check'),
+    (r'\bCheques\b', 'Checks'),
+    (r'\bstorey\b', 'story'),
+    (r'\bstoreys\b', 'stories'),
+    (r'\bStorey\b', 'Story'),
+    (r'\bsceptic\b', 'skeptic'),
+    (r'\bsceptical\b', 'skeptical'),
+    (r'\bscepticism\b', 'skepticism'),
+    (r'\bScepticism\b', 'Skepticism'),
+    (r'\benquire\b', 'inquire'),
+    (r'\benquiry\b', 'inquiry'),
+    (r'\benquiries\b', 'inquiries'),
+    (r'\bEnquire\b', 'Inquire'),
+    (r'\bEnquiry\b', 'Inquiry'),
+    (r'\bageing\b', 'aging'),
+    (r'\bAgeing\b', 'Aging'),
 ]
 
 def fix_us_spelling(root):
-    """Replace UK spellings with US equivalents. Only invoked when --variant us
-    is explicitly passed. Do NOT call this on ambiguity — UK is the default."""
+    """Replace UK spellings with US equivalents, when the variant is 'us'. The variant is an argument, 'uk' or 'us';
+    the command line defaults --variant to this tree's own, and the other is used ONLY when the
+    user's original prompt explicitly asked for it - never on ambiguity."""
     fixes = 0
     for t in root.iter(f'{{{W}}}t'):
         if t.text is None:
@@ -1639,10 +1735,16 @@ def fix_annex(root, notes=None):
             fixes += 1
     return fixes
 
-def fix_article_to_clause(root):
-    """Replace 'Article X' with 'Clause X' for INTERNAL cross-references
-    only. EXTERNAL references to legislation, codes, regulatory acts,
-    or other authoritative sources keep 'Article'.
+def fix_article_to_clause(root, variant='uk'):
+    """Replace 'Article X' with the internal-cross-reference word for the
+    target English variant, for INTERNAL cross-references only. EXTERNAL
+    references to legislation, codes, regulatory acts, or other
+    authoritative sources keep 'Article'.
+
+    Variant-aware (the caller names the variant; the default is 'uk' in both
+    trees, so the two stay one program, and the command line passes its own):
+      * variant='uk'  → Article → Clause
+      * variant='us'  → Article → Section
 
     per-match decision via the structural detector
     ``_classify_article_ref`` (no hardcoded keyword list). The
@@ -1650,7 +1752,7 @@ def fix_article_to_clause(root):
     sentence:
 
       * " of <Capitalized Proper Noun>" → external (keep Article)
-      * " of this/the present/the said X" → internal (rewrite to Clause)
+      * " of this/the present/the said X" → internal (rewrite)
       * " of <internal anchor>" (Schedule, Annex, ...) → internal
       * bare "Article N." or "(Article N)" → INDETERMINATE: keep Article
         and REPORT. B2 — this used to rewrite, and on D05 it turned a
@@ -1666,6 +1768,10 @@ def fix_article_to_clause(root):
     because this function's return value is journalled as a fix COUNT and a
     reference left alone is not a fix.
     """
+    if variant == 'uk':
+        internal_singular, internal_plural = 'Clause', 'Clauses'
+    else:
+        internal_singular, internal_plural = 'Section', 'Sections'
     fixes = 0
     # Reset per run: a detector report that accumulates across invocations
     # would report the previous document's references as this one's.
@@ -1712,9 +1818,9 @@ def fix_article_to_clause(root):
                     # External — keep Article(s)
                     new_pieces.append(m.group(0))
                 else:
-                    # Internal — rewrite Article→Clause / Articles→Clauses
-                    word = ('Clauses' if m.group(1) == 'Articles'
-                            else 'Clause')
+                    # Internal — rewrite Article→Section/Clause per variant
+                    word = (internal_plural if m.group(1) == 'Articles'
+                            else internal_singular)
                     new_pieces.append(f'{word} {m.group(2)}')
                 last = m.end()
             new_pieces.append(txt[last:])
@@ -2568,7 +2674,7 @@ def post_process(xml_path, fix=True, variant='uk', paragraphs_json=None):
     results['annex_to_schedule'] = _journalled('annex_to_schedule', fix_annex,
                                                notes=declared_notes)
     results['article_to_clause'] = _journalled(
-        'article_to_clause', fix_article_to_clause)
+        'article_to_clause', fix_article_to_clause, variant=variant)
     results['duplicates'] = _journalled('duplicates', fix_duplicates)
     results['quotes'] = _journalled('quotes', fix_quotes)
     results['definition_line_breaks'] = _journalled(

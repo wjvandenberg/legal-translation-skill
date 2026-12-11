@@ -175,7 +175,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | phase | what | status | blocked on |
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
-| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c)-(d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in the build plan's 3.14, 2026-10-26; 14.9 measured as #187; 14.9.1-14.11 as #188-#195: STEP 14 CLOSED · STEPS 15-17 CLOSED, #196 #199 #200 · STEP 18 CLOSED: 18.1-18.7 merged, #201-#204, 2026-12-01 · STEP 19 CLOSED: 19.1-19.7 merged, #205-#211, on the step's composed full run, no override, 2026-12-04 · house fast check #212, phase 11 ADOPTED to step 6 · 20 APPROVED, 3.20; 20.1-20.3 DONE · claim audit cut · 21 GO 12-11, not begun · 22 APPROVED, 3.22; 22.1 DONE** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
+| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: 3–12 CLOSED · 13 DONE but for the runtime problem, open until phase 3's timing — five sub-steps, section 3.4 of the build plan · renames (c) to (d2c) done: (c)-(d2b) and all but three test files of (d2c) merged, #167, #169, #170 and #177, the last three in #178 · 14.1 merged, 14.2 as #179, 2026-10-29, 14.3 as #180 and 14.4 as #181, 2026-10-30, and 14.5 as #183, 14.6, `quality_check`'s G3 and G13, as #184, 14.7, `validate_reject_all`'s G4, as #185, and 14.8, `verify_diligence`'s C10, as #186, 2026-11-02; the remainder APPROVED in the build plan's 3.14, 2026-10-26; 14.9 measured as #187; 14.9.1-14.11 as #188-#195: STEP 14 CLOSED · STEPS 15-17 CLOSED, #196 #199 #200 · STEP 18 CLOSED: 18.1-18.7 merged, #201-#204, 2026-12-01 · STEP 19 CLOSED: 19.1-19.7 merged, #205-#211, on the step's composed full run, no override, 2026-12-04 · house fast check #212, phase 11 ADOPTED to step 6 · 20 APPROVED, 3.20; 20.1-20.4 DONE · claim audit cut · 21 GO 12-11, not begun · 22 APPROVED, 3.22; 22.1 DONE** — history: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
 | **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **NOT STARTED**; its plan written when it starts | phase 2 |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED**; phase 3's and 4's intake from the 2026-12-09 Cowork run: build plan 3.23 | phase 3 |
 | **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
@@ -578,19 +578,19 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-11, HOP LT - LOG Q20-Q33: WOUTER'S RULINGS LOGGED WHERE THE BUILD READS THEM — DOCS ONLY
+### HANDOFF — 2026-12-11, HOP LT - 20.4: THE SIX SCRIPTS ONE PROGRAM TEXT IN BOTH TREES — CODE
 
-**PURPOSE: MET** — Q20-Q33 *(2026-12-09 and 12-10)* and today's four *(12-11)* quoted in `DECISIONS-LOG.md`, two
-entries; Q22-Q29 in the build plan's 3.20, so 20.3 is DONE, 87 of 87 ruled; step 21's go in 3.21; Q21 and Q30-Q33 in
-3.23; Q20 in 3.22; today's Q4 in 3.19's 19.7 record. No code, no tree. **TODAY: phase 2 closes, steps 20, 21, 22.**
-**NEXT ACTION:** 20.4 — the scripts one program text in both copies, proved by the 20.1 probe (Wouter Q5); then 20.5.
+**PURPOSE: MET** — the six scripts are one text in both trees, each tree's variant only in its command-line default;
+parity's script items 0 (478 known, all lexicons); probe 0 of 26 pairs differ (D08 gone); UK tables 60 · 91, 40 · 59;
+the RESULT is the build plan's 3.20. **TODAY: phase 2 closes, steps 20, 21, 22.**
+**NEXT ACTION:** 20.5 — C21 with `lexicon_compliance` one text in both (Q5 of 12-11), U1, F34, each red first.
 
-**LEARNED:** Q33's answer named a place on Wouter's machine, so the log says he named it, never where; the source is
-now in the test-document folder, copied by the conductor, hash equal. Step 21's plan is written first, not waited on.
+**LEARNED:** the probe reads a revision, so a `git commit-tree` object of the index proves content before a commit.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** 20.3 as half met (every assumption is ruled); 21's go as leave to skip its plan;
-the 19.7 findings before step 22 closes; the Cowork run's diff or files into the repository; the 11-16 run as live.
+**WHAT A NEW SESSION WOULD GET WRONG:** `lexicon_compliance` as 20.4's (it is 20.5's, Q5); the US tree's function
+default as 'us' (it is 'uk' in both, Q6, the command line unchanged); 20.4's zero as "no user sees a change".
 
-**Open, none blocking:** 19.7's four review findings, after 22 if the clock allows; PLAN-3 to `archive/` at phase 4
+**Open, none blocking:** the three stale house copies (cycle_evidence, auto_mode, purpose_guard) — their own hop after
+the run (Q17's rule); 19.7's four review findings, after 22 if the clock allows; PLAN-3 to `archive/` at phase 4
 (Q21); 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of
 11-23; Q1-Q11 of 11-24; Q1-Q5 and Q1-Q3 of 11-30; L2; 17.4's six rows (phase 3); corpus pages; F18; F30.

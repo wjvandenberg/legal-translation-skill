@@ -2,68 +2,8 @@
  "_what": "Divergences between the two trees that were already present when the parity check was built. The check fails only on divergences NOT in this list, which is what makes 'the drift cannot grow while the repair waits' true rather than aspirational.",
  "_repair": "Deferred item D1 reconciles these. As it lands, entries come OUT of this file. When the file is empty the check has teeth with no baseline at all.",
  "_not_an_excuse": "A divergence is baselined only because it EXISTS today, never because it is acceptable. Anything the check cannot positively classify is reported, never folded on a guess.",
- "count": 493,
+ "count": 478,
  "divergences": [
-  {
-   "arm": "cross-tree",
-   "kind": "body-differs",
-   "key": "scripts/apply_translations_textmatch.py::textmatch_apply",
-   "detail": "2 differing string literal(s), none carrying a variant token"
-  },
-  {
-   "arm": "cross-tree",
-   "kind": "body-differs",
-   "key": "scripts/coalesce_fragmented_tcs.py::main",
-   "detail": "2 differing string literal(s), none carrying a variant token"
-  },
-  {
-   "arm": "cross-tree",
-   "kind": "body-differs",
-   "key": "scripts/post_process.py::fix_article_to_clause",
-   "detail": "2 differing string literal(s), none carrying a variant token"
-  },
-  {
-   "arm": "cross-tree",
-   "kind": "body-differs",
-   "key": "scripts/post_process.py::post_process",
-   "detail": "identical string literals \u2014 the bodies differ in STRUCTURE or in names, which is what comparing programs rather than text is for"
-  },
-  {
-   "arm": "cross-tree",
-   "kind": "body-differs",
-   "key": "scripts/quality_check.py::check",
-   "detail": "identical string literals \u2014 the bodies differ in STRUCTURE or in names, which is what comparing programs rather than text is for"
-  },
-  {
-   "arm": "cross-tree",
-   "kind": "body-differs",
-   "key": "scripts/strip_noop_tracked_changes.py::_is_bracket_only",
-   "detail": "identical string literals \u2014 the bodies differ in STRUCTURE or in names, which is what comparing programs rather than text is for"
-  },
-  {
-   "arm": "cross-tree",
-   "kind": "body-differs",
-   "key": "scripts/strip_noop_tracked_changes.py::_is_noise_only",
-   "detail": "identical string literals \u2014 the bodies differ in STRUCTURE or in names, which is what comparing programs rather than text is for"
-  },
-  {
-   "arm": "cross-tree",
-   "kind": "body-differs",
-   "key": "scripts/strip_noop_tracked_changes.py::_strip_matching_pairs",
-   "detail": "identical string literals \u2014 the bodies differ in STRUCTURE or in names, which is what comparing programs rather than text is for"
-  },
-  {
-   "arm": "cross-tree",
-   "kind": "body-differs",
-   "key": "scripts/strip_noop_tracked_changes.py::main",
-   "detail": "2 differing string literal(s), none carrying a variant token"
-  },
-  {
-   "arm": "cross-tree",
-   "kind": "body-differs",
-   "key": "scripts/validate_apply.py::main",
-   "detail": "2 differing string literal(s), none carrying a variant token"
-  },
   {
    "arm": "cross-tree",
    "kind": "dictionary-row-count",
@@ -1359,36 +1299,6 @@
    "kind": "dictionary-row-missing",
    "key": "sub-lexicons/polish-taxes.md::safe harbour",
    "detail": "row present in only one tree"
-  },
-  {
-   "arm": "cross-tree",
-   "kind": "rule-table-length",
-   "key": "scripts/post_process.py::UK_SPELLING",
-   "detail": "uk 37 entries vs us 60"
-  },
-  {
-   "arm": "cross-tree",
-   "kind": "rule-table-length",
-   "key": "scripts/post_process.py::US_SPELLING",
-   "detail": "uk 34 entries vs us 91"
-  },
-  {
-   "arm": "cross-tree",
-   "kind": "rule-table-length",
-   "key": "scripts/quality_check.py::UK_SPELLINGS_INV",
-   "detail": "uk 24 entries vs us 59"
-  },
-  {
-   "arm": "cross-tree",
-   "kind": "rule-table-length",
-   "key": "scripts/quality_check.py::US_SPELLINGS",
-   "detail": "uk 24 entries vs us 40"
-  },
-  {
-   "arm": "cross-tree",
-   "kind": "signature",
-   "key": "scripts/post_process.py::fix_article_to_clause",
-   "detail": "uk fix_article_to_clause(root)[defaults=0+0] vs us fix_article_to_clause(root, variant)[defaults=1+0]"
   },
   {
    "arm": "within-tree",

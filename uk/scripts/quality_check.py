@@ -11,8 +11,8 @@ Checks (all must pass zero for delivery):
  8. Italian remnants (words and full paragraphs)
  9. Title/header issues
 10. Word order issues ("X existing and future")
-11. UK spelling violations
-12. Article vs Clause for internal cross-references
+11. Spelling violations against the active variant (variant uk flags US spellings, variant us flags UK)
+12. Article for internal cross-references (post_process rewrites it to Clause under uk, Section under us)
 13. "that precedes"/"that follows" remnants (including plural "that precede")
 14. Truncation detection (sentences cut mid-thought)
 15. Formatting: bold on definitions, spurious italic, line breaks in definitions
@@ -204,6 +204,19 @@ US_SPELLINGS = [
     (r'\backnowledgment\b', 'acknowledgement'),
     (r'\butilize\b', 'utilise'), (r'\butilized\b', 'utilised'),
     (r'\bcanceled\b', 'cancelled'), (r'\banalyze\b', 'analyse'),
+    # Long-tail US→UK doublets flagged under --variant uk (added rev45b).
+    # Limited to truly bidirectional doublets — see post_process.py
+    # UK_SPELLING table for the rationale (excludes check, tire, curb, story,
+    # while, among, learned, inquire, aging as false-friend or non-flip cases).
+    (r'\bplow\b', 'plough'), (r'\bplows\b', 'ploughs'),
+    (r'\bplowing\b', 'ploughing'), (r'\bplowings\b', 'ploughings'),
+    (r'\bplowed\b', 'ploughed'),
+    (r'\baluminum\b', 'aluminium'),
+    (r'\bmaneuver\b', 'manoeuvre'), (r'\bmaneuvers\b', 'manoeuvres'),
+    (r'\bmaneuvered\b', 'manoeuvred'), (r'\bmaneuvering\b', 'manoeuvring'),
+    (r'\bmold\b', 'mould'), (r'\bmolds\b', 'moulds'), (r'\bmolded\b', 'moulded'),
+    (r'\bskeptic\b', 'sceptic'), (r'\bskeptical\b', 'sceptical'),
+    (r'\bskepticism\b', 'scepticism'),
 ]
 
 LEGISLATION_KW = [
@@ -580,7 +593,9 @@ def check_word_order(root, verbose):
     return issues
 
 def check_us_spelling(root, verbose):
-    """Check 11a: US spelling violations (used under UK variant — the default)."""
+    """Check 11a: US spelling violations, run when the variant is 'uk'. The variant is an argument, 'uk' or 'us';
+    the command line defaults --variant to this tree's own, and the other is used ONLY when the
+    user's original prompt explicitly asked for it - never on ambiguity."""
     issues = []
     for t in root.iter(f'{{{W}}}t'):
         if t.text:
@@ -590,9 +605,10 @@ def check_us_spelling(root, verbose):
                     issues.append(f"'{m.group()}' -> '{uk}'")
     return issues
 
-# Inverse spelling table used ONLY when the caller passes --variant us,
-# which itself should only happen when the user's original prompt explicitly
-# asked for US English. UK is the hardcoded default variant of this skill.
+# UK spellings flagged when the variant is 'us' (check_uk_spelling); its inverse,
+# check_us_spelling above, runs when the variant is 'uk'. Each tree's command line
+# defaults --variant to its own variant; the other is used ONLY when the user's
+# original prompt explicitly asked for it.
 UK_SPELLINGS_INV = [
     (r'\bauthorise\b', 'authorize'), (r'\bauthorised\b', 'authorized'),
     (r'\bAuthorisation\b', 'Authorization'), (r'\bAUTHORISATION\b', 'AUTHORIZATION'),
@@ -608,6 +624,28 @@ UK_SPELLINGS_INV = [
     (r'\backnowledgement\b', 'acknowledgment'),
     (r'\butilise\b', 'utilize'), (r'\butilised\b', 'utilized'),
     (r'\bcancelled\b', 'canceled'), (r'\banalyse\b', 'analyze'),
+    # Long-tail UK→US doublets flagged under --variant us (default) — added
+    # rev45b after the 'ploughing' post-mortem.
+    (r'\bplough\b', 'plow'), (r'\bploughs\b', 'plows'),
+    (r'\bploughing\b', 'plowing'), (r'\bploughings\b', 'plowings'),
+    (r'\bploughed\b', 'plowed'),
+    (r'\bwhilst\b', 'while'), (r'\bamongst\b', 'among'),
+    (r'\blearnt\b', 'learned'), (r'\bspelt\b', 'spelled'),
+    (r'\bdreamt\b', 'dreamed'), (r'\bburnt\b', 'burned'),
+    (r'\bspoilt\b', 'spoiled'),
+    (r'\baluminium\b', 'aluminum'),
+    (r'\bmanoeuvre\b', 'maneuver'), (r'\bmanoeuvres\b', 'maneuvers'),
+    (r'\bmanoeuvred\b', 'maneuvered'), (r'\bmanoeuvring\b', 'maneuvering'),
+    (r'\bkerb\b', 'curb'), (r'\bkerbs\b', 'curbs'),
+    (r'\btyre\b', 'tire'), (r'\btyres\b', 'tires'),
+    (r'\bmould\b', 'mold'), (r'\bmoulds\b', 'molds'), (r'\bmoulded\b', 'molded'),
+    (r'\bcheque\b', 'check'), (r'\bcheques\b', 'checks'),
+    (r'\bstorey\b', 'story'), (r'\bstoreys\b', 'stories'),
+    (r'\bsceptic\b', 'skeptic'), (r'\bsceptical\b', 'skeptical'),
+    (r'\bscepticism\b', 'skepticism'),
+    (r'\benquire\b', 'inquire'), (r'\benquiry\b', 'inquiry'),
+    (r'\benquiries\b', 'inquiries'),
+    (r'\bageing\b', 'aging'),
 ]
 
 def check_uk_spelling(root, verbose):
@@ -1352,11 +1390,12 @@ def check(xml_path, verbose=False, source_json=None, variant='uk',
         ('definition_order', check_definition_order),
     ]
 
-    # Spelling check is variant-dependent (UK is the hardcoded default).
-    if variant == 'us':
-        checks.append(('uk_spelling', check_uk_spelling))
-    else:
+    # Spelling check is variant-dependent: variant uk flags US spellings, variant us
+    # flags UK spellings (the command line defaults --variant to this tree's own).
+    if variant == 'uk':
         checks.append(('us_spelling', check_us_spelling))
+    else:
+        checks.append(('uk_spelling', check_uk_spelling))
 
     results = {}
     total = 0

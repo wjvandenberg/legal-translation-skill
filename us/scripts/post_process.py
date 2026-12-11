@@ -6,10 +6,10 @@ Runs all quality fixes in a single pass:
 3. Double punctuation fixes (::, .., ,,, ;;)
 4. Terminology/lexicon fixes (including standalone "Financing", Italian remnants, word order)
    -- never where a lexicon in this skill sanctions the string (LEXICON_SANCTIONED)
-5. Spelling normalization (variant-aware: US default, UK under --variant uk)
+5. Spelling normalization (variant-aware: UK spellings under variant uk, US under variant us)
 6. Annex -> Schedule (variant-agnostic) -- a DETECTOR since branch 10 slice 3b: the lexicon
    offers Annex as a free choice, so the pass reports what it finds and rewrites nothing
-7. Article -> Section (US default) / Clause (UK) for internal cross-references
+7. Article -> Clause (variant uk) / Section (variant us) for internal cross-references
 8. Double-word deduplication (within and across elements)
 9. Quote balancing on defined terms
 10. Definition line-break removal (w:br in definition paragraphs)
@@ -790,8 +790,8 @@ TERM_REGEX_REPLACEMENTS = [
     (r'\bciascun\b', 'each'),
 ]
 
-# UK SPELLING — patterns invoked ONLY under --variant uk. The skill's
-# default is US English (see fix_us_spelling / US_SPELLING below).
+# UK SPELLING — applied by fix_uk_spelling when the variant is 'uk'; its inverse is
+# US_SPELLING below. Which one runs is the caller's variant, never a guess.
 UK_SPELLING = [
     (r'\bauthorize\b', 'authorise'),
     (r'\bauthorized\b', 'authorised'),
@@ -1567,8 +1567,9 @@ def fix_terminology(root, notes=None):
     return fixes
 
 def fix_uk_spelling(root):
-    """Replace US spellings with UK equivalents. Only invoked when --variant uk
-    is explicitly passed. Do NOT call this on ambiguity — US is the default."""
+    """Replace US spellings with UK equivalents, when the variant is 'uk'. The variant is an argument, 'uk' or 'us';
+    the command line defaults --variant to this tree's own, and the other is used ONLY when the
+    user's original prompt explicitly asked for it - never on ambiguity."""
     fixes = 0
     for t in root.iter(f'{{{W}}}t'):
         if t.text is None:
@@ -1580,9 +1581,10 @@ def fix_uk_spelling(root):
             fixes += 1
     return fixes
 
-# US_SPELLING is the hardcoded default variant of this skill. Applied by
-# default; fix_uk_spelling is the inverse and is invoked ONLY when the
-# user has explicitly requested UK English in their original prompt.
+# US_SPELLING is the inverse mapping, applied by fix_us_spelling when the variant is
+# 'us'. Each tree's command line defaults --variant to its own variant; the other is
+# used ONLY when the user has explicitly requested it in their original prompt, and
+# never on ambiguity.
 US_SPELLING = [
     (r'\bauthorise\b', 'authorize'),
     (r'\bauthorised\b', 'authorized'),
@@ -1683,7 +1685,9 @@ US_SPELLING = [
 ]
 
 def fix_us_spelling(root):
-    """Replace UK spellings with US equivalents (US is the hardcoded default variant)."""
+    """Replace UK spellings with US equivalents, when the variant is 'us'. The variant is an argument, 'uk' or 'us';
+    the command line defaults --variant to this tree's own, and the other is used ONLY when the
+    user's original prompt explicitly asked for it - never on ambiguity."""
     fixes = 0
     for t in root.iter(f'{{{W}}}t'):
         if t.text is None:
@@ -1731,15 +1735,16 @@ def fix_annex(root, notes=None):
             fixes += 1
     return fixes
 
-def fix_article_to_clause(root, variant='us'):
+def fix_article_to_clause(root, variant='uk'):
     """Replace 'Article X' with the internal-cross-reference word for the
     target English variant, for INTERNAL cross-references only. EXTERNAL
     references to legislation, codes, regulatory acts, or other
     authoritative sources keep 'Article'.
 
-    Variant-aware:
-      * variant='us' (default)  → Article → Section
-      * variant='uk'            → Article → Clause
+    Variant-aware (the caller names the variant; the default is 'uk' in both
+    trees, so the two stay one program, and the command line passes its own):
+      * variant='uk'  → Article → Clause
+      * variant='us'  → Article → Section
 
     per-match decision via the structural detector
     ``_classify_article_ref`` (no hardcoded keyword list). The
@@ -2593,7 +2598,7 @@ def _run_validate_apply_post_strip(xml_path, paragraphs_json_path):
             f"failure ~4 minutes earlier than the repack-time gate would."
         )
 
-def post_process(xml_path, fix=True, variant='us', paragraphs_json=None):
+def post_process(xml_path, fix=True, variant='uk', paragraphs_json=None):
     """Run all post-processing fixes on a document.xml file.
 
     Rev11 (final): auto-invokes strip_noop_tracked_changes.py at the end
@@ -2631,7 +2636,6 @@ def post_process(xml_path, fix=True, variant='us', paragraphs_json=None):
     # would be invisible, both halves reporting normally against different files.
     declared_json = paragraphs_json or _autodetect_paragraphs_json(xml_path)
     declared_notes = load_declared_notes(declared_json)
-
 
     def _journalled(name, fn, **kwargs):
         """Run one pass between two snapshots. THE PASS ITSELF IS NOT TOUCHED — no
@@ -2763,7 +2767,6 @@ def post_process(xml_path, fix=True, variant='us', paragraphs_json=None):
               f"the break was a house convention imposed whatever the source did, and on "
               f"real documents it made blank pages and doubled breaks the source already "
               f"had. The source's pagination is kept.")
-
 
     if fix and total > 0:
         tree.write(xml_path, xml_declaration=True, encoding='UTF-8',

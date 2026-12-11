@@ -18,7 +18,7 @@ Canonical example (Spanish road-use draft):
     [regular "cim"], [ins "otercera"], [del "a"],
     [regular ".- Legislación, Fuero y jurisdicción"]
   The intended English edit is a simple 2-token replacement:
-    del = "Clause 12"   ins = "Clause 13"
+    del = "Clause 12"   ins = "Clause 13"   (variant uk; variant us: "Section 12"/"Section 13")
   plus the untouched trailing ".- Legislación…" → ". Governing law…"
 
 What this script does
@@ -422,7 +422,7 @@ def main(argv: list[str]) -> int:
     print()
     print("Scaffolded en_segments on each flagged paragraph. At translation time:")
     print(f"  1. Replace each '{PLACEHOLDER_PREFIX}…>>' placeholder with the final English")
-    print("     (e.g. 'Clause 13' on the ins side, 'Clause 12' on the del side).")
+    print("     (e.g. 'Clause 13' / 'Section 13' on the ins side, 'Clause 12' / 'Section 12' on the del side).")
     print("  2. Fill the remaining empty 'en' fields for non-cluster segments with")
     print("     normal English translations — but do NOT populate the empty-string")
     print("     slots inside the cluster; those must stay as '' so apply_translations_")

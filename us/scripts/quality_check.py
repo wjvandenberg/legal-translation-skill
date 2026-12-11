@@ -11,8 +11,8 @@ Checks (all must pass zero for delivery):
  8. Italian remnants (words and full paragraphs)
  9. Title/header issues
 10. Word order issues ("X existing and future")
-11. Spelling violations against active variant (US default: flags UK spellings; --variant uk: flags US spellings)
-12. Article vs Section (US default) / Clause (UK) for internal cross-references
+11. Spelling violations against the active variant (variant uk flags US spellings, variant us flags UK)
+12. Article for internal cross-references (post_process rewrites it to Clause under uk, Section under us)
 13. "that precedes"/"that follows" remnants (including plural "that precede")
 14. Truncation detection (sentences cut mid-thought)
 15. Formatting: bold on definitions, spurious italic, line breaks in definitions
@@ -593,10 +593,9 @@ def check_word_order(root, verbose):
     return issues
 
 def check_us_spelling(root, verbose):
-    """Check 11a: US spelling violations (used ONLY under --variant uk).
-    The default variant for this skill is US English, so this check is
-    inactive by default; it fires only when the operator has explicitly
-    passed --variant uk."""
+    """Check 11a: US spelling violations, run when the variant is 'uk'. The variant is an argument, 'uk' or 'us';
+    the command line defaults --variant to this tree's own, and the other is used ONLY when the
+    user's original prompt explicitly asked for it - never on ambiguity."""
     issues = []
     for t in root.iter(f'{{{W}}}t'):
         if t.text:
@@ -606,10 +605,10 @@ def check_us_spelling(root, verbose):
                     issues.append(f"'{m.group()}' -> '{uk}'")
     return issues
 
-# Spelling table used by default. The skill ships with --variant us as the
-# hardcoded default, so this list is the one applied unless the user
-# explicitly requests UK English (in which case the inverse check
-# check_us_spelling above is the one that fires).
+# UK spellings flagged when the variant is 'us' (check_uk_spelling); its inverse,
+# check_us_spelling above, runs when the variant is 'uk'. Each tree's command line
+# defaults --variant to its own variant; the other is used ONLY when the user's
+# original prompt explicitly asked for it.
 UK_SPELLINGS_INV = [
     (r'\bauthorise\b', 'authorize'), (r'\bauthorised\b', 'authorized'),
     (r'\bAuthorisation\b', 'Authorization'), (r'\bAUTHORISATION\b', 'AUTHORIZATION'),
@@ -1328,7 +1327,7 @@ def numeric_report(root, source_data):
     return counts, left
 
 
-def check(xml_path, verbose=False, source_json=None, variant='us',
+def check(xml_path, verbose=False, source_json=None, variant='uk',
           source_language=None, aux_dir=None, original_xml=None, styles=None):
     bare_months = []
     tree = etree.parse(xml_path)
@@ -1391,7 +1390,8 @@ def check(xml_path, verbose=False, source_json=None, variant='us',
         ('definition_order', check_definition_order),
     ]
 
-    # Spelling check is variant-dependent (US is the hardcoded default).
+    # Spelling check is variant-dependent: variant uk flags US spellings, variant us
+    # flags UK spellings (the command line defaults --variant to this tree's own).
     if variant == 'uk':
         checks.append(('us_spelling', check_us_spelling))
     else:
