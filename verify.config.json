@@ -57,6 +57,7 @@
       {"name": "lawve_flags", "command": "uv run python tests/test_lawve_flags.py", "count": "LAWVE FLAGS: ([0-9]+) check\\(s\\)"},
       {"name": "size_budget", "command": "uv run python tests/test_size_budget.py", "count": "SIZE BUDGET TESTS: ([0-9]+) check\\(s\\)"},
       {"name": "manifest", "command": "uv run python tests/test_manifest.py", "count": "MANIFEST TESTS: ([0-9]+) check\\(s\\)"},
+      {"name": "verify_install", "command": "uv run --with lxml python tests/test_verify_install.py", "count": "VERIFY INSTALL TESTS: ([0-9]+) check\\(s\\)"},
       {"name": "md_tables", "command": "uv run --with lxml python tests/test_md_tables.py", "count": "[0-9]+ of ([0-9]+) cases"},
       {"name": "minimal_flags", "command": "uv run --with lxml python tests/test_minimal_flags.py", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
       {"name": "minimal_flags [us]", "command": "uv run --with lxml python tests/test_minimal_flags.py --variant us", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
