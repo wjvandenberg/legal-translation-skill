@@ -134,7 +134,7 @@ Covers carriage contracts, bills of lading, Incoterms, freight forwarding, marit
 | bonded warehouse / customs warehouse | Warehouse under customs control holding goods pending clearance/payment | duty warehouse, customs storage |
 | cargo handling | Loading, unloading, and movement of cargo at ports/terminals | stevedoring (dockside), cargo movement |
 | packaging | Protective wrapping and containers for goods | packing, packaging materials |
-| containerisation | Placement of goods in standard containers for transport | containerization (US spelling), containerized transport |
+| containerisation (UK default) / containerization (US) | Placement of goods in standard containers for transport | containerised transport (use the noun form instead) |
 | container | Standard metal box (20ft or 40ft) used for intermodal transport | shipping container, cargo container |
 | FCL (full container load) | Shipment filling entire 20ft or 40ft container | full container load, container load |
 | LCL (less than container load) | Shipment not filling entire container (consolidated with other shippers) | less than container load, partial container |
@@ -422,7 +422,7 @@ Covers carriage contracts, bills of lading, Incoterms, freight forwarding, marit
 | estoppel | Legal principle preventing party from asserting right if their conduct waived it; insurer may be estopped from denying coverage by prior conduct | waiver by conduct; equitable estoppel (less precise) |
 | materiality / material change | In underwriting, facts affecting insurer's decision to accept risk or premium level | risk-altering fact; significant change (imprecise) |
 | insurable interest | Legal/financial interest in subject matter of insurance (property owner has insurable interest in property); required for valid insurance | stake in outcome; financial interest (imprecise) |
-| indemnification | Holding harmless; agreement to reimburse for losses; foundational to insurance contracts | compensation; hold harmless clause (ambiguous) |
+| indemnity (UK default) / indemnification (US) | Holding harmless; agreement to reimburse for losses; foundational to insurance contracts | compensation; hold harmless clause (ambiguous) |
 | third-party claim / third-party liability | Claim by non-insured party against insured under insured's liability coverage | liability claim; external claim (imprecise) |
 | change of control | See canonical definition in finance-banking.md. Insurance context: may affect coverage continuity, particularly in D&O and W&I policies; many policies include a CoC provision automatically converting cover to run-off. | — |
 

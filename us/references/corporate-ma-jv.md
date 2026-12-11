@@ -495,11 +495,11 @@ In civil-law jurisdictions, the same source-language word frequently covers both
 | CONTRIBUTIONS | — |
 | COMPLETION ACCOUNTS / LOCKED BOX | — |
 | CONDITIONS TO COMPLETION | "CONDITIONS TO CLOSING" (acceptable in US) |
-| COMPLETION | "CLOSING" (acceptable in US) |
+| CLOSING (US default) / COMPLETION (UK) | — |
 | INTERIM PERIOD / CONDUCT OF BUSINESS | — |
 | REPRESENTATIONS AND WARRANTIES | "DECLARATIONS AND WARRANTIES" |
 | SPECIFIC INDEMNITIES | — |
-| INDEMNIFICATION | — |
+| INDEMNIFICATION (US default) / INDEMNITY (UK) | — |
 | LIMITATIONS ON CLAIMS | — |
 | TAX INDEMNITY / TAX COVENANT | — |
 | GOVERNANCE | — |
@@ -600,7 +600,7 @@ In civil-law jurisdictions, the same source-language word frequently covers both
   is the person empowered by law or the articles to bind the company. In English corporate
   documents, "authorized signatory" or "authorized representative" may be more natural
   depending on context (US default; under --variant uk: "authorised signatory" /
-  "authorized representative").
+  "authorised representative").
 
 - **"Majority decision" vs "ordinary/special resolution"**: Use "majority decision" and
   "super-majority decision" as the default (jurisdiction-neutral). UK-specific terms like

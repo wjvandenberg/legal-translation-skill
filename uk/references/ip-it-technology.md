@@ -45,7 +45,7 @@ Standard English terminology for intellectual property and information technolog
 
 | Correct English term | Usage / meaning | Avoid |
 |---|---|---|
-| trade mark (UK) / trademark (US) | Sign used to distinguish goods/services; "trade mark" (two words) is UK standard; default to UK spelling unless user requests US translation | Mark (too general) |
+| trade mark (UK default) / trademark (US) | Sign used to distinguish goods/services; "trademark" (one word) is US standard; "trade mark" (two words) is UK / EUIPO standard; default to UK under the skill's UK default, US under --variant us | Mark (too general) |
 | registered trade mark | Trade mark with formal registration at trademark office | Registered mark |
 | unregistered trade mark | Common law protection without registration; "passing off" in UK | Unregistered mark; Trade dress (US) |
 | EU trade mark (EUTM) | Single registration covering all EU states via EUIPO | European trade mark (less precise) |
@@ -63,7 +63,7 @@ Standard English terminology for intellectual property and information technolog
 | company name | Registered name of legal entity; different from trademark protection | Business designation |
 | designation of origin | Certification that goods originate in specific region (e.g., Champagne) | Geographical indication (broader) |
 | geographical indication (GI) | Sign indicating goods/services originate in specific place with reputation | Place of origin mark |
-| genericisation / loss of distinctiveness | Occurs when trade mark becomes common name for product category | Trademark dilution (US term) |
+| genericisation / loss of distinctiveness | Occurs when trade mark becomes common name for product category. UK default; US: "genericization". | Trademark dilution (US term) |
 | likelihood of confusion | Standard test: whether average consumer would be confused between marks | Confusing similarity; Confusion test |
 | opposition | Procedure to prevent or challenge trademark registration before grant | Opposition proceedings |
 | revocation (for non-use) | Removal of trade mark rights due to non-use for 5+ years | Cancellation for non-use |
@@ -98,11 +98,11 @@ Standard English terminology for intellectual property and information technolog
 
 | Correct English term | Usage / meaning | Avoid |
 |---|---|---|
-| licence agreement (UK) / license agreement (US) | Contract granting permission to use IP (patent, trademark, copyright, know-how); default to UK spelling unless user requests US translation | Licensing contract (imprecise); IP authorisation agreement |
-| patent licence | Specific licence permitting use of patented technology | Patent license (US) |
-| trade mark licence | Licence permitting use of registered trade mark; licensor retains ownership | Mark licence |
+| licence agreement (UK default) / license agreement (US) | Contract granting permission to use IP (patent, trademark, copyright, know-how); default to UK spelling under the skill's UK default, US spelling under --variant us | Licensing contract (imprecise); IP authorisation agreement |
+| patent licence (UK default) / patent license (US) | Specific licence permitting use of patented technology | — |
+| trade mark licence (UK default) / trademark license (US) | Licence permitting use of registered trade mark; licensor retains ownership | Mark licence |
 | cross-licence / cross-licensing | Mutual exchange of licences between two parties (common in technology) | Mutual licensing |
-| sub-licence | Licence granted by licensee to third party (requires licensor's permission unless permitted) | Sublicense (one word, US) |
+| sub-licence (UK default) / sublicense (US) | Licence granted by licensee to third party (requires licensor's permission unless permitted) | Second-tier licence |
 | royalty | Periodic payment from licensee to licensor for right to use IP | Running royalty (specific type); Fee |
 | lump-sum royalty | One-time flat payment for licence (vs. percentage of sales) | Flat fee; Fixed fee |
 | running royalty | Royalty calculated as percentage of sales/revenue over licence term | Percentage royalty |
@@ -158,9 +158,9 @@ Standard English terminology for intellectual property and information technolog
 
 - **"Intellectual property" scope**: Covers patents, trade marks, copyright, designs, trade secrets, and other IP rights. Many civil law jurisdictions historically separate industrial property (patents, marks, designs) from author's rights (copyright), but English uses the single umbrella term "intellectual property" for all.
 
-- **"Trade mark" (UK) vs "trademark" (US)**: UK English (and EUIPO) use "trade mark" (two words); US uses "trademark" (one word). Default to UK primary with US alternative noted.
+- **"Trade mark" (UK) vs "trademark" (US)**: UK English (and EUIPO) use "trade mark" (two words); US English uses "trademark" (one word). Default to UK primary with US alternative noted.
 
-- **"Licence" (UK noun) vs "license" (US noun/verb)**: UK: "licence" (noun) and "license" (verb); US: "license" for both. Default to UK noun form.
+- **"Licence" (UK noun) vs "license" (US noun/verb)**: UK: "licence" (noun) and "license" (verb) (the default for this skill); US: "license" for both noun and verb. Default to UK "licence" (noun) and "license" (verb).
 
 - **"FRAND" terms**: Fair, Reasonable and Non-Discriminatory — standard licensing obligation for standard-essential patents (SEPs) to prevent patent holdup.
 
@@ -188,7 +188,7 @@ Standard English terminology for intellectual property and information technolog
 
 | Correct English term | Usage / meaning | Avoid |
 |---|---|---|
-| software licence agreement (UK) / software license agreement (US) | Contract granting right to use software; default to UK spelling unless user requests US translation | Software use agreement |
+| software licence agreement (UK default) / software license agreement (US) | Contract granting right to use software; default to UK spelling under the skill's UK default, US spelling under --variant us | Software use agreement |
 | end-user licence agreement (EULA) | Standardized licence agreement for software end-users; typically click-through | EUA (acronym alone); Licence agreement (too broad) |
 | acceptable use policy (AUP) | Policy defining permitted/prohibited uses of software/service | Acceptable use terms; Permitted uses |
 | subscription | Ongoing right to use service; distinguished from perpetual licence | Subscription licence (redundant) |
@@ -233,14 +233,14 @@ Standard English terminology for intellectual property and information technolog
 
 | Correct English term | Usage / meaning | Avoid |
 |---|---|---|
-| perpetual licence | Licence with no expiration date; distinguishes from term licence; US: "perpetual license" | Forever licence |
+| perpetual licence (UK default) / perpetual license (US) | Licence with no expiration date; distinguishes from term licence | Forever licence |
 | term licence | Licence for fixed period (1 year, 3 years, etc.); expires unless renewed | Limited-term licence; Time-bound licence |
 | per-user licence / per-seat licence | Licence priced by individual user (named) or concurrent user limit | Seat licence; Named-user licence |
 | named users | Specific individuals authorized to use software; licence tied to identity | Named seats; Identified users |
 | concurrent users | Number of simultaneous users permitted; not tied to specific individuals | Simultaneous users; Concurrent access |
 | enterprise licence | Licence covering entire organization; typically volume/site licensing | Organization licence; Wide licence |
 | right to use | Permission granted to licensee to use software (core licence right) | Licence right; Usage right |
-| sub-licence (UK) / sublicense (US) | Licence granted by licensee to third party (typically requires licensor consent); default to hyphenated UK form unless user requests US | Second-tier licence |
+| sub-licence (UK default) / sublicense (US) | Licence granted by licensee to third party (typically requires licensor consent); default to the UK form under the skill's UK default, the US form under --variant us | Second-tier licence |
 | open-source component | Software component distributed under open-source licence | Third-party open-source; FOSS component |
 | copyleft licence | Open-source licence requiring derivative works use same licence (e.g., GPL) | Viral licence (informal); Reciprocal licence |
 | permissive licence | Open-source licence permitting proprietary use without reciprocity (e.g., MIT, Apache 2.0) | Non-viral licence (informal); Permissive open-source |
@@ -260,8 +260,8 @@ Standard English terminology for intellectual property and information technolog
 | sub-processor | Processor retained by processor to process personal data (GDPR concept) | Sub-contractor; Secondary processor |
 | personal data | Information relating to identified or identifiable natural person | Private data; User data (may include non-personal) |
 | customer data | Data owned/controlled by customer and stored in service (may include personal data) | User data; Business data |
-| anonymisation | Irreversible process rendering data unable to identify individuals (GDPR concept) | Anonymization (US); De-identification |
-| pseudonymisation | Processing rendering data unidentifiable without additional information (GDPR concept) | Pseudonymization (US); Tokenization (different) |
+| anonymisation (UK default) / anonymization (US) | Irreversible process rendering data unable to identify individuals (GDPR concept; the GDPR itself uses the UK spelling "anonymisation") | De-identification (US legal term; technically distinct from GDPR-grade anonymisation) |
+| pseudonymisation (UK default) / pseudonymization (US) | Processing rendering data unidentifiable without additional information (GDPR concept; the GDPR itself uses the UK spelling "pseudonymisation") | Tokenisation (different concept) |
 | data breach | Unauthorized access/disclosure of personal data compromising security/privacy | Security breach; Breach of data security |
 | breach notification | Obligation to notify individuals/authorities of data breach within legal timeframe | Notification requirement; Breach reporting |
 | data breach notification timeline | Required timeframe for notifying authorities after breach discovery (e.g., 72 hours under GDPR) | Notification deadline; Breach timeline |
@@ -278,7 +278,7 @@ Standard English terminology for intellectual property and information technolog
 | cloud infrastructure | Computing resources (servers, storage, networks) provided remotely via Internet | Cloud computing; IaaS (specific service type) |
 | managed service | Service provider responsible for operational management/maintenance | Outsourced service; Managed IT |
 | hosting | Service of running customer's software/data on provider's infrastructure | Web hosting; Cloud hosting |
-| data centre (UK) / data center (US) | Physical facility housing computing infrastructure; default to UK spelling | Data facility; Computing centre |
+| data centre (UK default) / data center (US) | Physical facility housing computing infrastructure; default to UK spelling under the skill's UK default, US spelling under --variant us | Data facility; Computing centre |
 | encryption | Technical process converting data to unreadable form without decryption key | Coded data (informal); Secured data |
 | encryption at rest | Data encrypted when stored (not in transit) | Static encryption; Data-at-rest encryption |
 | encryption in transit | Data encrypted while being transmitted between systems | In-flight encryption; Data-in-transit encryption |
@@ -310,7 +310,7 @@ Standard English terminology for intellectual property and information technolog
 | source code escrow | Third-party holding of source code released to customer if developer fails obligations | Code escrow; Source escrow |
 | developed IP / developed intellectual property | Intellectual property created during development engagement | Project IP; Ownership of developed IP |
 | work made for hire | Creation where author/developer is hired specifically to create work (ownership typically vests with hirer) | Made-for-hire; Commissioned work |
-| indemnity (IP infringement) | Developer's promise to protect customer from third-party IP infringement claims arising from developed software | Infringement indemnity; IP indemnification |
+| indemnity (UK default) / indemnification (US) | Developer's promise to protect customer from third-party IP infringement claims arising from developed software (IP infringement) | Infringement indemnity |
 | force majeure | See canonical definition in general-legal.md. IT/SaaS context: commonly excludes economic hardship, industrial action, and vendor/sub-processor failures. | — |
 | change of control | See canonical definition in finance-banking.md. IT development/outsourcing context: often triggers re-negotiation or termination rights due to security/confidentiality concerns. | — |
 | right to audit | Customer's right to inspect/verify service provider's compliance with contract terms | Audit right; Verification right |
@@ -334,7 +334,7 @@ Standard English terminology for intellectual property and information technolog
 
 ## Notes
 
-- **"Licence" (UK noun) vs "license" (US noun/verb)**: UK: "licence" (noun) and "license" (verb); US: "license" for both. Default to UK noun form in legal lexicon.
+- **"Licence" (UK noun) vs "license" (US noun/verb)**: UK: "licence" (noun) and "license" (verb) (the default for this skill); US: "license" for both noun and verb. Default to UK "licence" (noun) and "license" (verb) in legal lexicon.
 
 - **"EULA" (End-User Licence Agreement)**: Standard software licensing contract for end-users; often presented as click-through agreement. Distinguish from development/enterprise agreements.
 

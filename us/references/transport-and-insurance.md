@@ -422,7 +422,7 @@ Covers carriage contracts, bills of lading, Incoterms, freight forwarding, marit
 | estoppel | Legal principle preventing party from asserting right if their conduct waived it; insurer may be estopped from denying coverage by prior conduct | waiver by conduct; equitable estoppel (less precise) |
 | materiality / material change | In underwriting, facts affecting insurer's decision to accept risk or premium level | risk-altering fact; significant change (imprecise) |
 | insurable interest | Legal/financial interest in subject matter of insurance (property owner has insurable interest in property); required for valid insurance | stake in outcome; financial interest (imprecise) |
-| indemnification | Holding harmless; agreement to reimburse for losses; foundational to insurance contracts | compensation; hold harmless clause (ambiguous) |
+| indemnification (US default) / indemnity (UK) | Holding harmless; agreement to reimburse for losses; foundational to insurance contracts | compensation; hold harmless clause (ambiguous) |
 | third-party claim / third-party liability | Claim by non-insured party against insured under insured's liability coverage | liability claim; external claim (imprecise) |
 | change of control | See canonical definition in finance-banking.md. Insurance context: may affect coverage continuity, particularly in D&O and W&I policies; many policies include a CoC provision automatically converting cover to run-off. | — |
 

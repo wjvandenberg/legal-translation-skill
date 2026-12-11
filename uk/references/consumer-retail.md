@@ -65,7 +65,7 @@ liability, consumer warranties, and related instruments.
 | product / goods | Tangible items subject to sale, supply or distribution | "merchandise" (informal); "commodities" (typically raw materials) |
 | goods | Tangible personal property subject to contract | "products" (less precise in legal context); "merchandise" (informal) |
 | sample | Specimen of goods provided to demonstrate quality/nature | "trial unit" (less precise) |
-| catalogue | Printed or digital document listing available products with descriptions/prices | "catalog" (US spelling); "product list" (less formal) |
+| catalogue (UK default) / catalog (US) | Printed or digital document listing available products with descriptions/prices | "product list" (less formal) |
 | stock / inventory | Goods held in warehouse or storage for sale or distribution | "supplies" (less precise) |
 | minimum order quantity (MOQ) | Lowest quantity of goods buyer must purchase in single order | "minimum purchase" (less precise) |
 | minimum order | Lowest quantity of goods that constitutes valid purchase order | "minimum purchase order quantity" (redundant) |

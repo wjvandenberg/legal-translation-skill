@@ -457,6 +457,6 @@ These are standard English formulations used in tax documents and tax clauses:
   translator's note, not in the body of the translation.
 
 - **Currency and number formats**: Italian/German/French use the comma as decimal
-  separator and the dot as thousands separator (1.234,56). UK English uses the
-  reverse (1,234.56). When translating tax figures, convert the format to UK
-  English style unless the user specifies otherwise.
+  separator and the dot as thousands separator (1.234,56). UK and US English both use
+  the reverse (1,234.56). When translating tax figures, convert the format to UK/US
+  English style (1,234.56) unless the user specifies otherwise.

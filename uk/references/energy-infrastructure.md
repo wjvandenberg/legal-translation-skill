@@ -297,7 +297,7 @@ agreement and other finance documents.
 | force majeure | See canonical definition in general-legal.md. Energy/EPC context: typically paired with a "relief event" regime (FIDIC Red/Yellow/Silver Book Clause 18). | — |
 | intellectual property | Rights to technical data, know-how, patents; critical in energy contracts involving proprietary technology | technical IP; know-how (too vague) |
 | liability cap / liability limitation | Maximum amount of damages one party can claim from other | damage cap; compensation limit (imprecise) |
-| indemnity / indemnification | Party A agrees to compensate Party B for specified losses; common in energy PPAs. Default to "indemnity" for UK drafting; "indemnification" is the US variant. | hold harmless (vague absent legal doctrine); compensation agreement (imprecise) |
+| indemnity / indemnification | Party A agrees to compensate Party B for specified losses; common in energy PPAs. Default to "indemnity" for UK drafting (the skill default); "indemnification" is the US variant under --variant us. | hold harmless (vague absent legal doctrine); compensation agreement (imprecise) |
 | change of control | See canonical definition in finance-banking.md. Energy/infrastructure context: concession agreements typically require government consent; may trigger revocation. | — |
 | articles of association (UK) / by-laws (US) | See canonical definition in corporate-ma-jv.md. Energy/infrastructure context: concession agreements typically restrict amendments to the SPV/project company's articles without contracting-authority consent. | — |
 

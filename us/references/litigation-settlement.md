@@ -59,7 +59,7 @@ them as one terminology system.
 | action / claim | Legal claim brought before a court | suit (archaic), cause of action |
 | counterclaim | Claim brought by defendant against claimant in same proceedings | cross-claim (procedural variant) |
 | third-party claim | Claim brought by one party against a third party in existing proceedings | third-party notice, interpleader |
-| defense / objection | Response to a claim denying liability or raising legal objection | answer (procedural variant, US) |
+| defense (US default) / defence (UK) / objection | Response to a claim denying liability or raising legal objection | answer (procedural variant, US) |
 | preliminary objection | Objection to jurisdiction, admissibility, or procedural defect raised before trial | jurisdictional objection |
 | jurisdiction | Power of a court to hear a case (substantive and personal) | competence (civil law term) |
 | competent court / forum | Court having jurisdiction over the dispute | proper forum, forum of competence |
@@ -91,7 +91,7 @@ them as one terminology system.
 | claim form / particulars of claim (UK) / complaint (US) | The document initiating civil proceedings setting out the claim | citation (civil law calque), petition (reserve for specific procedures) |
 | statement of case / pleadings | The formal written statements by which parties set out their case | memorials (investment treaty arbitration), briefs |
 | statement of claim | The claimant's formal statement of the claim | petition, request for judgment |
-| defence / statement of defence (UK) / answer (US) | The defendant's formal response | response, objection (preliminary only) |
+| defense (US default) / defence (UK) / statement of defence (UK) / answer (US) | The defendant's formal response | response, objection (preliminary only) |
 | reply | The claimant's response to the defense | rejoinder (see below — later stage) |
 | rejoinder | The defendant's further response to the reply | surrejoinder (US; rarely used) |
 | counterclaim / cross-claim | A claim brought by the defendant against the claimant in the same proceedings | counter-action, reconventional claim (civil law calque) |
@@ -245,7 +245,7 @@ them as one terminology system.
 | detention / custody | Holding a person in custody (police or prison) | — |
 | pre-trial detention / remand in custody | Detention of the accused before trial | preventive detention (acceptable but broader) |
 | bail / release on bail | Conditional release of the accused pending trial | — |
-| recognizance / undertaking | Formal promise to appear, with or without sureties (US default; UK: "recognisance") | — |
+| recognizance (US default) / recognisance (UK) / undertaking | Formal promise to appear, with or without sureties | — |
 | caution (UK) / Miranda warning (US) | Formal warning to a suspect of the right to silence / legal representation | — |
 | right to silence / privilege against self-incrimination | Constitutional / common-law right not to answer questions that might incriminate | — |
 | disclosure (criminal) | Prosecution's duty to disclose material to the defense | — |

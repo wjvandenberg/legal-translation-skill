@@ -179,5 +179,5 @@ lending, and related instruments. Includes EMIR, MiFID, and market infrastructur
   these are universally used in English and should not be translated or expanded after first use
   in a document.
 
-- **UK vs US English**: This lexicon uses UK English conventions (e.g., "recognised", "licence" as
-  noun). US alternatives noted where material (e.g., "authorization" vs "authorisation").
+- **UK vs US English**: This lexicon uses UK English conventions by default (e.g., "recognised", "licence" as
+  noun). US alternatives noted where material (e.g., UK "authorisation" vs US "authorization").

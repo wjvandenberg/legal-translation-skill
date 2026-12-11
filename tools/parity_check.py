@@ -201,6 +201,60 @@ def md_tables(path):
     return rows
 
 
+# THE VARIANT LAYER, TAUGHT - a permitted difference with its reason, as Wouter ruled (Q3 of 2026-12-04: the
+# baseline ends EMPTY, a legitimate difference taught to the checker; Q3 of 2026-12-09: the classifier's fold,
+# orthography included, IS the variant layer). Each copy writes a row in its own spelling, its own default first:
+# "catalogue (UK default) / catalog (US)" and "catalog (US default) / catalogue (UK)" are ONE row. A row missing
+# by its exact first cell is taught only when the classifier, reading both trees, finds exactly one twin whose
+# WHOLE row folds equal with as many variant markers - so a twin differing in one word, or one copy carrying a
+# marker the other lacks, is still reported. The fold is the classifier's, never a second one written here, and
+# the UK-vs-US table, the fold's own source, is never read through it (the classifier's rule).
+TAUGHT = {"references": 0, "sub-lexicons": 0}
+_FOLD = []
+
+
+def variant_layer_rows(folder, name, keys):
+    """The keys, of those present in one tree only, whose EVERY row has exactly one twin among the other tree's
+    unmatched rows - a twin being a row the classifier calls the permitted variant layer AS A WHOLE ROW. Paired by
+    the whole row, not the first cell alone: a file may hold a term row and a heading row that fold to one key
+    ("completion" and "COMPLETION"), and two rows sharing one key ("LICENCE GRANT" twice, different glosses), and
+    only the whole row tells them apart. A row of the UK-vs-US table, the fold's own source, is judged by the
+    classifier's own rule for it - columns swapped, nothing folded."""
+    if not keys:
+        return set()
+    from classify_drift import PERMITTED, Fold, classify_item, classify_pair, spelling_pairs, uk_vs_us_firsts
+    trees = {"uk": UK, "us": US}
+    cache = (str(UK), str(US))                 # the fold belongs to the trees it was harvested from
+    if not _FOLD or _FOLD[0][0] != cache:
+        pairs = [p for t in trees.values() for p in harvest_variant_terms(t).items()]
+        pairs += [p for t in trees.values() for p in spelling_pairs(t)]
+        _FOLD[:] = [(cache, Fold(pairs))]
+    fold, unmatched = _FOLD[0][1], set(keys)
+    rows = {t: md_tables(trees[t] / folder / name) for t in trees}
+    line = lambda r: "| " + " | ".join(r) + " |"  # noqa: E731
+    taught, claimed = set(), {}               # claimed: (tree, row index) of a twin -> the keys that claimed it
+    for k in keys:
+        here = "uk" if any(c == k for c, _ in rows["uk"]) else "us"
+        there = "us" if here == "uk" else "uk"
+        if k in uk_vs_us_firsts(trees[here] / folder / name):
+            item = {"arm": "cross-tree", "kind": "dictionary-row-missing", "key": f"{folder}/{name}::{k[:48]}"}
+            if classify_item(item, fold, trees, md_tables)[0] == PERMITTED:
+                taught.add(k)
+            continue
+        mine = [r for c, r in rows[here] if c == k]
+        twins = [[(there, j) for j, (c2, r2) in enumerate(rows[there]) if c2 in unmatched
+                  and classify_pair(fold, line(r), line(r2))[0] == PERMITTED] for r in mine]
+        if mine and all(len(t) == 1 for t in twins):
+            taught.add(k)
+            for t in twins:
+                claimed.setdefault(t[0], set()).add(k)
+    # ONE TO ONE: a twin claimed by two different keys pairs neither - each is reported again.
+    for ks in claimed.values():
+        if len(ks) > 1:
+            taught -= ks
+    return taught
+
+
 def cross_tree_dictionaries():
     for folder in ("references", "sub-lexicons"):
         uk_f = {p.name for p in (UK / folder).glob("*.md")}
@@ -217,7 +271,11 @@ def cross_tree_dictionaries():
             if len(a) != len(b):
                 note("cross-tree", "dictionary-row-count", f"{folder}/{name}",
                      f"uk {len(a)} rows vs us {len(b)}")
+            taught = variant_layer_rows(folder, name, missing + extra)
+            TAUGHT[folder] += len(taught)
             for k in (missing + extra):
+                if k in taught:
+                    continue
                 note("cross-tree", "dictionary-row-missing", f"{folder}/{name}::{k[:48]}",
                      "row present in only one tree")
 
@@ -258,14 +316,79 @@ def harvest_variant_terms(tree_root):
     if uk_first is None:
         return {}
     pairs = {}
+    # A FORM IS ITS FIRST "/"-ALTERNATIVE, its gloss dropped. Wouter's ruled row (Q8 of 2026-12-09) gives a word
+    # its noun and verb forms - "licence (noun) / license (verb)" - and read whole, that is no single word, so the
+    # term the row exists to control silently left the list (sub-step 20.6). The first alternative is the form the
+    # row is about; "Exhibit / Schedule" against "Schedule" still pairs schedule with exhibit.
+    def form(cell):
+        return re.split(r"\s*/\s*", re.sub(r"\s*\(.*?\)\s*", " ", cell))[0].strip().lower()
+
     for cells in rows:
         left, right = (cells if uk_first else cells[::-1])
         for ukw, usw in zip(re.split(r"\s*,\s*", left), re.split(r"\s*,\s*", right)):
-            ukw = re.sub(r"\s*\(.*?\)\s*", "", ukw).strip().lower()
-            usw = re.sub(r"\s*\(.*?\)\s*", "", usw).strip().lower()
+            ukw, usw = form(ukw), form(usw)
             if ukw and usw and ukw != usw and " " not in ukw:
                 pairs[ukw] = usw
     return pairs
+
+
+# A ROW THAT RENDERS ONE FORM BY DESIGN - taught with its reason (Q3 of 2026-12-04), keyed by file and first cell
+# in each tree, and filed for Wouter (temp/s1211-questions.md, hop LT - 20.6, Q10). Each is a NAME fixed by a
+# standard form, not a variant choice: marking the other variant's form beside it would tell the translator to
+# rename a document or a defined term.
+# The exemption names the ONE form it permits: any other single-form term in the same row is still reported.
+SINGLE_BY_DESIGN = {
+    ("references/trading-capital-markets.md", "schedule"): (
+        "schedule", "the ISDA Schedule - a document of the ISDA architecture, named so in both variants"),
+    ("references/energy-infrastructure.md", "construction schedule / programme"): (
+        "programme", "FIDIC's defined term, the Programme - a standard form's name, not a spelling choice"),
+    ("references/energy-infrastructure.md", "construction schedule / program"): (
+        "program", "the same row in the US copy, which spells FIDIC's term 'program' (filed, Q10)"),
+}
+INHERITED = []       # header-less rows read through the file's previous table's column - printed, never silent
+EXEMPT = []          # the single-form rows SINGLE_BY_DESIGN exempted, printed every run
+UNREAD = []          # tables the within-tree arm could not read: (tree, path, header) - printed, never silent
+
+
+def rendering_rows(path):
+    """Each table row as (first cell, (first cell, THE RENDERING CELL, ...the rest)) - the rendering cell being the
+    column whose HEADER names the English, wherever it stands. Until sub-step 20.6 the arm read the SECOND column
+    of every table: right in a sub-lexicon ("Dutch | English"), wrong in a reference, whose English is the FIRST
+    column ("Correct English term | Usage / meaning") - so in the references it read the meaning text and the
+    "Avoid" column, flagged "Infringement by Third Parties; Indemnification" (what NOT to write) as a rendering,
+    and never read the term the row renders. A table with no column headed "English" is not read, and is
+    reported in UNREAD rather than skipped in silence."""
+    out, col, last = [], None, None
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    for k, line in enumerate(lines):
+        s = line.strip()
+        if not s.startswith("|"):
+            if s:                       # a blank line does not end a table: one lexicon resumes its rows after one
+                col = None
+            continue
+        if set(s) <= set("|-: "):
+            continue
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        nxt = lines[k + 1].strip() if k + 1 < len(lines) else ""
+        if nxt.startswith("|") and set(nxt) <= set("|-: "):           # a header row
+            heads = [c.lower() for c in cells]
+            found = [i for i, h in enumerate(heads)
+                     if ("english" in h or h == "output") and not h.startswith("avoid")]
+            col = last = found[0] if found else -1
+            if col == -1:
+                UNREAD.append((path.parent.parent.name, f"{path.parent.name}/{path.name}", " | ".join(cells)))
+            continue
+        if col is None:              # rows with no header row: one lexicon resumes a table after a note - the
+            col = last               # file's previous table's column; with none before it, reported, not read
+            if col is None:
+                UNREAD.append((path.parent.parent.name, f"{path.parent.name}/{path.name}", "(no header row)"))
+                col = -1
+            else:
+                INHERITED.append((path.parent.parent.name, f"{path.parent.name}/{path.name}", k + 1, col + 1))
+        if col < 0 or col >= len(cells):
+            continue
+        out.append((cells[0], (cells[0], cells[col]) + tuple(cells[1:col] + cells[col + 1:])))
+    return out
 
 
 def within_tree(tree_root, label):
@@ -281,7 +404,7 @@ def within_tree(tree_root, label):
         for p in sorted((tree_root / folder).glob("*.md")):
             if p.name == "general-legal.md" and folder == "references":
                 continue
-            for first, row in md_tables(p):
+            for first, row in rendering_rows(p):
                 # THE RENDERING COLUMN ONLY, not the whole row. Searching the whole row
                 # fired 1,521 times, overwhelmingly on commentary that merely mentions a
                 # term -- and a control with that false-positive rate is one a reviewer
@@ -314,6 +437,10 @@ def within_tree(tree_root, label):
                     if has_uk == has_us:
                         continue
                     present, absent = (ukw, usw) if has_uk else (usw, ukw)
+                    by_design = SINGLE_BY_DESIGN.get((f"{folder}/{p.name}", first))
+                    if by_design and by_design[0] == present:
+                        EXEMPT.append(f"{label}/{folder}/{p.name}::{first} ({present})")
+                        continue
                     wrong_tree = (label == "uk" and has_us) or (label == "us" and has_uk)
                     note("within-tree", "single-variant-row",
                          f"{label}/{folder}/{p.name}::{first[:40]}",
@@ -364,6 +491,17 @@ def main():
     n_us = within_tree(US, "us")
     print(f"  variant-controlled terms harvested from the package's own table: "
           f"uk {n_uk} · us {n_us}")
+    print(f"  rows paired through the variant layer (taught, Q3 of 2026-12-04 and of 2026-12-09): "
+          f"references {TAUGHT['references']} · sub-lexicons {TAUGHT['sub-lexicons']}")
+    print(f"  single-form rows permitted by design, each with its reason in SINGLE_BY_DESIGN: {len(EXEMPT)}")
+    for x in EXEMPT:
+        print(f"      {x}")
+    print(f"  header-less tables read through the file's previous table's column: {len(INHERITED)}")
+    for tree, where, at, col in INHERITED:
+        print(f"      {tree}/{where}: from line {at}, column {col}")
+    print(f"  tables the within-tree arm cannot read (no column headed English): {len(UNREAD)}")
+    for tree, where, head in UNREAD:
+        print(f"      {tree}/{where}: {head}")
 
     # THE BASELINE KEY INCLUDES THE DETAIL, and that is not fussiness. Keying on
     # key+kind alone meant a divergence that got WORSE still matched its baseline entry

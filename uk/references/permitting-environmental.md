@@ -224,7 +224,7 @@ Cross-references: see `real-estate.md` for land transactions and easements; `ene
 
 - **REACH — SVHC disclosure**: Suppliers of articles containing SVHCs above 0.1% w/w must notify downstream users and ECHA (via the SCIP database). Article producers/importers are often unaware of this obligation — flag in commercial translations.
 
-- **EU ETS and CBAM interface**: CBAM applies to imported goods in carbon-intensive sectors (cement, iron and steel, aluminium, fertilisers, hydrogen, electricity) and runs in parallel with the phasing out of free EU ETS allowances for these sectors (2026–2034).
+- **EU ETS and CBAM interface**: CBAM applies to imported goods in carbon-intensive sectors (cement, iron and steel, aluminium, fertilisers, hydrogen, electricity) and runs in parallel with the phasing out of free EU ETS allowances for these sectors (2026–2034). Under the UK default the skill renders these terms as "aluminium" / "fertilisers", the spellings of the EU regulation itself; under `--variant us` it renders them "aluminum" / "fertilizers", except when quoting the regulation text directly.
 
 - **Aarhus Convention — three pillars**: Access to environmental information; public participation; access to justice. Incorporated into EU law by Regulations 1367/2006 and 2021/1767. Important for translation of public-participation and NGO-standing references.
 

@@ -118,7 +118,7 @@ works council documentation, secondment agreements, and related instruments.
 | national collective bargaining agreement (NCBA) | Master collective agreement negotiated between employer associations/unions at national level | "national labour agreement" (informal); "sectoral agreement" (narrower scope) |
 | company-level collective agreement | Collective agreement negotiated between employer and unions/workers representatives at company level | "site agreement" (informal); "enterprise agreement" |
 | trade union agreement | Agreement reached between employer and trade union on employment matters | "union agreement" (informal); "collective agreement" (broader term) |
-| trade union | Formal organisation representing workers' interests in negotiations with employers | "union" (informal); "labor union" (US term) |
+| trade union | Formal organisation representing workers' interests in negotiations with employers (UK: "trade union" is preferred; US: "labor union" is also standard and uses the spelling "organization") | "union" (informal as primary term) |
 | company trade union representation | Works council-equivalent body representing worker interests at company level; structure varies by jurisdiction | "union representation" (less precise); "worker representatives" (broader) |
 | unified trade union representation | Multi-union worker representation structure at company level; common in civil law jurisdictions | "unified representation" (informal); "joint union representation" |
 | workers' assembly | Formal meeting of employees to discuss collective matters | "employee assembly" (less formal); "staff meeting" (different purpose) |
