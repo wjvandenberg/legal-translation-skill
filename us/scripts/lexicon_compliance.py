@@ -197,8 +197,8 @@ _HAND_KEPT = {
     "signature-label": ("BLOCK", _c(r"(?m)^\s*(?:Position|Function|Capacity|Role)\s*:\s*[A-Z]"),
      "English signature-block label is 'Title:', never 'Position/Function/Capacity/Role:'. Re-label (general-legal.md).",
      ["*"]),
-    # Headings — internal refs must be 'Section' (US default) or 'Clause'
-    # (UK), 'Article' is reserved for legislation. Too easy to false-
+    # Headings — internal refs must be 'Clause' (variant uk) or 'Section'
+    # (variant us), 'Article' is reserved for legislation. Too easy to false-
     # positive; only warn. Flag 'Article N' only when it clearly is NOT a
     # statutory/regulatory reference: statutory refs include colons
     # (civil-code style 'Article 2:24b'), or are followed by a legislation
@@ -206,18 +206,19 @@ _HAND_KEPT = {
     "article-n": ("WARN", _c(r"\bArticle\s+\d+(?:\.\d+)*\b"
                 r"(?![\:\.]\d)"
                 r"(?!" + ART_LEGISLATION_AHEAD + r")"),
-     "'Article N' for an internal reference is non-standard in English legal drafting — prefer 'Section N' (US default) or 'Clause N' (UK) unless this is a reference to legislation (general-legal.md).",
+     "'Article N' for an internal reference is non-standard in English legal drafting — prefer 'Clause N' (UK) or 'Section N' (US) unless this is a reference to legislation (general-legal.md).",
      ["*"]),
     "positive-marker-equal-footing": ("WARN", _c(r"\bcooperation on an equal footing\b"),
      "Acceptable English rendering of 'samenwerking op basis van gelijkwaardigheid' — this is a positive marker, not a violation. Retained here only so that reviewers can confirm the term is used consistently.",
      ["dutch"]),
     # The sub-lexicon already prescribes "Notices" for Comunicación / Notificaciones
-    # section headings; this rule enforces that explicitly on clause-heading lines.
-    "spanish-heading-notification": ("BLOCK", _c(r"(?m)^\s*(?:Clause\s+\d+\.?\s+)?Notification\s*$"),
+    # section headings; this rule enforces that explicitly on clause-heading lines, numbered 'Clause N'
+    # (variant uk) or 'Section N' (variant us) - until 20.5 a 'Section N' heading was never seen (C21).
+    "spanish-heading-notification": ("BLOCK", _c(r"(?m)^\s*(?:(?:Clause|Section)\s+\d+\.?\s+)?Notification\s*$"),
      ("Clause heading 'Notification' must be 'Notices' per spanish-general-legal.md (Section Headings / Universal "
       "Legal Terms: 'ALWAYS Notices; never Notification, never Communication')."),
      ["spanish"]),
-    "spanish-heading-communication": ("BLOCK", _c(r"(?m)^\s*(?:Clause\s+\d+\.?\s+)?Communication\s*$"),
+    "spanish-heading-communication": ("BLOCK", _c(r"(?m)^\s*(?:(?:Clause|Section)\s+\d+\.?\s+)?Communication\s*$"),
      "Clause heading 'Communication' must be 'Notices' per spanish-general-legal.md.",
      ["spanish"]),
 }
@@ -236,19 +237,19 @@ RULES: List[Rule] = [
      ["*"]),
     # general-legal.md row Authorized signatory: [name]
     ("BLOCK", _c(r"\bauthenticating\s+signature\b"),
-     "'authenticating signature' is a calque (HU 'hitelesítő aláírás'). Use 'signature' or 'authorized signatory' (US default) / 'authorised signatory' (UK) (general-legal.md).",
+     "'authenticating signature' is a calque (HU 'hitelesítő aláírás'). Use 'signature' or 'authorised signatory' (UK) / 'authorized signatory' (US) (general-legal.md).",
      ["*"]),
     # general-legal.md row authorized representative
-    ("BLOCK", _c(r"(?:\brepresentative\s+acting\s+on\s+behalf\s+of\s+the\s+organization\b|\brepresentative\s+acting\s+on\s+behalf\s+of\s+the\b)"),
-     "Verbose calque. Use 'authorized representative' (US default) / 'authorised representative' (UK) (general-legal.md).",
+    ("BLOCK", _c(r"(?:\brepresentative\s+acting\s+on\s+behalf\s+of\s+the\s+organi[sz]ation\b|\brepresentative\s+acting\s+on\s+behalf\s+of\s+the\b)"),
+     "Verbose calque. Use 'authorised representative' (UK) / 'authorized representative' (US) (general-legal.md).",
      ["*"]),
     # general-legal.md row duly authorized
     ("BLOCK", _c(r"\bduly\s+invested\s+with\s+(?:the\s+)?(?:necessary\s+)?power(?:s)?\b"),
-     "'duly invested with powers' is a civil-law calque. Use 'duly authorized' (US default) / 'duly authorised' (UK) (general-legal.md).",
+     "'duly invested with powers' is a civil-law calque. Use 'duly authorised' (UK) / 'duly authorized' (US) (general-legal.md).",
      ["*"]),
     # general-legal.md row duly authorized
     ("BLOCK", _c(r"\bendowed\s+with\s+(?:the\s+)?necessary\s+power(?:s)?\b"),
-     "Civil-law calque. Use 'duly authorized' (US default) / 'duly authorised' (UK) (general-legal.md).",
+     "Civil-law calque. Use 'duly authorised' (UK) / 'duly authorized' (US) (general-legal.md).",
      ["*"]),
     # general-legal.md row pursuant to
     ("BLOCK", _c(r"\bon\s+the\s+basis\s+of\s+and\s+pursuant\s+to\b"),
@@ -267,8 +268,8 @@ RULES: List[Rule] = [
      "Civil-law adjective-after-noun word order. Use 'existing and future plants/receivables/assets' (general-legal.md).",
      ["*"]),
     # general-legal.md row Applicant: [name] - context declared
-    ("BLOCK", _c(r"(?:\bApplicant\s+organization:|\bApplicant\s+organisation:)\s*$"),
-     "Verbose on a cover page. Drop 'organization' / 'organisation' when the entity name makes it obvious (general-legal.md).",
+    ("BLOCK", _c(r"\bApplicant\s+organi[sz]ation:\s*$"),
+     "Verbose on a cover page. Drop 'organisation' / 'organization' when the entity name makes it obvious (general-legal.md).",
      ["*"]),
     # general-legal.md row Application under Call [reference]
     ("BLOCK", _c(r"\bfor\s+the\s+grant\s+application\s+entitled\b"),
@@ -316,8 +317,8 @@ RULES: List[Rule] = [
      "'net connection' is a calque (NL 'netaansluiting'). Use 'grid connection' (dutch-energy-infrastructure.md).",
      ["dutch"]),
     # dutch-energy-infrastructure.md row gedragscode
-    ("BLOCK", _c(r"(?:\bbehavior\s+code\b|\bbehaviour\s+code\b)"),
-     "'behavior code' / 'behaviour code' is a calque (NL 'gedragscode'). Use 'code of conduct' (dutch-energy-infrastructure.md).",
+    ("BLOCK", _c(r"\bbehaviou?r\s+code\b"),
+     "'behaviour code' / 'behavior code' is a calque (NL 'gedragscode'). Use 'code of conduct' (dutch-energy-infrastructure.md).",
      ["dutch"]),
     # dutch-energy-infrastructure.md row slagschaduw
     ("BLOCK", _c(r"\bstriking\s+shadow\b"),
@@ -361,7 +362,7 @@ RULES: List[Rule] = [
      ["dutch"]),
     # dutch-general-legal.md row opzet of grove schuld
     ("BLOCK", _c(r"\bintent\s+or\s+gross\s+fault\b"),
-     "Calque (NL 'opzet of grove schuld'). Use 'willful misconduct or gross negligence' (dutch-general-legal.md).",
+     "Calque (NL 'opzet of grove schuld'). Use 'wilful misconduct or gross negligence' (UK) / 'willful misconduct or gross negligence' (US) (dutch-general-legal.md).",
      ["dutch"]),
     # dutch-corporate-ma-jv.md row gelijkwaardige partner
     ("BLOCK", _c(r"\bequivalent\s+partner\b"),
@@ -426,8 +427,8 @@ RULES: List[Rule] = [
 
     # Passive-stack calque — warn only, since a narrow active-voice variant may appear.
     # spanish-general-legal.md row —
-    ("WARN", _c(r"(?:\bshall\s+be\s+endeavored\s+to\s+be\b|\bshall\s+be\s+endeavoured\s+to\s+be\b)"),
-     "Awkward passive stack. Prefer active voice — 'the Parties shall seek to' / 'shall endeavor to' (US) / 'shall endeavour to' (UK) (spanish-general-legal.md: Dispute-Resolution Formulae).",
+    ("WARN", _c(r"\bshall\s+be\s+endeavou?red\s+to\s+be\b"),
+     "Awkward passive stack. Prefer active voice — 'the Parties shall seek to' / 'shall endeavour to' (UK) / 'shall endeavor to' (US) (spanish-general-legal.md: Dispute-Resolution Formulae).",
      ["spanish"]),
 ]
 # <<< GENERATED by tools/gen_lexicon_rules.py

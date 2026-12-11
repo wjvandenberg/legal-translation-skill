@@ -508,11 +508,20 @@ for script in ("translate_headers_footers.py", "extract_paragraphs.py"):
     # MEASURED THIS SESSION: translate_headers_footers.py diverges in exactly 3 lines
     # (standardised/standardized, one docstring and two comments), previously UNMEASURED;
     # extract_paragraphs.py in exactly 2 (colour/color, recognise/recognize).
+    # SUB-STEP 20.5 (U1) added the header script's --variant, whose default is each tree's own - the one difference
+    # the parity check permits (CLAUDE.md, the per-tree default on the command line only): 2 more lines, and they
+    # must be exactly that default and its help text, so a third kind of difference still fails here.
     al, bl = a.decode("utf-8").splitlines(), b.decode("utf-8").splitlines()
-    ndiff = sum(1 for x, y in zip(al, bl) if x != y) + abs(len(al) - len(bl))
-    expected = {"translate_headers_footers.py": 3, "extract_paragraphs.py": 2}[script]
-    ok(f"{script}: divergence is still exactly {expected} line(s) of variant spelling",
+    pairs = [(x, y) for x, y in zip(al, bl) if x != y]
+    ndiff = len(pairs) + abs(len(al) - len(bl))
+    expected = {"translate_headers_footers.py": 5, "extract_paragraphs.py": 2}[script]
+    ok(f"{script}: divergence is still exactly {expected} line(s) - variant spelling"
+       + (", and the --variant default and its help" if script == "translate_headers_footers.py" else ""),
        ndiff == expected, f"{ndiff} line(s) differ")
+    if script == "translate_headers_footers.py":
+        flag = [(x, y) for x, y in pairs if "'uk'" in x or "uk)" in x]
+        ok(f"{script}: the two non-spelling lines are the --variant default ('uk' / 'us') and its help",
+           len(flag) == 2 and all(x.replace("uk", "us") == y for x, y in flag), f"{flag}")
     for needle in ("descr", "graphic", "GRAPHIC"):
         ga = [ln for ln in al if needle in ln]
         gb = [ln for ln in bl if needle in ln]

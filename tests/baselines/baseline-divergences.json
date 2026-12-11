@@ -6,9 +6,9 @@
  "count": 79,
  "divergences": {
   "uk/SKILL.md": {
-   "changed_by": "feature/step19-7",
-   "commit_subject": "Step 19.7 - the numeric-token report: source against output, counted by locale shape, printed, never a transform; step 19 closed; both trees",
-   "sha256_now": "da8924de426708b4cee99abb9ee3c1cf00c313f3c5db2abbbaa1993750785a1a"
+   "changed_by": "build/20-5-three-drift-defects",
+   "commit_subject": "Sub-step 20.5 - C21, U1 and F34 closed: the compliance scan spelling-tolerant and one text, the header map variant-aware, the UK verbs the right way round",
+   "sha256_now": "9edab77ce86e21b06bf8a5b5f82db279ee85724193779f9383b005b805508e1a"
   },
   "uk/scripts/apply_translations_textmatch.py": {
    "changed_by": "build/20-4-scripts-one-text",
@@ -51,9 +51,9 @@
    "sha256_now": "e0e9f2a039afa81ba6547430e11e99244e6a2f1c1dc5759d8614f3baf76e4354"
   },
   "uk/scripts/translate_headers_footers.py": {
-   "changed_by": "feature/step19-5",
-   "commit_subject": "Step 19.5 - the header script's phrase map reconciled with the furniture conventions: the dating label rendered Signed at, a test holding the map to the conventions; both trees",
-   "sha256_now": "34b963641c4aecf6d7ffd14c2b653046c2c8874d84ee889870e2f2ef4c7ab525"
+   "changed_by": "build/20-5-three-drift-defects",
+   "commit_subject": "Sub-step 20.5 - C21, U1 and F34 closed: the compliance scan spelling-tolerant and one text, the header map variant-aware, the UK verbs the right way round",
+   "sha256_now": "662370441d49f2fcf9cd89b9c4859f9c6b474e0d692f61d78cfac6ef80b129de"
   },
   "uk/scripts/translate_numbering.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",
@@ -96,9 +96,9 @@
    "sha256_now": "05fd59f54e1ef9175f72eb5f330b62f04e56bdbabe5318af2785e68fcba47e8d"
   },
   "uk/skill-docs/08-aux-and-quality.md": {
-   "changed_by": "feature/step19-7",
-   "commit_subject": "Step 19.7 - the numeric-token report: source against output, counted by locale shape, printed, never a transform; step 19 closed; both trees",
-   "sha256_now": "f5ddb991206d2e71252e29cb293ab16f6de9f10a9ad2e3f0a6735194d0ff2f43"
+   "changed_by": "build/20-5-three-drift-defects",
+   "commit_subject": "Sub-step 20.5 - C21, U1 and F34 closed: the compliance scan spelling-tolerant and one text, the header map variant-aware, the UK verbs the right way round",
+   "sha256_now": "5eb6ce5c86fb37aff2b8a77ccafa438813ad5c6d0fe54c46ca1645462d55b6e7"
   },
   "uk/skill-docs/10-repack-and-validate.md": {
    "changed_by": "feature/step18-7",
@@ -151,9 +151,9 @@
    "sha256_now": "62f6a5dd2bf147d8e9398ae6d08a3b929bb1d5e9cac99043fa05c345bd84826d"
   },
   "us/scripts/translate_headers_footers.py": {
-   "changed_by": "feature/step19-5",
-   "commit_subject": "Step 19.5 - the header script's phrase map reconciled with the furniture conventions: the dating label rendered Signed at, a test holding the map to the conventions; both trees",
-   "sha256_now": "7d0d9786fb4707d18db2f14e30cfd5fb0c58ac40ebe774de95c7c8e6cf7d7e9a"
+   "changed_by": "build/20-5-three-drift-defects",
+   "commit_subject": "Sub-step 20.5 - C21, U1 and F34 closed: the compliance scan spelling-tolerant and one text, the header map variant-aware, the UK verbs the right way round",
+   "sha256_now": "34816054d2d843effedf75e013e914fc02efa1d1d2d70ca06ead3f5b72c403de"
   },
   "us/scripts/translate_numbering.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",
@@ -196,9 +196,9 @@
    "sha256_now": "e4e09181a89d02aad247f5289541ed12cf4fcc70cc34630a8c98c808e622e330"
   },
   "us/skill-docs/08-aux-and-quality.md": {
-   "changed_by": "feature/step19-7",
-   "commit_subject": "Step 19.7 - the numeric-token report: source against output, counted by locale shape, printed, never a transform; step 19 closed; both trees",
-   "sha256_now": "b81a19f0ecf04292f638d215f1cda75223b4c3b99625c0c71d64e172fc357335"
+   "changed_by": "build/20-5-three-drift-defects",
+   "commit_subject": "Sub-step 20.5 - C21, U1 and F34 closed: the compliance scan spelling-tolerant and one text, the header map variant-aware, the UK verbs the right way round",
+   "sha256_now": "fbaf6f18fd9ff91cdf0122e34bc433afb8c0027704fb30f27a4973c3387fb3db"
   },
   "us/skill-docs/10-repack-and-validate.md": {
    "changed_by": "feature/step18-7",
@@ -286,14 +286,14 @@
    "sha256_now": "e8dd91e2d4b4dd8dfd64efd26ae4b9aaebe365d191c92ac6dff7bf0eb525f344"
   },
   "uk/scripts/lexicon_compliance.py": {
-   "changed_by": "feature/step19-3",
-   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
-   "sha256_now": "a9782b753491be5c4fe178153febb3dc30da70331c6c37d027545b079767a549"
+   "changed_by": "build/20-5-three-drift-defects",
+   "commit_subject": "Sub-step 20.5 - C21, U1 and F34 closed: the compliance scan spelling-tolerant and one text, the header map variant-aware, the UK verbs the right way round",
+   "sha256_now": "1101ba3908340bf356c30b19de27b435d10e4b5aefee6b73ddd2acc33eeca460"
   },
   "us/scripts/lexicon_compliance.py": {
-   "changed_by": "feature/step19-3",
-   "commit_subject": "Step 19.3 - the rules generated from the rows: a development tool writes the compliance scan's literal rules from the lexicon Avoid rows, and a test fails on any disagreement; both trees",
-   "sha256_now": "e0c12565e16956416825e3ca2bf0bef5a4a5cfb5a0e3ba7738243799831d7e7e"
+   "changed_by": "build/20-5-three-drift-defects",
+   "commit_subject": "Sub-step 20.5 - C21, U1 and F34 closed: the compliance scan spelling-tolerant and one text, the header map variant-aware, the UK verbs the right way round",
+   "sha256_now": "fa4d74ec93f578bdb587552f0a174d0e0332b5bf8325376075a97899c00faaab"
   },
   "uk/scripts/validate_reject_all.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",

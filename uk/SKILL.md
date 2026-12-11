@@ -362,8 +362,8 @@ than interrupting the translation to ask.
 
 - **Jurisdiction-specific legal terms.** When the source document refers to institutions,
   statutes, office-holders, or procedural concepts of a specific legal system, translate
-  those by their correct English rendering for that system — do not anglicise them to US
-  equivalents just because the reader prefers US English, and do not Americanise them to UK
+  those by their correct English rendering for that system — do not Americanise them to US
+  equivalents just because the reader prefers US English, and do not Anglicise them to UK
   equivalents. An Italian *avvocato* stays an *avvocato* (or "lawyer" as a generic), not a
   "solicitor" or an "attorney"; a German *Rechtsanwalt* stays a *Rechtsanwalt* (or "lawyer");
   a US *attorney-at-law* stays an *attorney* in a UK-English translation; a UK *solicitor*
