@@ -162,7 +162,10 @@ def audit_b0():
     for variant, arc in ZIPS:
         z = zipfile.ZipFile(ARCH / arc)
         zf = [i for i in z.infolist() if not i.is_dir()]
-        tracked = [l for l in git("ls-tree", "-r", "main", "--name-only", variant).splitlines() if l]
+        # The manifest (sub-step 21.3, 2026-12-11) is the tree's 199th file, added by design and absent from the
+        # archive; step 0's claim is about the files the archive shipped.
+        tracked = [l for l in git("ls-tree", "-r", "main", "--name-only", variant).splitlines()
+                   if l and l != f"{variant}/manifest.json"]
         claim(f"B0.count.{variant}", f"{variant}/ is 198 files by archive and by git",
               (len(zf), len(tracked)), (198, 198))
         claim(f"B0.bytes.{variant}", f"{variant}/ byte total",

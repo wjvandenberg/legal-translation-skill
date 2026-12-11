@@ -1,0 +1,803 @@
+{
+ "skill": "legal-translation",
+ "variant": "us",
+ "version": "unreleased",
+ "tree_id": "90a1fa1ff4f29be4e0d1679653bc2b01",
+ "files": 198,
+ "how": "each file's length and the first 32 hex digits of the SHA-256 of its content, trailing NUL bytes dropped, SKILL.md from the line after its front matter; checked at skill Step 1 by scripts/extract_paragraphs.py",
+ "entries": {
+  "SKILL.md": {
+   "bytes": 72236,
+   "sha256_32": "9a10f2351f98996ade0a20e11fdfa1ea"
+  },
+  "references/consumer-retail.md": {
+   "bytes": 19773,
+   "sha256_32": "94ed0f2479dbaf9252ee5a43594e4674"
+  },
+  "references/corporate-ma-jv.md": {
+   "bytes": 46536,
+   "sha256_32": "9e5f9d29c82dde5fc2e3d4d34fed5d29"
+  },
+  "references/employment.md": {
+   "bytes": 25147,
+   "sha256_32": "bf902ca48e10616701fc41ef92244176"
+  },
+  "references/energy-infrastructure.md": {
+   "bytes": 34932,
+   "sha256_32": "f86616248c2d568062c267589f75f51c"
+  },
+  "references/finance-banking.md": {
+   "bytes": 29960,
+   "sha256_32": "5adfb95cef053f975f72ffaf071b41ee"
+  },
+  "references/general-legal.md": {
+   "bytes": 28227,
+   "sha256_32": "9d0fe068c73ecfbb0b870c4394103829"
+  },
+  "references/ip-it-technology.md": {
+   "bytes": 38608,
+   "sha256_32": "d7e2b908d02ec492160fafb774254695"
+  },
+  "references/litigation-settlement.md": {
+   "bytes": 43524,
+   "sha256_32": "8f96e7bddd68f7d5e1d0b1b460300800"
+  },
+  "references/ndas-service-agreements.md": {
+   "bytes": 19404,
+   "sha256_32": "4f0353e829e127668e95c1cde879f699"
+  },
+  "references/permitting-environmental.md": {
+   "bytes": 25986,
+   "sha256_32": "5cf002b3e40a65d34a0c5d686f24724b"
+  },
+  "references/public-procurement.md": {
+   "bytes": 21235,
+   "sha256_32": "0403eb3ba6388f634847a18c70c27f86"
+  },
+  "references/real-estate.md": {
+   "bytes": 19252,
+   "sha256_32": "9dbbaa35623a3c764df261044a607603"
+  },
+  "references/taxes.md": {
+   "bytes": 31644,
+   "sha256_32": "4a7ac7a84a8994e176f29f41857d9585"
+  },
+  "references/trading-capital-markets.md": {
+   "bytes": 20966,
+   "sha256_32": "fe40cc4b2a51254edbe57f8d2d922ce6"
+  },
+  "references/transport-and-insurance.md": {
+   "bytes": 48108,
+   "sha256_32": "1a3369bfc61b94f4d2619cc1660317c1"
+  },
+  "scripts/apply_translations_textmatch.py": {
+   "bytes": 167105,
+   "sha256_32": "c5efa50d492c1c2e10ff9bb817ffe966"
+  },
+  "scripts/clean_conversion_artifacts.py": {
+   "bytes": 6723,
+   "sha256_32": "c83cb1d04e5b6a3fd9952ee7331ad588"
+  },
+  "scripts/coalesce_fragmented_tcs.py": {
+   "bytes": 20503,
+   "sha256_32": "6b7e988f0c2c2f63922b1a966e6e8625"
+  },
+  "scripts/extract_paragraphs.py": {
+   "bytes": 67725,
+   "sha256_32": "0cda5d1a577c80ae60c344f745f6f698"
+  },
+  "scripts/lexicon_compliance.py": {
+   "bytes": 49768,
+   "sha256_32": "fa4d74ec93f578bdb587552f0a174d0e"
+  },
+  "scripts/post_process.py": {
+   "bytes": 141411,
+   "sha256_32": "19dcd1f5a7946c37b3d8fc69a42651dd"
+  },
+  "scripts/quality_check.py": {
+   "bytes": 79405,
+   "sha256_32": "7930cd177dcfec03fdd0f69fe1e751c6"
+  },
+  "scripts/reorder_definitions.py": {
+   "bytes": 63722,
+   "sha256_32": "69767c727c806f8dfae1df97be796f7d"
+  },
+  "scripts/repack_docx.py": {
+   "bytes": 77121,
+   "sha256_32": "27a3ce3a152fb6389b7d9d3d70e5f3dd"
+  },
+  "scripts/source_language_markers.py": {
+   "bytes": 39915,
+   "sha256_32": "99154aea094ab8e6219107726761dba8"
+  },
+  "scripts/strip_noop_tracked_changes.py": {
+   "bytes": 24053,
+   "sha256_32": "62f6a5dd2bf147d8e9398ae6d08a3b92"
+  },
+  "scripts/translate_comments.py": {
+   "bytes": 17703,
+   "sha256_32": "e544a18fd6d3d50bb1b0ccacbb1c671d"
+  },
+  "scripts/translate_headers_footers.py": {
+   "bytes": 62781,
+   "sha256_32": "34816054d2d843effedf75e013e914fc"
+  },
+  "scripts/translate_numbering.py": {
+   "bytes": 30182,
+   "sha256_32": "043bfc59f88175b316b112c8d62bde32"
+  },
+  "scripts/validate_apply.py": {
+   "bytes": 164153,
+   "sha256_32": "66198bf8eff8b166f88489418d8807b5"
+  },
+  "scripts/validate_en_runs.py": {
+   "bytes": 16320,
+   "sha256_32": "3b7e063afd347f89d9f50c808b505483"
+  },
+  "scripts/validate_reject_all.py": {
+   "bytes": 15017,
+   "sha256_32": "698f6b47929884980ab5771605b90a1a"
+  },
+  "scripts/validate_segment_shapes.py": {
+   "bytes": 33761,
+   "sha256_32": "9667c1d2b66079e759aea620e274690e"
+  },
+  "scripts/validate_translations.py": {
+   "bytes": 44823,
+   "sha256_32": "72d9b6afb3ed5ba3288a3bc085f04e81"
+  },
+  "scripts/verify_diligence.py": {
+   "bytes": 29697,
+   "sha256_32": "ca21036a388fce7874d935297aa1d01c"
+  },
+  "skill-docs/01-setup-and-extract.md": {
+   "bytes": 17320,
+   "sha256_32": "08451e6f7592874f72e60de08d78bbd5"
+  },
+  "skill-docs/03-lexicons-and-segments.md": {
+   "bytes": 18245,
+   "sha256_32": "f2d0c1a48fed1a002194cdbda789ebd6"
+  },
+  "skill-docs/04-translate.md": {
+   "bytes": 47920,
+   "sha256_32": "9247d9b582ef926ef83e388c98dc0315"
+  },
+  "skill-docs/04b-translate-gates.md": {
+   "bytes": 9612,
+   "sha256_32": "4af7bb7895ad4c6cda5386846f053c0d"
+  },
+  "skill-docs/05-apply.md": {
+   "bytes": 6638,
+   "sha256_32": "c0f23d6887670e80f20c900cf20e5e91"
+  },
+  "skill-docs/06-postprocess-and-reorder.md": {
+   "bytes": 20858,
+   "sha256_32": "e4e09181a89d02aad247f5289541ed12"
+  },
+  "skill-docs/08-aux-and-quality.md": {
+   "bytes": 27162,
+   "sha256_32": "fbaf6f18fd9ff91cdf0122e34bc433af"
+  },
+  "skill-docs/10-repack-and-validate.md": {
+   "bytes": 22258,
+   "sha256_32": "068263dbef93e854ca257312139a925b"
+  },
+  "sub-lexicons/chinese-consumer-retail.md": {
+   "bytes": 6855,
+   "sha256_32": "2d7413ad0d1c22dc0f43c97d84c8c740"
+  },
+  "sub-lexicons/chinese-corporate-ma-jv.md": {
+   "bytes": 24955,
+   "sha256_32": "5e463df599d4818ebda4ccce9709310c"
+  },
+  "sub-lexicons/chinese-employment.md": {
+   "bytes": 8447,
+   "sha256_32": "5585f9f70d494b4d140772b7cb9e7eaa"
+  },
+  "sub-lexicons/chinese-energy-infrastructure.md": {
+   "bytes": 10631,
+   "sha256_32": "31c8485753fa479004d8d0962c0d692f"
+  },
+  "sub-lexicons/chinese-finance-banking.md": {
+   "bytes": 16467,
+   "sha256_32": "d704fc6ee9af8b65b4eb1bf2d40bf855"
+  },
+  "sub-lexicons/chinese-general-legal.md": {
+   "bytes": 5031,
+   "sha256_32": "c8f149dde99713d95ea302d0624a2faa"
+  },
+  "sub-lexicons/chinese-ip-it-technology.md": {
+   "bytes": 11888,
+   "sha256_32": "960e7e3211da775e52474a1a6212fb7c"
+  },
+  "sub-lexicons/chinese-litigation-settlement.md": {
+   "bytes": 22169,
+   "sha256_32": "467c9274de11dddcd7fa5f4afcb03079"
+  },
+  "sub-lexicons/chinese-ndas-service-agreements.md": {
+   "bytes": 13581,
+   "sha256_32": "ce4d97576173246561fcefba97d9cf73"
+  },
+  "sub-lexicons/chinese-permitting-environmental.md": {
+   "bytes": 15525,
+   "sha256_32": "cc26f8e0857b7e22414e278d1cd19a59"
+  },
+  "sub-lexicons/chinese-public-procurement.md": {
+   "bytes": 5129,
+   "sha256_32": "e2e56f2450b8524247db9f7e9c369a69"
+  },
+  "sub-lexicons/chinese-real-estate.md": {
+   "bytes": 9536,
+   "sha256_32": "4c7c3d9f166e38deb7e1706863019585"
+  },
+  "sub-lexicons/chinese-taxes.md": {
+   "bytes": 29643,
+   "sha256_32": "c4893fed30ebb2da1523084cde4c9db1"
+  },
+  "sub-lexicons/chinese-transport-and-insurance.md": {
+   "bytes": 10816,
+   "sha256_32": "77591b687d04a34d5c33c669de4bafa6"
+  },
+  "sub-lexicons/dutch-consumer-retail.md": {
+   "bytes": 18212,
+   "sha256_32": "fc6df0482ecb8ceebf61952545bb9e9e"
+  },
+  "sub-lexicons/dutch-corporate-ma-jv.md": {
+   "bytes": 27741,
+   "sha256_32": "9f5f41085b7accb6973d6a2cf6cf0fc1"
+  },
+  "sub-lexicons/dutch-employment.md": {
+   "bytes": 19515,
+   "sha256_32": "2f18582523c625867aa49bc0cdd4846d"
+  },
+  "sub-lexicons/dutch-energy-infrastructure.md": {
+   "bytes": 20728,
+   "sha256_32": "07cebdf44c05543760ee236ba6bdb695"
+  },
+  "sub-lexicons/dutch-finance-banking.md": {
+   "bytes": 37822,
+   "sha256_32": "a910f63401c512a6364ec92ae1ad0045"
+  },
+  "sub-lexicons/dutch-general-legal.md": {
+   "bytes": 22373,
+   "sha256_32": "222b8dc3372f3d5ecc3303daba710dce"
+  },
+  "sub-lexicons/dutch-ip-it-technology.md": {
+   "bytes": 34105,
+   "sha256_32": "83c587f1d026abe1214b7dbbd761932e"
+  },
+  "sub-lexicons/dutch-litigation-settlement.md": {
+   "bytes": 22377,
+   "sha256_32": "d7fb9ed26613bcaf463e45190a290dc4"
+  },
+  "sub-lexicons/dutch-ndas-service-agreements.md": {
+   "bytes": 27144,
+   "sha256_32": "e052473b35da7dcb9eb44458f4e3bd92"
+  },
+  "sub-lexicons/dutch-permitting-environmental.md": {
+   "bytes": 14736,
+   "sha256_32": "7571c38a9cce80c7adc54d88a655c349"
+  },
+  "sub-lexicons/dutch-public-procurement.md": {
+   "bytes": 15115,
+   "sha256_32": "807333f2ef1a464407fd8a181c55053c"
+  },
+  "sub-lexicons/dutch-real-estate.md": {
+   "bytes": 19522,
+   "sha256_32": "4db4ad8e7fd519250e183ac4bfe6f031"
+  },
+  "sub-lexicons/dutch-taxes.md": {
+   "bytes": 30677,
+   "sha256_32": "69425f739736e63dc7d2ea970a5b1e8a"
+  },
+  "sub-lexicons/dutch-transport-and-insurance.md": {
+   "bytes": 36427,
+   "sha256_32": "414ef4b171a46848decfadc986b532aa"
+  },
+  "sub-lexicons/finnish-consumer-retail.md": {
+   "bytes": 7855,
+   "sha256_32": "bd46fa57a36915942c9b16267350b36a"
+  },
+  "sub-lexicons/finnish-corporate-ma-jv.md": {
+   "bytes": 20839,
+   "sha256_32": "4deae48f0b0df5451d607f7de11cfb51"
+  },
+  "sub-lexicons/finnish-employment.md": {
+   "bytes": 8712,
+   "sha256_32": "adb303341856be021a891ca2cafbcc63"
+  },
+  "sub-lexicons/finnish-energy-infrastructure.md": {
+   "bytes": 9332,
+   "sha256_32": "8394832ed975b4bfc071850c622019f8"
+  },
+  "sub-lexicons/finnish-finance-banking.md": {
+   "bytes": 17603,
+   "sha256_32": "c37db06fe3f9bd1734ace320b1e6c191"
+  },
+  "sub-lexicons/finnish-general-legal.md": {
+   "bytes": 9562,
+   "sha256_32": "2bf235abcb0ae84ed43cc8958d50731b"
+  },
+  "sub-lexicons/finnish-ip-it-technology.md": {
+   "bytes": 11199,
+   "sha256_32": "86aec9cb4c9a394e66dd41b96d5560a1"
+  },
+  "sub-lexicons/finnish-litigation-settlement.md": {
+   "bytes": 20837,
+   "sha256_32": "63226558c685d0c51a0b03801562da83"
+  },
+  "sub-lexicons/finnish-ndas-service-agreements.md": {
+   "bytes": 13698,
+   "sha256_32": "16ef85489af932ea19c569aeeed29adf"
+  },
+  "sub-lexicons/finnish-permitting-environmental.md": {
+   "bytes": 13179,
+   "sha256_32": "b0a257f1746781b6fb408db4b28a3d41"
+  },
+  "sub-lexicons/finnish-public-procurement.md": {
+   "bytes": 6604,
+   "sha256_32": "ead486a331e749a88d8b9a6bf329a9ed"
+  },
+  "sub-lexicons/finnish-real-estate.md": {
+   "bytes": 6502,
+   "sha256_32": "de48be0beb1c6505c4af443dcb7cfc24"
+  },
+  "sub-lexicons/finnish-taxes.md": {
+   "bytes": 29317,
+   "sha256_32": "cf703f306bd6b86e2043fb6057642e5c"
+  },
+  "sub-lexicons/finnish-transport-and-insurance.md": {
+   "bytes": 10572,
+   "sha256_32": "35b76b8675bd1232d6c2026066cdd6fd"
+  },
+  "sub-lexicons/french-consumer-retail.md": {
+   "bytes": 8047,
+   "sha256_32": "637f04c4f0551f45f622ddb1cfd3fae3"
+  },
+  "sub-lexicons/french-corporate-ma-jv.md": {
+   "bytes": 23522,
+   "sha256_32": "7107e4bd88fc52e04eee529e651c1784"
+  },
+  "sub-lexicons/french-employment.md": {
+   "bytes": 11273,
+   "sha256_32": "64a1b10fc77ae066fb3a4e1f9017ea87"
+  },
+  "sub-lexicons/french-energy-infrastructure.md": {
+   "bytes": 9471,
+   "sha256_32": "054e27275e6aa95d7b98412caf22560e"
+  },
+  "sub-lexicons/french-finance-banking.md": {
+   "bytes": 19578,
+   "sha256_32": "73103267e6eac50d84ba9cbd05b28ba6"
+  },
+  "sub-lexicons/french-general-legal.md": {
+   "bytes": 11120,
+   "sha256_32": "d075f5c6ed83b147432bd32f4e2fda53"
+  },
+  "sub-lexicons/french-ip-it-technology.md": {
+   "bytes": 11203,
+   "sha256_32": "c2a1fc8226495ad145e25d99c490bdab"
+  },
+  "sub-lexicons/french-litigation-settlement.md": {
+   "bytes": 29483,
+   "sha256_32": "9717a49518565114965d44115d5e5660"
+  },
+  "sub-lexicons/french-ndas-service-agreements.md": {
+   "bytes": 12416,
+   "sha256_32": "445c3ae1c771d33765aca9618271b7bc"
+  },
+  "sub-lexicons/french-permitting-environmental.md": {
+   "bytes": 15804,
+   "sha256_32": "fd681c7a5a02c63be740c3ee405d2a11"
+  },
+  "sub-lexicons/french-public-procurement.md": {
+   "bytes": 5658,
+   "sha256_32": "166fe335fcc6f730a0e02034ca0f9b61"
+  },
+  "sub-lexicons/french-real-estate.md": {
+   "bytes": 8492,
+   "sha256_32": "1cd145cebc26393eb4c9165da7d58bdd"
+  },
+  "sub-lexicons/french-taxes.md": {
+   "bytes": 31216,
+   "sha256_32": "8c232d3b603bfa3a7ec56b9cb04fd1ba"
+  },
+  "sub-lexicons/french-transport-and-insurance.md": {
+   "bytes": 10564,
+   "sha256_32": "50cac03f8d90b8c3feeb3380b0247087"
+  },
+  "sub-lexicons/german-consumer-retail.md": {
+   "bytes": 7475,
+   "sha256_32": "e1c75242140484f658d4552492319005"
+  },
+  "sub-lexicons/german-corporate-ma-jv.md": {
+   "bytes": 21745,
+   "sha256_32": "21fc12677d0a727aac4bac2a216a6960"
+  },
+  "sub-lexicons/german-employment.md": {
+   "bytes": 9208,
+   "sha256_32": "89890c085388c3edc59d2424f2a731f4"
+  },
+  "sub-lexicons/german-energy-infrastructure.md": {
+   "bytes": 8600,
+   "sha256_32": "a401aecd4b0bda687c344440113f1e6c"
+  },
+  "sub-lexicons/german-finance-banking.md": {
+   "bytes": 17592,
+   "sha256_32": "2332e4bdb194cc8f593e0445c283f04d"
+  },
+  "sub-lexicons/german-general-legal.md": {
+   "bytes": 4677,
+   "sha256_32": "28c9e958a518b68e55ce20a7910e4849"
+  },
+  "sub-lexicons/german-ip-it-technology.md": {
+   "bytes": 11081,
+   "sha256_32": "5f60583bd7d83a9c2168b39432af9948"
+  },
+  "sub-lexicons/german-litigation-settlement.md": {
+   "bytes": 22613,
+   "sha256_32": "fcb3153919fdf038bd9f1a73e04a9e42"
+  },
+  "sub-lexicons/german-ndas-service-agreements.md": {
+   "bytes": 12864,
+   "sha256_32": "40dc7b528f730fa37673f9d23a007c1a"
+  },
+  "sub-lexicons/german-permitting-environmental.md": {
+   "bytes": 14119,
+   "sha256_32": "64e2a8a4c1a7edd78cef9c009a06c72c"
+  },
+  "sub-lexicons/german-public-procurement.md": {
+   "bytes": 6603,
+   "sha256_32": "f7c69cddcd9a110249a8d7c68a72a3e5"
+  },
+  "sub-lexicons/german-real-estate.md": {
+   "bytes": 7288,
+   "sha256_32": "acf08065630000cc3655bf05a4781d81"
+  },
+  "sub-lexicons/german-taxes.md": {
+   "bytes": 27311,
+   "sha256_32": "435666e423eed70a07d37ea8c4b7b762"
+  },
+  "sub-lexicons/german-transport-and-insurance.md": {
+   "bytes": 11138,
+   "sha256_32": "61caccec718dd776db0b982c75ab1ab7"
+  },
+  "sub-lexicons/hungarian-consumer-retail.md": {
+   "bytes": 8834,
+   "sha256_32": "fa00a5394f31166564e1c8fad588bfc3"
+  },
+  "sub-lexicons/hungarian-corporate-ma-jv.md": {
+   "bytes": 24164,
+   "sha256_32": "243e581e0ef3f45ff7a5f428d59279b8"
+  },
+  "sub-lexicons/hungarian-employment.md": {
+   "bytes": 9126,
+   "sha256_32": "63c2842c187f39126933670a4ce06476"
+  },
+  "sub-lexicons/hungarian-energy-infrastructure.md": {
+   "bytes": 12000,
+   "sha256_32": "6e24a4f6b75334ce921459d03d72c2d3"
+  },
+  "sub-lexicons/hungarian-finance-banking.md": {
+   "bytes": 20678,
+   "sha256_32": "05e297476e7ec2bc723b9c1dde30f368"
+  },
+  "sub-lexicons/hungarian-general-legal.md": {
+   "bytes": 7697,
+   "sha256_32": "9a7c0cdb8ec129cb727a6995337cfd07"
+  },
+  "sub-lexicons/hungarian-ip-it-technology.md": {
+   "bytes": 13508,
+   "sha256_32": "4dd6afd5233b2abee7c437e4cee282c0"
+  },
+  "sub-lexicons/hungarian-litigation-settlement.md": {
+   "bytes": 23866,
+   "sha256_32": "1685a19de373ff2ed8a80f3be5340edd"
+  },
+  "sub-lexicons/hungarian-ndas-service-agreements.md": {
+   "bytes": 15222,
+   "sha256_32": "59c4ccee1898222df5d18dd47b7b8cdf"
+  },
+  "sub-lexicons/hungarian-permitting-environmental.md": {
+   "bytes": 14428,
+   "sha256_32": "e46ee66fc904439af7aaf1b1dc23b5f6"
+  },
+  "sub-lexicons/hungarian-public-procurement.md": {
+   "bytes": 7526,
+   "sha256_32": "ff2948d77aa7d522d937ddb476af1d03"
+  },
+  "sub-lexicons/hungarian-real-estate.md": {
+   "bytes": 8509,
+   "sha256_32": "85f8d64f3294700a6146f0804615de3c"
+  },
+  "sub-lexicons/hungarian-taxes.md": {
+   "bytes": 29404,
+   "sha256_32": "5ba38aaf4289489f34154ce202a9990e"
+  },
+  "sub-lexicons/hungarian-transport-and-insurance.md": {
+   "bytes": 12103,
+   "sha256_32": "80f26288c38abfc12b9181bfad0abb78"
+  },
+  "sub-lexicons/italian-consumer-retail.md": {
+   "bytes": 13076,
+   "sha256_32": "0694fef6b310b8620cecabe27781feda"
+  },
+  "sub-lexicons/italian-corporate-ma-jv.md": {
+   "bytes": 28188,
+   "sha256_32": "0a32df16f375b1bd95dc5b7ed9644dc9"
+  },
+  "sub-lexicons/italian-employment.md": {
+   "bytes": 29905,
+   "sha256_32": "ed04f690f611128e8d5bfba11f6eb539"
+  },
+  "sub-lexicons/italian-energy-infrastructure.md": {
+   "bytes": 13882,
+   "sha256_32": "46922567c36b93ec27c70c201dd0db00"
+  },
+  "sub-lexicons/italian-finance-banking.md": {
+   "bytes": 35385,
+   "sha256_32": "b22d180064e205287fae182d39ef559a"
+  },
+  "sub-lexicons/italian-general-legal.md": {
+   "bytes": 25084,
+   "sha256_32": "4dca26e38b2ef1a4ddd9d2fc67e89bf0"
+  },
+  "sub-lexicons/italian-ip-it-technology.md": {
+   "bytes": 29058,
+   "sha256_32": "8fb949b4e74676604896d7a579c5de42"
+  },
+  "sub-lexicons/italian-litigation-settlement.md": {
+   "bytes": 36690,
+   "sha256_32": "904c4f112a2187354ec51156b5291a92"
+  },
+  "sub-lexicons/italian-ndas-service-agreements.md": {
+   "bytes": 14349,
+   "sha256_32": "c6468f20a2553f7ecd166367f4915816"
+  },
+  "sub-lexicons/italian-permitting-environmental.md": {
+   "bytes": 16265,
+   "sha256_32": "d51595ce427616339e2fa8f51e03db16"
+  },
+  "sub-lexicons/italian-public-procurement.md": {
+   "bytes": 19475,
+   "sha256_32": "beffe60d6d6d7add16857568b7ac5218"
+  },
+  "sub-lexicons/italian-real-estate.md": {
+   "bytes": 23908,
+   "sha256_32": "f5269756ffa86efa77e1942e459c144c"
+  },
+  "sub-lexicons/italian-taxes.md": {
+   "bytes": 27296,
+   "sha256_32": "2fbdcf27fe334396646891d4c280d382"
+  },
+  "sub-lexicons/italian-transport-and-insurance.md": {
+   "bytes": 29620,
+   "sha256_32": "e8dd91e2d4b4dd8dfd64efd26ae4b9aa"
+  },
+  "sub-lexicons/japanese-consumer-retail.md": {
+   "bytes": 6788,
+   "sha256_32": "2ff0b4997ad5221aca6286253de80b7d"
+  },
+  "sub-lexicons/japanese-corporate-ma-jv.md": {
+   "bytes": 36977,
+   "sha256_32": "5b08dff46ca8b403faa1a1b30b4090dd"
+  },
+  "sub-lexicons/japanese-employment.md": {
+   "bytes": 11332,
+   "sha256_32": "fd5e493da91d89e5d837924a05584cc8"
+  },
+  "sub-lexicons/japanese-energy-infrastructure.md": {
+   "bytes": 9456,
+   "sha256_32": "2328be5a3f9a87f7f9ba7ca2c9145c45"
+  },
+  "sub-lexicons/japanese-finance-banking.md": {
+   "bytes": 20188,
+   "sha256_32": "ac1118499ba33ee0fce6ba625b93f3f9"
+  },
+  "sub-lexicons/japanese-general-legal.md": {
+   "bytes": 14842,
+   "sha256_32": "8fdac0b286a97207fdc0b38177864316"
+  },
+  "sub-lexicons/japanese-ip-it-technology.md": {
+   "bytes": 12270,
+   "sha256_32": "367d74fe64c5ad5bcbc348861be07213"
+  },
+  "sub-lexicons/japanese-litigation-settlement.md": {
+   "bytes": 25207,
+   "sha256_32": "1f1d322b4094b8dd76782e00c9682206"
+  },
+  "sub-lexicons/japanese-ndas-service-agreements.md": {
+   "bytes": 15043,
+   "sha256_32": "d55e91ee6ebaef21cf6f39a617f656c5"
+  },
+  "sub-lexicons/japanese-permitting-environmental.md": {
+   "bytes": 16113,
+   "sha256_32": "498b3cba5c38f6d42982e17493e40c67"
+  },
+  "sub-lexicons/japanese-public-procurement.md": {
+   "bytes": 4411,
+   "sha256_32": "a2e5fa7fa358766fc5d40dcb08e6610c"
+  },
+  "sub-lexicons/japanese-real-estate.md": {
+   "bytes": 8833,
+   "sha256_32": "b8920c0faa7aa3cb3c89077a97ee7407"
+  },
+  "sub-lexicons/japanese-taxes.md": {
+   "bytes": 37706,
+   "sha256_32": "66e0bcde0a89565b03bf1364c4b410d8"
+  },
+  "sub-lexicons/japanese-transport-and-insurance.md": {
+   "bytes": 10635,
+   "sha256_32": "9d1c6d171e169f3993b3e47c55a1c34e"
+  },
+  "sub-lexicons/polish-consumer-retail.md": {
+   "bytes": 16249,
+   "sha256_32": "057f8bb7a94ed6f628c3f0d8ef9f649f"
+  },
+  "sub-lexicons/polish-corporate-ma-jv.md": {
+   "bytes": 11825,
+   "sha256_32": "fea0c3e5421914f29e7fb79444d3d1a9"
+  },
+  "sub-lexicons/polish-employment.md": {
+   "bytes": 12831,
+   "sha256_32": "2d7e9a0b768c651ba3f07d18aaff69a0"
+  },
+  "sub-lexicons/polish-energy-infrastructure.md": {
+   "bytes": 10860,
+   "sha256_32": "481e3f8f2279a295e554384e44799dfc"
+  },
+  "sub-lexicons/polish-finance-banking.md": {
+   "bytes": 24797,
+   "sha256_32": "8fdd61b31073ec499426da6b220b6d38"
+  },
+  "sub-lexicons/polish-general-legal.md": {
+   "bytes": 10199,
+   "sha256_32": "622ebe2180283fe09a2a991daf1d5607"
+  },
+  "sub-lexicons/polish-ip-it-technology.md": {
+   "bytes": 21751,
+   "sha256_32": "9e5cd9cebf92c663ff488bdd22f8de6c"
+  },
+  "sub-lexicons/polish-litigation-settlement.md": {
+   "bytes": 13142,
+   "sha256_32": "1ab65ace76067c4735c5909b95f9280b"
+  },
+  "sub-lexicons/polish-ndas-service-agreements.md": {
+   "bytes": 17570,
+   "sha256_32": "32a68eae67849b737009942ffb0f0dbf"
+  },
+  "sub-lexicons/polish-permitting-environmental.md": {
+   "bytes": 18513,
+   "sha256_32": "ea0cc5432bb121b54954bacf9d49a859"
+  },
+  "sub-lexicons/polish-public-procurement.md": {
+   "bytes": 13773,
+   "sha256_32": "c92d2dc82758da1329069278b063cb85"
+  },
+  "sub-lexicons/polish-real-estate.md": {
+   "bytes": 10774,
+   "sha256_32": "740ace891179310e3ebe2864b85d2542"
+  },
+  "sub-lexicons/polish-taxes.md": {
+   "bytes": 12526,
+   "sha256_32": "70c64895268ffc6e2c821e78d90d7a76"
+  },
+  "sub-lexicons/polish-transport-and-insurance.md": {
+   "bytes": 20914,
+   "sha256_32": "b796a007e48a9344714e314a21fd1233"
+  },
+  "sub-lexicons/portuguese-consumer-retail.md": {
+   "bytes": 6663,
+   "sha256_32": "3f0e466d1edcf0d1cdc87d52ec051a88"
+  },
+  "sub-lexicons/portuguese-corporate-ma-jv.md": {
+   "bytes": 24550,
+   "sha256_32": "2ff806da3e9d99d720dd2573a954fde4"
+  },
+  "sub-lexicons/portuguese-employment.md": {
+   "bytes": 8627,
+   "sha256_32": "f01f1e71b693e5a59dd9c1c885d44fac"
+  },
+  "sub-lexicons/portuguese-energy-infrastructure.md": {
+   "bytes": 11101,
+   "sha256_32": "4b2838c971eeb0dbeb623f22569cb190"
+  },
+  "sub-lexicons/portuguese-finance-banking.md": {
+   "bytes": 18245,
+   "sha256_32": "e971cc961ccf496b84d4de2df88cbfe8"
+  },
+  "sub-lexicons/portuguese-general-legal.md": {
+   "bytes": 5036,
+   "sha256_32": "7b16c8bd3f58c765608905748ff82b28"
+  },
+  "sub-lexicons/portuguese-ip-it-technology.md": {
+   "bytes": 11601,
+   "sha256_32": "8bd4fa0844d89a0aaa131ada2e3eeef6"
+  },
+  "sub-lexicons/portuguese-litigation-settlement.md": {
+   "bytes": 27617,
+   "sha256_32": "710e642f1dafc648cbbe80fb7cc642bd"
+  },
+  "sub-lexicons/portuguese-ndas-service-agreements.md": {
+   "bytes": 14582,
+   "sha256_32": "3df28c5b4626b154a25ac1baf15b41a5"
+  },
+  "sub-lexicons/portuguese-permitting-environmental.md": {
+   "bytes": 15852,
+   "sha256_32": "7429a177b7f68efe1c2746ebdcf8d4b7"
+  },
+  "sub-lexicons/portuguese-public-procurement.md": {
+   "bytes": 6306,
+   "sha256_32": "d1f4209fd71b63aad7b1ec9f65bf7339"
+  },
+  "sub-lexicons/portuguese-real-estate.md": {
+   "bytes": 7464,
+   "sha256_32": "05547b8f420be95f919195f208254e54"
+  },
+  "sub-lexicons/portuguese-taxes.md": {
+   "bytes": 28955,
+   "sha256_32": "12b0644c5e62cc7e5711cb708d460d67"
+  },
+  "sub-lexicons/portuguese-transport-and-insurance.md": {
+   "bytes": 11599,
+   "sha256_32": "4c481cc15d79722b8b5c8b7f4c4b5905"
+  },
+  "sub-lexicons/spanish-consumer-retail.md": {
+   "bytes": 7306,
+   "sha256_32": "c6ecdf41c18d23aac57f8e2fdc8aba92"
+  },
+  "sub-lexicons/spanish-corporate-ma-jv.md": {
+   "bytes": 23329,
+   "sha256_32": "8767f00305a34242edb96139324dfe13"
+  },
+  "sub-lexicons/spanish-employment.md": {
+   "bytes": 9589,
+   "sha256_32": "4b7c17b3e09999e444a2c5915af42f54"
+  },
+  "sub-lexicons/spanish-energy-infrastructure.md": {
+   "bytes": 9434,
+   "sha256_32": "00d549c3bfe3218655a6fdc13ede0075"
+  },
+  "sub-lexicons/spanish-finance-banking.md": {
+   "bytes": 19671,
+   "sha256_32": "0cb3116513a4950bcfea817caf730ee2"
+  },
+  "sub-lexicons/spanish-general-legal.md": {
+   "bytes": 13365,
+   "sha256_32": "4b7a3c5d631a285b75ca7b073615f11b"
+  },
+  "sub-lexicons/spanish-ip-it-technology.md": {
+   "bytes": 10787,
+   "sha256_32": "116f0dd047c5ef761069e2cefaef2160"
+  },
+  "sub-lexicons/spanish-litigation-settlement.md": {
+   "bytes": 30592,
+   "sha256_32": "a92e882f022a4e499f90a5bdea15a153"
+  },
+  "sub-lexicons/spanish-ndas-service-agreements.md": {
+   "bytes": 12346,
+   "sha256_32": "acc3a02f3900d7fa272d28f913331a3c"
+  },
+  "sub-lexicons/spanish-permitting-environmental.md": {
+   "bytes": 14511,
+   "sha256_32": "a1f0f5c79bfb4be1ba32e3c129bad111"
+  },
+  "sub-lexicons/spanish-public-procurement.md": {
+   "bytes": 5634,
+   "sha256_32": "60820523938eaa85ffc13e46b11d8000"
+  },
+  "sub-lexicons/spanish-real-estate.md": {
+   "bytes": 8245,
+   "sha256_32": "269a0ea1cd09dab1503c19d41b0839a1"
+  },
+  "sub-lexicons/spanish-taxes.md": {
+   "bytes": 31918,
+   "sha256_32": "4308949b7882056eec6e23f953665afa"
+  },
+  "sub-lexicons/spanish-transport-and-insurance.md": {
+   "bytes": 9914,
+   "sha256_32": "0e8f51f8e45570a3badbeb575ef4e6cc"
+  }
+ },
+ "end": "MANIFEST COMPLETE"
+}
