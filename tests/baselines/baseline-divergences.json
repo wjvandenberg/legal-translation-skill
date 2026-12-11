@@ -11,9 +11,9 @@
    "sha256_now": "da8924de426708b4cee99abb9ee3c1cf00c313f3c5db2abbbaa1993750785a1a"
   },
   "uk/scripts/apply_translations_textmatch.py": {
-   "changed_by": "feature/step18-5",
-   "commit_subject": "Step 18.5 - the tab the operator left out named by the per-batch check, and an authored tab given its source tab's run properties; both trees",
-   "sha256_now": "47eec2087e57630ed45de026b08d7e2317871338f71eab50833d37931c7cf7be"
+   "changed_by": "build/20-4-scripts-one-text",
+   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
+   "sha256_now": "8a0a5330ad930585f97898b2cc631c9cc8a13c6ef56058925c1344f236f7e560"
   },
   "uk/scripts/clean_conversion_artifacts.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",
@@ -26,14 +26,14 @@
    "sha256_now": "57ffd0a9e1fd53db6e17b20fdc3e59bf952e946c196f1a09294c45869861e9f0"
   },
   "uk/scripts/post_process.py": {
-   "changed_by": "feature/step16-formatting-part-2",
-   "commit_subject": "Step 16.4 - declarations win: a declared span is absolute, the sub-heading test and the tracked-change bypass read the source in force, D09's three cells keep their declared italic",
-   "sha256_now": "638606208254fdf48d3e0c5dd0cfb031a862dfc3f5ea9510c68bcbc0b9a1d0b3"
+   "changed_by": "build/20-4-scripts-one-text",
+   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
+   "sha256_now": "46a95665a2f8baf56fdf616553a7dbd332f32882d7560ffb0db712448187ad84"
   },
   "uk/scripts/quality_check.py": {
-   "changed_by": "feature/step19-7",
-   "commit_subject": "Step 19.7 - the numeric-token report: source against output, counted by locale shape, printed, never a transform; step 19 closed; both trees",
-   "sha256_now": "8d4f1bd1b52d8f1148cd45a03282bcea53e1c0729ee63e42c807aeb383104abb"
+   "changed_by": "build/20-4-scripts-one-text",
+   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
+   "sha256_now": "d75bdb47171db49b03850e5289ca4883bca2a215ae5f8814d3abe36c68d9bc53"
   },
   "uk/scripts/repack_docx.py": {
    "changed_by": "feature/step18-6",
@@ -46,9 +46,9 @@
    "sha256_now": "bed3e150701aac72df0523dea8c3f09169e9c1c845b5464d33d2c834abf48a61"
   },
   "uk/scripts/strip_noop_tracked_changes.py": {
-   "changed_by": "feature/step14-9-1-validator-console-crash",
-   "commit_subject": "Step 14.9.1 - every shipped script prints on any console, and apply tells a crash from a gate (C29)",
-   "sha256_now": "fc9574e357059462c6b8c6de50a7528dc95c5a5a1bebc92b8f09bfd39c494403"
+   "changed_by": "build/20-4-scripts-one-text",
+   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
+   "sha256_now": "e0e9f2a039afa81ba6547430e11e99244e6a2f1c1dc5759d8614f3baf76e4354"
   },
   "uk/scripts/translate_headers_footers.py": {
    "changed_by": "feature/step19-5",
@@ -61,9 +61,9 @@
    "sha256_now": "043bfc59f88175b316b112c8d62bde324b24d4d3b0824e4bd6a83df5186e75db"
   },
   "uk/scripts/validate_apply.py": {
-   "changed_by": "feature/step18-6",
-   "commit_subject": "Step 18.6 - a ruby annotation named by extraction and its loss blocked by the delivered check as layout/ruby, the repair declared; both trees",
-   "sha256_now": "818d0c75ba6e63c327bfaf18ca168eb19e1458e29a281bdc5f497e12d4318289"
+   "changed_by": "build/20-4-scripts-one-text",
+   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
+   "sha256_now": "947a75672da15678bb83dc2cd80cae98499b5533b5a4aa94fb8d618be28819d2"
   },
   "uk/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",
@@ -111,9 +111,9 @@
    "sha256_now": "787092f859752cbe03732bae6351623d8e3653e86bc3cf44f912a139d0611e26"
   },
   "us/scripts/apply_translations_textmatch.py": {
-   "changed_by": "feature/step18-5",
-   "commit_subject": "Step 18.5 - the tab the operator left out named by the per-batch check, and an authored tab given its source tab's run properties; both trees",
-   "sha256_now": "2e63b2f7b6c8b5dc0d361b729c47523c624dd9d811740c310ef185ed0525f7cb"
+   "changed_by": "build/20-4-scripts-one-text",
+   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
+   "sha256_now": "c5efa50d492c1c2e10ff9bb817ffe966d8365ad1ab114d3b6ed19927d030c280"
   },
   "us/scripts/clean_conversion_artifacts.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",
@@ -126,14 +126,14 @@
    "sha256_now": "0cda5d1a577c80ae60c344f745f6f698c52e0bce99c7a496df4c08769b1133d2"
   },
   "us/scripts/post_process.py": {
-   "changed_by": "feature/step16-formatting-part-2",
-   "commit_subject": "Step 16.4 - declarations win: a declared span is absolute, the sub-heading test and the tracked-change bypass read the source in force, D09's three cells keep their declared italic",
-   "sha256_now": "ce76aabf5861b285d9502b87c9b4563b6627b6b389621b01836e0c37cc4e2a62"
+   "changed_by": "build/20-4-scripts-one-text",
+   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
+   "sha256_now": "19dcd1f5a7946c37b3d8fc69a42651dda925d1ec572cd5c473247bb5617d7c1a"
   },
   "us/scripts/quality_check.py": {
-   "changed_by": "feature/step19-7",
-   "commit_subject": "Step 19.7 - the numeric-token report: source against output, counted by locale shape, printed, never a transform; step 19 closed; both trees",
-   "sha256_now": "4d14eae18046ab168db6188ffc2ae3d17c56679fbfcbb1a60b2d731f12881ac2"
+   "changed_by": "build/20-4-scripts-one-text",
+   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
+   "sha256_now": "7930cd177dcfec03fdd0f69fe1e751c648982bb87f722e324600c50aa48a73c8"
   },
   "us/scripts/repack_docx.py": {
    "changed_by": "feature/step18-6",
@@ -146,9 +146,9 @@
    "sha256_now": "99154aea094ab8e6219107726761dba81aea692d19213d4648298c69edc098b1"
   },
   "us/scripts/strip_noop_tracked_changes.py": {
-   "changed_by": "feature/step14-9-1-validator-console-crash",
-   "commit_subject": "Step 14.9.1 - every shipped script prints on any console, and apply tells a crash from a gate (C29)",
-   "sha256_now": "58277b2f8aed45d49fc7466a38b4d9d3f9898e4751c3cc653883b146d1184072"
+   "changed_by": "build/20-4-scripts-one-text",
+   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
+   "sha256_now": "62f6a5dd2bf147d8e9398ae6d08a3b929bb1d5e9cac99043fa05c345bd84826d"
   },
   "us/scripts/translate_headers_footers.py": {
    "changed_by": "feature/step19-5",
@@ -161,9 +161,9 @@
    "sha256_now": "043bfc59f88175b316b112c8d62bde324b24d4d3b0824e4bd6a83df5186e75db"
   },
   "us/scripts/validate_apply.py": {
-   "changed_by": "feature/step18-6",
-   "commit_subject": "Step 18.6 - a ruby annotation named by extraction and its loss blocked by the delivered check as layout/ruby, the repair declared; both trees",
-   "sha256_now": "a7838c4c08516630a411bb4cc7df6d6c883c1b5afa1748adf7fe67b0ccd158a2"
+   "changed_by": "build/20-4-scripts-one-text",
+   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
+   "sha256_now": "66198bf8eff8b166f88489418d8807b57f5b6a2afd19173caaae7a8ff1869e90"
   },
   "us/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",
@@ -216,9 +216,9 @@
    "sha256_now": "3b7e063afd347f89d9f50c808b5054832caaf2875b6f69f7ae0f0348bcc4b4dc"
   },
   "uk/scripts/coalesce_fragmented_tcs.py": {
-   "changed_by": "feature/step14-9-1-validator-console-crash",
-   "commit_subject": "Step 14.9.1 - every shipped script prints on any console, and apply tells a crash from a gate (C29)",
-   "sha256_now": "3309c0c0b76aa18d5ddf36445aff7cdd57e7265651e8ece89cc7304f41976617"
+   "changed_by": "build/20-4-scripts-one-text",
+   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
+   "sha256_now": "2ef246c1ffea2d2f30d6ca80d1764d1ca4e7d0adab46e8439c5a986d6296feb2"
   },
   "uk/scripts/validate_translations.py": {
    "changed_by": "feature/step18-7",
@@ -236,9 +236,9 @@
    "sha256_now": "ae45e15c4a378967506e1a91fd159fdb8c2bff23ff0ceab9f3b42ce8e1ab201e"
   },
   "us/scripts/coalesce_fragmented_tcs.py": {
-   "changed_by": "feature/step14-9-1-validator-console-crash",
-   "commit_subject": "Step 14.9.1 - every shipped script prints on any console, and apply tells a crash from a gate (C29)",
-   "sha256_now": "36f9cef27d5f0af335fc1579845e6ff69e1a1ee17e28457483aa90b12fdd2ddd"
+   "changed_by": "build/20-4-scripts-one-text",
+   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
+   "sha256_now": "6b7e988f0c2c2f63922b1a966e6e862539ef695d5fefdf54115bec47fb9fbf87"
   },
   "us/scripts/validate_translations.py": {
    "changed_by": "feature/step18-7",

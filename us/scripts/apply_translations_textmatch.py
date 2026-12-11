@@ -3031,7 +3031,7 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
     if synthetic:
         raise RuntimeError(
             "Namespace corruption: ElementTree assigned synthetic prefixes "
-            f"{synthetic} to namespaces it did not recognize. The resulting "
+            f"{synthetic} to namespaces it could not identify. The resulting "
             ".docx will not open in Microsoft Word. This usually means a new "
             "OOXML namespace appeared in the source document that is not yet "
             "covered by NAMESPACES / register_document_namespaces(). Inspect "

@@ -229,14 +229,14 @@ def _is_noise_only(text):
     """
     if not text:
         return True
-    normalised = _normalise(text)
-    if not normalised:
+    norm_text = _normalise(text)
+    if not norm_text:
         return True
     # A character is "meaningful" if it could plausibly carry content in any
     # language: letters (Unicode), digits, currency symbols, the percent sign,
     # and ampersand. Pure punctuation, whitespace, and decorative characters
     # are ignored.
-    for ch in normalised:
+    for ch in norm_text:
         if ch.isalnum() or ch in '%&$€£¥':
             return False
     return True
@@ -254,10 +254,10 @@ def _is_bracket_only(text):
     """Return True if `text` consists entirely of bracket characters."""
     if not text:
         return False
-    normalised = _normalise(text)
-    if not normalised:
+    norm_text = _normalise(text)
+    if not norm_text:
         return False
-    return all(ch in _ALL_BRACKETS for ch in normalised)
+    return all(ch in _ALL_BRACKETS for ch in norm_text)
 
 def _has_content_bearing_tc_neighbour(paragraph, element, max_skip=8):
     """Check whether `element` (an ins/del) sits adjacent — within `max_skip`
@@ -383,17 +383,17 @@ def _strip_matching_pairs(paragraph, kept=None):
             tag = _localname(el)
             if tag not in ('ins', 'del'):
                 continue
-            j, neighbour = _find_next_tc_sibling(children, i + 1)
-            if neighbour is None:
+            j, partner = _find_next_tc_sibling(children, i + 1)
+            if partner is None:
                 continue
-            neighbour_tag = _localname(neighbour)
-            if {tag, neighbour_tag} != {'ins', 'del'}:
+            partner_tag = _localname(partner)
+            if {tag, partner_tag} != {'ins', 'del'}:
                 continue
-            if _normalise(_element_text(el)) != _normalise(_element_text(neighbour)):
+            if _normalise(_element_text(el)) != _normalise(_element_text(partner)):
                 continue
             # No-op substitution: remove the del, unwrap the ins.
-            ins_el = el if tag == 'ins' else neighbour
-            del_el = el if tag == 'del' else neighbour
+            ins_el = el if tag == 'ins' else partner
+            del_el = el if tag == 'del' else partner
             if _keep_whole(del_el, kept):
                 continue
             del_el.getparent().remove(del_el)
@@ -534,7 +534,7 @@ def main():
         '--keep-phantom-tcs',
         action='store_true',
         help='Preserve phantom ins-wraps-del wrappers (author A inserted, '
-             'author B deleted A\'s insertion). Default behaviour strips them '
+             'author B deleted A\'s insertion). By default they are stripped, '
              'because they are a no-op in both accept-all and reject-all.',
     )
     args = parser.parse_args()

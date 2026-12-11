@@ -3268,9 +3268,9 @@ def main():
                          'has already run on document_xml. validate_apply '
                          'simulates fix_spacing\'s element-boundary '
                          'space-insertion on the declared en_segments '
-                         'side so tokenization is symmetric. Without this '
-                         'flag, declared tokens are joined as-is '
-                         '(preserves the apply-time-gate behavior where '
+                         'side so both sides split into the same tokens. '
+                         'Without this flag, declared tokens are joined as-is '
+                         '(as the apply-time gate does, where '
                          'fix_spacing has NOT yet touched the document).')
     args = ap.parse_args()
 
