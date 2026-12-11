@@ -12,6 +12,8 @@
 | **depends on** | `REGISTER-findings.md` for every claim · `EVIDENCE-a3-structure.md` for the measurements. **Nothing in the house templates** |
 | **size** | **BEYOND L — the overage is declared below** |
 
+**SESSION PURPOSE 2026-12-11, hop LT - log Q20-Q33, branch `docs/log-q20-q33` - what - how - purpose:** Wouter's answers Q20-Q33 of 2026-12-09 and 2026-12-10 and his four of 2026-12-11 logged where the build reads them - `DECISIONS-LOG.md` appended on its last line, each quoted; Q22-Q29 in 3.20, Q1 of today in 3.21, Q30-Q33 in 3.23, Q21 with phase 4's intake, today's Q4 with 19.7's record; documentation only, nothing built, one pull request - purpose: so that step 20's edits from 20.4 rest on logged rulings, not on a temp file.
+
 **SESSION PURPOSE 2026-12-10, hop LT - section numbers, branch `docs/section-numbers` - what - how - purpose:** this document's step sections made to match their step numbers - 3.21 a new pointer section for step 21, its brief staying 3.6; step 22's lawve.ai plan 3.21 renumbered 3.22; the Cowork run's intake 3.22 renumbered 3.23 - every inbound citation counted before and after, live text re-pointed, dated records kept with one mapping line; documentation only, nothing built - purpose: Wouter's ruling of 2026-12-10, "let it match", so a section number never reads as a step skipped.
 
 **SESSION PURPOSE — 2026-10-22 (2), a side session: the full test run made faster without testing less, options A and B as Wouter chose them — what · how · purpose:** the house rollout's pre-push commit put through its own pull request first; then A, this project's own environment holding lxml on the signed Python, documented; then B, the confidentiality gate's call leaving out the committability scanner's temp/ arm, which never blocks — two full runs on the starting tree and two after each change, recorded through `cycle_evidence.py full` and compared suite by suite; B's new checks red first and all three confidentiality controls run; each its own git branch and pull request, `/code-review` green before the squash-merge · **so that every full run, which each push now waits for, takes minutes less while every suite still runs** *(written immediately after the tag `rollback-2026-10-22-build-start`; a line of its own, not the status row)*
@@ -5086,6 +5088,14 @@ on the branch's exact clean tip, through `tools/cycle_evidence.py full`**, the p
 request squash-merged on green. Nothing in the step was changed by the run's result unless a later dated line here
 says so. **Step 19 is CLOSED; 19.1 to 19.7 are #205 to #210 and 19.7's pull request.**
 
+**19.7's FOUR REVIEW FINDINGS — STILL OPEN, THEIR TIME RULED 2026-12-11** *(Wouter, 2026-12-04 at 11:53: "Fix later,
+own PR"; and 2026-12-11 at about 09:55, Q4: "Yes, after step 22 (Recommended)"; `DECISIONS-LOG.md` under both dates)*:
+the numeric-token report's four minor flaws, none touching the verdict, the total or the exit code — a text box's
+paragraphs counted twice; neighbouring source entries joined into one space-grouped token; clause numbers counted as
+point decimals; an empty `paragraphs.json` reported as a missing `--with-source` — go into **one pull request of their
+own, today after step 22, only if it can finish before the 19:50 cut**; otherwise before phase 3, as ruled on
+2026-12-04, with its own VERIFY and TEST.
+
 **THE FULL RUN, AS IT HAPPENED — 2026-12-04, Wouter's ruling at 13:12:** the first run, on `d2c3bb8`, passed 147 of
 148 rows (131 of 132 suites, all 15 entry points); `layout_mode` alone was ended by the runner's 900 s wall-clock
 limit, the machine under load, 9,738 s in all — VOID, not a finding. A second full run started on `705a089` (the
@@ -5160,7 +5170,7 @@ sub-lexicons, the largest sweep (20.7), then the close (20.8).
 | --- | --- | --- | --- | --- | --- |
 | **20.1** · **DONE 2026-12-09**, RESULT below | so that the drift's effect on a delivered file is measured before anything is repaired — 3.3's *(i)* | **the probe**: the mechanical half run over the frozen intermediates with **each tree at each flag** — four runs a document — and the deliverables byte-compared **tree against tree at the same flag**, which isolates the drift from the variant layer *(question 4)*; every reachable intermediate rather than one *(question 5)*; a `tools/` arm, counts only, real pages never viewed | HEAVY, small | the differing deliverables counted per document and flag, each difference traced to a parity item, **0 untraced**; a planted rule-table difference fires as the control | VERIFY the counts with the control; the three confidentiality controls · TEST the arm's own negative tests; `parity_check` |
 | **20.2** · **DONE 2026-12-09**, RESULT below | so that every one of the 493 divergences, and the text residue, carries a class before anyone edits | **the classification**: each parity item and each changed line-pair put in one of five classes — *permitted variant layer · missing marker · one tree behind · substance · cannot classify*; the last two escalated, never folded *(decision 3)*; a `tools/` script and a derived table in `evidence/`, beside `EVIDENCE-a3-structure.md`'s residue | MEDIUM | **493 of 493** items and every line-pair classed, the denominators printed; a planted unclassifiable row lands in *cannot classify*; the residue number 7c waits on stated | VERIFY the denominators against `--full` and the text diff; planted controls · TEST its negative tests; `md_tables`, `verify_md` |
-| **20.3** · **BATCH 1 RULED, THE REST ASSUMED 2026-12-09**, RESULT below | so that every substance case is Wouter's ruling, not a tree's accident | **the input point**: the *substance* and *cannot classify* lists put to him through the question tool, A3's four first, each with both trees' text and a recommendation; his rulings logged in `DECISIONS-LOG.md` | LIGHT | every escalated item carries a ruling; none applied yet | VERIFY each ruling's row exists in the log · TEST N/A — a decision, no code |
+| **20.3** · **DONE — batch 1 ruled 2026-12-09, Q22-Q29 ruled 2026-12-09 ~17:55, logged 2026-12-11**, RESULT and RULINGS below | so that every substance case is Wouter's ruling, not a tree's accident | **the input point**: the *substance* and *cannot classify* lists put to him through the question tool, A3's four first, each with both trees' text and a recommendation; his rulings logged in `DECISIONS-LOG.md` | LIGHT | every escalated item carries a ruling; none applied yet | VERIFY each ruling's row exists in the log · TEST N/A — a decision, no code |
 | **20.4** | so that the default tree applies every spelling rule the other does, and the checker sees what the tidy-up misses | **the scripts parameterised** — the 4 rule tables, `fix_article_to_clause`'s signature and the 10 differing function bodies in the six scripts, **one program text in both trees** with the variant an argument, the per-tree default kept in the command-line default only, the one difference the parity check permits; the default flag values untouched | HEAVY | the parity check's 15 script items **0**; the probe re-run: every tree-against-tree difference at the same flag **0**; the UK tree's tables **60 · 91** and **59 · 40** | VERIFY parity and the probe; `baseline-divergences.json` re-recorded · TEST the covering suites both trees, `parity_check`, the five safety-guard suites |
 | **20.5** | so that the three one-line drift defects close | **C21** — every literal in `lexicon_compliance`'s blocking rules spelling-tolerant in both trees; **U1** — the header script's eight-language attorney rendering variant-aware; **F34** — `uk/SKILL.md`'s two verbs the right way round, **the variant-selection logic around it untouched** | HEAVY, small | a planted `-z-` phrase blocked on a UK run; the UK header run renders the UK term; the F34 sentence equals the US tree's modulo spelling | VERIFY those three probes, each red first · TEST the covering suites; `instruction_rules` |
 | **20.6** | so that the reference lexicons give one answer per term, with both forms marked | **the references**: the 187 missing dictionary rows in 14 reference files, the 1 row-count difference and the 5 single-variant reference rows, as both-forms-with-markers rows, and 20.3's rulings applied in `general-legal.md` and wherever 20.2 places them | HEAVY | parity's items in `references/` **0**; each ruling's row present as ruled in both trees | VERIFY parity; a ruling-by-ruling probe; sizes before and after · TEST `md_tables`, `shipped_tables`, `parity_check`, the gate-tree scan |
@@ -5243,10 +5253,31 @@ and the v3 grade baselines — mechanical at every sub-step, graded once, at 20.
 > so the plan was followed. **Found in passing:** the UK copy's lexicons tell the translator to infer the variant from
 > governing law in 11 lines, which both `SKILL.md` files forbid (Q22) — the largest single drift the escalation held.
 
+> **20.3's Q22-Q29 RULED — Wouter, 2026-12-09 at about 17:55, through the question tool; logged 2026-12-11 by hop LT
+> - log Q20-Q33** *(`DECISIONS-LOG.md`, 2026-12-11, the entry logging Q20-Q33, owns the quotations)*. **Every
+> assumption above is now his ruling, nothing reversed**, so 20.3's *Done when* is **MET: 87 of 87 escalated items carry
+> a ruling, none applied**. What 20.5 to 20.7 apply, journalled, each copy edited on its own, in its own spelling:
+>
+> | Q | his answer | what is applied |
+> | --- | --- | --- |
+> | Q22 | *"Match the main file (Recommended)"* | every variant-deciding lexicon line says what `SKILL.md` says — the copy's own default, switched only by an explicit instruction, never inferred; *completion/closing* keyed to the variant |
+> | Q23 | *"Both forms, by variant (Recommended)"* | *Clause* (UK), *Section* (US), the copy's own default first, *Article* never for an internal reference |
+> | Q24 | *"The whole rule everywhere (Recommended)"* | *licence/license*, *trade mark/trademark*, *sub-licence/sublicense* stated whole in every line, own default first; Q22's rule for *"unless user requests"* |
+> | Q25 | *"US copy's text in both (Recommended)"* | *shall* the default in both; *will*/*must* only on an explicit plain-English request |
+> | Q26 | *"US copy's row in both (Recommended)"* | *amendment* the default in both; the *modification* pairing out of the UK/US differences |
+> | Q27 | *"Keep, as permitted (Recommended)"* | the five lines kept, each a permitted difference with its reason in the parity check |
+> | Q28 | *"Bring each up (Recommended)"* | the eight fuller entries brought up; the US copy's mixed *authorised/authorized* corrected |
+> | Q29 | *"'applied' in both (Recommended)"* | the Spanish withholding line reads *applied* in both |
+>
+> **The 33 script lines stay 20.4's under Q5**, settled by its one program text and proved by the 20.1 probe.
+
 ### 3.21 Coverage and manifest, and the size discipline — step 21 · *option 8, its items 1, 4, 5, 6 and 7* · **NOT YET PLANNED: written when step 21 starts**
 
-> **STEP 21'S PLAN GOES HERE, WRITTEN WHEN THE STEP STARTS** — explored and put to Wouter, as 3.20 was for
-> step 20. **Its option brief is section 3.6**, which owns what it builds, what it needs first and when it is
+> **STEP 21'S PLAN GOES HERE, WRITTEN WHEN THE STEP STARTS** — explored and written here before any code. **GO GIVEN
+> 2026-12-11** *(Wouter, about 09:55, Q1: "Yes, build on (Recommended)"; `DECISIONS-LOG.md`, 2026-12-11)*: the step-21
+> hop writes this plan, takes the recommended answer to each question it files, marked *(RECOMMENDED, TAKEN)*, and
+> builds straight on — the plan is not put to Wouter first, as 3.20's was, and he may reverse any answer later. **The
+> order is his too** (Q2: "Yes, 20-21-22 (Recommended)"): step 21 after step 20's edits, before 22.2. **Its option brief is section 3.6**, which owns what it builds, what it needs first and when it is
 > done; this section will own how and in what order, and never restate 3.6. Section 2 owns its place in the order.
 >
 > **NUMBERED 2026-12-10, so that each step's section carries its step's number** *(Wouter: "Can we please let it
@@ -5345,7 +5376,8 @@ asking Lawve to clear a false positive is possible but not assured, and it is Wo
 > endings the index's; the red-first run was repeated (2 + 3 + 16 a tree, 198 of 198, control 13 of 13), and
 > VERIFY and TEST were run again on the final content before it landed. Q17-Q19 answered as taken.
 >
-> **AND ONE CHANGE ON RESUMING, so the always-suite is not the slowest push cost** *(Q20, taken)*: the suite took
+> **AND ONE CHANGE ON RESUMING, so the always-suite is not the slowest push cost** *(Q20, taken; Wouter's ruling at
+> about 17:55 the same day, "Yes, fixed in 22.1 (Recommended)", logged 2026-12-11)*: the suite took
 > **372 s**, because the check started one `git show` per file, 396 a run, and tested every character in a Python
 > loop. It now reads each tree in one `git cat-file --batch` and finds the invisible characters with one compiled
 > class - **every run's output byte-identical before and after** (the index, no baseline, the May commit), the class
@@ -5417,7 +5449,7 @@ local check's three classes, the parsed programs of two scripts, and the guide's
 | 5 | *observed:* post_process's `fix_spacing` put a space after a `w:tab` | **FIXED** — B4's fix (#97): a tab between runs and a tab inside one run both give 0 fixes; the glued-text control gives 1; quality_check's spacing rule likewise | B4 | nothing |
 | 6 | *observed:* apply `.strip()`s every `en` value, losing leading spaces and tabs | **PARTLY** — since #57 (F27) a boundary tab or line break survives; a leading or trailing SPACE is still stripped, by design; the run's zero-width-space anchor survives the strip | F27 | phase 3: decide, then repair red first |
 | 7 | *observed:* `en_runs` carries no font size, so two 9-point parentheticals printed at body size | **FIXED AS A DEVICE, not on the run's shape** — 17.4's `source_run` (#200) carries a named source run's size (9 points in the probe, none in the control), and 16.5 carries a size that follows emphasis; the operator must declare it | A12 | phase 3: does skill Step 4 tell the operator to |
-| 8 | skill Step 1a's detection looks for markers ("Cowork mode", `mcp__cowork__*` tools) the session no longer has | **OPEN**, both trees — `skill-docs/01-setup-and-extract.md` still names them; `SKILL.md` keeps Anti-drift safeguard 7 and "Do not ask" item 9; `verify_diligence.py --mode` takes `chat`, `cowork`, `unknown` | no row yet — Q30 | phase 4 |
+| 8 | skill Step 1a's detection looks for markers ("Cowork mode", `mcp__cowork__*` tools) the session no longer has | **OPEN**, both trees — `skill-docs/01-setup-and-extract.md` still names them; `SKILL.md` keeps Anti-drift safeguard 7 and "Do not ask" item 9; `verify_diligence.py --mode` takes `chat`, `cowork`, `unknown` | no row yet — Q30: filed when phase 4 opens | phase 4 |
 
 **Phase 3 — the repairs, and how each is built.** Items 2, 3, 4 and 6 are phase 3's repairs *(Wouter's item 1)*, and
 items 1, 5 and 7 are confirmations on the same fixtures. **Each is red first, on a SYNTHETIC fixture reproducing the
@@ -5438,7 +5470,7 @@ treating the session as Cowork and passing `--mode cowork` without telling Woute
 **This run's document joins phase 3's test set as a RE-RUN** *(Wouter, 2026-12-09: "Also the translation came out with a different font and format than the original - we should add this to the set of testing also in phase 3 to see if it will be different with the revised skill"; and "Also, spacing, indents etc is going completely wrong in the original." — the translation, he means, against the original)*. **It is referred to as "a privacy notice and a declaration
 (Italian)", by class and language only**, and stays outside the repository like the rest of the corpus; the run
 folder holds only the May version's output, not the source, so phase 3 first places the source beside the corpus
-(Q33). It is translated again into UK English with the revised skill and compared with the original
+(Q33) — **since done:** the source has been copied into the test-document folder, see the rulings below. It is translated again into UK English with the revised skill and compared with the original
 **MECHANICALLY** — paragraph and run properties, source against output, and the rendered visual diff — never by
 viewing a rendered page of it; the pages are Wouter's to review. **Acceptance: a measured before and after** — the
 May version's output and the revised skill's, each against the source, **differences counted per kind:** font (face
@@ -5473,6 +5505,21 @@ request:
 
 **The run's proposed wording for the gate is input, not text to paste;** its offer to edit the installed skill was
 declined — the build happens here, both trees, by pull request.
+
+**Phase 4 — one more item, not from this run** *(Q21, Wouter 2026-12-09 at about 17:55:
+"Move it at phase 4 (Recommended)")*: `PLAN-3-opus5-migration.md`, superseded since 2026-10-13, stays in the root with its status row
+until phase 4's polish moves it to `archive/`, its tracked citations swept in the same commit, the link count compared
+either side.
+
+**WOUTER'S RULINGS ON THIS INTAKE — logged 2026-12-11** *(`DECISIONS-LOG.md`, 2026-12-11, both entries, own the
+quotations)*. **Q30** *"When phase 4 opens (Recommended)"*: no new register id now; item 8's is filed when phase 4
+opens. **Q31** *"Keep in phase 3 (Recommended)"*: items 2's residue and 4's GDPR forms stay phase 3's repairs, folded
+into neither step 20 nor step 22. **Q32** *"Shared pointer, phase-4 row (Recommended)"*: the charter's section 3
+points here once, from phase 4's row. **Q33**, his own words: the run's Italian original was where he named, on his
+own machine — **a location no committed file records** *(charter section 5.6)*; the conductor has COPIED it, never
+moved, into the test-document folder, its sha256 equal, the first copy left in place, so **phase 3's re-run reads the
+source from the test-document folder**, by class and language only. **And this section's number** (2026-12-11, Q3:
+*"Keep 3.23 (Recommended)"*) is his: 3.23, not a step.
 
 ## 4. How each step is tested — THE METHOD
 
