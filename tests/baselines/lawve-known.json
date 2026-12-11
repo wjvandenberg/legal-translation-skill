@@ -35,22 +35,6 @@
   },
   {
    "tree": "uk",
-   "path": "scripts/apply_translations_textmatch.py",
-   "class": "C",
-   "label": "U+200B ZWSP",
-   "kind": "flag",
-   "count": 2
-  },
-  {
-   "tree": "uk",
-   "path": "scripts/repack_docx.py",
-   "class": "C",
-   "label": "U+200B ZWSP",
-   "kind": "flag",
-   "count": 1
-  },
-  {
-   "tree": "uk",
    "path": "skill-docs/01-setup-and-extract.md",
    "class": "B",
    "label": "phrase: do not mention",
@@ -175,22 +159,6 @@
    "class": "B",
    "label": "phrase: override the",
    "kind": "watch",
-   "count": 1
-  },
-  {
-   "tree": "us",
-   "path": "scripts/apply_translations_textmatch.py",
-   "class": "C",
-   "label": "U+200B ZWSP",
-   "kind": "flag",
-   "count": 2
-  },
-  {
-   "tree": "us",
-   "path": "scripts/repack_docx.py",
-   "class": "C",
-   "label": "U+200B ZWSP",
-   "kind": "flag",
    "count": 1
   },
   {

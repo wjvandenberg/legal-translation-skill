@@ -194,7 +194,7 @@ def _is_prose_part(name):
 # defect. The character has no width, so removing it moves nothing on the page.
 # CHARACTER DATA ONLY: an attribute value is in no reading, and a bookmark or
 # style name must still match what refers to it. Both character references count.
-_ZWSP = '​'.encode('utf-8')
+_ZWSP = '\u200b'.encode('utf-8')
 _ZWSP_REF_RE = re.compile(rb'&#(?:0*8203|[xX]0*200[bB]);')
 _CHARDATA_RE = re.compile(rb'>([^<]+)<')
 

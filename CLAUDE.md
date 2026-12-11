@@ -175,7 +175,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | phase | what | status | blocked on |
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
-| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: STEPS 3–21 CLOSED** — 13 but for the runtime problem, open until phase 3's timing; 20 at 20.8, but for its graded run, carried to phase 3 · claim audit cut · 21 at 21.4, 12-11 · 22 APPROVED, 3.22; 22.1 DONE — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
+| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: STEPS 3–21 CLOSED** — 13 but for the runtime problem, open until phase 3's timing; 20 at 20.8, but for its graded run, carried to phase 3 · claim audit cut · 21 at 21.4, 12-11 · 22 APPROVED, 3.22; 22.1-22.2 DONE — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
 | **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **NOT STARTED**; its plan written when it starts | phase 2 |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED**; phase 3's and 4's intake from the 2026-12-09 Cowork run: build plan 3.23 | phase 3 |
 | **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
@@ -578,21 +578,20 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-11, HOP LT - 21, SUB-STEP 21.4: STEP 21 CLOSED
+### HANDOFF — 2026-12-11, HOP LT - 21, SUB-STEP 22.2: THE SCRIPTS' ZERO-WIDTH SPACES ESCAPED
 
-**PURPOSE: MET** — goal (iv) built: every shipped file has a size ceiling (21.2); each tree's `manifest.json`
-lists its 198 files and one version (21.3); `extract_paragraphs.py` checks the install against it at skill Step 1 and
-a cut, changed or missing file STOPS (21.4, 64 checks, 64 red on main); W1, W2, Q1 closed; the step's ONE full run
-on this content (a commit on main means it passed). **NEXT ACTION:** 22.2, per 3.22 of the build plan.
+**PURPOSE: MET for 22.2** — the scripts' three U+200B literals a tree written as the escape, each program proved
+identical (`ast.dump`); 4 known lawve entries gone. Step 21 CLOSED at 21.4 (#238, its full run 153 of 153).
+**NEXT ACTION:** 22.3, the translation guide's 13 zero-width spaces, per 3.22 of the build plan.
 
-**LEARNED:** a full SHA-256 is the listing site's hidden-content flag, so fingerprints are 32 hex digits; the tests
-copy the scripts folder out of its tree, so a MISSING manifest warns and a cut one STOPS (Q26).
+**LEARNED:** a full run now takes about 66 minutes (19:10-20:16) — plan a step's close around it; a full SHA-256
+is the listing site's hidden-content flag, so the manifest's fingerprints are 32 hex digits.
 
 **WHAT A NEW SESSION WOULD GET WRONG:** editing a skill-tree file without `tools/build_manifest.py --write`, the
-manifest staged, its size ceiling and its `baseline-divergences.json` hash re-recorded — the push fails; treating
-the install check as proved in the real host (phase 3 records it); a `Step-Closed:` line before the house fix (Q16).
+manifest staged, its size ceiling and its `baseline-divergences.json` hash re-recorded — the push fails (the
+helper `temp/s1211_tree_books.py` does all three); a `Step-Closed:` line before the house fix (Q16).
 
 **Open, none blocking:** Q16-Q26 of 12-11; Wouter's ~12:20 quick-check ruling not in DECISIONS-LOG or 5.2 (refused
-twice); step 20's graded run first in phase 3 (Q18); the three stale house copies, own hop; 19.7's four findings;
-PLAN-3 to `archive/` at phase 4 (Q21); 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render
-arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; Q1-Q5, Q1-Q3 of 11-30; L2; 17.4's six rows; corpus pages.
+twice); step 20's graded run first in phase 3 (Q18); the install check's verdict in the real host (phase 3); the
+three stale house copies; 19.7's four findings; PLAN-3 to `archive/` at phase 4 (Q21); 14 Avoid phrases a tree
+(Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; L2.

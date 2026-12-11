@@ -1350,7 +1350,7 @@ def _norm_ortho_text(s):
     Handles the hybrid bookends correctly."""
     if not s:
         return ''
-    return s.replace('​', '').strip()
+    return s.replace('\u200b', '').strip()
 
 def _tc_text(elem):
     """Rev28: concatenate <w:t> + <w:delText> content inside elem (any
@@ -1418,7 +1418,7 @@ def _absorb_whitespace_only_tc_wrappers(orig_p):
         text = _tc_text(child)
         if not text:
             continue
-        if '​' in text:
+        if '\u200b' in text:
             continue  # ZWSP-only or ZWSP-bearing — leave alone
         if text.strip():
             continue  # Has non-whitespace content — leave alone
