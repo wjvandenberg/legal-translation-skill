@@ -75,6 +75,63 @@ def _check_self_integrity():
 
 _check_self_integrity()
 
+def _verify_install():
+    """Check every file of the installed skill against its manifest.json, at the start of skill Step 1.
+
+    The host's install pipeline has been observed cutting files at fixed byte positions. A script can
+    carry its own end-of-file marker (the check above); a Markdown file cannot, so the skill ships a
+    manifest naming every file's length and fingerprint. A file that is cut, changed or missing STOPS
+    the run (exit 3): re-install. This check cannot repair an install; it only shows one is damaged.
+    What is hashed: trailing NUL bytes dropped; SKILL.md from the line after its front matter, the
+    block a listing site may rewrite; the first 32 hex digits of the SHA-256.
+    """
+    import hashlib
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    path = os.path.join(root, 'manifest.json')
+    if not os.path.exists(path):
+        print("[skill] WARNING: no manifest.json beside the skill - the install cannot be verified. "
+              "If this is an installed skill, re-install it from the .skill / .zip archive.", file=sys.stderr)
+        return
+    bad = []
+    try:
+        with open(path, 'rb') as f:
+            manifest = json.loads(f.read().decode('utf-8'))
+        entries = manifest['entries']
+        if manifest.get('end') != 'MANIFEST COMPLETE' or manifest.get('files') != len(entries):
+            raise ValueError('manifest incomplete')
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        bad.append('manifest.json (cut or unreadable)')
+        entries, manifest = {}, {}
+    for rel in sorted(entries):
+        try:
+            with open(os.path.join(root, *rel.split('/')), 'rb') as f:
+                data = f.read().rstrip(b'\0')
+        except OSError:
+            bad.append(rel + ' (missing)')
+            continue
+        if rel == 'SKILL.md':
+            m = re.match(rb'---\r?\n.*?\r?\n---\r?\n', data, re.S)
+            if m:
+                data = data[m.end():]
+        want = entries[rel]
+        if len(data) != want.get('bytes') or hashlib.sha256(data).hexdigest()[:32] != want.get('sha256_32'):
+            bad.append(rel + (' (shorter: cut)' if len(data) < want.get('bytes', 0) else ' (changed)'))
+    label = f"version {manifest.get('version', '?')}, tree {manifest.get('tree_id', '?')}"
+    if bad:
+        msg = ("\n" + "=" * 60 + "\n"
+               "[skill] FILE INTEGRITY CHECK FAILED — the install does not match its manifest.\n"
+               f"  {label}: {len(bad)} of {len(entries) or '?'} file(s) differ or are missing:\n"
+               + "".join(f"    {b}\n" for b in bad[:12])
+               + (f"    ... and {len(bad) - 12} more\n" if len(bad) > 12 else "")
+               + "  Re-install the skill from the .skill / .zip archive. This check cannot\n"
+               "  repair the install; it shows that the host's install cut or changed it.\n"
+               + "=" * 60 + "\n")
+        print(msg, file=sys.stderr)
+        sys.exit(3)
+    print(f"[skill] install verified: {len(entries)} of {len(entries)} files match the manifest ({label}).",
+          file=sys.stderr)
+
+
 W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 
 # ECMA-376 ST_OnOff lexical space: true|false|1|0|on|off (case-insensitive).
@@ -1292,6 +1349,8 @@ if __name__ == '__main__':
         except (AttributeError, ValueError):
             pass
     _check_self_integrity()
+    # Every file of the install against its manifest, before the arguments are read - so no --help hides it.
+    _verify_install()
     if len(sys.argv) != 3:
         print("Usage: extract_paragraphs.py <input.docx|document.xml> <output.json>")
         print()

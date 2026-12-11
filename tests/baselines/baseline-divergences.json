@@ -7,15 +7,15 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "build/21-3-manifest",
-   "commit_subject": "Sub-step 21.3 - the manifest and one version: each tree lists its files, their fingerprints and its version in manifest.json, the 199th file",
-   "sha256_now": "cec13817e1c55aba89a3c64c3eafd32c4a9d1756f94b13eec4faeebc498a9a0c"
+   "changed_by": "build/21-4-install-check",
+   "commit_subject": "Sub-step 21.4 - the install check: every file of the skill checked against its manifest at skill Step 1, a cut install STOPS",
+   "sha256_now": "6df5d04b129b16fb07cb467e3262b8661f94c550d5b52aede3f0dd57ced20263"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "build/21-3-manifest",
-   "commit_subject": "Sub-step 21.3 - the manifest and one version: each tree lists its files, their fingerprints and its version in manifest.json, the 199th file",
-   "sha256_now": "89117717acf2a08078e02b5417e04808cb3e15a2e42060a43eace8f1409b08a1"
+   "changed_by": "build/21-4-install-check",
+   "commit_subject": "Sub-step 21.4 - the install check: every file of the skill checked against its manifest at skill Step 1, a cut install STOPS",
+   "sha256_now": "cc6bc077291f54c362d3878300471587effb21863f3e7a3025f5e1db8c43c734"
   },
   "uk/SKILL.md": {
    "changed_by": "build/21-2-size-budget",
@@ -33,9 +33,9 @@
    "sha256_now": "c83cb1d04e5b6a3fd9952ee7331ad588f6f606b3478f719a4a3412ccd773ef3a"
   },
   "uk/scripts/extract_paragraphs.py": {
-   "changed_by": "feature/step18-6",
-   "commit_subject": "Step 18.6 - a ruby annotation named by extraction and its loss blocked by the delivered check as layout/ruby, the repair declared; both trees",
-   "sha256_now": "57ffd0a9e1fd53db6e17b20fdc3e59bf952e946c196f1a09294c45869861e9f0"
+   "changed_by": "build/21-4-install-check",
+   "commit_subject": "Sub-step 21.4 - the install check: every file of the skill checked against its manifest at skill Step 1, a cut install STOPS",
+   "sha256_now": "682a19e6ff8beb91bf464a49298948a4d98dd574b2b02044ff781e79a5cc2077"
   },
   "uk/scripts/post_process.py": {
    "changed_by": "build/20-4-scripts-one-text",
@@ -88,9 +88,9 @@
    "sha256_now": "b65f3f3791fe390c374378f0ac262b3c01229959a470a54a087e7764679c2ba7"
   },
   "uk/skill-docs/01-setup-and-extract.md": {
-   "changed_by": "feature/step14-9-3-step-4-rules",
-   "commit_subject": "Step 14.9.3 - skill Step 4's rules say what is true: a lone tracked change, seams without whitespace, tabs and breaks, the WARN, one date rule (F2, F3, F14, F18, F32, F4, F8)",
-   "sha256_now": "08451e6f7592874f72e60de08d78bbd5a6a8d1516f7d3a9522d5265d6c1556ab"
+   "changed_by": "build/21-4-install-check",
+   "commit_subject": "Sub-step 21.4 - the install check: every file of the skill checked against its manifest at skill Step 1, a cut install STOPS",
+   "sha256_now": "b53f931448568936ca8f22a28eb82659c21255a2978874415bdf1988c0de6f42"
   },
   "uk/skill-docs/04b-translate-gates.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -133,9 +133,9 @@
    "sha256_now": "c83cb1d04e5b6a3fd9952ee7331ad588f6f606b3478f719a4a3412ccd773ef3a"
   },
   "us/scripts/extract_paragraphs.py": {
-   "changed_by": "feature/step18-6",
-   "commit_subject": "Step 18.6 - a ruby annotation named by extraction and its loss blocked by the delivered check as layout/ruby, the repair declared; both trees",
-   "sha256_now": "0cda5d1a577c80ae60c344f745f6f698c52e0bce99c7a496df4c08769b1133d2"
+   "changed_by": "build/21-4-install-check",
+   "commit_subject": "Sub-step 21.4 - the install check: every file of the skill checked against its manifest at skill Step 1, a cut install STOPS",
+   "sha256_now": "05827e31039d0c4266bf0a5fb0f05f1304c3c1d5955fd584fb9689f5d045c460"
   },
   "us/scripts/post_process.py": {
    "changed_by": "build/20-4-scripts-one-text",
@@ -188,9 +188,9 @@
    "sha256_now": "ca21036a388fce7874d935297aa1d01c24a780f83a22339846ed653d4b66cb6b"
   },
   "us/skill-docs/01-setup-and-extract.md": {
-   "changed_by": "feature/step14-9-3-step-4-rules",
-   "commit_subject": "Step 14.9.3 - skill Step 4's rules say what is true: a lone tracked change, seams without whitespace, tabs and breaks, the WARN, one date rule (F2, F3, F14, F18, F32, F4, F8)",
-   "sha256_now": "08451e6f7592874f72e60de08d78bbd5a6a8d1516f7d3a9522d5265d6c1556ab"
+   "changed_by": "build/21-4-install-check",
+   "commit_subject": "Sub-step 21.4 - the install check: every file of the skill checked against its manifest at skill Step 1, a cut install STOPS",
+   "sha256_now": "b53f931448568936ca8f22a28eb82659c21255a2978874415bdf1988c0de6f42"
   },
   "us/skill-docs/04b-translate-gates.md": {
    "changed_by": "feature/step19-1",
