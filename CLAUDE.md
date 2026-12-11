@@ -175,7 +175,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | phase | what | status | blocked on |
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
-| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: STEPS 3–20 CLOSED** — 13 but for the runtime problem, open until phase 3's timing; 20 at 20.8, but for its graded run, carried to phase 3 · claim audit cut · 21 GO 12-11, not begun · 22 APPROVED, 3.22; 22.1 DONE — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
+| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: STEPS 3–20 CLOSED** — 13 but for the runtime problem, open until phase 3's timing; 20 at 20.8, but for its graded run, carried to phase 3 · claim audit cut · 21 PLANNED 12-11 in 3.21, 21.2-21.4 next · 22 APPROVED, 3.22; 22.1 DONE — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
 | **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **NOT STARTED**; its plan written when it starts | phase 2 |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED**; phase 3's and 4's intake from the 2026-12-09 Cowork run: build plan 3.23 | phase 3 |
 | **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
@@ -578,21 +578,20 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-11, HOP LT - 20.8: STEP 20 CLOSED, BUT FOR ITS GRADED RUN — DOCUMENTS ONLY, NO CODE
+### HANDOFF — 2026-12-11, HOP LT - 21, SUB-STEP 21.1: STEP 21 PLANNED — DOCUMENTS ONLY, NO CODE
 
-**PURPOSE: MET, but for the graded run** — parity PASS, 0 known; the probe 0 of 26, untraced 0, controls fired;
-V1, C21, U1, F34 closed, Q1 re-stated to step 21; the 7c residue 184 of 1,762 (459 of 1,919 at 20.2), Q17; the
-step's ONE full run on this content (a commit on main means it passed). **NEXT ACTION:** step 21 — its plan into
-3.21 from 3.6, then build, under Wouter's go of 2026-12-11.
+**PURPOSE: MET for 21.1** — step 21's plan is written into 3.21 of the build plan from its brief in 3.6, four
+sub-steps; Q19-Q25 filed, each the recommended answer TAKEN under Wouter's go of 2026-12-11. **NEXT ACTION:** 21.2,
+the size discipline and Q15's four `SKILL.md` lines, then 21.3 (the manifest) and 21.4 (the install check, the close).
 
-**LEARNED:** the step-close push check reads every root plan as live, so PLAN-3 (kept by Q21) refuses every close —
-no `Step-Closed:` line here (Q16); the house checker's fix is a house session's, a step closing in ONE plan.
+**LEARNED:** nine files per tree are past the only observed cut (55,466) and three past 126,865 — the scripts
+grew threefold in phase 2 — so the size discipline cannot be restored by trimming; detection is the protection.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** treating step 20 as fully graded — its graded run (Q18) runs FIRST in phase
-3; and adding a `Step-Closed:` line to a close before that house fix lands, which the push refuses.
+**WHAT A NEW SESSION WOULD GET WRONG:** reading item 1 as "shrink the files" (Q19); treating step 20 as fully graded
+(its graded run, Q18, runs FIRST in phase 3); adding a `Step-Closed:` line before the house fix lands (Q16).
 
-**Open, none blocking:** Q16-Q18 of 20.8; Wouter's ~12:20 quick-check ruling not in DECISIONS-LOG or 5.2 (refused
-twice; the conductor's at 20:00); Q14-Q15 of 20.7 and Q10-Q12 of 20.6, taken; Q23's SKILL.md lines to step 21 (Q15);
-the three stale house copies, own hop; 19.7's four findings, after 22 if the clock allows; PLAN-3 to `archive/` at
-phase 4 (Q21); 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5
-of 11-23; Q1-Q11 of 11-24; Q1-Q5, Q1-Q3 of 11-30; L2; 17.4's six rows (phase 3); corpus pages; F18, F30.
+**Open, none blocking:** Q16-Q25 of 12-11; Wouter's ~12:20 quick-check ruling not in DECISIONS-LOG or 5.2 (refused
+twice); Q14-Q15 of 20.7 and Q10-Q12 of 20.6, taken; the three stale house copies, own hop; 19.7's four findings,
+after 22 if the clock allows; PLAN-3 to `archive/` at phase 4 (Q21); 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02;
+11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; Q1-Q5, Q1-Q3 of 11-30; L2; 17.4's
+six rows (phase 3); corpus pages; F18, F30.
