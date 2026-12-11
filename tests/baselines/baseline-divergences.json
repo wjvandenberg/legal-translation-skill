@@ -7,15 +7,15 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "build/21-4-install-check",
-   "commit_subject": "Sub-step 21.4 - the install check: every file of the skill checked against its manifest at skill Step 1, a cut install STOPS",
-   "sha256_now": "6df5d04b129b16fb07cb467e3262b8661f94c550d5b52aede3f0dd57ced20263"
+   "changed_by": "build/22-2-scripts-zwsp",
+   "commit_subject": "Sub-step 22.2 - the scripts' zero-width spaces written as the escape: three literals a tree, the parsed programs identical",
+   "sha256_now": "2391eced2afc3b91940a868ef2dd3d7d139b574c0ea649ecbc102604878d27b0"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "build/21-4-install-check",
-   "commit_subject": "Sub-step 21.4 - the install check: every file of the skill checked against its manifest at skill Step 1, a cut install STOPS",
-   "sha256_now": "cc6bc077291f54c362d3878300471587effb21863f3e7a3025f5e1db8c43c734"
+   "changed_by": "build/22-2-scripts-zwsp",
+   "commit_subject": "Sub-step 22.2 - the scripts' zero-width spaces written as the escape: three literals a tree, the parsed programs identical",
+   "sha256_now": "efe06183302c539ab81f9896b03edbfa1455c67482916ac3210fae3e3156d82b"
   },
   "uk/SKILL.md": {
    "changed_by": "build/21-2-size-budget",
@@ -23,9 +23,9 @@
    "sha256_now": "2fee3326b1a74aaf5e83ca0aa6f2f5d039998d16ef129b09cfbcb2d51ef9f763"
   },
   "uk/scripts/apply_translations_textmatch.py": {
-   "changed_by": "build/20-4-scripts-one-text",
-   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
-   "sha256_now": "8a0a5330ad930585f97898b2cc631c9cc8a13c6ef56058925c1344f236f7e560"
+   "changed_by": "build/22-2-scripts-zwsp",
+   "commit_subject": "Sub-step 22.2 - the scripts' zero-width spaces written as the escape: three literals a tree, the parsed programs identical",
+   "sha256_now": "f58f3680505ba6c271b84f5beb59e081bc9abc4554a43f5c9be45dc15cbbc016"
   },
   "uk/scripts/clean_conversion_artifacts.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",
@@ -48,9 +48,9 @@
    "sha256_now": "d75bdb47171db49b03850e5289ca4883bca2a215ae5f8814d3abe36c68d9bc53"
   },
   "uk/scripts/repack_docx.py": {
-   "changed_by": "feature/step18-6",
-   "commit_subject": "Step 18.6 - a ruby annotation named by extraction and its loss blocked by the delivered check as layout/ruby, the repair declared; both trees",
-   "sha256_now": "98f48f06e2eb493206aeb161f76cd53b5d663ae63439a33d2c332f3eb6a4adac"
+   "changed_by": "build/22-2-scripts-zwsp",
+   "commit_subject": "Sub-step 22.2 - the scripts' zero-width spaces written as the escape: three literals a tree, the parsed programs identical",
+   "sha256_now": "6e3da7755bc020a10af624ddf99be20d4ef4e84ddcdfb68dfa9862d380e321f2"
   },
   "uk/scripts/source_language_markers.py": {
    "changed_by": "feature/step14-9-7-language-widenings",
@@ -123,9 +123,9 @@
    "sha256_now": "787092f859752cbe03732bae6351623d8e3653e86bc3cf44f912a139d0611e26"
   },
   "us/scripts/apply_translations_textmatch.py": {
-   "changed_by": "build/20-4-scripts-one-text",
-   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
-   "sha256_now": "c5efa50d492c1c2e10ff9bb817ffe966d8365ad1ab114d3b6ed19927d030c280"
+   "changed_by": "build/22-2-scripts-zwsp",
+   "commit_subject": "Sub-step 22.2 - the scripts' zero-width spaces written as the escape: three literals a tree, the parsed programs identical",
+   "sha256_now": "a9a7be286ef0bd58ed8873703d79d9f1a9dc6c2793584e1f655fef648e44a308"
   },
   "us/scripts/clean_conversion_artifacts.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",
@@ -148,9 +148,9 @@
    "sha256_now": "7930cd177dcfec03fdd0f69fe1e751c648982bb87f722e324600c50aa48a73c8"
   },
   "us/scripts/repack_docx.py": {
-   "changed_by": "feature/step18-6",
-   "commit_subject": "Step 18.6 - a ruby annotation named by extraction and its loss blocked by the delivered check as layout/ruby, the repair declared; both trees",
-   "sha256_now": "27a3ce3a152fb6389b7d9d3d70e5f3dde9745a70ed03522dfad57e4da983033f"
+   "changed_by": "build/22-2-scripts-zwsp",
+   "commit_subject": "Sub-step 22.2 - the scripts' zero-width spaces written as the escape: three literals a tree, the parsed programs identical",
+   "sha256_now": "780a5d68338199fccb4aae20af0c9dc261838b88659f326f40687329844b5949"
   },
   "us/scripts/source_language_markers.py": {
    "changed_by": "feature/step14-9-7-language-widenings",
