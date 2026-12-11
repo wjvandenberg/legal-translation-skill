@@ -349,9 +349,9 @@ sub-lexicon `german-taxes.md`.
 |---|---|
 | DEFINITIONEN UND AUSLEGUNG | DEFINITIONS AND INTERPRETATION |
 | KAUF UND ÜBERTRAGUNG | SALE AND TRANSFER |
-| VOLLZUG | COMPLETION |
+| VOLLZUG | COMPLETION (UK default) / CLOSING (US) |
 | GARANTIEN | REPRESENTATIONS AND WARRANTIES |
-| FREISTELLUNG | INDEMNIFICATION |
+| FREISTELLUNG | INDEMNITY (UK default) / INDEMNIFICATION (US) |
 | HAFTUNGSBESCHRÄNKUNGEN | LIMITATIONS ON LIABILITY |
 | VERTRAULICHKEIT | CONFIDENTIALITY |
 | ALLGEMEINE BESTIMMUNGEN | MISCELLANEOUS |
@@ -373,7 +373,7 @@ sub-lexicon `german-taxes.md`.
 ## Notes
 
 - **"Completion" vs "Closing"**: UK practice uses "completion"; US practice uses "closing".
-  Default to UK unless the document context or governing law indicates US style.
+  Default to UK English. Only switch to US on an explicit user instruction in the original prompt (e.g. 'use US English'); do NOT infer from governing law, audience, or jurisdiction.
 
 - **"Gesellschafterdarlehen"**: Under German insolvency law (§ 39 InsO), shareholder loans
   are automatically subordinated in insolvency. This is different from contractual
@@ -429,8 +429,9 @@ sub-lexicon `german-taxes.md`.
   Prokura" / "joint Prokura" and add an explanatory note where needed.
 
 - **"Vorsorgevollmacht"**: A health-care/incapacity-planning POA. Translate as
-  "enduring power of attorney" (UK) or "lasting power of attorney" (England/Wales after
-  2007). Do not translate as "advance directive" — that is a different instrument.
+  "enduring power of attorney" (UK default) / "lasting power of attorney" (England/Wales
+  after 2007) or "durable power of attorney" (US). Do not translate as "advance
+  directive" — that is a different instrument.
 
 - **"Stimmrechtsvollmacht"**: Translate as "voting proxy" (NOT "voting power of
   attorney"). The function — attendance and voting at a meeting — dictates the English

@@ -209,7 +209,7 @@ IT-specific service schedules.
 | limitación de responsabilidad | limitation of liability |
 | tope de responsabilidad | liability cap |
 | daños excluidos / indirectos / consecuenciales | excluded losses / indirect and consequential damages |
-| indemnización | indemnity |
+| indemnización | indemnification (US default) / indemnity (UK) |
 | periodo de garantía | warranty period |
 | responsabilidad por vicios / defectos | defects liability |
 | seguro de responsabilidad civil profesional | professional indemnity insurance |

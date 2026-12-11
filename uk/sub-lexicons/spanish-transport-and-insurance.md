@@ -165,7 +165,7 @@ correct English equivalents.
 | período de cobertura | policy period / period of cover |
 | siniestro | claim / loss |
 | declaración de siniestro / aviso de siniestro | notice of claim / loss notification |
-| indemnización | indemnity / claim payment |
+| indemnización | indemnity (both variants) / claim payment |
 | peritaje / valoración de daños | loss adjustment / survey |
 | perito (de seguros) | loss adjuster / surveyor |
 | subrogación | subrogation |

@@ -16,7 +16,7 @@ Covers the electricity, gas, heat and renewable sectors, O&G, regulatory framewo
 | Urząd Regulacji Energetyki (URE) | Energy Regulatory Office |
 | Prezes URE | President of the Energy Regulatory Office |
 | Ministerstwo Klimatu i Środowiska | Ministry of Climate and Environment |
-| koncesja | license / concession |
+| koncesja | license (US default) / licence (UK) / concession |
 | taryfa | tariff |
 | zatwierdzenie taryfy | tariff approval |
 | obowiązek sprzedaży zrealizowany na giełdzie | exchange mandatory-sale obligation |

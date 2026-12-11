@@ -98,8 +98,8 @@ legal terms to their correct English equivalents.
 
 ## Notes
 
-- **"Marca" spelling**: Use "trade mark" (two words, UK) or "trademark" (one word, US)
-  depending on target audience. Default to US (one word: trademark).
+- **"Marca" spelling**: Use "trademark" (one word, US default) or "trade mark" (two words, UK)
+  under --variant uk. Default to US (one word: trademark).
 - **"Propiedad intelectual" vs "propiedad industrial"**: In Spain, "propiedad intelectual"
   technically covers copyright and related rights, while "propiedad industrial" covers
   patents, trade marks, designs, etc. This differs from the common law use of "intellectual
@@ -214,7 +214,7 @@ correct English equivalents.
 | Spanish | English |
 |---|---|
 | OBJETO / ALCANCE DE LOS SERVICIOS | SCOPE OF SERVICES |
-| DERECHO DE USO / LICENCIA | RIGHT OF USE / LICENSE |
+| DERECHO DE USO / LICENCIA | RIGHT OF USE / LICENSE (US default) / LICENCE (UK) |
 | NIVELES DE SERVICIO | SERVICE LEVELS |
 | ALOJAMIENTO E INFRAESTRUCTURA | HOSTING AND INFRASTRUCTURE |
 | MANTENIMIENTO Y SOPORTE | MAINTENANCE AND SUPPORT |
@@ -226,9 +226,9 @@ correct English equivalents.
 
 ## Notes
 
-- **"Licencia"**: Spanish uses "licencia" for both noun and verb. UK English uses
-  "licence" (noun) / "license" (verb). US English uses "license" for both. Default
-  to US "license" (single form covers both noun and verb in US).
+- **"Licencia"**: Spanish uses "licencia" for both noun and verb. US English uses
+  "license" for both noun and verb (the default); UK English uses "licence" (noun) /
+  "license" (verb). Default to US "license" (single form covers both noun and verb in US).
 - **"Encargado del tratamiento"**: The Spanish LOPDGDD term for data processor.
   Under EU GDPR, this is a "processor" (Art. 4(8)).
 - **AEPD**: Agencia Española de Protección de Datos — the Spanish data protection

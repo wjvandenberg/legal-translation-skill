@@ -96,7 +96,7 @@ technology legal terms to their correct English equivalents.
 | Japanese | English |
 |---|---|
 | 定義 | DEFINITIONS |
-| 実施許諾 | GRANT OF LICENCE / LICENSE |
+| 実施許諾 | GRANT OF LICENCE (UK default) / GRANT OF LICENSE (US) |
 | 実施料 | ROYALTIES |
 | 知的財産権の帰属 | OWNERSHIP OF IP |
 | 秘密保持 | CONFIDENTIALITY |

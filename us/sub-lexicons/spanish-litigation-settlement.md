@@ -52,7 +52,7 @@ variants where relevant.
 | intervención de terceros | third-party intervention | |
 | litisconsorcio | joinder of parties | |
 | emplazamiento / citación | summons | |
-| contestación a la demanda | answer / defense | |
+| contestación a la demanda | answer / defense (US default) / defence (UK) | |
 | reconvención | counterclaim | |
 | audiencia previa | preliminary hearing | Case-management hearing in ordinary procedure |
 | juicio | trial / main hearing | |
@@ -210,7 +210,7 @@ variants where relevant.
 | concesiones recíprocas | mutual concessions | Essential for transacción under Art. 1809 |
 | pacto de no pedir / pactum de non petendo | pactum de non petendo | Covenant not to sue |
 | cláusula penal | penalty clause | Civil Code Arts. 1152–1155 |
-| indemnización | indemnity / damages | |
+| indemnización | indemnification (US default) / indemnity (UK) / damages | |
 | daños y perjuicios | damages (all losses) | |
 | daño emergente / lucro cesante | actual loss / lost profits | |
 | daños morales | moral / non-pecuniary damages | |

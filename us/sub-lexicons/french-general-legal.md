@@ -65,8 +65,8 @@ This file grows over time as new translations are performed.
 | French | English |
 |---|---|
 | Article (internal) | Section (US default) / Clause (UK) |
-| Article (legislation) | Article / Section |
-| Annexe | Schedule (US/UK) / Annex (EU/international) |
+| Article (legislation) | Article / Section (both variants) |
+| Annexe | Exhibit (US default) / Schedule (UK; also US) / Annex (EU/international) |
 | Préambule | Recital |
 | ci-dessus / ci-après | above / below |
 | le présent acte / le présent contrat | this Deed / this Agreement |

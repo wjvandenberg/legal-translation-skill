@@ -316,7 +316,7 @@ Note: Acronyms are standard in Finnish legal writing; expand on first mention in
 | oikeudenkäymiskaari (OK) | Finnish Code of Judicial Procedure |
 | summaarinen riita-asia | summary civil matter (for undisputed claims) |
 | ennakkopäätös | precedent ruling / Supreme Court prejudicate |
-| vastine | answer / defense |
+| vastine | answer / defense (US default) / defence (UK) |
 | vastaaja | respondent / defendant |
 | kanne | claim / action |
 | suullinen käsittely | oral hearing |

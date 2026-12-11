@@ -55,7 +55,7 @@ German procedure is governed by the Zivilprozessordnung (ZPO), Strafprozessordnu
 | Zivilprozessordnung (ZPO) | Code of Civil Procedure | |
 | Klage / Klageschrift | claim / statement of claim | |
 | Klagezustellung | service of the claim | |
-| Klageerwiderung | defence / response to claim | |
+| Klageerwiderung | defence (UK default) / defense (US) / response to claim | |
 | Replik | reply | |
 | Duplik | rejoinder | |
 | Termin zur mündlichen Verhandlung | oral hearing | |
@@ -232,8 +232,8 @@ German procedure is governed by the Zivilprozessordnung (ZPO), Strafprozessordnu
 | Verzicht / Anspruchsverzicht | waiver / release | |
 | Generalverzicht / Abgeltungsklausel | general release / full and final settlement clause | |
 | Erledigung aller Ansprüche | full and final settlement | |
-| Freistellung / Freihaltung | indemnity / hold harmless | |
-| Schadloshaltung | indemnification | |
+| Freistellung / Freihaltung | indemnity (UK default) / indemnification (US) / hold harmless | |
+| Schadloshaltung | indemnity (UK default) / indemnification (US) | |
 | Ausgleichszahlung | equalisation / balancing payment | |
 | gegenseitiges Nachgeben | mutual concessions | § 779 BGB element |
 | Streitgegenstand / Streitigkeit | dispute / matter in dispute | |
@@ -255,7 +255,7 @@ German procedure is governed by the Zivilprozessordnung (ZPO), Strafprozessordnu
 | German | English | Notes |
 |---|---|---|
 | Schiedsverfahren | arbitration | |
-| Schiedsvereinbarung / Schiedsklausel | arbitration agreement / clause | |
+| Schiedsvereinbarung / Schiedsklausel | arbitration agreement / arbitration clause | |
 | Schiedsgericht | arbitral tribunal | |
 | Schiedsrichter | arbitrator | |
 | Einzelschiedsrichter | sole arbitrator | |
@@ -282,14 +282,14 @@ German procedure is governed by the Zivilprozessordnung (ZPO), Strafprozessordnu
 | Geheimhaltungsvereinbarung | non-disclosure agreement (NDA) | |
 | Verschwiegenheitspflicht | duty of confidentiality | |
 | Verzichtserklärung | waiver / release | |
-| Freistellungserklärung | indemnity / hold harmless undertaking | |
+| Freistellungserklärung | indemnity (UK default) / indemnification (US) / hold harmless undertaking | |
 | Abgeltung | full and final settlement | |
 | salvatorische Klausel | severability clause | |
 | PRÄAMBEL / SACHVERHALT | RECITALS / BACKGROUND | |
 | STREITGEGENSTAND | SUBJECT MATTER OF THE DISPUTE | |
 | VERGLEICHSSUMME / ABFINDUNG | SETTLEMENT AMOUNT | |
 | ZAHLUNGSMODALITÄTEN | PAYMENT TERMS | |
-| FREISTELLUNG | INDEMNITY | |
+| FREISTELLUNG | INDEMNITY (UK default) / INDEMNIFICATION (US) | |
 | VERTRAULICHKEIT | CONFIDENTIALITY | |
 | SCHIEDSKLAUSEL | ARBITRATION CLAUSE | |
 | SCHLUSSBESTIMMUNGEN | FINAL PROVISIONS | |

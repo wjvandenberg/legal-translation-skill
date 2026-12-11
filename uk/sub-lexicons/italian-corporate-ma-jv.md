@@ -399,9 +399,9 @@ Note: `procura speciale / generale / limitata / notarile / irrevocabile / in rem
 | DEFINIZIONI E INTERPRETAZIONE | DEFINITIONS AND INTERPRETATION |
 | COMPRAVENDITA E TRASFERIMENTO | SALE AND TRANSFER |
 | CONDIZIONI AL CLOSING | CONDITIONS TO COMPLETION |
-| CLOSING | COMPLETION |
+| CLOSING | COMPLETION (UK default) / CLOSING (US) |
 | DICHIARAZIONI E GARANZIE | REPRESENTATIONS AND WARRANTIES |
-| INDENNIZZO | INDEMNIFICATION |
+| INDENNIZZO | INDEMNITY (UK default) / INDEMNIFICATION (US) |
 | LIMITAZIONI DI RESPONSABILITÀ | LIMITATIONS ON LIABILITY |
 | NON CONCORRENZA | NON-COMPETE |
 | RISERVATEZZA | CONFIDENTIALITY |
@@ -420,7 +420,7 @@ Note: `procura speciale / generale / limitata / notarile / irrevocabile / in rem
 ## Notes
 
 - **"Completion" vs "Closing"**: UK practice uses "completion"; US practice uses "closing".
-  Default to UK unless the document context or governing law indicates US style.
+  Default to UK English. Only switch to US on an explicit user instruction in the original prompt (e.g. 'use US English'); do NOT infer from governing law, audience, or jurisdiction.
 
 - **"Caparra confirmatoria"** (Art. 1385 CC): Has no direct English equivalent. Serves as
   both confirmation of contract and pre-agreed damages. Do NOT translate as "earnest money"

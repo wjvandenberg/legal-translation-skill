@@ -10,7 +10,7 @@ to their correct English equivalents.
 | 契約 / 契約書 | contract / agreement |
 | 当事者 | party |
 | 甲 / 乙 / 丙 | Party A / Party B / Party C |
-| 条項 / 規定 | clause / provision |
+| 条項 / 規定 | Clause (UK default) / Section (US) / provision |
 | 前文 / 頭書 | recitals / preamble |
 | 定義 | definitions |
 | 期間 / 有効期間 | term / duration |
@@ -28,7 +28,7 @@ to their correct English equivalents.
 | 権利 | right |
 | 責任 | liability / responsibility |
 | 民事責任 | civil liability |
-| 補償 | indemnity / compensation (the obligation to make whole for a loss; distinct from liability in damages for breach) |
+| 補償 | indemnity (UK default) / indemnification (US) / compensation (the obligation to make whole for a loss; distinct from liability in damages for breach) |
 | 損害賠償 | damages (monetary compensation for breach or tort) |
 | 逸失利益 | loss of profit |
 | 直接損害 | direct loss / direct damage |
@@ -270,7 +270,7 @@ Source: 法令用語日英標準対訳辞書 (Ministry of Justice Standard Bilin
 | 目次 | table of contents |
 | 編 | Part |
 | 章 | Chapter |
-| 節 | Section |
+| 節 | Section (both variants) |
 | 款 | Subsection |
 | 目 | Division |
 | 条 | Article (Art.) |

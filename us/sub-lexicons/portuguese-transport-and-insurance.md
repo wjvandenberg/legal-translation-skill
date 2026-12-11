@@ -178,7 +178,7 @@ correct English equivalents.
 | período de seguro | policy period / period of cover |
 | sinistro | claim / loss |
 | participação de sinistro / aviso de sinistro | notice of claim / loss notification |
-| indemnização / prestação do seguro | indemnity / claim payment |
+| indemnização / prestação do seguro | indemnity (both variants) / claim payment |
 | regularização de sinistros | loss adjustment / claims handling |
 | perito avaliador / perito de sinistros | loss adjuster / surveyor |
 | sub-rogação | subrogation |

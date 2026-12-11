@@ -22,7 +22,7 @@ sections extend the sub-lexicon to cover live proceedings.
 | atto di transazione | deed of settlement | Formal signed deed recording settlement terms |
 | rinuncia e liberatoria | release and waiver | Mutual release of claims with waiver of further rights |
 | liberatoria | release / discharge | Formal discharge from liability or obligations |
-| manleva | indemnity / hold harmless | Obligation to compensate or protect against liability |
+| manleva | indemnification (US default) / indemnity (UK) / hold harmless | Obligation to compensate or protect against liability |
 | rinuncia alle pretese | waiver of claims | Voluntary relinquishment of known claims |
 | rinuncia reciproca | mutual release | Reciprocal release by both/all parties |
 | quietanza | receipt and discharge | Acknowledgment of payment with discharge of obligation |
@@ -175,12 +175,12 @@ sections extend the sub-lexicon to cover live proceedings.
 | litisconsorzio facoltativo | permissive joinder | Optional joinder |
 | atto di citazione | claim form / particulars of claim (UK) / summons and complaint (US) | Document initiating ordinary civil proceedings |
 | ricorso | application / petition | Document initiating summary (rito sommario) or special proceedings |
-| comparsa di risposta | statement of defense / defense | Defendant's formal response |
+| comparsa di risposta | statement of defense / defense (US default) / defence (UK) | Defendant's formal response |
 | memoria di replica | reply | Claimant's response to defense |
 | memoria di duplica | rejoinder | Defendant's further response to the reply |
 | memorie istruttorie (art. 183, 6° co. c.p.c.) | pleadings on evidence / pre-trial briefs | Sequential written briefs under Italian Code of Civil Procedure |
 | domanda giudiziale | claim | Formal claim pleaded in court |
-| eccezione | defense / objection | Response denying liability or raising legal point |
+| eccezione | defense (US default) / defence (UK) / objection | Response denying liability or raising legal point |
 | eccezione di rito | procedural objection | Objection on procedural grounds |
 | eccezione di merito | substantive defense | Defense on the merits |
 | eccezione di compensazione | set-off (as defense) | Cross-demand reducing or extinguishing the claim |

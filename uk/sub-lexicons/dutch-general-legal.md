@@ -83,11 +83,11 @@ Belgian Civil Code (Burgerlijk Wetboek / Code civil) and Gerechtelijk Wetboek.
 
 | Dutch | English | Notes |
 |---|---|---|
-| Artikel (intern in contract) | Clause | English drafting convention |
-| Artikel (wetgeving) | Article / Section | |
+| Artikel (intern in contract) | Clause (UK default) / Section (US) | English drafting convention |
+| Artikel (wetgeving) | Article / Section (both variants) | |
 | lid | paragraph | Subdivision of an article |
 | sub (a, b, c) | sub-paragraph / sub-clause | Further subdivision |
-| Bijlage | Schedule (UK) / Annex (EU/international) | |
+| Bijlage | Schedule (UK default) / Exhibit (US) / Annex (EU/international) | |
 | Aanhangsel | Appendix | |
 | Considerans / Preambule | Recitals / Preamble | |
 | hierboven / hieronder | above / below | |

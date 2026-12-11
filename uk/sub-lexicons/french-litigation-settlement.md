@@ -120,7 +120,7 @@ to live proceedings.
 | demande initiale | initial claim | — |
 | demande reconventionnelle | counterclaim | Defendant's cross-claim |
 | demande incidente | incidental / interim claim | — |
-| moyen de défense | defence / ground of defence | Legal point raised in defence |
+| moyen de défense | defence (UK default) / defense (US) / ground of defence | Legal point raised in defence |
 | exception de procédure | procedural objection | Objection on procedural grounds |
 | exception d'incompétence | objection on jurisdiction | Jurisdictional challenge |
 | fin de non-recevoir | bar to action / objection to admissibility | French procedural category barring the claim without touching the merits |

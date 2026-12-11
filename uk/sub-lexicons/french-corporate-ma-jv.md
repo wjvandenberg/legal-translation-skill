@@ -341,9 +341,9 @@ sub-lexicon `french-taxes.md`.
 | CESSION ET TRANSFERT | SALE AND TRANSFER |
 | PRIX D'ACQUISITION | PURCHASE PRICE |
 | CONDITIONS À LA RÉALISATION | CONDITIONS TO COMPLETION |
-| RÉALISATION | COMPLETION |
+| RÉALISATION | COMPLETION (UK default) / CLOSING (US) |
 | DÉCLARATIONS ET GARANTIES | REPRESENTATIONS AND WARRANTIES |
-| INDEMNISATION | INDEMNIFICATION |
+| INDEMNISATION | INDEMNITY (UK default) / INDEMNIFICATION (US) |
 | LIMITATIONS DE RESPONSABILITÉ | LIMITATIONS ON LIABILITY |
 | NON-CONCURRENCE | NON-COMPETE |
 | CONFIDENTIALITÉ | CONFIDENTIALITY |
@@ -368,7 +368,7 @@ sub-lexicon `french-taxes.md`.
 ## Notes
 
 - **"Completion" vs "Closing"**: UK practice uses "completion"; US practice uses "closing".
-  Default to UK unless the document context or governing law indicates US style.
+  Default to UK English. Only switch to US on an explicit user instruction in the original prompt (e.g. 'use US English'); do NOT infer from governing law, audience, or jurisdiction.
 
 - **"Garantie de passif"**: A specifically French mechanism where the seller indemnifies
   the buyer against undisclosed liabilities. No exact English equivalent — translate as

@@ -231,7 +231,7 @@ See also `japanese-corporate-ma-jv.md` and `japanese-ip-it-technology.md`.
 | 逸失利益 | loss of profits |
 | 瑕疵担保責任 (旧) / 契約不適合責任 (新) | defect warranty (old) / non-conformity liability (new, post-2020 Civil Code reform) |
 | 保証期間 | warranty period |
-| 補償 / 免責補償 | indemnity |
+| 補償 / 免責補償 | indemnity (UK default) / indemnification (US) |
 | 職業賠償責任保険 | professional indemnity insurance |
 | 一般賠償責任保険 | public liability insurance |
 | サイバー保険 | cyber liability insurance |

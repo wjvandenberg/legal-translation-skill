@@ -223,8 +223,8 @@ document without losing any tracked-change information:
 1. `coalesce_fragmented_tcs.py` collapses character-level source edits into
    whole-word English edits — e.g. five character-level ins/del pairs in a
    source edit of `Duodécima → Decimotercera` become a single whole-word
-   pair `Clause 12 → Clause 13` in English, because character-level edits
-   do not survive word-level translation.
+   pair `Clause 12 → Clause 13` in English (UK default; US: `Section 12 → Section 13`),
+   because character-level edits do not survive word-level translation.
 2. `strip_noop_tracked_changes.py` (Step 8 / apply stage) removes no-op
    orthographic pairs — tracked changes whose only effect in the source is a
    Spanish accent / punctuation / diacritic change with no English analogue —

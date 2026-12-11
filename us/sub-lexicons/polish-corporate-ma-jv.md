@@ -98,7 +98,7 @@ due diligence, JV/shareholders' agreements, and transactional documentation.
 | zapewnienia biznesowe / zapewnienia tytułu własności | business warranties / title warranties |
 | disclosure letter / pismo ujawniające | disclosure letter |
 | zabezpieczenie roszczeń (cap, basket, de minimis) | liability cap, basket, de minimis |
-| zwolnienie z odpowiedzialności / zabezpieczenie (indemnity) | indemnity |
+| zwolnienie z odpowiedzialności / zabezpieczenie (indemnity) | indemnification (US default) / indemnity (UK) |
 | ubezpieczenie W&I (warranties & indemnities) | W&I insurance |
 | tag-along / drag-along | tag-along / drag-along |
 | prawo pierwokupu / prawo pierwszeństwa | right of first refusal / right of first offer |

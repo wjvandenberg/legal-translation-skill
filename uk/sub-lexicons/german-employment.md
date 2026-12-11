@@ -70,7 +70,7 @@ correct English equivalents.
 | Mutterschutzfrist | maternity leave period |
 | Elternzeit | parental leave |
 | Elterngeld | parental allowance |
-| Pflegezeit | carer's leave / care leave |
+| Pflegezeit | carer's leave (UK default) / caregiver leave (US) / care leave |
 | Arbeitsunfähigkeit / Krankheit | incapacity for work / sick leave |
 | Arbeitsunfähigkeitsbescheinigung | medical certificate / sick note |
 | Freistellung (von der Arbeit) | release from duties / garden leave |

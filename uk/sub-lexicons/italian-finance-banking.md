@@ -285,8 +285,8 @@ Note: `contratto di finanziamento` and `capofila` are defined in the Core Financ
 | persona sanzionata | sanctioned person / designated person | Subject of sanctions |
 | soggetto designato | designated person / sanctioned person | Sanctions target |
 | screening | sanctions screening | Sanctions list checking |
-| licenza | licence / authorisation (sanctions context) | Sanctions exception permission |
-| autorizzazione | licence / authorisation | Sanctions permission |
+| licenza | licence (UK default) / license (US) / authorisation (sanctions context) | Sanctions exception permission |
+| autorizzazione | licence (UK default) / license (US) / authorisation | Sanctions permission |
 | OFAC | Office of Foreign Assets Control (OFAC) | US sanctions agency |
 | Regolamento UE sanzioni | EU Sanctions Regulation | EU-level sanctions |
 | Ufficio del Controllo dei Beni Esteri | Office of Foreign Assets Control (OFAC) | Italian translation (rarely used) |
@@ -356,7 +356,7 @@ This sub-lexicon preserves Italian source terms and their English translations f
 |---|---|---|
 | contratto quadro ISDA | ISDA Master Agreement | Standard framework for OTC derivatives |
 | conferma / confirmation | confirmation | Individual transaction document |
-| allegato | schedule | ISDA agreement schedules and amendments |
+| allegato | schedule (UK default) / exhibit (US) | ISDA agreement schedules and amendments |
 | definizioni ISDA | ISDA Definitions | Published interest rate and commodity definitions |
 | operazione | transaction | Generic OTC transaction (this is the standard Italian word for a trading "transaction") |
 | transazione (trading context) | transaction | Alternative for "transaction" in the trading/derivatives context ONLY. **CRITICAL CROSS-FILE WARNING**: Italian *transazione* in non-trading legal context means **settlement / compromise agreement** (Civil Code Art. 1965), not "transaction" — see italian-litigation-settlement.md. Verify domain before translating. |

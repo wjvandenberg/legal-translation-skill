@@ -159,10 +159,10 @@ correct English equivalents.
 | koncesszió | concession |
 | közművesítési koncesszió | public utility concession |
 | engedély | permit / licence (UK) / license (US) |
-| villamosenergia-termelési engedély | electricity generation licence (UK) / license (US) |
-| villamosenergia-kereskedelmi engedély | electricity trading licence (UK) / license (US) |
-| elosztói engedély | distribution licence (UK) / license (US) |
-| átviteli engedély | transmission licence (UK) / license (US) |
+| villamosenergia-termelési engedély | electricity generation licence (UK default) / electricity generation license (US) |
+| villamosenergia-kereskedelmi engedély | electricity trading licence (UK default) / electricity trading license (US) |
+| elosztói engedély | distribution licence (UK default) / distribution license (US) |
+| átviteli engedély | transmission licence (UK default) / transmission license (US) |
 | környezetvédelmi engedély | environmental permit |
 | környezeti hatásvizsgálat (KHV) | environmental impact assessment (EIA) |
 | stratégiai környezeti vizsgálat (SKV) | strategic environmental assessment (SEA) |

@@ -9,8 +9,8 @@ correct English equivalents.
 |---|---|
 | szerződés / megállapodás | contract / agreement |
 | szerződő fél / fél | party |
-| rendelkezés / kikötés | clause / provision |
-| szakasz / § | section / article |
+| rendelkezés / kikötés | Clause (UK default) / Section (US) / provision |
+| szakasz / § | section (both variants) / article |
 | bekezdés | subsection / paragraph |
 | pont | item / point |
 | preambulum / bevezető rész | recitals / preamble |
@@ -31,7 +31,7 @@ correct English equivalents.
 | jog | right |
 | felelősség | liability / responsibility |
 | polgári jogi felelősség | civil liability |
-| kártérítés / kártalanítás | indemnity / compensation / damages |
+| kártérítés / kártalanítás | indemnity (UK default) / indemnification (US) / compensation / damages |
 | kártérítés | damages |
 | elmaradt haszon | loss of profit |
 | közvetlen kár | direct loss / direct damage |

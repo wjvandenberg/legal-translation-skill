@@ -9,8 +9,8 @@ correct English equivalents.
 |---|---|
 | sopimus | contract / agreement |
 | sopijapuoli / osapuoli | party |
-| ehto / sopimusehto | clause / provision |
-| pykälä / § | section / article |
+| ehto / sopimusehto | Clause (UK default) / Section (US) / provision |
+| pykälä / § | section (both variants) / article |
 | momentti | subsection / paragraph |
 | kohta | item / point |
 | johdanto / johdantolause | recitals / preamble |
@@ -31,7 +31,7 @@ correct English equivalents.
 | oikeus | right |
 | vastuu | liability / responsibility |
 | siviilioikeudellinen vastuu | civil liability |
-| vahingonkorvaus | indemnity / compensation / damages |
+| vahingonkorvaus | indemnity (UK default) / indemnification (US) / compensation / damages |
 | korvaus / hyvitys | damages / compensation |
 | saamatta jäänyt voitto | loss of profit |
 | välitön vahinko | direct loss / direct damage |

@@ -340,9 +340,9 @@ sub-lexicon `spanish-taxes.md`.
 | COMPRAVENTA Y TRANSMISIÓN | SALE AND TRANSFER |
 | PRECIO DE COMPRA | PURCHASE PRICE |
 | CONDICIONES AL CIERRE | CONDITIONS TO COMPLETION |
-| CIERRE | COMPLETION |
+| CIERRE | COMPLETION (UK default) / CLOSING (US) |
 | DECLARACIONES Y GARANTÍAS | REPRESENTATIONS AND WARRANTIES |
-| INDEMNIZACIÓN | INDEMNIFICATION |
+| INDEMNIZACIÓN | INDEMNITY (UK default) / INDEMNIFICATION (US) |
 | LIMITACIONES DE RESPONSABILIDAD | LIMITATIONS ON LIABILITY |
 | NO COMPETENCIA | NON-COMPETE |
 | CONFIDENCIALIDAD | CONFIDENTIALITY |
@@ -364,7 +364,7 @@ sub-lexicon `spanish-taxes.md`.
 ## Notes
 
 - **"Completion" vs "Closing"**: UK practice uses "completion"; US practice uses "closing".
-  Default to UK unless the document context or governing law indicates US style.
+  Default to UK English. Only switch to US on an explicit user instruction in the original prompt (e.g. 'use US English'); do NOT infer from governing law, audience, or jurisdiction.
 
 - **"Arras confirmatorias" vs "arras penitenciales"** (Art. 1454 CC): Confirmatory arras
   confirm the contract and serve as pre-agreed damages on breach. Penal/penitential arras

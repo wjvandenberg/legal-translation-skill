@@ -10,7 +10,7 @@ correct English equivalents.
 | contrato / acordo | contract / agreement |
 | parte contratante / parte | party |
 | cláusula / disposição | Section (US default) / Clause (UK) / provision |
-| artigo | article / section |
+| artigo | article / section (both variants) |
 | parágrafo | paragraph |
 | alínea | sub-paragraph / indent |
 | considerandos / preâmbulo | recitals / preamble |

@@ -418,7 +418,7 @@ comprehensive codification from 2006 — supplemented by the Financial Supervisi
 |---|---|---|
 | Wet op het financieel toezicht (Wft) | Financial Supervision Act | Primary regulatory statute |
 | Solvency II / Solvabiliteit II | Solvency II | EU Directive 2009/138/EC; implemented in Wft |
-| vergunning | licence / authorisation | Required to carry on insurance business |
+| vergunning | licence (UK default) / license (US) / authorisation | Required to carry on insurance business |
 | DNB (De Nederlandsche Bank) | DNB (Dutch Central Bank) | Prudential supervisor |
 | AFM (Autoriteit Financiële Markten) | AFM (Authority for the Financial Markets) | Conduct supervisor |
 | EIOPA | EIOPA | European Insurance and Occupational Pensions Authority |

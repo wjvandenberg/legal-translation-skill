@@ -170,7 +170,7 @@ to their correct English equivalents.
 | 保险期间 / 保险期限 | policy period / period of cover |
 | 保险事故 / 出险 | claim / insured event / loss |
 | 出险通知 / 报案 | notice of claim / loss notification |
-| 保险赔偿 / 理赔 | indemnity / claim payment |
+| 保险赔偿 / 理赔 | indemnity (both variants) / claim payment |
 | 理赔 / 损失理算 | loss adjustment / claims handling |
 | 公估人 / 理赔员 | loss adjuster / surveyor |
 | 代位追偿 / 代位求偿 | subrogation |

@@ -88,7 +88,7 @@ chemicals, contaminated sites, climate, and construction/zoning.
 | Maßnahmenprogramm | programme of measures |
 | Wasserkörper | water body |
 | ökologischer / chemischer Zustand | ecological / chemical status |
-| wasserrechtliche Erlaubnis / Bewilligung | water-law permit / licence |
+| wasserrechtliche Erlaubnis / Bewilligung | water-law permit / licence (UK default) / license (US) |
 | Benutzung eines Gewässers | use of a water body |
 | Einleitung von Abwasser | discharge of wastewater |
 | Kläranlage | wastewater treatment plant |

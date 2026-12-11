@@ -52,7 +52,7 @@ indemnities, tax warranties, tax authorities), see `finnish-taxes.md` and
 | yritysarvo | enterprise value |
 | osakkeiden arvo | equity value |
 | kauppahinnan oikaisu | purchase price adjustment |
-| completion-oikaisu / closing-oikaisu | completion / closing adjustment |
+| completion-oikaisu / closing-oikaisu | completion adjustment (UK default) / closing adjustment (US) |
 | käyttöpääomaoikaisu | working capital adjustment |
 | nettovelkaoikaisu | net debt adjustment |
 | earn-out / lisäkauppahinta | earn-out |
@@ -95,7 +95,7 @@ indemnities, tax warranties, tax authorities), see `finnish-taxes.md` and
 | liiketoiminnan kauppasopimus | business transfer agreement / asset purchase agreement |
 | allekirjoitus / signing | signing |
 | kaupan täytäntöönpano / closing | completion (UK) / closing (US) |
-| täytäntöönpanopäivä | completion / closing date |
+| täytäntöönpanopäivä | completion date (UK default) / closing date (US) |
 | closingin edellytykset | conditions precedent |
 | edellytyksistä luopuminen | waiver of conditions |
 | long-stop-päivä | long-stop date |

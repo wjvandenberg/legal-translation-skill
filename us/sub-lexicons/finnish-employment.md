@@ -48,7 +48,7 @@ correct English equivalents.
 | tapaturmavakuutus | occupational accident insurance |
 | sosiaalivakuutusmaksut | social insurance contributions |
 | henkilöstörahasto | employee fund |
-| optio-ohjelma | stock option programme (UK) / program (US) |
+| optio-ohjelma | stock option program (US default) / stock option programme (UK) |
 
 ## Leave and Absence Terms
 

@@ -97,8 +97,8 @@ legal terms to their correct English equivalents.
 
 ## Notes
 
-- **"Marque" spelling**: Use "trade mark" (two words, UK) or "trademark" (one word, US)
-  depending on target audience. Default to US (one word: trademark).
+- **"Marque" spelling**: Use "trademark" (one word, US default) or "trade mark" (two words, UK)
+  under --variant uk. Default to US (one word: trademark).
 - **"Droit d'auteur" vs "copyright"**: French droit d'auteur includes moral rights
   (attribution, integrity) that are perpetual and non-transferable. Common law copyright is
   primarily economic. Translate as "copyright" but flag the moral rights distinction.
@@ -216,7 +216,7 @@ correct English equivalents.
 | French | English |
 |---|---|
 | OBJET / ÉTENDUE DES SERVICES | SCOPE OF SERVICES |
-| DROIT D'UTILISATION / LICENCE | RIGHT OF USE / LICENSE |
+| DROIT D'UTILISATION / LICENCE | RIGHT OF USE / LICENSE (US default) / LICENCE (UK) |
 | NIVEAUX DE SERVICE | SERVICE LEVELS |
 | HÉBERGEMENT ET INFRASTRUCTURE | HOSTING AND INFRASTRUCTURE |
 | MAINTENANCE ET SUPPORT | MAINTENANCE AND SUPPORT |
@@ -228,9 +228,9 @@ correct English equivalents.
 ## Notes
 
 - **"Licence" (FR) / "License"**: French uses "licence" (with -ce) for both noun and
-  verb (the noun "licence" and the verb "licencier" are written with -c-). UK English
-  uses "licence" (noun) / "license" (verb). US English uses "license" for both noun
-  and verb. Default to US "license" (single form covers both noun and verb in US).
+  verb (the noun "licence" and the verb "licencier" are written with -c-). US English
+  uses "license" for both noun and verb (the default); UK English uses "licence" (noun)
+  / "license" (verb). Default to US "license" (single form covers both noun and verb in US).
 - **"Infogérance"**: A specifically French term for IT outsourcing / managed services.
   No single English equivalent — translate based on the specific services being provided.
 - **"Recette"**: In French IT contracts, "recette" refers to acceptance testing (UAT).

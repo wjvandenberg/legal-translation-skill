@@ -10,7 +10,7 @@ correct English equivalents.
 | sopimus | contract / agreement |
 | sopijapuoli / osapuoli | party |
 | ehto / sopimusehto | Section (US default) / Clause (UK) / provision |
-| pykälä / § | section / article |
+| pykälä / § | section (both variants) / article |
 | momentti | subsection / paragraph |
 | kohta | item / point |
 | johdanto / johdantolause | recitals / preamble |
@@ -31,7 +31,7 @@ correct English equivalents.
 | oikeus | right |
 | vastuu | liability / responsibility |
 | siviilioikeudellinen vastuu | civil liability |
-| vahingonkorvaus | indemnity / compensation / damages |
+| vahingonkorvaus | indemnification (US default) / indemnity (UK) / compensation / damages |
 | korvaus / hyvitys | damages / compensation |
 | saamatta jäänyt voitto | loss of profit |
 | välitön vahinko | direct loss / direct damage |
@@ -93,7 +93,7 @@ correct English equivalents.
 | salassapitosopimus / NDA | non-disclosure agreement (NDA) |
 | puitesopimus | framework agreement |
 | konsernisopimus | intra-group agreement |
-| lisäsopimus / liite | addendum / Schedule (US/UK) / Annex (EU/international) |
+| lisäsopimus / liite | addendum / Exhibit (US default) / Schedule (UK; also US) / Annex (EU/international) |
 | muistio (pöytäkirja) | minutes / memorandum |
 | pöytäkirja | minutes |
 | hyvän hallintotavan periaate | principle of good administration |

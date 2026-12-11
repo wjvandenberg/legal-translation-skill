@@ -19,7 +19,7 @@ proceedings (刑事诉讼) in addition to settlement and ADR.
 | 放弃 / 弃权 | waiver / release |
 | 一揽子放弃 | general release |
 | 终局了结 | full and final settlement |
-| 赔偿 / 补偿 | indemnity / compensation |
+| 赔偿 / 补偿 | indemnity (UK default) / indemnification (US) / compensation |
 | 对等让步 / 互相让步 | mutual concessions |
 | 争议 / 纠纷 | dispute |
 | 请求 / 诉求 | claim |
@@ -93,7 +93,7 @@ proceedings (刑事诉讼) in addition to settlement and ADR.
 | 保密协议 | non-disclosure agreement (NDA) |
 | 保密义务 | duty of confidentiality |
 | 弃权声明 / 放弃声明 | waiver / release |
-| 免责声明 | indemnity / hold harmless undertaking |
+| 免责声明 | indemnity (UK default) / indemnification (US) / hold harmless undertaking |
 | 可分割性条款 | severability clause |
 
 ## Section Headings
@@ -104,7 +104,7 @@ proceedings (刑事诉讼) in addition to settlement and ADR.
 | 争议事项 | SUBJECT MATTER OF THE DISPUTE |
 | 支付方式 | PAYMENT TERMS |
 | 弃权 / 放弃 | WAIVER / RELEASE |
-| 赔偿 | INDEMNITY |
+| 赔偿 | INDEMNITY (UK default) / INDEMNIFICATION (US) |
 | 仲裁条款 | ARBITRATION CLAUSE |
 | 最终条款 | FINAL PROVISIONS |
 

@@ -171,11 +171,11 @@ These Italian-specific references should be noted in translations:
 
 - **"Contraffazione"**: In patent/trademark context means "infringement". In criminal/goods context (counterfeit products) also "contraffazione". Translate contextually.
 
-- **"Licenza" to "licence/license"**: Italian uses single term "licenza" for all contexts. English requires "licence" (UK noun), "license" (US noun/verb). Default to UK noun.
+- **"Licenza" to "licence/license"**: Italian uses single term "licenza" for all contexts. English uses "licence" (noun) / "license" (verb) (UK) by default; US form is "license" (noun and verb).
 
 - **"SIAE"**: Italian copyright collecting society collecting and distributing royalties for authors/publishers. Not equivalent to foreign societies but serves similar function. Keep as "SIAE" with explanation in translations.
 
-- **"Marchio" spelling**: Always "trade mark" (UK) or "trademark" (US) depending on target audience. Default to UK (two words).
+- **"Marchio" spelling**: Always "trade mark" (UK, two words) by default; US form is "trademark" (one word), under --variant us. Default to UK.
 
 - **Italian legislation references**: When translating Italian IP agreements, CPI, SIAE, and other Italian-specific references belong in translation notes, not main contract text, as English-language contracts typically reference international frameworks or target jurisdiction's law.
 
@@ -306,7 +306,7 @@ Italian source terminology and mappings for IT/SaaS agreements. Use with main En
 | escrow del codice sorgente | source code escrow | Third-party source code holding |
 | proprietà intellettuale sviluppata | developed IP / developed intellectual property | IP created in development |
 | opera fatta su commissione | work made for hire | Commission where hirer owns output |
-| indennità per violazione IP | indemnity (IP infringement) | Developer indemnity for IP claims |
+| indennità per violazione IP | indemnity (UK default; IP infringement) / indemnification (US) | Developer indemnity for IP claims |
 | forza maggiore | force majeure | Unforeseeable event relief clause |
 | cambio di controllo | change of control | Ownership/control change |
 | diritto di revisione / audit | right to audit | Customer verification/inspection right |
@@ -344,7 +344,7 @@ These Italian-specific concepts or common usage patterns should be noted:
 
 - **"Crediti di servizio"**: In SaaS context = "service credits" (invoice discount for failures). In traditional outsourcing = "penali" = "liquidated damages" (contractual damages). Not interchangeable.
 
-- **"Licenza"**: Single Italian term; always translates to UK "licence" (noun) or "license" (US). Default UK noun form.
+- **"Licenza"**: Single Italian term; always translates to UK "licence" (noun) / "license" (verb) (the default); US form is "license" (noun and verb).
 
 - **"Livello di servizio"**: Contract element typically includes uptime %, exclusions (scheduled maintenance, force majeure), measurement methodology, and remedy (service credits).
 

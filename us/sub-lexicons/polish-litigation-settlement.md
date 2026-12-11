@@ -10,7 +10,7 @@ arbitration, mediation and settlement.
 |---|---|
 | pozew | statement of claim |
 | pozew wzajemny | counterclaim |
-| odpowiedź na pozew | statement of defense / defense |
+| odpowiedź na pozew | statement of defense / defense (US default) / defence (UK) |
 | pismo procesowe | pleading |
 | replika / duplika | reply / rejoinder |
 | powód | claimant / plaintiff |

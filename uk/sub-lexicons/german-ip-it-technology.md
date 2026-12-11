@@ -94,8 +94,8 @@ legal terms to their correct English equivalents.
 
 ## Notes
 
-- **"Marke" spelling**: Use "trade mark" (two words, UK) or "trademark" (one word, US)
-  depending on target audience. Default to UK (two words).
+- **"Marke" spelling**: Use "trade mark" (two words, UK default) or "trademark" (one word, US)
+  under --variant us. Default to UK (two words).
 - **"Urheberrecht" vs common law copyright**: German Urheberrecht includes non-transferable
   moral rights (Urheberpersönlichkeitsrecht). Copyright cannot be assigned in Germany —
   only usage rights (Nutzungsrechte) can be granted. Flag in translation.
@@ -213,7 +213,7 @@ correct English equivalents.
 | German | English |
 |---|---|
 | GEGENSTAND / LEISTUNGSUMFANG | SCOPE OF SERVICES |
-| NUTZUNGSRECHT / LIZENZ | RIGHT OF USE / LICENCE |
+| NUTZUNGSRECHT / LIZENZ | RIGHT OF USE / LICENCE (UK default) / LICENSE (US) |
 | SERVICE LEVELS | SERVICE LEVELS |
 | HOSTING UND INFRASTRUKTUR | HOSTING AND INFRASTRUCTURE |
 | WARTUNG UND SUPPORT | MAINTENANCE AND SUPPORT |
@@ -225,7 +225,7 @@ correct English equivalents.
 ## Notes
 
 - **"Lizenz"**: German uses "Lizenz" for both noun and verb. UK English uses "licence"
-  (noun) / "license" (verb). US English uses "license" for both. Default to UK noun form.
+  (noun) / "license" (verb). US English uses "license" for both noun and verb. Default to UK "licence" (noun) and "license" (verb).
 - **"Auftragsverarbeitungsvertrag" (AVV)**: The German term for a data processing
   agreement under Art. 28 GDPR. Often referred to as "AVV" in practice. Translate as
   "data processing agreement (DPA)".
