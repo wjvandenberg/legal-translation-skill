@@ -234,8 +234,10 @@ MUTATIONS = [
   "stepb_audit.py",
   "check 2a reads the count claim against section 2's two tables"),
 
- ("misstate the no-behaviour-change tally (nine -> eight)",
-  lambda t: t.replace("**nine of the twenty-three numbered steps**", "**eight of the twenty-three numbered steps**", 1),
+ # RE-ANCHORED 2026-12-11: step 21 planned (3.21) - its install check STOPS a truncated install, a behaviour change,
+ # so eight of twenty-three change nothing a document can see.
+ ("misstate the no-behaviour-change tally (eight -> seven)",
+  lambda t: t.replace("**eight of the twenty-three numbered steps**", "**seven of the twenty-three numbered steps**", 1),
   "stepb_audit.py",
   "check 2b counts the rows whose last cell is not 'yes'"),
 
