@@ -132,6 +132,20 @@ for variant, archive in PAIRS:
         else:
             declared.append(name)
 
+    # A FILE ADDED TO A TREE (sub-step 21.3, 2026-12-11: the manifest, the tree's 199th file) is held to the same
+    # rule as a changed one: it passes only when DECLARED, with "added": true and a sha256_now equal to the staged
+    # blob. An undeclared file, or a declared one that moved since, still fails.
+    added = []
+    for key in list(only_git):
+        rec = DIVERGENCES.get(key, {})
+        if rec.get("added") is True and rec.get("sha256_now"):
+            actual, rc_cat = git("cat-file", "blob", tracked[key])
+            if rc_cat == 0 and hashlib.sha256(actual).hexdigest() == rec["sha256_now"]:
+                added.append(key)
+                only_git.remove(key)
+    if added:
+        print(f"      declared ADDED file(s), absent from the archive by design: {added}")
+
     bad += len(mismatch) + len(moved_again) + len(only_git) + len(only_zip)
     print(f"\n  {variant}/   {len(tracked)} tracked · {len(entries)} in archive")
     print(f"      byte-identical : "

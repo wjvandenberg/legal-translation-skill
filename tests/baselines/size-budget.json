@@ -1,8 +1,9 @@
 {
- "_why": "Each shipped file's recorded size CEILING (tools/size_budget.py; PLAN-2-step-b.md section 3.21, sub-step 21.2, Q19 of 2026-12-11). Recorded 2026-12-11 from main e8392d8's blobs; uk/SKILL.md raised by exactly the bytes of Q15's four lines (sub-step 21.2). A file past its ceiling fails until the same commit raises the ceiling to its new size - deliberately, never as a side effect. observed_cut is register W1's only observed install-cut position.",
+ "_why": "Each shipped file's recorded size CEILING (tools/size_budget.py; PLAN-2-step-b.md section 3.21, sub-step 21.2, Q19 of 2026-12-11). Recorded 2026-12-11 from main e8392d8's blobs; uk/SKILL.md raised by exactly the bytes of Q15's four lines (sub-step 21.2). A file past its ceiling fails until the same commit raises the ceiling to its new size - deliberately, never as a side effect. observed_cut is register W1's only observed install-cut position. uk/manifest.json and us/manifest.json (sub-step 21.3, the 199th file) at their size when written.",
  "observed_cut": 55466,
  "ceilings": {
   "uk/SKILL.md": 73366,
+  "uk/manifest.json": 24381,
   "uk/references/consumer-retail.md": 19775,
   "uk/references/corporate-ma-jv.md": 46539,
   "uk/references/employment.md": 25156,
@@ -201,6 +202,7 @@
   "uk/sub-lexicons/spanish-taxes.md": 31873,
   "uk/sub-lexicons/spanish-transport-and-insurance.md": 9915,
   "us/SKILL.md": 73360,
+  "us/manifest.json": 24381,
   "us/references/consumer-retail.md": 19773,
   "us/references/corporate-ma-jv.md": 46536,
   "us/references/employment.md": 25147,

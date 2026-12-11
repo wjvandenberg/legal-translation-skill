@@ -578,20 +578,21 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-11, HOP LT - 21, SUB-STEP 21.2: THE SIZE DISCIPLINE BUILT
+### HANDOFF — 2026-12-11, HOP LT - 21, SUB-STEP 21.3: THE MANIFEST AND ONE VERSION BUILT
 
-**PURPOSE: MET for 21.2** — every shipped file has a recorded ceiling (`tools/size_budget.py`, 396 in
-`tests/baselines/size-budget.json`, its suite in the fast always-list); Q15's four `SKILL.md` lines applied in the UK
-copy, its ceiling raised by exactly their 269 bytes. **NEXT ACTION:** 21.3, the manifest and version, then 21.4.
+**PURPOSE: MET for 21.3** — each tree's 199th file, `manifest.json`, lists its 198 files' fingerprints and one
+version (`unreleased` until phase 4); `tools/build_manifest.py` writes and checks it from the git index; its suite is
+in the fast always-list. **NEXT ACTION:** 21.4, the install check in `extract_paragraphs.py` and the step's close.
 
-**LEARNED:** nine files per tree are past the only observed cut (55,466) and three past 126,865 — the scripts
-grew threefold in phase 2 — so the size discipline cannot be restored by trimming; detection is the protection.
+**LEARNED:** a full SHA-256 is the listing site's hidden-content flag (60+ base64-shaped characters), so fingerprints
+are 32 hex digits; an added tree file must be declared in `baseline-divergences.json` (`"added": true`).
 
-**WHAT A NEW SESSION WOULD GET WRONG:** growing a shipped file without raising its ceiling in the same commit (the
-push fails); reading item 1 as "shrink the files" (Q19); treating step 20 as fully graded (Q18 runs FIRST in phase 3).
+**WHAT A NEW SESSION WOULD GET WRONG:** editing a skill-tree file without `tools/build_manifest.py --write`, the
+manifest staged and its `baseline-divergences.json` hash re-recorded (the push fails); growing a file without
+raising its size ceiling; reading item 1 as "shrink the files" (Q19); step 20 graded (Q18 runs FIRST in phase 3).
 
 **Open, none blocking:** Q16-Q25 of 12-11; Wouter's ~12:20 quick-check ruling not in DECISIONS-LOG or 5.2 (refused
-twice); Q14-Q15 of 20.7 and Q10-Q12 of 20.6, taken; the three stale house copies, own hop; 19.7's four findings,
-after 22 if the clock allows; PLAN-3 to `archive/` at phase 4 (Q21); 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02;
-11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; Q1-Q5, Q1-Q3 of 11-30; L2; 17.4's
-six rows (phase 3); corpus pages; F18, F30.
+twice); the three stale house copies, own hop; 19.7's four findings, after 22 if the clock allows; PLAN-3 to
+`archive/` at phase 4 (Q21); 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43
+of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; Q1-Q5, Q1-Q3 of 11-30; L2; 17.4's six rows (phase 3); corpus pages;
+F18, F30.

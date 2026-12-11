@@ -5465,6 +5465,15 @@ sizes from the git index, VOID on a short read), 396 ceilings in `tests/baseline
 `e8392d8`'s blobs, `tests/test_size_budget.py` (13 checks) added to the fast check's always-list; red first on real
 data — with `uk/SKILL.md`'s ceiling at main's 73,097 the index fails by exactly 269 bytes, the four Q15 lines, and
 with the ceiling raised by exactly those bytes it passes; 18 files (nine a tree) named past the observed cut.
+**21.3 DONE 2026-12-11** — `tools/build_manifest.py` (CHECK by default, `--write` writes; from the git index),
+`uk/manifest.json` and `us/manifest.json`, 198 entries each, version `unreleased`; red first — CHECK reported both
+STALE before they were written; `tests/test_manifest.py` (22 checks: every fingerprint and the `tree_id` re-derived by
+a second reader, 198 of 198 a tree; planted cut, NUL padding, the channel's front-matter rewrite) in the fast
+always-list. **Two findings in the build:** a full 64-digit SHA-256 is the listing site's hidden-content flag (a
+base64-shaped run of 60+), so a fingerprint is the first 32 hex digits; and `tests/test_baseline_unmodified.py`
+refused a file the archives never held, so an ADDED file now passes only when declared with `"added": true` and a
+hash equal to the staged blob — the rule a changed file already met. Both manifests budgeted (24,381 bytes each);
+`tools/audit_branches.py`'s step-0 count kept to the archive's files.
 
 ### 3.22 The lawve.ai security flags — step 22 · *no option of the eleven: Wouter's instruction of 2026-12-09* · **PLANNED 2026-12-09, unattended · APPROVED by Wouter 2026-12-09** *(Q11-Q16 of `temp/s1209-questions.md`, each the recommended answer, the ~13:30 round; `DECISIONS-LOG.md`, 2026-12-09 (3))* · **22.1 DONE 2026-12-09** *(its RESULT below the table; Q17-Q19 answered as built)*
 
