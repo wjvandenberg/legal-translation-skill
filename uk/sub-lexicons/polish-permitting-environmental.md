@@ -91,8 +91,8 @@ construction/zoning permits.
 | Ramowa Dyrektywa Wodna (RDW) | Water Framework Directive (WFD) |
 | plan gospodarowania wodami na obszarze dorzecza (PGW) | river basin management plan (RBMP) |
 | jednolita część wód | water body |
-| stan ekologiczny / chemiczny | ecological / chemical status |
-| dobry stan wód | good water status |
+| stanu ekologicznego / chemicznego | ecological / chemical status |
+| dobrego stanu wód | good water status |
 | cel środowiskowy | environmental objective |
 | pobór wód | water abstraction |
 | zrzut ścieków | discharge of wastewater |

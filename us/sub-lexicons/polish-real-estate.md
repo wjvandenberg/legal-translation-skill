@@ -64,7 +64,7 @@ perpetual usufruct, leases, development, and planning.
 | prawo pierwokupu ustawowe (gminy / KOWR / ANR) | statutory pre-emption (municipality / KOWR) |
 | prawo odkupu | right of repurchase |
 | rękojmia za wady fizyczne / prawne | statutory warranty for physical / legal defects |
-| stan prawny nieruchomości | legal status of the property |
+| stanu prawnego nieruchomości | legal status of the property |
 | audyt prawny nieruchomości / due diligence | real estate due diligence |
 | oświadczenie o poddaniu się egzekucji (art. 777 k.p.c.) | voluntary submission to enforcement |
 

@@ -39,7 +39,7 @@ in consumer-facing English contracts.
 | royalty / canone periodico | royalty | Ongoing periodic payment; Italian uses both terms interchangeably |
 | canone di pubblicità | advertising fee / marketing contribution | Contribution to collective marketing/advertising fund |
 | marchio / insegna | trade mark / brand | Italian distinguishes "marchio" (registered mark) and "insegna" (business sign/brand) |
-| format commerciale | business format | Complete system, method, and brand of franchise operation |
+| format commerciale | business format | The system, method and brand of a franchise operation, taken as a whole |
 | approvvigionamento centralizzato | centralised procurement | Central purchasing arrangement for franchise system |
 
 ## Distribution and Supply Chain Terms

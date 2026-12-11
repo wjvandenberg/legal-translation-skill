@@ -202,7 +202,7 @@ them as one terminology system.
 | illegality | Ground of review where the public body acts outside its legal powers | unlawfulness (broader) |
 | irrationality / Wednesbury unreasonableness | Ground of review where the decision is so unreasonable that no reasonable authority would have taken it | absurd decision |
 | procedural impropriety | Ground of review where proper procedure has not been followed (e.g., consultation, natural justice) | procedural unfairness (broader) |
-| proportionality | Ground of review (EU/ECHR and many civil-law systems) that measures be proportionate to their aim | — |
+| proportionality | Ground of review (EU/ECHR and many civil-law systems) that measures be proportionate to their objective | — |
 | legitimate expectation | Doctrine protecting expectations induced by a public body | reliance expectation |
 | duty to give reasons | Obligation on public bodies to state reasons for decisions | duty of motivation (calque) |
 | annulment of administrative act | Setting aside of an administrative act by a court | cassation of the act (calque) |

@@ -2,7 +2,7 @@
  "skill": "legal-translation",
  "variant": "uk",
  "version": "unreleased",
- "tree_id": "17be3e972aa1b1a83b354ff48b370f10",
+ "tree_id": "3a280118a0905d423783eaad0ce71971",
  "files": 198,
  "how": "each file's length and the first 32 hex digits of the SHA-256 of its content, trailing NUL bytes dropped, SKILL.md from the line after its front matter; checked at skill Step 1 by scripts/extract_paragraphs.py",
  "entries": {
@@ -11,8 +11,8 @@
    "sha256_32": "8641556a065d226a54a07043ec09e010"
   },
   "references/consumer-retail.md": {
-   "bytes": 19775,
-   "sha256_32": "cfbf9ba8265de3882fab0878bed5dea1"
+   "bytes": 19790,
+   "sha256_32": "0061f1f60296bd1a732d58482c478353"
   },
   "references/corporate-ma-jv.md": {
    "bytes": 46539,
@@ -39,8 +39,8 @@
    "sha256_32": "e84a0e38aff5e553046e904a51ff8516"
   },
   "references/litigation-settlement.md": {
-   "bytes": 43527,
-   "sha256_32": "f7e1399794ed98fe75126cb1b789978c"
+   "bytes": 43533,
+   "sha256_32": "1ed2ff653cef949ee6fe9d375ac27a92"
   },
   "references/ndas-service-agreements.md": {
    "bytes": 19404,
@@ -67,8 +67,8 @@
    "sha256_32": "cfc6f1c5238722390b8aaed34d2332a5"
   },
   "references/transport-and-insurance.md": {
-   "bytes": 48111,
-   "sha256_32": "8d17a587122dba5e93fbf868f5451045"
+   "bytes": 48141,
+   "sha256_32": "fab6b3c5dcfb3e3d484e344518ae2f51"
   },
   "scripts/apply_translations_textmatch.py": {
    "bytes": 167115,
@@ -519,8 +519,8 @@
    "sha256_32": "8313fe7781ca2e5a2dda01f9f8570315"
   },
   "sub-lexicons/italian-consumer-retail.md": {
-   "bytes": 13057,
-   "sha256_32": "cfc96c2c17a4c8849aeb64a92ed0c2c7"
+   "bytes": 13071,
+   "sha256_32": "b6384a26d1807f3f419bd296799e786a"
   },
   "sub-lexicons/italian-corporate-ma-jv.md": {
    "bytes": 28107,
@@ -667,16 +667,16 @@
    "sha256_32": "b31a397838f0bb5716a24ab75cd0ffda"
   },
   "sub-lexicons/polish-permitting-environmental.md": {
-   "bytes": 18518,
-   "sha256_32": "f35f7f3571a23ceda9adb4e9354824ea"
+   "bytes": 18526,
+   "sha256_32": "ca87e8f8a086d88f45e87a1d33637111"
   },
   "sub-lexicons/polish-public-procurement.md": {
    "bytes": 13776,
    "sha256_32": "d23245b9d39698197015cd5355967f94"
   },
   "sub-lexicons/polish-real-estate.md": {
-   "bytes": 10774,
-   "sha256_32": "2ae8d4ac2c81b8ffb308f25577d03503"
+   "bytes": 10777,
+   "sha256_32": "e5fa7f4f544c953edde71d29423fcef8"
   },
   "sub-lexicons/polish-taxes.md": {
    "bytes": 12504,
