@@ -56,13 +56,13 @@ SPEC = [
     # rule 1 at d516f29
     {'rows': [['general-legal.md', ['Self-reference']]], 'take': ['this present agreement', 'this present contract', 'this present deed'], 'sev': 'BLOCK', 'msg': "'this present agreement' is a calque (often from NL 'deze onderhavige overeenkomst'). Use 'this Agreement' (general-legal.md; dutch-general-legal.md).", 'langs': ['*']},
     # rule 2 at d516f29
-    {'rows': {'uk': [['general-legal.md', ['Authorised signatory: [name]']]], 'us': [['general-legal.md', ['Authorized signatory: [name]']]]}, 'take': ['authenticating signature'], 'sev': 'BLOCK', 'msg': {'uk': "'authenticating signature' is a calque (HU 'hitelesítő aláírás'). Use 'signature' or 'authorised signatory' (general-legal.md).", 'us': "'authenticating signature' is a calque (HU 'hitelesítő aláírás'). Use 'signature' or 'authorized signatory' (US default) / 'authorised signatory' (UK) (general-legal.md)."}, 'langs': ['*']},
+    {'rows': {'uk': [['general-legal.md', ['Authorised signatory: [name]']]], 'us': [['general-legal.md', ['Authorized signatory: [name]']]]}, 'take': ['authenticating signature'], 'sev': 'BLOCK', 'msg': "'authenticating signature' is a calque (HU 'hitelesítő aláírás'). Use 'signature' or 'authorised signatory' (UK) / 'authorized signatory' (US) (general-legal.md).", 'langs': ['*']},
     # rule 3 at d516f29
-    {'rows': {'uk': [['general-legal.md', ['authorised representative']]], 'us': [['general-legal.md', ['authorized representative']]]}, 'sev': 'BLOCK', 'msg': {'uk': "Verbose calque. Use 'authorised representative' (general-legal.md).", 'us': "Verbose calque. Use 'authorized representative' (US default) / 'authorised representative' (UK) (general-legal.md)."}, 'langs': ['*']},
+    {'rows': {'uk': [['general-legal.md', ['authorised representative']]], 'us': [['general-legal.md', ['authorized representative']]]}, 'sev': 'BLOCK', 'msg': "Verbose calque. Use 'authorised representative' (UK) / 'authorized representative' (US) (general-legal.md).", 'langs': ['*']},
     # rule 4 at d516f29
-    {'rows': {'uk': [['general-legal.md', ['duly authorised']]], 'us': [['general-legal.md', ['duly authorized']]]}, 'take': ['duly invested with (the) (necessary) power(s)'], 'sev': 'BLOCK', 'msg': {'uk': "'duly invested with powers' is a civil-law calque. Use 'duly authorised' (general-legal.md).", 'us': "'duly invested with powers' is a civil-law calque. Use 'duly authorized' (US default) / 'duly authorised' (UK) (general-legal.md)."}, 'langs': ['*']},
+    {'rows': {'uk': [['general-legal.md', ['duly authorised']]], 'us': [['general-legal.md', ['duly authorized']]]}, 'take': ['duly invested with (the) (necessary) power(s)'], 'sev': 'BLOCK', 'msg': "'duly invested with powers' is a civil-law calque. Use 'duly authorised' (UK) / 'duly authorized' (US) (general-legal.md).", 'langs': ['*']},
     # rule 5 at d516f29
-    {'rows': {'uk': [['general-legal.md', ['duly authorised']]], 'us': [['general-legal.md', ['duly authorized']]]}, 'take': ['endowed with (the) necessary power(s)'], 'sev': 'BLOCK', 'msg': {'uk': "Civil-law calque. Use 'duly authorised' (general-legal.md).", 'us': "Civil-law calque. Use 'duly authorized' (US default) / 'duly authorised' (UK) (general-legal.md)."}, 'langs': ['*']},
+    {'rows': {'uk': [['general-legal.md', ['duly authorised']]], 'us': [['general-legal.md', ['duly authorized']]]}, 'take': ['endowed with (the) necessary power(s)'], 'sev': 'BLOCK', 'msg': "Civil-law calque. Use 'duly authorised' (UK) / 'duly authorized' (US) (general-legal.md).", 'langs': ['*']},
     # rule 6 at d516f29
     {'rows': [['general-legal.md', ['pursuant to']]], 'sev': 'BLOCK', 'msg': "Redundant stacking. Use 'pursuant to' (general-legal.md).", 'langs': ['*']},
     # rule 7 at d516f29
@@ -72,7 +72,7 @@ SPEC = [
     # rule 9 at d516f29
     {'rows': [['general-legal.md', ['existing and future assets / receivables / plants']]], 'sev': 'BLOCK', 'msg': "Civil-law adjective-after-noun word order. Use 'existing and future plants/receivables/assets' (general-legal.md).", 'langs': ['*']},
     # rule 10 at d516f29
-    {'rows': [['general-legal.md', ['Applicant: [name]']]], 'after': '\\s*$', 'sev': 'BLOCK', 'msg': {'uk': "Verbose on a cover page. Drop 'organisation' when the entity name makes it obvious (general-legal.md).", 'us': "Verbose on a cover page. Drop 'organization' / 'organisation' when the entity name makes it obvious (general-legal.md)."}, 'langs': ['*']},
+    {'rows': [['general-legal.md', ['Applicant: [name]']]], 'after': '\\s*$', 'sev': 'BLOCK', 'msg': "Verbose on a cover page. Drop 'organisation' / 'organization' when the entity name makes it obvious (general-legal.md).", 'langs': ['*']},
     # rule 11 at d516f29
     {'rows': [['general-legal.md', ['Application under Call [reference]']]], 'take': ['for the grant application entitled'], 'sev': 'BLOCK', 'msg': "Vague indirect phrasing on cover pages. Use 'Application under Call [ref]' (general-legal.md).", 'langs': ['*']},
     # rule 12 at d516f29
@@ -80,7 +80,7 @@ SPEC = [
     # rule 13 at d516f29
     {'hand': 'article-n'},
     # rule 14 at d516f29
-    {'pre': {'uk': ['# Date format under UK variant — we do not hard-block here (US output is supported).', '# ------ Dutch-specific (from sub-lexicons/dutch-*.md) ------'], 'us': ['# Date format is variant-aware — we do not hard-block here.', '# ------ Dutch-specific (from sub-lexicons/dutch-*.md) ------']}, 'rows': [['dutch-general-legal.md', ['randvoorwaarden']]], 'sev': 'BLOCK', 'msg': "'framework conditions' is a Eurospeak calque (NL 'randvoorwaarden'). Use 'conditions' or 'parameters' (dutch-general-legal.md; dutch-corporate-ma-jv.md).", 'langs': ['dutch']},
+    {'pre': ['# Date format is variant-aware — we do not hard-block here.', '# ------ Dutch-specific (from sub-lexicons/dutch-*.md) ------'], 'rows': [['dutch-general-legal.md', ['randvoorwaarden']]], 'sev': 'BLOCK', 'msg': "'framework conditions' is a Eurospeak calque (NL 'randvoorwaarden'). Use 'conditions' or 'parameters' (dutch-general-legal.md; dutch-corporate-ma-jv.md).", 'langs': ['dutch']},
     # rule 15 at d516f29
     {'rows': [['dutch-general-legal.md', ['concretiseren']]], 'sev': 'BLOCK', 'msg': "'in more concrete terms' is a calque (NL 'concretiseren'). Use 'set out' / 'specify' / 'flesh out' (dutch-general-legal.md).", 'langs': ['dutch']},
     # rule 16 at d516f29
@@ -88,7 +88,7 @@ SPEC = [
     # rule 17 at d516f29
     {'rows': [['dutch-energy-infrastructure.md', ['acceptatie door de omgeving']]], 'sev': 'BLOCK', 'msg': "'acceptance by the environs' is a calque (NL 'acceptatie door de omgeving'). Use 'acceptance by the local community' (dutch-energy-infrastructure.md).", 'langs': ['dutch']},
     # rule 18 at d516f29
-    {'rows': [['dutch-energy-infrastructure.md', ['windpark']]], 'sev': 'BLOCK', 'msg': {'uk': "'Wind Park' is a calque (NL 'Windpark'). UK English is 'Wind Farm' (dutch-energy-infrastructure.md).", 'us': "'Wind Park' is a calque (NL 'Windpark'). Standard English is 'Wind Farm' in both US and UK (dutch-energy-infrastructure.md)."}, 'langs': ['dutch']},
+    {'rows': [['dutch-energy-infrastructure.md', ['windpark']]], 'sev': 'BLOCK', 'msg': "'Wind Park' is a calque (NL 'Windpark'). Standard English is 'Wind Farm' in both US and UK (dutch-energy-infrastructure.md).", 'langs': ['dutch']},
     # rule 19 at d516f29
     {'rows': [['dutch-energy-infrastructure.md', ['—']]], 'sev': 'BLOCK', 'msg': "Literal calque. Use 'Solar Farm' or 'PV plant' (dutch-energy-infrastructure.md).", 'langs': ['dutch']},
     # rule 20 at d516f29
@@ -98,7 +98,7 @@ SPEC = [
     # rule 22 at d516f29
     {'rows': [['dutch-energy-infrastructure.md', ['netaansluiting']]], 'sev': 'BLOCK', 'msg': "'net connection' is a calque (NL 'netaansluiting'). Use 'grid connection' (dutch-energy-infrastructure.md).", 'langs': ['dutch']},
     # rule 23 at d516f29
-    {'rows': [['dutch-energy-infrastructure.md', ['gedragscode']]], 'sev': 'BLOCK', 'msg': {'uk': "'behaviour code' is a calque (NL 'gedragscode'). Use 'code of conduct' (dutch-energy-infrastructure.md).", 'us': "'behavior code' / 'behaviour code' is a calque (NL 'gedragscode'). Use 'code of conduct' (dutch-energy-infrastructure.md)."}, 'langs': ['dutch']},
+    {'rows': [['dutch-energy-infrastructure.md', ['gedragscode']]], 'sev': 'BLOCK', 'msg': "'behaviour code' / 'behavior code' is a calque (NL 'gedragscode'). Use 'code of conduct' (dutch-energy-infrastructure.md).", 'langs': ['dutch']},
     # rule 24 at d516f29
     {'rows': [['dutch-energy-infrastructure.md', ['slagschaduw']]], 'sev': 'BLOCK', 'msg': "'striking shadow' is a calque (NL 'slagschaduw'). Use 'shadow flicker' or 'flicker' (dutch-energy-infrastructure.md).", 'langs': ['dutch']},
     # rule 25 at d516f29
@@ -120,7 +120,7 @@ SPEC = [
     # rule 33 at d516f29
     {'rows': [['dutch-general-legal.md', ['hoofdelijk aansprakelijk']]], 'sev': 'BLOCK', 'msg': "Civil-law calque (NL 'hoofdelijk aansprakelijk'). Use 'jointly and severally liable' (dutch-general-legal.md).", 'langs': ['dutch']},
     # rule 34 at d516f29
-    {'rows': [['dutch-general-legal.md', ['opzet of grove schuld']]], 'sev': 'BLOCK', 'msg': {'uk': "Calque (NL 'opzet of grove schuld'). Use 'wilful misconduct or gross negligence' (dutch-general-legal.md).", 'us': "Calque (NL 'opzet of grove schuld'). Use 'willful misconduct or gross negligence' (dutch-general-legal.md)."}, 'langs': ['dutch']},
+    {'rows': [['dutch-general-legal.md', ['opzet of grove schuld']]], 'sev': 'BLOCK', 'msg': "Calque (NL 'opzet of grove schuld'). Use 'wilful misconduct or gross negligence' (UK) / 'willful misconduct or gross negligence' (US) (dutch-general-legal.md).", 'langs': ['dutch']},
     # rule 35 at d516f29
     {'rows': [['dutch-corporate-ma-jv.md', ['gelijkwaardige partner']]], 'sev': 'BLOCK', 'msg': "Calque (NL 'gelijkwaardige partner'). Use 'equal partner' (dutch-corporate-ma-jv.md).", 'langs': ['dutch']},
     # rule 36 at d516f29
@@ -150,7 +150,7 @@ SPEC = [
     # rule 48 at d516f29
     {'pre': ['# Closing-formula calque.'], 'rows': [['spanish-general-legal.md', ['a un solo efecto']]], 'sev': 'BLOCK', 'msg': "Calque of 'a un solo efecto'. Use 'as a single instrument' or 'in [N] original counterparts' (spanish-general-legal.md: Closing Formulae).", 'langs': ['spanish']},
     # rule 49 at d516f29
-    {'pre': ['# Passive-stack calque — warn only, since a narrow active-voice variant may appear.'], 'rows': [['spanish-general-legal.md', ['—']]], 'sev': 'WARN', 'msg': {'uk': "Awkward passive stack. Prefer active voice — 'the Parties shall seek to' / 'shall endeavour to' (spanish-general-legal.md: Dispute-Resolution Formulae).", 'us': "Awkward passive stack. Prefer active voice — 'the Parties shall seek to' / 'shall endeavor to' (US) / 'shall endeavour to' (UK) (spanish-general-legal.md: Dispute-Resolution Formulae)."}, 'langs': ['spanish']},
+    {'pre': ['# Passive-stack calque — warn only, since a narrow active-voice variant may appear.'], 'rows': [['spanish-general-legal.md', ['—']]], 'sev': 'WARN', 'msg': "Awkward passive stack. Prefer active voice — 'the Parties shall seek to' / 'shall endeavour to' (UK) / 'shall endeavor to' (US) (spanish-general-legal.md: Dispute-Resolution Formulae).", 'langs': ['spanish']},
 ]
 
 
@@ -190,6 +190,44 @@ def find_row(tree, file, key):
     return hits[0]
 
 
+# SPELLING-TOLERANT LITERALS (sub-step 20.5, register C21). A rule's phrase is written in its tree's own spelling, so
+# until 20.5 the UK tree's scan was blind to the US spelling of a phrase it blocks ("Applicant organization:") - the
+# US tree had been hand-made tolerant, the UK tree never was. Every literal now accepts BOTH spellings of each word
+# whose UK and US forms differ by one of the regular patterns below, and the two spellings of a word give the SAME
+# pattern, so both trees generate one rule from rows that differ only in spelling. Each pattern only ever admits the
+# other spelling of the same word (or a non-word such as "premizes"), never a different real word - the -our rule is
+# a list of stems for that reason ("four" and "for" are different words). Applied to the escaped text: re.escape
+# leaves letters alone, and each rule matches letters only.
+_TOLERANT = [
+    # -ise/-ize, -isation/-ization, -yse/-yze (authorised, organisation, analyse)
+    (re.compile(r"(?<=i)[sz](?=(?:e|ed|es|er|ers|ing|ation|ations|ational)\b)", re.I), "[sz]"),
+    (re.compile(r"(?<=ly)[sz](?=(?:e|ed|es|er|ers|ing)\b)", re.I), "[sz]"),
+    # -our/-or, for the stems that take it (behaviour, endeavoured, labour, favour)
+    (re.compile(r"\b(behavio|endeavo|labo|favo|hono|colo|harbo|neighbo|rumo|vigo|rigo|valo|savo|humo|armo"
+                r"|parlo|clamo|splendo|fervo|tumo)u?r", re.I), r"\1u?r"),
+    # licence/license, defence/defense, offence/offense, pretence/pretense
+    (re.compile(r"\b(licen|defen|offen|preten)[cs]e", re.I), r"\1[cs]e"),
+    (re.compile(r"\b(wil)l?ful", re.I), r"\1l?ful"),
+    (re.compile(r"(judg|acknowledg)e?ment", re.I), r"\1e?ment"),
+    (re.compile(r"\b(cent|met|theat|lit|fib|calib)(?:re|er)(?=s?\b)", re.I), r"\1(?:re|er)"),
+    (re.compile(r"\b(catalog|dialog|analog)(?:ue)?(?=s?\b)", re.I), r"\1(?:ue)?"),
+    (re.compile(r"\b(travel|cancel|label|model|signal|level|total|channel|counsel|fuel|marshal)l?(?=(?:ed|ing"
+                r"|er|ers)\b)", re.I), r"\1l?"),
+    (re.compile(r"\b(fulfil|enrol|instal|distil)l?", re.I), r"\1l?"),
+    (re.compile(r"\b(gr)[ae](?=y\b)", re.I), r"\1[ae]"),
+    (re.compile(r"\b(ag)e?(?=ing\b)", re.I), r"\1e?"),
+    (re.compile(r"\b(art)[ei](?=facts?\b)", re.I), r"\1[ei]"),
+    (re.compile(r"\b(program)(?:me)?(?=s?\b)", re.I), r"\1(?:me)?"),
+]
+
+
+def tolerant(escaped):
+    """An escaped literal with each variant-spelled word made to accept both spellings (see _TOLERANT)."""
+    for rx, rep in _TOLERANT:
+        escaped = rx.sub(rep, escaped)
+    return escaped
+
+
 def words_regex(text):
     """One placeholder-free stretch of a phrase as a regex: whole words, any whitespace, (x) optional."""
     tokens = text.split()
@@ -197,13 +235,14 @@ def words_regex(text):
     for k, tok in enumerate(tokens):
         m = OPTIONAL.fullmatch(tok)
         if m:  # an optional WORD: it and the whitespace after it are optional together
-            parts.append(("opt", re.escape(m.group(1))))
+            parts.append(("opt", tolerant(re.escape(m.group(1)))))
             continue
         piece, pos = "", 0
         for m in OPTIONAL.finditer(tok):  # an optional LETTER or suffix inside a word
             piece += re.escape(tok[pos:m.start()]) + "(?:" + re.escape(m.group(1)) + ")?"
             pos = m.end()
-        parts.append(("word", piece + re.escape(tok[pos:])))
+        # a whole word (no optional part inside it) is made spelling-tolerant; a word with one is left as written
+        parts.append(("word", piece + re.escape(tok[pos:]) if piece else tolerant(re.escape(tok))))
     out = ""
     for k, (kind, rx) in enumerate(parts):
         last = k == len(parts) - 1

@@ -462,6 +462,13 @@ LANGUAGE_MAPS = {
     'finnish': FINNISH_MAP,
 }
 
+# THE ONE ROLE LABEL WHOSE ENGLISH DEPENDS ON THE VARIANT (register U1, sub-step 20.5). The holder of a power
+# of attorney is the 'Attorney-in-Fact' in US practice and the 'Attorney' in UK practice; the maps above carry
+# the US form in eight languages, so until 20.5 a UK run rendered it the US way. The variant is an argument:
+# the command line defaults --variant to this tree's own, and the function's default is 'uk' in both trees,
+# so the two stay one program.
+VARIANT_RENDERINGS = {'uk': {'Attorney-in-Fact': 'Attorney'}, 'us': {}}
+
 # ──────────────────────────────────────────────────────────────────────
 # Run-property helpers (shared between scaffold extraction and legacy).
 # Intentionally small — we only need enough metadata for the operator to
@@ -1226,7 +1233,7 @@ def translate_xml(xml_bytes, tmap, left=None):
                            standalone=True), changes
     return None, []
 
-def translate_headers_footers_legacy(orig_docx, output_dir, language=None):
+def translate_headers_footers_legacy(orig_docx, output_dir, language=None, variant='uk'):
     """Legacy dictionary-lookup mode (Mode 3).
 
     IT GUESSES NO LANGUAGE (branch 12 slice 12b). The command line has always required
@@ -1268,6 +1275,9 @@ def translate_headers_footers_legacy(orig_docx, output_dir, language=None):
                             f"it has no dictionary for {language}: use --extract and --apply, "
                             "which translate a header or footer in any language"))
         return False
+    if variant not in VARIANT_RENDERINGS:
+        raise ValueError(f"variant must be one of {sorted(VARIANT_RENDERINGS)}, not {variant!r}")
+    tmap = {src: VARIANT_RENDERINGS[variant].get(en, en) for src, en in tmap.items()}
     total_changes = 0
     written_files = []
     left = []
@@ -1334,6 +1344,11 @@ if __name__ == '__main__':
         ),
         default=None,
     )
+    parser.add_argument(
+        '--variant', choices=sorted(VARIANT_RENDERINGS), default='uk',
+        help=('English variant for the legacy dictionary mode (default: this tree\'s own, '
+              'uk): the one role label whose English depends on it is rendered by it.'),
+    )
     args = parser.parse_args()
 
     # Validate mutually-exclusive modes.
@@ -1370,6 +1385,7 @@ if __name__ == '__main__':
     # Legacy --language mode
     if not args.output_dir:
         parser.error('--language requires the output_dir positional argument.')
-    translate_headers_footers_legacy(args.original, args.output_dir, language=args.language)
+    translate_headers_footers_legacy(args.original, args.output_dir, language=args.language,
+                                     variant=args.variant)
 
 # === SKILL FILE COMPLETE ===
