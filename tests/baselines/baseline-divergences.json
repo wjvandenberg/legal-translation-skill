@@ -6,9 +6,9 @@
  "count": 234,
  "divergences": {
   "uk/SKILL.md": {
-   "changed_by": "build/20-5-three-drift-defects",
-   "commit_subject": "Sub-step 20.5 - C21, U1 and F34 closed: the compliance scan spelling-tolerant and one text, the header map variant-aware, the UK verbs the right way round",
-   "sha256_now": "9edab77ce86e21b06bf8a5b5f82db279ee85724193779f9383b005b805508e1a"
+   "changed_by": "build/21-2-size-budget",
+   "commit_subject": "Sub-step 21.2 - the size discipline: every shipped file under a recorded ceiling, and Q15's four SKILL.md lines within it",
+   "sha256_now": "2fee3326b1a74aaf5e83ca0aa6f2f5d039998d16ef129b09cfbcb2d51ef9f763"
   },
   "uk/scripts/apply_translations_textmatch.py": {
    "changed_by": "build/20-4-scripts-one-text",

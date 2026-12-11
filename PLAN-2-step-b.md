@@ -5460,6 +5460,12 @@ beyond adding the coverage the manifest gives · add a script (the 199th file is
 in the real host is phase 3's to observe** (option 8's prescription) — the first Cowork run records the install
 check's verdict, and a false alarm there is a phase-3 repair before anything is published.
 
+**RESULTS.** **21.1 DONE 2026-12-11** — this plan, #235. **21.2 DONE 2026-12-11** — `tools/size_budget.py` (read-only,
+sizes from the git index, VOID on a short read), 396 ceilings in `tests/baselines/size-budget.json` recorded from main
+`e8392d8`'s blobs, `tests/test_size_budget.py` (13 checks) added to the fast check's always-list; red first on real
+data — with `uk/SKILL.md`'s ceiling at main's 73,097 the index fails by exactly 269 bytes, the four Q15 lines, and
+with the ceiling raised by exactly those bytes it passes; 18 files (nine a tree) named past the observed cut.
+
 ### 3.22 The lawve.ai security flags — step 22 · *no option of the eleven: Wouter's instruction of 2026-12-09* · **PLANNED 2026-12-09, unattended · APPROVED by Wouter 2026-12-09** *(Q11-Q16 of `temp/s1209-questions.md`, each the recommended answer, the ~13:30 round; `DECISIONS-LOG.md`, 2026-12-09 (3))* · **22.1 DONE 2026-12-09** *(its RESULT below the table; Q17-Q19 answered as built)*
 
 > **WHY THIS STEP EXISTS** *(Wouter, 2026-12-09, `DECISIONS-LOG.md` under that date)*: lawve.ai, where both published

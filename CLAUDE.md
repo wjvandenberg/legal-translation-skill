@@ -578,17 +578,17 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-11, HOP LT - 21, SUB-STEP 21.1: STEP 21 PLANNED — DOCUMENTS ONLY, NO CODE
+### HANDOFF — 2026-12-11, HOP LT - 21, SUB-STEP 21.2: THE SIZE DISCIPLINE BUILT
 
-**PURPOSE: MET for 21.1** — step 21's plan is written into 3.21 of the build plan from its brief in 3.6, four
-sub-steps; Q19-Q25 filed, each the recommended answer TAKEN under Wouter's go of 2026-12-11. **NEXT ACTION:** 21.2,
-the size discipline and Q15's four `SKILL.md` lines, then 21.3 (the manifest) and 21.4 (the install check, the close).
+**PURPOSE: MET for 21.2** — every shipped file has a recorded ceiling (`tools/size_budget.py`, 396 in
+`tests/baselines/size-budget.json`, its suite in the fast always-list); Q15's four `SKILL.md` lines applied in the UK
+copy, its ceiling raised by exactly their 269 bytes. **NEXT ACTION:** 21.3, the manifest and version, then 21.4.
 
 **LEARNED:** nine files per tree are past the only observed cut (55,466) and three past 126,865 — the scripts
 grew threefold in phase 2 — so the size discipline cannot be restored by trimming; detection is the protection.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** reading item 1 as "shrink the files" (Q19); treating step 20 as fully graded
-(its graded run, Q18, runs FIRST in phase 3); adding a `Step-Closed:` line before the house fix lands (Q16).
+**WHAT A NEW SESSION WOULD GET WRONG:** growing a shipped file without raising its ceiling in the same commit (the
+push fails); reading item 1 as "shrink the files" (Q19); treating step 20 as fully graded (Q18 runs FIRST in phase 3).
 
 **Open, none blocking:** Q16-Q25 of 12-11; Wouter's ~12:20 quick-check ruling not in DECISIONS-LOG or 5.2 (refused
 twice); Q14-Q15 of 20.7 and Q10-Q12 of 20.6, taken; the three stale house copies, own hop; 19.7's four findings,
