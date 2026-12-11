@@ -178,9 +178,9 @@ Each file should be `Read()`d when you arrive at the corresponding step in the w
 The skill's lexicons fall into two layers and they do NOT have equal authority. You MUST read both at Step 3, but on questions of *cross-language English convention* the cross-language reference always wins:
 
 - **`sub-lexicons/<language>-<domain>.md`** — language-specific term mappings. Authoritative on **how a source-language term renders in English in its native context**. Example: the Japanese sub-lexicon maps `条 → "Article (Art.)"` correctly for legislative citations such as `民法第30条 → "Article 30 of the Civil Code"`. The mapping is correct *in its scope*.
-- **`references/<domain>.md`** (`general-legal.md`, `finance-banking.md`, `energy-infrastructure.md`, `trading-capital-markets.md`, etc.) — cross-language English conventions. Authoritative on **how English legal writing handles a convention regardless of source language**: Clause vs Article for internal cross-references, defined-term capitalisation, "et al." vs "etc.", date and currency formats, comma usage in lists, abbreviation style, and so on.
+- **`references/<domain>.md`** (`general-legal.md`, `finance-banking.md`, `energy-infrastructure.md`, `trading-capital-markets.md`, etc.) — cross-language English conventions. Authoritative on **how English legal writing handles a convention regardless of source language**: Clause (UK default) vs Section (US) vs Article for internal cross-references, defined-term capitalisation, "et al." vs "etc.", date and currency formats, comma usage in lists, abbreviation style, and so on.
 
-**When the two appear to disagree, the cross-language reference wins.** The Japanese sub-lexicon's `条 → "Article"` is a *citation* mapping; `references/general-legal.md` says internal cross-references in a contract take "Clause" (e.g. `本契約第3条 → "Clause 3 of this Agreement"`, NOT `"Article 3 of this Agreement"`). The reference rule scopes the sub-lexicon mapping to legislative citations only — it does not contradict the sub-lexicon, it tells you when the sub-lexicon's mapping does and does not apply. The same logic applies for every cross-language convention: when a quality-check finding flags an "Article 3" inside an internal reference and the sub-lexicon offers the `Article` mapping, the QC finding is correct, not a false positive — read `references/general-legal.md` before treating it as one.
+**When the two appear to disagree, the cross-language reference wins.** The Japanese sub-lexicon's `条 → "Article"` is a *citation* mapping; `references/general-legal.md` says internal cross-references in a contract take "Clause" in UK English (the default) or "Section" in US English (e.g. `本契約第3条 → "Clause 3 of this Agreement"` under the default UK variant, `→ "Section 3 of this Agreement"` under US, never `"Article 3 of this Agreement"`). The reference rule scopes the sub-lexicon mapping to legislative citations only — it does not contradict the sub-lexicon, it tells you when the sub-lexicon's mapping does and does not apply. The same logic applies for every cross-language convention: when a quality-check finding flags an "Article 3" inside an internal reference and the sub-lexicon offers the `Article` mapping, the QC finding is correct, not a false positive — read `references/general-legal.md` before treating it as one.
 
 Always read the relevant `references/*.md` before relying on a sub-lexicon mapping for a cross-language convention. If you only consulted the sub-lexicon, you have only half the answer.
 
@@ -460,8 +460,9 @@ A failure mode adjacent to calque drift but with a different mechanism. The tran
 reads the per-language sub-lexicon in full, finds the source term mapped (e.g. Japanese
 `条 → "Article (Art.)"`), and applies the mapping uniformly — including in contexts the
 mapping was never meant to govern. The cross-language `references/general-legal.md`
-rule says internal contract cross-references take "Clause" not "Article" (e.g.
-`本契約第3条 → "Clause 3 of this Agreement"`), but the translator had only consulted the
+rule says internal contract cross-references take "Clause" in UK English (the default)
+or "Section" in US English, not "Article" (e.g. `本契約第3条 → "Clause 3 of this Agreement"`
+under the default UK variant), but the translator had only consulted the
 sub-lexicon, treated its mapping as authoritative for all uses, and produced "Article 3"
 throughout. When `quality_check.py` later flagged "Article N" in internal references, the
 translator misread the QC finding as a false positive and bulk-replaced "Article" with
@@ -471,7 +472,8 @@ authoritative source.
 **Root cause.** Reading the sub-lexicon without reading the matching `references/<domain>.md`.
 Sub-lexicon mappings are correct in scope (Japanese `条` IS "Article" for legislative
 citations like `民法第30条`); the cross-language reference scopes the mapping by usage
-(internal contract refs take "Clause"). The two layers are complementary, not redundant.
+(internal contract refs take "Clause" in UK, "Section" in US). The two layers are
+complementary, not redundant.
 
 **Fix.** At Step 3, read both layers. The cross-language `references/*.md` is mandatory
 reading at every Step 3, identically to the sub-lexicon. Sub-lexicons go first to find
