@@ -68,7 +68,7 @@ SWEPT = {
         ("paragraph", "**THE HOUSE'S WORDS, SINCE 2026-10-13**", "the mapping must name the old words it maps"),
         ("section", "### 2.3 What has been done", "the strands' dated record (ruling 3: records keep their words)"),
         ("line", r"^\| 20\d\d-\d\d-\d\d \|", "section 2.5's dated decisions keep the words they were taken in"),
-        ("line", r"^\| \*\*`PLAN-3-opus5-migration\.md`\*\*", "names what the superseded Opus 5 plan holds"),
+        ("line", r"^\| \*\*`PLAN-3-cowork-test\.md`\*\*", "names the superseded Opus 5 plan beside phase 3's"),
     ],
     "PLAN-2-step-b.md": [
         ("line", r"^\*\*SESSION PURPOSE — 20", "earlier sessions' purpose lines, each dated"),
@@ -108,6 +108,7 @@ SWEPT = {
         ("range", ("# A3 ", None), "every paragraph dated - the 2026-07-31 analysis, its corrections and additions - and "
          "its 'branch 2' names the register's July order, which no step number now means: a record whole"),
     ],
+    "PLAN-3-cowork-test.md": [],
     "PLAN-3-opus5-migration.md": [
         ("range", ("# PLAN-3-opus5-migration.md ", None), "SUPERSEDED 2026-10-13 by its own header: a record whole"),
     ],

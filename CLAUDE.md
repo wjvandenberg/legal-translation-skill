@@ -31,7 +31,7 @@ from a summary of the evidence and reached a wrong conclusion.
 | **`PLAN-2-step-b.md`** | **the build plan, phase 2's PLAN FILE** — only Part One is needed to build; its header declares its size | every build step | its section 2 the order · 3 the brief · 4 the test method · 9 the step → findings map |
 | **`evidence/REGISTER-findings.md`** | the evidence base — every finding with its proof, **the fastest way to understand what the project has learned** | for the proof behind any claim | every finding, clustered by root cause |
 | **`evidence/EVIDENCE-a3-structure.md`** | the structural analysis | a structural judgement, **or any run compared against baseline** | context, runtime, redundancy, divergence; **the A2 grade baselines**, section 11 |
-| **`PLAN-3-opus5-migration.md`** | goal (iii) — **SUPERSEDED 2026-10-13**, Opus 5 dropped *(Wouter)* | for its reasoning only | the Opus 5 steps and Step C's design, neither now planned |
+| **`PLAN-3-cowork-test.md`** | **phase 3's plan file** — beside it `PLAN-3-opus5-migration.md`, SUPERSEDED 2026-10-13, read for its reasoning only | every phase-3 session | the calendar, the four steps, each gate |
 | **`DECISIONS-LOG.md`** | the dated reasons for what was decided; beside it `evidence/EVIDENCE-phase2-history.md`, moved word for word out of §3.1 | before re-opening anything settled | closed questions · phase 2's history |
 | **`evidence/EVIDENCE-confidentiality.md`** | the dated evidence behind §5.6 — **no rule**: each stayed in the charter, route 1 | **before touching a confidentiality control** | measurements, incidents, the controls' history, the census |
 | **`evidence/EVIDENCE-measurement.md`** | the twelve-row test-corpus listing *(from §5.5)* and the cost stories *(from §5.1, §5.3 and §5.5)* | corpus facts, defect costs | the corpus, grader gaps, every cost story, the gate's measures |
@@ -176,7 +176,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
 | **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **DONE, 2026-12-12 — STEPS 3–22 CLOSED:** 13 but for the runtime problem, open until phase 3's timing; 20 at 20.8, but for its graded run, carried to phase 3 · claim audit cut · 21 at 21.4, 12-11 · 22 at 22.5, 12-12; 19.7's review fixes merged — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | — |
-| **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **NOT STARTED**; its plan written when it starts | phase 2 |
+| **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **PLANNED 2026-12-12** — `PLAN-3-cowork-test.md`, its questions answered as recommended; Wouter tests from Monday 12-14 | — |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED**; phase 3's and 4's intake from the 2026-12-09 Cowork run: build plan 3.23 | phase 3 |
 | **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
 
@@ -578,21 +578,22 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-12, HOP LT - 22.5 AND PHASE 2 CLOSE: PHASE 2 CLOSED
+### HANDOFF — 2026-12-12, HOP LT - 22.5 AND PHASE 2 CLOSE: PHASE 2 CLOSED, PHASE 3 PLANNED
 
-**PURPOSE: MET for phase 2's close** — 22.4 merged as #241; step 22 closed as #242 on its full run (154 of 154
-groups), the local check 0 flag hits, register Z1-Z3 closed; 19.7's four numeric-report fixes as #243. **Phase 2 is
-DONE, 2026-12-12**, its carried items phase 3's: step 20's graded run (Q18) and step 13's runtime timing.
-Documentation only in this change. **NEXT ACTION:** phase 3's plan, its answered questions and Wouter's testing kit,
-so that he tests in Cowork from Monday 2026-12-14 (his calendar: `DECISIONS-LOG.md`, 2026-12-12).
+**PURPOSE: MET** — 22.4 (#241); step 22 closed (#242, full run 154 of 154); 19.7's fixes (#243); **phase 2 DONE**
+(#244); **phase 3 PLANNED** in `PLAN-3-cowork-test.md` on Wouter's calendar, its twelve questions answered as
+recommended (`temp/s1212-phase3-questions.md`), and his kit in gitignored `temp/`: `s1212-monday-kit.md` and
+`s1212-kit/` (the UK and US packages of main `3a87f29`, the v3 grader, harness v2.3). Documentation only here.
+**NEXT ACTION:** Monday 2026-12-14 — Wouter installs and runs step 1; Claude Code starts step 3's known repairs,
+first `PLAN-3-opus5-migration.md` to `archive/` (Q9).
 
-**LEARNED:** a CRLF document is spliced byte-exact by `temp/s1212a_splice.py`, never by the editor; the file tools turn
-a typed `\u` escape into the real character, so shipped code with escapes is checked all-ASCII before staging; the
-grader installed in Wouter's account is v2, not the frozen v3 (phase 3's kit swaps it).
+**LEARNED:** the grader in Wouter's account is v2 and harness v2.2 refuses the 199-file trees — measured, fixed in the
+kit; a fast check widens to the whole suite on a manifest change, so a documents-only follow-up pushes with 5.2's
+reasoned override.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** editing a skill-tree file without `tools/build_manifest.py --write`, the
-manifest staged, its size ceiling and its `baseline-divergences.json` hash re-recorded — the push fails (the
-helper `temp/s1211_tree_books.py` does all three); a `Step-Closed:` line before the house fix (Q16).
+**WHAT A NEW SESSION WOULD GET WRONG:** grading with the installed v2 grader; naming a test document by file name;
+editing a skill-tree file without `temp/s1211_tree_books.py` (manifests, ceilings, divergences); a `Step-Closed:` line
+before the house fix (Q16); running a full run overnight (Wouter: never).
 
 **Open, none blocking:** Q16-Q26 of 12-11; Q1-Q3 of this hop (taken); Wouter's ~12:20 quick-check ruling not in
 DECISIONS-LOG or 5.2 (refused twice); #243's three review nits; the three stale house copies; 14 Avoid phrases a tree
