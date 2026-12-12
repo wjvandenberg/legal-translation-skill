@@ -97,7 +97,7 @@ Not a feature-add project — four goals, in priority order:
 | | goal | where it stands |
 |---|---|---|
 | **(i)** | **Deep structural review** — the scaffolding and files, for redundancy and *better translations* | **Delivered** by Step A: `EVIDENCE-a3-structure.md`, all eleven structural questions settled (**§6.1**) |
-| **(ii)** | **Close the known quality and formatting defects** — bold, signature blocks and layout, tracked changes | **Being built:** all three turned out to be classes rather than defects (§2.4); phase 2, steps 3–20 closed |
+| **(ii)** | **Close the known quality and formatting defects** — bold, signature blocks and layout, tracked changes | **Built, phase 2 closed 2026-12-12:** all three turned out to be classes rather than defects (§2.4) |
 | **(iii)** | **Make the skill Opus 5-ready** — **never touching the anti-drift and anti-deviation safeguards in its name** | **DROPPED, 2026-10-13** *(Wouter)*: phase 3 is the full Cowork test instead; the batch cap stays, on evidence |
 | **(iv)** | **Minimise install-truncation risk and repair its detection** — a truncated install degrades every user's translation | **Built, step 21:** a size ceiling per file; a cut install STOPS at skill Step 1 (the manifest) |
 
@@ -175,7 +175,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | phase | what | status | blocked on |
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
-| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: STEPS 3–22 CLOSED** — 13 but for the runtime problem, open until phase 3's timing; 20 at 20.8, but for its graded run, carried to phase 3 · claim audit cut · 21 at 21.4, 12-11 · 22 at 22.5, 12-12; 19.7's review fixes merged — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
+| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **DONE, 2026-12-12 — STEPS 3–22 CLOSED:** 13 but for the runtime problem, open until phase 3's timing; 20 at 20.8, but for its graded run, carried to phase 3 · claim audit cut · 21 at 21.4, 12-11 · 22 at 22.5, 12-12; 19.7's review fixes merged — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | — |
 | **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **NOT STARTED**; its plan written when it starts | phase 2 |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED**; phase 3's and 4's intake from the 2026-12-09 Cowork run: build plan 3.23 | phase 3 |
 | **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
@@ -578,21 +578,22 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-12, HOP LT - 22.5 AND PHASE 2 CLOSE: STEP 22 CLOSED, 19.7'S FIXES MERGED
+### HANDOFF — 2026-12-12, HOP LT - 22.5 AND PHASE 2 CLOSE: PHASE 2 CLOSED
 
-**PURPOSE: MET for 22.4, 22.5 and the 19.7 fixes** — 22.4 merged as #241; step 22 closed as #242 on its full run
-(154 of 154 groups), the local check 0 flag hits, both trees, register Z1-Z3 closed; 19.7's four numeric-report fixes
-in both trees' `quality_check.py`, 8 of 8 new checks red on main first, the verdict and every other output line
-unchanged. **NEXT ACTION:** phase 2's close in this file and the build plan; then phase 3's plan, kit and questions.
+**PURPOSE: MET for phase 2's close** — 22.4 merged as #241; step 22 closed as #242 on its full run (154 of 154
+groups), the local check 0 flag hits, register Z1-Z3 closed; 19.7's four numeric-report fixes as #243. **Phase 2 is
+DONE, 2026-12-12**, its carried items phase 3's: step 20's graded run (Q18) and step 13's runtime timing.
+Documentation only in this change. **NEXT ACTION:** phase 3's plan, its answered questions and Wouter's testing kit,
+so that he tests in Cowork from Monday 2026-12-14 (his calendar: `DECISIONS-LOG.md`, 2026-12-12).
 
 **LEARNED:** a CRLF document is spliced byte-exact by `temp/s1212a_splice.py`, never by the editor; the file tools turn
-a typed `\u` escape into the real character, so shipped code with escapes is checked all-ASCII before staging.
+a typed `\u` escape into the real character, so shipped code with escapes is checked all-ASCII before staging; the
+grader installed in Wouter's account is v2, not the frozen v3 (phase 3's kit swaps it).
 
 **WHAT A NEW SESSION WOULD GET WRONG:** editing a skill-tree file without `tools/build_manifest.py --write`, the
 manifest staged, its size ceiling and its `baseline-divergences.json` hash re-recorded — the push fails (the
 helper `temp/s1211_tree_books.py` does all three); a `Step-Closed:` line before the house fix (Q16).
 
-**Open, none blocking:** Q16-Q26 of 12-11; Wouter's ~12:20 quick-check ruling not in DECISIONS-LOG or 5.2 (refused
-twice); step 20's graded run first in phase 3 (Q18); the install check's verdict in the real host (phase 3); the
-three stale house copies; PLAN-3 to `archive/` at phase 4 (Q21); 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02;
-11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; L2.
+**Open, none blocking:** Q16-Q26 of 12-11; Q1-Q3 of this hop (taken); Wouter's ~12:20 quick-check ruling not in
+DECISIONS-LOG or 5.2 (refused twice); #243's three review nits; the three stale house copies; 14 Avoid phrases a tree
+(Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; L2.

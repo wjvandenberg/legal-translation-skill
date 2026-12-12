@@ -4059,3 +4059,28 @@ said first: *"I meant finishing this current phase 2 rather than 3."* — **toda
 
 **Where it is written:** the build plan's 3.21 (1, 2), 3.23 (3) and 3.19's record of 19.7 (4); the charter's
 sections 3.1 and 7.
+
+## 2026-12-12, Wouter's instructions at about 12:30 to 13:00 — phase 2 closed without him; phase 3 planned on his calendar
+
+**In chat, to the conductor, before he left; each quoted from `temp/s1212-questions.md`.** At about 12:30: *"Please
+continue here in auto hop mode, opening sessions yourself (and creating 3 standby sessions just in case) until close
+of phase 2, and then also start planning phase 3 yourself up to the point I can start answering questions AND start
+testing in Cowork. On Monday (tomorrow I will not do it) I want to start testing. Continue until you are done or until
+I say stop, without me, as I will not be here."* And: *"I won't be here from now onwards. Please merge and do
+everything by yourself, you have my blessing and approval"*. At about 12:50: *"You can also answer the questions
+yourself to make the plan for phase 3. Remember that I need to finish legal-translation skill in basically 7 days from
+Monday - and we will from Monday have a very busy machine, not like today and yesterday. Plan should be lean and mean,
+but still include all testing and fixing. On Monday, Tuesday and Wednesday I could probably do testing, and then start
+fixing things the 4 days after."* At about 12:55: *"Never overnight, I only do things during the day"*. At about
+13:00: *"There can be more heavy runs at once, next week from Monday I will continue working on [three other projects
+of his, named in the chat] at the same time + tests in Cowork"*.
+
+**What it binds:** no end time — the hops run until done or until he says stop, the 75% context and 90% weekly limits
+standing; **each hop merges its own pull request on green**; still never publish, never make anything public, never
+contact lawve.ai. **Phase 3's questions are ANSWERED on the recommended option, marked (RECOMMENDED, TAKEN), and filed
+for his review** (`temp/s1212-phase3-questions.md`), each reversible. **Phase 3's calendar:** he tests in Cowork Monday
+2026-12-14 to Wednesday 12-16, the fixing runs Thursday to Sunday, the skill finished in about seven days from Monday;
+the plan lean, every test and fix still in it; **no run overnight** — heavy local runs by day, few and batched, budgeted
+for a machine shared with other projects' runs, while this project still never runs two of its own suites at once.
+
+**Where it is written:** phase 3's plan file, written next (the calendar, the steps); the charter's sections 3.1 and 7.
