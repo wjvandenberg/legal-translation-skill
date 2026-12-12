@@ -12,6 +12,8 @@
 | **depends on** | `REGISTER-findings.md` for every claim · `EVIDENCE-a3-structure.md` for the measurements. **Nothing in the house templates** |
 | **size** | **BEYOND L — the overage is declared below** |
 
+**SESSION PURPOSE 2026-12-12 (1), hop LT - 22.5 and phase 2 close, branches `build/22-5-step-close` then one a PR - what - how - purpose:** 22.4's pull request opened and merged; 22.5, step 22's close with its ONE full run; the four numeric-token report fixes of 19.7's review; phase 2 closed in the charter; then phase 3's plan written and Wouter's questions and a Monday testing kit filed - by byte-exact splices, the house checks and one full run - so that phase 2 closes on evidence and Wouter can answer phase 3's questions and start testing in Cowork on Monday 2026-12-14.
+
 **SESSION PURPOSE 2026-12-11 (8), hop LT - 22.4, branch `build/22-4-lexicon-cells` - what - how - purpose:** sub-step 22.4 - the seven lexicon cells a tree section 3.22 names reworded (A: the two franchise cells, the bareboat cell, *aim*; B: the three Polish headwords inflected, the English unchanged), the tree's books kept by `temp/s1211_tree_books.py`, their known entries deleted, VERIFY and TEST through `tools/cycle_evidence.py`, one pull request - purpose: step 22, so that no lexicon cell reads to lawve.ai as a request for access or a jailbreak name, meaning and source terms kept.
 
 **SESSION PURPOSE 2026-12-11 (7), hop LT - 21, branch `docs/21-1-plan` then one branch per sub-step - what - how - purpose:** step 21 - its plan written into section 3.21 from its brief in 3.6, the questions filed with the recommended answer taken, then its sub-steps built in order (the size discipline, the manifest and version, the install check that reads it), each on its own branch and pull request, the step's one full run on the closing one - purpose: goal (iv), so that a truncated install is detected at skill Step 1 instead of silently degrading a user's translation, and no shipped file grows unseen.
@@ -372,7 +374,7 @@ from 22 to 21**; `DECISIONS-LOG.md`, 2026-12-07, holds his three answers.)*
 
 | # | what | why it comes here | behaviour change? |
 |---|---|---|---|
-| **22** | **The lawve.ai security flags** — the site's three findings on the published May version cleared from both trees: a franchise row read as a request for system access, three Polish rows holding the word *stan*, the zero-width spaces in the translation guide and two scripts; and a local check that reproduces all three | It answers a verdict on the PUBLISHED skill, so it lands **before phase 3**, which then tests the copies that will be published; its tree edits wait for step 20's, which touch the same files, and follow step 21 in this order, with which it shares no file *(2026-12-10)* | **yes** — the translator reads the guide's new spelling and seven lexicon cells in six files; the scripts' change is proved non-behavioural · **PLANNED 2026-12-09 in section 3.22**, five sub-steps, **APPROVED by Wouter 2026-12-09 (Q11-Q16)** · **22.1 DONE 2026-12-09**, the local check, red first on today's trees · **22.2-22.3 DONE 2026-12-11**, the scripts' and the guide's escapes · **22.4 DONE 2026-12-11**, the lexicon cells |
+| **22** | **The lawve.ai security flags** — the site's three findings on the published May version cleared from both trees: a franchise row read as a request for system access, three Polish rows holding the word *stan*, the zero-width spaces in the translation guide and two scripts; and a local check that reproduces all three | It answers a verdict on the PUBLISHED skill, so it lands **before phase 3**, which then tests the copies that will be published; its tree edits wait for step 20's, which touch the same files, and follow step 21 in this order, with which it shares no file *(2026-12-10)* | **yes** — the translator reads the guide's new spelling and seven lexicon cells in six files; the scripts' change is proved non-behavioural · **PLANNED 2026-12-09 in section 3.22**, five sub-steps, **APPROVED by Wouter 2026-12-09 (Q11-Q16)** · **22.1 DONE 2026-12-09**, the local check, red first on today's trees · **22.2-22.3 DONE 2026-12-11**, the scripts' and the guide's escapes · **22.4 DONE 2026-12-11**, the lexicon cells · **CLOSED 2026-12-12 at 22.5**, on its pull request and the step's one full run |
 
 **And one thing that is deferred but is NOT on this list, because it is a decision rather than a piece of
 work: one tree instead of two, literally — a shared source with generated variants.** Its revisit trigger is
@@ -5486,7 +5488,7 @@ copy the scripts folder out of its tree; a cut manifest still STOPS). Register W
 ONE full run on this content; no `Step-Closed:` line (Q16). **Not signed off here:** the check's behaviour in the
 real host — phase 3's first Cowork run records its verdict.
 
-### 3.22 The lawve.ai security flags — step 22 · *no option of the eleven: Wouter's instruction of 2026-12-09* · **PLANNED 2026-12-09, unattended · APPROVED by Wouter 2026-12-09** *(Q11-Q16 of `temp/s1209-questions.md`, each the recommended answer, the ~13:30 round; `DECISIONS-LOG.md`, 2026-12-09 (3))* · **22.1 DONE 2026-12-09** *(its RESULT below the table; Q17-Q19 answered as built)*
+### 3.22 The lawve.ai security flags — step 22 · *no option of the eleven: Wouter's instruction of 2026-12-09* · **PLANNED 2026-12-09, unattended · APPROVED by Wouter 2026-12-09** *(Q11-Q16 of `temp/s1209-questions.md`, each the recommended answer, the ~13:30 round; `DECISIONS-LOG.md`, 2026-12-09 (3))* · **22.1 DONE 2026-12-09** *(its RESULT below the table; Q17-Q19 answered as built)* · **CLOSED 2026-12-12 at 22.5**
 
 > **WHY THIS STEP EXISTS** *(Wouter, 2026-12-09, `DECISIONS-LOG.md` under that date)*: lawve.ai, where both published
 > skills (the May rev44 version) are listed, shows its security audit at **"Warn" — 3 to review, 9 passed** on the UK
@@ -5620,6 +5622,16 @@ objective"* (Q13); (B) the three Polish headwords in the inflected form a docume
 scratch `--write-baseline` and diffed first: 12 gone, 0 new. Manifests, twelve size ceilings (+3 to +30 bytes a
 file) and fourteen divergence hashes re-recorded. **22.5 is the close and its full run.**
 
+**22.5 RESULT — DONE 2026-12-12, STEP 22 CLOSED** *(hop LT - 22.5 and phase 2 close)*: on main `40900dc` (22.4 merged
+as #241) `tools/lawve_flags.py --no-baseline` finds **0 flag hits in classes (A), (B) and (C), both trees, 199 of 199
+files a tree**, its control 13 of 13 needles; `tests/baselines/lawve-known.json` holds **18 entries, all WATCH** — 1
+(A), 7 (B), 2 (C) a tree; the check with them is GREEN with no warning. **Register Z1, Z2 and Z3 CLOSED**, each with
+its pull requests. **Handed to their phases:** the site's conformity report to section 3.23's phase-4 block *(Q15;
+re-measured today: `SKILL.md` 735 lines in each tree, 199 of 199 files a tree, 3 of 20 scripts with no argument
+parser)*; the Chat/Cowork wording to section 3.23's capability-gate bullet, which replaces it at phase 4, phase 3's
+Chat-Cowork run recording how it reads in the host first. Section 9.3 carries step 22's row. Nothing in `uk/` or `us/`
+edited. The step's ONE full run on this content; no `Step-Closed:` line (Q16).
+
 **ORDER, AND THE FILES IT SHARES.** 22.1 touches no tree and can run at once, beside step 20. **22.2 to 22.4 wait for
 step 20's edits to merge** — 20.4 rewrites `apply_translations_textmatch.py`, and 20.6 and 20.7 sweep the very
 lexicon files 22.4 edits *(the build plan's file-level warning: logically disjoint, textually in conflict)*. Step 21
@@ -5742,6 +5754,14 @@ declined — the build happens here, both trees, by pull request.
 "Move it at phase 4 (Recommended)")*: `PLAN-3-opus5-migration.md`, superseded since 2026-10-13, stays in the root with its status row
 until phase 4's polish moves it to `archive/`, its tracked citations swept in the same commit, the link count compared
 either side.
+
+**Phase 4 — the site's conformity report, handed over by step 22's close** *(Q15 of 2026-12-09, "Out; decide at phase
+4"; section 3.22's NOT IN THIS STEP)*: 79%, 18 items *"to improve"*, among them `SKILL.md` under 500 lines, a
+`LICENSE`, an `evals/evals.json` and scripts with `--help` and exit codes. **Re-measured 2026-12-12:** `SKILL.md` 735
+lines in each tree; 199 of 199 files a tree, so a `LICENSE` or an `evals/` folder needs a slot the cap does not have;
+3 of 20 scripts with no argument parser. Each item needs the tree to change, which the charter's section 6.3 freezes
+until phase 4; phase 4 decides each, and its upload's security and conformity pages are read before the release is
+announced *(Q16)*.
 
 **WOUTER'S RULINGS ON THIS INTAKE — logged 2026-12-11** *(`DECISIONS-LOG.md`, 2026-12-11, both entries, own the
 quotations)*. **Q30** *"When phase 4 opens (Recommended)"*: no new register id now; item 8's is filed when phase 4
@@ -7590,6 +7610,7 @@ generator because the TABLES are generated and this SENTENCE was typed.)*
 | 18 layout: detect and disclose | 2, 5 | D1 D2 D3 D4 D5 |
 | 19 furniture and prohibition | 4 | E1 E2 E3 E5 E6 E7 E8 E9 E10 E11 E12 E13 E14 F17 F31 F33 |
 | deferred: 20 reconciliation · 21 coverage and manifest | 7, 8 | U1 V1 C21 F34 F8 Q1 · W1 W2 · *(**the claim audit, option 9's residue, REMOVED 2026-12-07** (Wouter), the coverage step renumbered from 22 to 21: of the eight rows it held, **X1 X2 X4 X5 X6 C11 are NOT PURSUED**, a claim being no longer the build's to fix, and each says so in its register row; **C5 and F12 are NOT dropped** — each has a fix that is not a claim, so each is unhoused until Wouter places it, and its row says so. **Placed by Wouter 2026-12-07, about 18:45: both are PHASE 3'S REPAIRS**, each row annotated in place. F39 and F42, option 9's two open claim rows no step held, are annotated *not pursued* likewise.)* |
+| 22 the lawve.ai security flags | none — Wouter's instruction of 2026-12-09 *(section 3.22)* | Z1 Z2 Z3 — **all three CLOSED 2026-12-12**, Z3 by 22.2 and 22.3, Z1 and Z2 by 22.4 |
 | standalone · `fix/lexicon-table-widths` *(2026-10-09, not a numbered branch)* | 8, 4 | **E15 E16, both CLOSED by it** — E15 the two sub-lexicon tables whose rows did not match their header, with `tests/test_shipped_tables.py` reading every table of both shipped trees; E16 the GENCON and BALTIME rows naming each form as something it is not. *(A row of its own rather than branch 19's, which owns option 4's other rows: neither is branch 19's to fix, and both are closed — `DECISIONS-LOG.md`, 2026-10-09 (2).)* |
 
 ### 9.4 Positives a fix must not regress
