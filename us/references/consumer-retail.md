@@ -43,7 +43,7 @@ liability, consumer warranties, and related instruments.
 | operations manual | Document containing procedures, standards, and instructions for franchise operation | "operations handbook"; "operations guide" |
 | know-how | Business experience, methods, and technical information transferred to franchisee | "expertise" (less legal); "technical knowledge" |
 | trade mark / brand | Registered or unregistered mark identifying franchisor's business; licensed to franchisee | "brand name" (informal); "trading name" |
-| business format | Complete system, method, and brand under which franchise business operates | "franchise system" (less precise) |
+| business format | The system, method and brand, taken as a whole, under which a franchise business operates | "franchise system" (less precise) |
 | quality standards | Requirements for product/service quality, presentation, and customer service | "quality control" (describes the process, not the standards) |
 | centralized procurement | Central purchasing arrangement for franchise system to obtain goods at scale | "central buying" (informal) |
 | pre-opening | Period before formal opening during which franchisee prepares location and receives training | "pre-launch" (less precise) |

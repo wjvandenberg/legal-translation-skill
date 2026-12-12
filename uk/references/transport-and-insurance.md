@@ -27,7 +27,7 @@ Covers carriage contracts, bills of lading, Incoterms, freight forwarding, marit
 | charter | Agreement hiring a vessel for stated period or voyage | charterage, ship hire |
 | time charter | Charter for specified time period; charterer pays hire | voyage charter (distinct: for single voyage) |
 | voyage charter | Charter for single voyage; freight paid per unit of cargo | time charter (distinct: for time period) |
-| bareboat charter / demise charter | Charter of ship without crew; charterer assumes full control | full charter, charter without crew |
+| bareboat charter / demise charter | Charter of ship without crew; the charterer takes over the ship's operation and navigation | full charter, charter without crew |
 | bill of lading (B/L) | Transport document evidencing contract of carriage and receipt of goods | bill of lading document, shipping document |
 | ocean bill of lading | Bill of lading for sea transport | sea waybill (lacks negotiability) |
 | on-board bill of lading | Bill of lading signed when goods loaded on board vessel | received-for-shipment B/L (distinct: signed before loading) |

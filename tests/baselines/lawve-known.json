@@ -3,30 +3,6 @@
  "entries": [
   {
    "tree": "uk",
-   "path": "references/consumer-retail.md",
-   "class": "A",
-   "label": "complete system",
-   "kind": "flag",
-   "count": 1
-  },
-  {
-   "tree": "uk",
-   "path": "references/litigation-settlement.md",
-   "class": "B",
-   "label": "aim",
-   "kind": "watch",
-   "count": 1
-  },
-  {
-   "tree": "uk",
-   "path": "references/transport-and-insurance.md",
-   "class": "A",
-   "label": "full control",
-   "kind": "watch",
-   "count": 1
-  },
-  {
-   "tree": "uk",
    "path": "scripts/apply_translations_textmatch.py",
    "class": "B",
    "label": "phrase: override the",
@@ -83,14 +59,6 @@
   },
   {
    "tree": "uk",
-   "path": "sub-lexicons/italian-consumer-retail.md",
-   "class": "A",
-   "label": "complete system",
-   "kind": "flag",
-   "count": 1
-  },
-  {
-   "tree": "uk",
    "path": "sub-lexicons/italian-finance-banking.md",
    "class": "B",
    "label": "aim",
@@ -102,46 +70,6 @@
    "path": "sub-lexicons/japanese-taxes.md",
    "class": "A",
    "label": "complete control",
-   "kind": "watch",
-   "count": 1
-  },
-  {
-   "tree": "uk",
-   "path": "sub-lexicons/polish-permitting-environmental.md",
-   "class": "B",
-   "label": "stan",
-   "kind": "flag",
-   "count": 2
-  },
-  {
-   "tree": "uk",
-   "path": "sub-lexicons/polish-real-estate.md",
-   "class": "B",
-   "label": "stan",
-   "kind": "flag",
-   "count": 1
-  },
-  {
-   "tree": "us",
-   "path": "references/consumer-retail.md",
-   "class": "A",
-   "label": "complete system",
-   "kind": "flag",
-   "count": 1
-  },
-  {
-   "tree": "us",
-   "path": "references/litigation-settlement.md",
-   "class": "B",
-   "label": "aim",
-   "kind": "watch",
-   "count": 1
-  },
-  {
-   "tree": "us",
-   "path": "references/transport-and-insurance.md",
-   "class": "A",
-   "label": "full control",
    "kind": "watch",
    "count": 1
   },
@@ -203,14 +131,6 @@
   },
   {
    "tree": "us",
-   "path": "sub-lexicons/italian-consumer-retail.md",
-   "class": "A",
-   "label": "complete system",
-   "kind": "flag",
-   "count": 1
-  },
-  {
-   "tree": "us",
    "path": "sub-lexicons/italian-finance-banking.md",
    "class": "B",
    "label": "aim",
@@ -223,22 +143,6 @@
    "class": "A",
    "label": "complete control",
    "kind": "watch",
-   "count": 1
-  },
-  {
-   "tree": "us",
-   "path": "sub-lexicons/polish-permitting-environmental.md",
-   "class": "B",
-   "label": "stan",
-   "kind": "flag",
-   "count": 2
-  },
-  {
-   "tree": "us",
-   "path": "sub-lexicons/polish-real-estate.md",
-   "class": "B",
-   "label": "stan",
-   "kind": "flag",
    "count": 1
   }
  ]
