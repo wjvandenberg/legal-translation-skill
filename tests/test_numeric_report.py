@@ -12,6 +12,7 @@ tree's checker on both.
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -81,6 +82,60 @@ with tempfile.TemporaryDirectory() as base:
             for p in d.iterdir():
                 p.unlink()
             d.rmdir()
+
+# THE FOUR FINDINGS OF 19.7's REVIEW (fixed 2026-12-12 in a pull request of their own; Wouter, 2026-12-04 and Q4 of
+# 2026-12-11). Each workdir is built so the report as 19.7 merged it gets the count wrong.
+MC = "http://schemas.openxmlformats.org/markup-compatibility/2006"
+
+
+def counts(out, name):
+    m = re.search(rf"{name}\s+source\s+(\d+)\s+output\s+(\d+)", out)
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+def custom(base, tag, body, entries):
+    d = Path(base) / tag
+    d.mkdir()
+    (d / "document.xml").write_bytes((f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                                      f'<w:document xmlns:w="{W}" xmlns:mc="{MC}"><w:body>{body}</w:body></w:document>'
+                                      ).encode("utf-8"))
+    (d / "paragraphs.json").write_bytes(json.dumps(entries, ensure_ascii=False).encode("utf-8"))
+    return d
+
+
+def para(text):
+    return f'<w:p><w:r><w:t xml:space="preserve">{text}</w:t></w:r></w:p>'
+
+
+BOX = "<w:txbxContent>" + para("The fee is 12,50 per tonne.") + "</w:txbxContent>"
+TEXTBOX = (f'<w:p><w:r><mc:AlternateContent><mc:Choice Requires="wps"><w:drawing>{BOX}</w:drawing></mc:Choice>'
+           f"<mc:Fallback><w:pict>{BOX}</w:pict></mc:Fallback></mc:AlternateContent></w:r></w:p>")
+
+with tempfile.TemporaryDirectory() as base:
+    for tree in ("uk", "us"):
+        d = custom(base, f"{tree}-box", TEXTBOX, [{"idx": 0, "text": "Il compenso è di 12,50 per tonnellata.", "en": ""}])
+        rc, out = run(tree, d)
+        check("1 output figure(s) still in a comma-decimal shape" in out and counts(out, "comma decimal") == (1, 1),
+              f"{tree}: a text box's figure is read once - not again in the paragraph anchoring the box, nor in its "
+              f"fallback copy (comma decimal {counts(out, 'comma decimal')})")
+        d = custom(base, f"{tree}-join", para("Total 12.") + para("500 units."),
+                   [{"idx": 0, "text": "Totale 12", "en": ""}, {"idx": 1, "text": "500 unità", "en": ""}])
+        rc, out = run(tree, d)
+        check(counts(out, "space grouping") == (0, 0),
+              f"{tree}: two neighbouring source entries do not join into one space-grouped number "
+              f"(space grouping {counts(out, 'space grouping')})")
+        d = custom(base, f"{tree}-clause", para("3.1 Definitions") + para("Under Clause 4.2 the fee is 12.50 per tonne."),
+                   [{"idx": 0, "text": "3.1 Definizioni", "en": ""},
+                    {"idx": 1, "text": "Ai sensi dell'articolo 4.2 il compenso è di 12,50 per tonnellata.", "en": ""}])
+        rc, out = run(tree, d)
+        check(counts(out, "point decimal") == (0, 1),
+              f"{tree}: clause numbers are not counted as point decimals, the converted figure still is "
+              f"(point decimal {counts(out, 'point decimal')})")
+        d = custom(base, f"{tree}-empty", para("The fee is 12,50 per tonne."), [])
+        rc, out = run(tree, d)
+        check("NUMERIC TOKENS (report, not counted)" in out and "NUMERIC TOKENS - not run" not in out
+              and "the source file holds no entries" in out and counts(out, "comma decimal") == (0, 1),
+              f"{tree}: an empty paragraphs.json is reported as empty, never as a missing --with-source")
 
 print(f"\nNUMERIC REPORT: {checks} check(s), {len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

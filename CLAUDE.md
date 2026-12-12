@@ -175,7 +175,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | phase | what | status | blocked on |
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
-| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: STEPS 3–22 CLOSED** — 13 but for the runtime problem, open until phase 3's timing; 20 at 20.8, but for its graded run, carried to phase 3 · claim audit cut · 21 at 21.4, 12-11 · 22 at 22.5, 12-12; the 19.7 fixes left — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
+| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **IN PROGRESS: STEPS 3–22 CLOSED** — 13 but for the runtime problem, open until phase 3's timing; 20 at 20.8, but for its graded run, carried to phase 3 · claim audit cut · 21 at 21.4, 12-11 · 22 at 22.5, 12-12; 19.7's review fixes merged — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | nothing technical |
 | **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **NOT STARTED**; its plan written when it starts | phase 2 |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED**; phase 3's and 4's intake from the 2026-12-09 Cowork run: build plan 3.23 | phase 3 |
 | **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
@@ -578,16 +578,15 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-12, HOP LT - 22.5 AND PHASE 2 CLOSE: STEP 22 CLOSED
+### HANDOFF — 2026-12-12, HOP LT - 22.5 AND PHASE 2 CLOSE: STEP 22 CLOSED, 19.7'S FIXES MERGED
 
-**PURPOSE: MET for 22.4 and 22.5** — 22.4 merged as #241 (its PR opened today, GitHub having failed at 22:55);
-22.5 closes step 22: the local check finds 0 flag hits in all three classes, both trees, 199 of 199 files a tree,
-`lawve-known.json` 18 entries, WATCH only; register Z1-Z3 CLOSED; the conformity report and the Chat/Cowork wording
-handed to the build plan's section 3.23; section 9.3's row. Documentation only — the step's ONE full run on it.
-**NEXT ACTION:** the four numeric-token report fixes from 19.7's review, one PR (Q4); then phase 2's close.
+**PURPOSE: MET for 22.4, 22.5 and the 19.7 fixes** — 22.4 merged as #241; step 22 closed as #242 on its full run
+(154 of 154 groups), the local check 0 flag hits, both trees, register Z1-Z3 closed; 19.7's four numeric-report fixes
+in both trees' `quality_check.py`, 8 of 8 new checks red on main first, the verdict and every other output line
+unchanged. **NEXT ACTION:** phase 2's close in this file and the build plan; then phase 3's plan, kit and questions.
 
-**LEARNED:** a CRLF document is spliced byte-exact by `temp/s1212a_splice.py` (an OLD found once, the endings kept),
-never by the editor; GitHub's PR API can fail while a push lands — open the PR the next hop, from the pushed branch.
+**LEARNED:** a CRLF document is spliced byte-exact by `temp/s1212a_splice.py`, never by the editor; the file tools turn
+a typed `\u` escape into the real character, so shipped code with escapes is checked all-ASCII before staging.
 
 **WHAT A NEW SESSION WOULD GET WRONG:** editing a skill-tree file without `tools/build_manifest.py --write`, the
 manifest staged, its size ceiling and its `baseline-divergences.json` hash re-recorded — the push fails (the
@@ -595,5 +594,5 @@ helper `temp/s1211_tree_books.py` does all three); a `Step-Closed:` line before 
 
 **Open, none blocking:** Q16-Q26 of 12-11; Wouter's ~12:20 quick-check ruling not in DECISIONS-LOG or 5.2 (refused
 twice); step 20's graded run first in phase 3 (Q18); the install check's verdict in the real host (phase 3); the
-three stale house copies; 19.7's four findings; PLAN-3 to `archive/` at phase 4 (Q21); 14 Avoid phrases a tree
-(Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; L2.
+three stale house copies; PLAN-3 to `archive/` at phase 4 (Q21); 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02;
+11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; L2.
