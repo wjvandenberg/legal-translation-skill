@@ -1314,11 +1314,61 @@ _NUM_SHAPES = (
 )
 
 
+# The review of 19.7, its four findings fixed in a pull request of their own (2026-12-12), none touching the
+# verdict, the total or the exit code: (1) a paragraph reads only its OWN text, never a text box nested inside it,
+# and a text box's mc:Fallback copy is skipped, so each word is read once; (2) source entries are counted one by
+# one, so two neighbouring figures cannot join into one space-grouped number; (3) a clause number - a point-decimal
+# shape opening its paragraph, or after the section sign or a reference word - is not counted as a decimal; a word
+# missing from the list only over-counts, as before; (4) an empty source file is reported, not taken for a missing
+# --with-source (the caller's change).
+_MC_FALLBACK = '{http://schemas.openxmlformats.org/markup-compatibility/2006}Fallback'
+_CLAUSE_BEFORE = re.compile(
+    r'(?:[\u00a7\u7b2c]\s*|(?:^|[\s(\[\x27\u2019])(?:clauses?|articles?|art|sections?|paragraphs?|paras?|schedules?|annex(?:es)?|'
+    r'appendix|points?|items?|articol[oi]|punto|paragrafo|allegato|artyku\u0142u?|ust|pkt|punkt(?:et)?|paragraf|'
+    r'artikel|lid|bijlage|artikkel|ledd|cikk|pont|kohta|kohdan|art\u00edculos?|articulos?|cl\u00e1usulas?|apartado|'
+    r'anexo)\.?\s*)$', re.IGNORECASE)
+
+
+def _own_paragraph_texts(root):
+    """Each paragraph's own text, in document order: a w:t counts for the nearest paragraph that holds it, and a
+    paragraph inside an mc:Fallback copy is not read at all."""
+    P = f'{{{W}}}p'
+    texts = []
+    for p in root.iter(P):
+        a = p.getparent()
+        while a is not None and a.tag != _MC_FALLBACK:
+            a = a.getparent()
+        if a is not None:
+            continue
+        parts = []
+        for t in p.iter(f'{{{W}}}t'):
+            a = t.getparent()
+            while a is not p and a.tag != P and a.tag != _MC_FALLBACK:
+                a = a.getparent()
+            if a is p:
+                parts.append(t.text or '')
+        texts.append(''.join(parts))
+    return texts
+
+
+def _shape_count(name, rx, text):
+    if name != 'point decimal':
+        return len(rx.findall(text))
+    n = 0
+    for m in rx.finditer(text):
+        before = text[:m.start()]
+        if ',' not in m.group(0) and (not before.strip(' \t\u00a0([') or _CLAUSE_BEFORE.search(before)):
+            continue
+        n += 1
+    return n
+
+
 def numeric_report(root, source_data):
     """(counts by shape, source against output; every output token still in a comma-decimal shape)."""
-    src = ' '.join((e.get('text') or '') for e in source_data if isinstance(e, dict))
-    out = [''.join(t.text or '' for t in p.iter(f'{{{W}}}t')) for p in root.iter(f'{{{W}}}p')]
-    counts = [(name, len(rx.findall(src)), sum(len(rx.findall(t)) for t in out)) for name, rx in _NUM_SHAPES]
+    src = [(e.get('text') or '') for e in source_data if isinstance(e, dict)]
+    out = _own_paragraph_texts(root)
+    counts = [(name, sum(_shape_count(name, rx, t) for t in src), sum(_shape_count(name, rx, t) for t in out))
+              for name, rx in _NUM_SHAPES]
     left = []
     for t in out:
         for m in _NUM_SHAPES[0][1].finditer(t):
@@ -1462,9 +1512,11 @@ def check(xml_path, verbose=False, source_json=None, variant='uk',
         if len(bare_months) > 10:
             print(f"    ... and {len(bare_months) - 10} more")
 
-    if source_data:
+    if source_data is not None:
         num_counts, num_left = numeric_report(root, source_data)
         print("\n  NUMERIC TOKENS (report, not counted) - source against output, by locale shape:")
+        if not source_data:
+            print("    the source file holds no entries, so every source count is 0")
         for name, n_src, n_out in num_counts:
             print(f"    {name:16s} source {n_src:4d}   output {n_out:4d}")
         if num_left:

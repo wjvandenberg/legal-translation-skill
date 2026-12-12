@@ -7,15 +7,15 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "build/22-4-lexicon-cells",
-   "commit_subject": "Sub-step 22.4 - the lexicon cells lawve.ai reads as access requests or a jailbreak name reworded, meaning and source terms kept",
-   "sha256_now": "9ca171bee7a345f7c350551cf63d93ae6eb181960ae5472ab6cf331c6d9b1eee"
+   "changed_by": "build/19-7-report-fixes",
+   "commit_subject": "Sub-step 19.7's four review fixes - the numeric-token report reads a text box once, counts source entries one by one, leaves clause numbers out, reports an empty source",
+   "sha256_now": "4153a2e0ab2ba837925ca56564f1cea52bb7ac681e7bf1c2aeb9b3b1621d5445"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "build/22-4-lexicon-cells",
-   "commit_subject": "Sub-step 22.4 - the lexicon cells lawve.ai reads as access requests or a jailbreak name reworded, meaning and source terms kept",
-   "sha256_now": "7db27a382cbcd539fb2644c4b55cd108cf6dcdf9be8514d3c43fdd2f77f54104"
+   "changed_by": "build/19-7-report-fixes",
+   "commit_subject": "Sub-step 19.7's four review fixes - the numeric-token report reads a text box once, counts source entries one by one, leaves clause numbers out, reports an empty source",
+   "sha256_now": "b5bee909a43331209d9a95f23c70f9e4c74e850d6ef7dcc6c6e51f0635d489ac"
   },
   "uk/SKILL.md": {
    "changed_by": "build/21-2-size-budget",
@@ -43,9 +43,9 @@
    "sha256_now": "46a95665a2f8baf56fdf616553a7dbd332f32882d7560ffb0db712448187ad84"
   },
   "uk/scripts/quality_check.py": {
-   "changed_by": "build/20-4-scripts-one-text",
-   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
-   "sha256_now": "d75bdb47171db49b03850e5289ca4883bca2a215ae5f8814d3abe36c68d9bc53"
+   "changed_by": "build/19-7-report-fixes",
+   "commit_subject": "Sub-step 19.7's four review fixes - the numeric-token report reads a text box once, counts source entries one by one, leaves clause numbers out, reports an empty source",
+   "sha256_now": "704086e87f8b457e45550879ef263588e70ce60f964c90a9d2ca8a77504b3506"
   },
   "uk/scripts/repack_docx.py": {
    "changed_by": "build/22-2-scripts-zwsp",
@@ -143,9 +143,9 @@
    "sha256_now": "19dcd1f5a7946c37b3d8fc69a42651dda925d1ec572cd5c473247bb5617d7c1a"
   },
   "us/scripts/quality_check.py": {
-   "changed_by": "build/20-4-scripts-one-text",
-   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
-   "sha256_now": "7930cd177dcfec03fdd0f69fe1e751c648982bb87f722e324600c50aa48a73c8"
+   "changed_by": "build/19-7-report-fixes",
+   "commit_subject": "Sub-step 19.7's four review fixes - the numeric-token report reads a text box once, counts source entries one by one, leaves clause numbers out, reports an empty source",
+   "sha256_now": "a28c5e018d46d2643474bf5f5880ae133b207cbc7e7a740a1ba96477e1b100e0"
   },
   "us/scripts/repack_docx.py": {
    "changed_by": "build/22-2-scripts-zwsp",

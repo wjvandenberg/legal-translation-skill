@@ -5104,13 +5104,25 @@ on the branch's exact clean tip, through `tools/cycle_evidence.py full`**, the p
 request squash-merged on green. Nothing in the step was changed by the run's result unless a later dated line here
 says so. **Step 19 is CLOSED; 19.1 to 19.7 are #205 to #210 and 19.7's pull request.**
 
-**19.7's FOUR REVIEW FINDINGS — STILL OPEN, THEIR TIME RULED 2026-12-11** *(Wouter, 2026-12-04 at 11:53: "Fix later,
+**19.7's FOUR REVIEW FINDINGS — FIXED 2026-12-12 (below), THEIR TIME RULED 2026-12-11** *(Wouter, 2026-12-04 at 11:53: "Fix later,
 own PR"; and 2026-12-11 at about 09:55, Q4: "Yes, after step 22 (Recommended)"; `DECISIONS-LOG.md` under both dates)*:
 the numeric-token report's four minor flaws, none touching the verdict, the total or the exit code — a text box's
 paragraphs counted twice; neighbouring source entries joined into one space-grouped token; clause numbers counted as
 point decimals; an empty `paragraphs.json` reported as a missing `--with-source` — go into **one pull request of their
 own, today after step 22, only if it can finish before the 19:50 cut**; otherwise before phase 3, as ruled on
 2026-12-04, with its own VERIFY and TEST.
+
+**THE FOUR FIXED, 2026-12-12** *(hop LT - 22.5 and phase 2 close; their own pull request, after step 22 as ruled)*: in
+both trees' `quality_check.py`, the numeric-token report alone — (1) each paragraph reads only its own text, never a
+text box nested in it, and a text box's `mc:Fallback` copy is skipped; (2) the source entries are counted one by one,
+so neighbouring figures cannot join; (3) a point-decimal shape opening its paragraph, or after the section sign or a
+reference word (English and the corpus languages), is a clause number, not a decimal — a word missing from the list
+only over-counts, as before; (4) an empty `paragraphs.json` is reported as empty. **`tests/test_numeric_report.py`
+gains four checks a tree, 8 of 8 RED on main's checker** with the very miscounts the review named — a text box's
+figure counted 4 times, a joined space grouping, clause numbers counted 2 and 3 times, the report said not to run — and
+18 of 18 green after; main's checker and the fixed one on five invented workdirs, both trees: the same exit code and
+every line but the numeric block identical. The added lines are ASCII and the same in both trees; the script is not
+read by the model. **Step 19 has nothing left open.**
 
 **THE FULL RUN, AS IT HAPPENED — 2026-12-04, Wouter's ruling at 13:12:** the first run, on `d2c3bb8`, passed 147 of
 148 rows (131 of 132 suites, all 15 entry points); `layout_mode` alone was ended by the runner's 900 s wall-clock
