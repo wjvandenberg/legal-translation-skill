@@ -41,7 +41,7 @@ def norm(t):
 OLD = norm(main_temp("CLAUDE.md.pre-overhaul").read_text(encoding="utf-8"))
 DEST = {
     "CLAUDE": norm((ROOT / "CLAUDE.md").read_text(encoding="utf-8")),
-    "OPUS5": norm((ROOT / "PLAN-3-opus5-migration.md").read_text(encoding="utf-8")),
+    "OPUS5": norm((ROOT / "archive/PLAN-3-opus5-migration.md").read_text(encoding="utf-8")),
     "DECIS": norm((ROOT / "DECISIONS-LOG.md").read_text(encoding="utf-8")),
     # PLAN-2-step-b.md is a legitimate destination too: the charter deliberately handed
     # its fix-scoping cautions to the build plan, and stepb_harvest.py proves all eight

@@ -33,9 +33,9 @@ ROOT = Path(__file__).resolve().parent.parent
 # TIME AND CANNOT BE IMPORTED. tests/test_md_tables.py reads both from source and fails on any
 # difference, so a document added to one is never silently missing from the other.
 CORE = ["CLAUDE.md", "evidence/REGISTER-findings.md", "evidence/EVIDENCE-a3-structure.md", "PLAN-2-step-b.md",
-        "DECISIONS-LOG.md", "PLAN-3-opus5-migration.md"]
+        "DECISIONS-LOG.md", "archive/PLAN-3-opus5-migration.md"]
 DISCOVER = ["README.md", "EVIDENCE-*.md", "REGISTER-*.md", "PLAN-*.md",
-            "evidence/EVIDENCE-*.md", "evidence/REGISTER-*.md", "evidence/PLAN-*.md",
+            "evidence/EVIDENCE-*.md", "evidence/REGISTER-*.md", "evidence/PLAN-*.md", "archive/PLAN-*.md",
             ".claude/rules/*.md", ".claude/skills/*/SKILL.md", "tests/README.md"]
 
 PIPE = re.compile(r"(?<!\\)\|")

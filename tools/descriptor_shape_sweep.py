@@ -42,13 +42,13 @@ ROOT = Path(__file__).resolve().parent.parent
 # out here -- `precommit_gate.py` asserts this sweep read as many documents as it was given, and a
 # list that quietly shrinks defeats that check by making both numbers agree on the wrong total.
 CORE = ["CLAUDE.md", "evidence/REGISTER-findings.md", "evidence/EVIDENCE-a3-structure.md",
-        "PLAN-2-step-b.md", "DECISIONS-LOG.md", "PLAN-3-opus5-migration.md"]
+        "PLAN-2-step-b.md", "DECISIONS-LOG.md", "archive/PLAN-3-opus5-migration.md"]
 # Everything else committable that carries prose. Globs, so a document added later is swept
 # without anybody remembering to add it here. THE `evidence/` GLOBS WERE ADDED 2026-09-10 IN THE
 # SAME CHANGE AS THE MOVE THAT CREATED THAT FOLDER: a root-relative glob stops reaching a document
 # the moment it moves, and reports a smaller population rather than an error.
 DISCOVER = ["README.md", "EVIDENCE-*.md", "REGISTER-*.md", "PLAN-*.md",
-            "evidence/EVIDENCE-*.md", "evidence/REGISTER-*.md", "evidence/PLAN-*.md",
+            "evidence/EVIDENCE-*.md", "evidence/REGISTER-*.md", "evidence/PLAN-*.md", "archive/PLAN-*.md",
             ".claude/rules/*.md", ".claude/skills/*/SKILL.md", "tests/README.md"]
 
 

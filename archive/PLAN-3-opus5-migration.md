@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **SUPERSEDED since 2026-10-13, Opus 5 dropped** *(Wouter)* — **nothing here is next, and nothing waits on anything**: kept for its reasoning only. What is next for the project is section 3 of `CLAUDE.md`'s. *(Re-read 2026-12-09, hop LT - house phase 11.6, still true.)* |
+| **status** | **SUPERSEDED since 2026-10-13, Opus 5 dropped** *(Wouter)* — **nothing here is next, and nothing waits on anything**: kept for its reasoning only. What is next for the project is section 3 of `CLAUDE.md`'s. *(Re-read 2026-12-09, hop LT - house phase 11.6, still true.)* **Moved to `archive/` on 2026-12-14**, phase 3's sub-step 3.1 *(Q9 of 2026-12-12, confirmed by Wouter that day)*. |
 
 > **SUPERSEDED, 2026-10-13** *(Wouter)*: Opus 5 is dropped, and step 3 is now the full Cowork test of every
 > document with its repairs — section 3 of `CLAUDE.md` owns it. This document is kept for its reasoning only;

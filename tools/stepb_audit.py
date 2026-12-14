@@ -72,7 +72,7 @@ cmd = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
 # WIDENED 2026-08-06: most of what moved out of CLAUDE.md is still LIVE, in the two
 # documents split out of it. Check those before falling back to the archive, or the
 # archive becomes an excuse and the check stops noticing real loss.
-for _extra in ("PLAN-3-opus5-migration.md", "DECISIONS-LOG.md",
+for _extra in ("archive/PLAN-3-opus5-migration.md", "DECISIONS-LOG.md",
                "temp/CLAUDE.md.pre-overhaul"):
     # a temp/ input is the main checkout's when this checkout lacks it (register I-40): from a
     # worktree this source was silently absent and seven quotations failed for want of it

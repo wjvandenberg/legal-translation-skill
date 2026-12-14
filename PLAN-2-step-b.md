@@ -5765,7 +5765,7 @@ declined — the build happens here, both trees, by pull request.
 **Phase 4 — one more item, not from this run** *(Q21, Wouter 2026-12-09 at about 17:55:
 "Move it at phase 4 (Recommended)")*: `PLAN-3-opus5-migration.md`, superseded since 2026-10-13, stays in the root with its status row
 until phase 4's polish moves it to `archive/`, its tracked citations swept in the same commit, the link count compared
-either side.
+either side. **REVERSED 2026-12-14** *(Q9 of 2026-12-12, confirmed by Wouter that day)*: moved at phase 3's sub-step 3.1, now `archive/PLAN-3-opus5-migration.md`.
 
 **Phase 4 — the site's conformity report, handed over by step 22's close** *(Q15 of 2026-12-09, "Out; decide at phase
 4"; section 3.22's NOT IN THIS STEP)*: 79%, 18 items *"to improve"*, among them `SKILL.md` under 500 lines, a

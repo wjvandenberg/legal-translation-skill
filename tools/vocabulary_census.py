@@ -109,7 +109,7 @@ SWEPT = {
          "its 'branch 2' names the register's July order, which no step number now means: a record whole"),
     ],
     "PLAN-3-cowork-test.md": [],
-    "PLAN-3-opus5-migration.md": [
+    "archive/PLAN-3-opus5-migration.md": [
         ("range", ("# PLAN-3-opus5-migration.md ", None), "SUPERSEDED 2026-10-13 by its own header: a record whole"),
     ],
     "evidence/EVIDENCE-confidentiality.md": [
@@ -664,7 +664,7 @@ def selftest():
     # declared record is left alone - a line inserted after the anchor line, or (inline) the anchor line itself added to
     for name, prefix, inline, want, where in (
             ("evidence/EVIDENCE-a3-structure.md", "## 6. ", False, 0, "a record whole"),
-            ("PLAN-3-opus5-migration.md", "## 1. ", False, 0, "a record whole"),
+            ("archive/PLAN-3-opus5-migration.md", "## 1. ", False, 0, "a record whole"),
             ("evidence/EVIDENCE-confidentiality.md", "## 5 — ", False, 1, "living text"),
             ("evidence/EVIDENCE-confidentiality.md", "> **SUBSTANTIALLY MITIGATED 2026-08-11", False, 0,
              "a dated paragraph"),

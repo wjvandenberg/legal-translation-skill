@@ -773,7 +773,7 @@ if dangling:
 else:
     ok(f"all {len(refs)} internal subsection references resolve ({len(subs)} subsections)")
 # the two split-out documents must exist and be referenced
-for name in ("PLAN-3-opus5-migration.md", "DECISIONS-LOG.md"):
+for name in ("archive/PLAN-3-opus5-migration.md", "DECISIONS-LOG.md"):
     exists, cited = (ROOT / name).exists(), f"`{name}`" in CMD
     (ok if (exists and cited) else lambda m: fail("14", m))(
         f"{name}: exists={exists} referenced={cited}")

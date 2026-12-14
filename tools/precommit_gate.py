@@ -67,9 +67,10 @@ PRIV = private_dir()
 # in the SAME change as the move, and `p.name` becomes the RELATIVE PATH, because a basename
 # taken from a subfolder no longer resolves against the root.
 _CORE_DOCS = ["CLAUDE.md", "evidence/REGISTER-findings.md", "evidence/EVIDENCE-a3-structure.md",
-              "PLAN-2-step-b.md", "DECISIONS-LOG.md", "PLAN-3-opus5-migration.md"]
+              "PLAN-2-step-b.md", "DECISIONS-LOG.md", "archive/PLAN-3-opus5-migration.md"]
 _DISCOVER_DOCS = ["EVIDENCE-*.md", "REGISTER-*.md", "PLAN-*.md",
-                  "evidence/EVIDENCE-*.md", "evidence/REGISTER-*.md", "evidence/PLAN-*.md"]
+                  "evidence/EVIDENCE-*.md", "evidence/REGISTER-*.md", "evidence/PLAN-*.md",
+                  "archive/PLAN-*.md"]
 
 
 def _all_docs(root):
