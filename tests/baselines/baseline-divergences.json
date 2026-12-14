@@ -7,20 +7,20 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.5-boundary-space",
-   "commit_subject": "Sub-step 3.5 - a boundary space survives where the source paragraph had one (register F27)",
-   "sha256_now": "7fc051bd1fb200216dbded8a66142119a40ee31bd9d3f491b63c111d89069016"
+   "changed_by": "phase3-3.7-report-first",
+   "commit_subject": "Sub-step 3.7 - the conversion clean-up reports first and changes the file only on --clean (register F12)",
+   "sha256_now": "693cc6b193d5256b7f01324f323f758cd6725414c720cf4a496f30ae847150a9"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.5-boundary-space",
-   "commit_subject": "Sub-step 3.5 - a boundary space survives where the source paragraph had one (register F27)",
-   "sha256_now": "8f4e5c26a08290454fa03ca2747aa82e102e96903cf884762b870b1dc859402a"
+   "changed_by": "phase3-3.7-report-first",
+   "commit_subject": "Sub-step 3.7 - the conversion clean-up reports first and changes the file only on --clean (register F12)",
+   "sha256_now": "ea466de1e34afdd270c813eb33d822ec614a1bfea4b15cf253e7866efbd3905a"
   },
   "uk/SKILL.md": {
-   "changed_by": "build/21-2-size-budget",
-   "commit_subject": "Sub-step 21.2 - the size discipline: every shipped file under a recorded ceiling, and Q15's four SKILL.md lines within it",
-   "sha256_now": "2fee3326b1a74aaf5e83ca0aa6f2f5d039998d16ef129b09cfbcb2d51ef9f763"
+   "changed_by": "phase3-3.7-report-first",
+   "commit_subject": "Sub-step 3.7 - the conversion clean-up reports first and changes the file only on --clean (register F12)",
+   "sha256_now": "53c6aa24528970ee2683bc04ef91ecb2ce616f0d6085867cb97bb65ba4ffb04c"
   },
   "uk/scripts/apply_translations_textmatch.py": {
    "changed_by": "phase3-3.5-boundary-space",
@@ -28,9 +28,9 @@
    "sha256_now": "9f56fff955c4cd5b96729cb4fd45894c2dae8365cfb31dfd19e66dada7291eb3"
   },
   "uk/scripts/clean_conversion_artifacts.py": {
-   "changed_by": "feature/step14-9-1-validator-console-crash",
-   "commit_subject": "Step 14.9.1 - every shipped script prints on any console, and apply tells a crash from a gate (C29)",
-   "sha256_now": "c83cb1d04e5b6a3fd9952ee7331ad588f6f606b3478f719a4a3412ccd773ef3a"
+   "changed_by": "phase3-3.7-report-first",
+   "commit_subject": "Sub-step 3.7 - the conversion clean-up reports first and changes the file only on --clean (register F12)",
+   "sha256_now": "f2f5c5775be0a7f065484161d4752bd37a56b7ddaa507a88a699390fcca01b7b"
   },
   "uk/scripts/extract_paragraphs.py": {
    "changed_by": "build/21-4-install-check",
@@ -88,9 +88,9 @@
    "sha256_now": "b65f3f3791fe390c374378f0ac262b3c01229959a470a54a087e7764679c2ba7"
   },
   "uk/skill-docs/01-setup-and-extract.md": {
-   "changed_by": "build/21-4-install-check",
-   "commit_subject": "Sub-step 21.4 - the install check: every file of the skill checked against its manifest at skill Step 1, a cut install STOPS",
-   "sha256_now": "b53f931448568936ca8f22a28eb82659c21255a2978874415bdf1988c0de6f42"
+   "changed_by": "phase3-3.7-report-first",
+   "commit_subject": "Sub-step 3.7 - the conversion clean-up reports first and changes the file only on --clean (register F12)",
+   "sha256_now": "1b16e0c41ff6327ec7f0d66f9dcb52dd744c9229fe3a2e94c88380c70c6c9ee0"
   },
   "uk/skill-docs/04b-translate-gates.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -118,9 +118,9 @@
    "sha256_now": "55567b07c2d783f04fdaeddd0e3ff893eabf6982b0cc72497fdafabfd4823912"
   },
   "us/SKILL.md": {
-   "changed_by": "feature/step19-7",
-   "commit_subject": "Step 19.7 - the numeric-token report: source against output, counted by locale shape, printed, never a transform; step 19 closed; both trees",
-   "sha256_now": "787092f859752cbe03732bae6351623d8e3653e86bc3cf44f912a139d0611e26"
+   "changed_by": "phase3-3.7-report-first",
+   "commit_subject": "Sub-step 3.7 - the conversion clean-up reports first and changes the file only on --clean (register F12)",
+   "sha256_now": "247720832312aebb4d63a8dd2d384bbc3deb9bb83b377eb22e4ea5c0d7a92a5f"
   },
   "us/scripts/apply_translations_textmatch.py": {
    "changed_by": "phase3-3.5-boundary-space",
@@ -128,9 +128,9 @@
    "sha256_now": "10dafca93a88caf1add36c2f40c692134956334ee90ba83c24f6dd2a9c0e31d5"
   },
   "us/scripts/clean_conversion_artifacts.py": {
-   "changed_by": "feature/step14-9-1-validator-console-crash",
-   "commit_subject": "Step 14.9.1 - every shipped script prints on any console, and apply tells a crash from a gate (C29)",
-   "sha256_now": "c83cb1d04e5b6a3fd9952ee7331ad588f6f606b3478f719a4a3412ccd773ef3a"
+   "changed_by": "phase3-3.7-report-first",
+   "commit_subject": "Sub-step 3.7 - the conversion clean-up reports first and changes the file only on --clean (register F12)",
+   "sha256_now": "f2f5c5775be0a7f065484161d4752bd37a56b7ddaa507a88a699390fcca01b7b"
   },
   "us/scripts/extract_paragraphs.py": {
    "changed_by": "build/21-4-install-check",
@@ -188,9 +188,9 @@
    "sha256_now": "ca21036a388fce7874d935297aa1d01c24a780f83a22339846ed653d4b66cb6b"
   },
   "us/skill-docs/01-setup-and-extract.md": {
-   "changed_by": "build/21-4-install-check",
-   "commit_subject": "Sub-step 21.4 - the install check: every file of the skill checked against its manifest at skill Step 1, a cut install STOPS",
-   "sha256_now": "b53f931448568936ca8f22a28eb82659c21255a2978874415bdf1988c0de6f42"
+   "changed_by": "phase3-3.7-report-first",
+   "commit_subject": "Sub-step 3.7 - the conversion clean-up reports first and changes the file only on --clean (register F12)",
+   "sha256_now": "1b16e0c41ff6327ec7f0d66f9dcb52dd744c9229fe3a2e94c88380c70c6c9ee0"
   },
   "us/skill-docs/04b-translate-gates.md": {
    "changed_by": "feature/step19-1",

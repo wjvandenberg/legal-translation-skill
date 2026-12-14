@@ -1,10 +1,15 @@
 """Accept conversion-artifact tracked changes (.doc -> .docx).
 
 Usage: python clean_conversion_artifacts.py <file.docx>
+       python clean_conversion_artifacts.py <file.docx> --clean
                                             [--accept-conversion-artifacts]
 
-Modifies the .docx in place. Blocks by default if author/ratio heuristics
-suggest authored TC (a redline). See `skill-docs/01-setup-and-extract.md` for full guidance.
+REPORTS FIRST (phase 3, sub-step 3.7; register F12). With no flag it only LOOKS: it prints the
+tracked-change counts, the authors and its verdict - conversion noise or a likely redline - and
+leaves the file byte-identical, exit 0. Only `--clean` changes the .docx in place, and even then
+it blocks (exit 2) where the author/ratio heuristics suggest authored TC (a redline), unless
+`--accept-conversion-artifacts` follows inspection. Inspecting a file can never flatten a
+redline. See `skill-docs/01-setup-and-extract.md` for full guidance.
 """
 import sys
 import io
@@ -100,8 +105,8 @@ def looks_like_real_editing(counts, authors):
             return True, f'lopsided ratio (ins={ins}, del={dels}); ≥5:1'
     return False, None
 
-def clean_docx(docx_path, accept=False):
-    """Clean conversion artifacts from .docx in place."""
+def clean_docx(docx_path, accept=False, clean=False):
+    """Clean conversion artifacts from .docx in place - only when `clean` is given; otherwise report and stop."""
     with zipfile.ZipFile(docx_path, 'r') as zin:
         if 'word/document.xml' not in zin.namelist():
             print("No word/document.xml found in the .docx file.")
@@ -118,6 +123,15 @@ def clean_docx(docx_path, accept=False):
     print(f"Authors: {authors}")
 
     real, why = looks_like_real_editing(before, authors)
+    if not clean:
+        # F12: THE REPORT. Nothing below this line runs, so looking never changes the file.
+        if real:
+            print(f"Verdict: this looks like a REDLINE - {why}. Do NOT clean it: translate it\n"
+                  "with its tracked changes. The file is unchanged.")
+        else:
+            print("Verdict: conversion noise (no human author, no lopsided ratio). To accept it,\n"
+                  "run again with --clean. The file is unchanged.")
+        return
     if real and not accept:
         bar = "=" * 60
         print(
@@ -164,10 +178,11 @@ if __name__ == '__main__':
             pass
     args = [a for a in sys.argv[1:] if not a.startswith('-')]
     accept = '--accept-conversion-artifacts' in sys.argv[1:]
+    clean = '--clean' in sys.argv[1:]
     if len(args) != 1:
         print("Usage: clean_conversion_artifacts.py <file.docx> "
-              "[--accept-conversion-artifacts]")
+              "[--clean [--accept-conversion-artifacts]]")
         sys.exit(1)
-    clean_docx(args[0], accept=accept)
+    clean_docx(args[0], accept=accept, clean=clean)
 
 # === SKILL FILE COMPLETE ===
