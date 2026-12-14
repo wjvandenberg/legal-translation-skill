@@ -4084,3 +4084,28 @@ the plan lean, every test and fix still in it; **no run overnight** — heavy lo
 for a machine shared with other projects' runs, while this project still never runs two of its own suites at once.
 
 **Where it is written:** phase 3's plan file, written next (the calendar, the steps); the charter's sections 3.1 and 7.
+
+## 2026-12-14, Wouter's confirmations and testing rulings at about 09:45 to 10:20 — phase 3's questions confirmed, his testing made light
+
+**In the conductor session, by the question tool; the conductor recorded them in `PLAN-3-cowork-test.md` section 4,
+and the questions with their options are in `temp/s1212-phase3-questions.md`.**
+
+1. **Q1-Q12 of 2026-12-12 CONFIRMED on the recommended option, as taken** (Q11 and Q12 asked as one, *"accept
+   both"*): the four steps on his calendar (Q1); the fixed subset D01, D08 and D04 in both variants (Q2); harness
+   v2.3 for the graded runs only (Q3); the known repairs from Monday, beside his runs (Q4); **rule 5a stays with
+   checks**, any other script fault being stop-and-report under 5b (Q5); **a boundary space kept only where the
+   source paragraph had one** (Q6); **F12 reports first and changes the file only on an explicit flag** (Q7); **C5's
+   coverage check run at skill Step 5 as well, stopping on a gap** (Q8); **the superseded Opus 5 plan moved to
+   `archive/` now, as step 3's first sub-step** — which reverses Q21 of 2026-12-09, *"Move it at phase 4"* (Q9);
+   each run's material in the logs folder, one subfolder per run (Q10); D03B not re-run (Q11).
+2. **Q17 of 2026-12-11 (option 7c) KEPT DEFERRED**, with the trigger written there.
+3. **Q12 REVERSED at about 10:20: *"Grade all 15"*** — every phase-3 run is graded with the frozen v3, not only the
+   subset; runs 1-6 still carry step 20's comparison. And ***"I would not like to grade myself"***: Claude Code
+   grades, locally, in a session of its own, after his verdict, and relays only the scores.
+4. **His part made light:** fifteen run folders built in the logs folder, each with its source copied by test id and
+   its prompt; a private source-against-delivery checker, numbers only, in gitignored `temp/` and never committed,
+   its results shown after his note (*"Yes, build it"*); timing taken from file times, run 7 printing the time at
+   each skill step; his notes free text in the chat, never a file name, a party name or a quotation.
+
+**Where it is written:** `PLAN-3-cowork-test.md` sections 3 (step 3's sub-steps) and 4; Q9's move made at sub-step
+3.1; Q5-Q8 applied by step 3's repairs.

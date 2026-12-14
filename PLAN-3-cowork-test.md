@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **NOT STARTED — PLANNED 2026-12-12, unattended, its questions ANSWERED on the recommended option and filed for Wouter's review** *(`temp/s1212-phase3-questions.md`; Wouter, 2026-12-12 at about 12:50: "You can also answer the questions yourself")*. Step 1 starts Monday 2026-12-14 |
+| **status** | **IN PROGRESS since 2026-12-14** — planned 2026-12-12, its questions confirmed by Wouter on 2026-12-14 *(section 4)*; step 1 is his, in Cowork; step 3's repairs run beside it here, sub-step by sub-step *(section 3)* |
 | **purpose** | so that the skill that will be published has run, end to end, on every test document in the place its users run it — every failure seen, recorded and repaired before phase 4 publishes it |
 | **serves** | section 3 of `CLAUDE.md`, phase 3 — **quality first** *(its section 2.2)*: phase 2's build proved on real documents, in the real host, before anything is published |
 | **produces** | every test document run and recorded (outside the repository); step 20's graded run; one short document timed; each failure filed in the register and repaired, red first; INPUT POINT 2 held |
@@ -10,6 +10,8 @@
 | **must NOT** | weaken an anti-drift safeguard, the 35-paragraph batch cap or a gate *(`CLAUDE.md` 2.4 item 5)*; change the grader (v3 until phase 3 ends); fix the skill in the middle of a run; reshape a tree or renumber the skill's steps (phase 4's); publish anything; put a real document's name, text or render into the repository |
 | **depends on** | phase 2 closed; `PLAN-2-step-b.md` section 3.23 (this phase's intake), 3.20 (the graded run step 20 owes) and 4 (the test method); the skills `frozen-intermediate-test` and `input-point-2-review` |
 | **size** | M (120) — four steps; the evidence goes to the register and the logs folder, never here |
+
+**SESSION PURPOSE 2026-12-14, hop Sub-steps 3.1 onward, log and known repairs - what - how - purpose:** step 3's first sub-steps - today's rulings logged, step 3's sub-step table written, the superseded Opus 5 plan moved to `archive/`, then section 3.23's known repairs, C5 and F12 - each on its own branch and pull request, red first on a synthetic fixture, both trees, its books re-recorded - so that what will be published carries no known fault.
 
 > **REWRITTEN AT THE END OF EVERY SESSION THAT TOUCHES THIS PHASE. REPLACE, NEVER APPEND.** If the plan changes,
 > renumber it. The charter's section 7 owns the handoff.
@@ -45,10 +47,10 @@ re-run alone and the record composed *(Wouter, 2026-12-04)*. Each pull request i
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | **Install, the combination, and step 20's graded run** (Mon) | so that phase 2's last open acceptance — no grade lost by reconciling the trees — is met first, and the host is understood before the corpus runs | step 20's acceptance *(iii)*, Q18 of 2026-12-11; the 2026-12-02 ruling that the first documents also test the Chat-Cowork route | the current packages installed and the grader at v3; what the combination does, written down; the install check's verdict; D01, D08 and D04 each run in BOTH variants under harness v2.3 and graded with v3 | HEAVY | six runs delivered and graded; each original variant's 17 criteria against its frozen baseline, a drop filed; the other variant's grades kept as its new baseline; step 20's row closed | NOT STARTED |
 | 2 | **Every other test document, once** (Tue–Wed) | so that every failure the corpus can reach is seen before publication | the phase's purpose: everything run in the real host and recorded | D02, D03, D05, D06, D07, D09, D10, D11 in their original variant, and section 3.23's Italian re-run, without harness or grader; D10 timed per skill step (step 13's runtime, Wouter 2026-10-19 (2)); Wouter's blind view of each; the Italian re-run's before and after counted per kind | HEAVY | every document has a recorded run and Wouter's view; each failure filed in the register the day it is reported; the timing in `evidence/EVIDENCE-a3-structure.md` section 3.4 | NOT STARTED |
-| 3 | **The repairs, red first** (Mon–Sun) | so that what will be published carries no known fault | section 3.23's repairs, register C5 and F12 *(Wouter, 2026-12-07)*, and every failure steps 1 and 2 file | first `PLAN-3-opus5-migration.md` to `archive/` (its citations swept, the four confidentiality and table tools that name it given the `archive/` folder, the link count compared); then 3.23's items 2, 3, 4 and 6 (1, 5 and 7 confirmed on the same fixtures), C5's coverage check at skill Step 5, F12's report-before-acting mode, and each filed failure; the short-document gear designed from step 2's timing and put to Wouter | HEAVY | each repair red first on a synthetic fixture of the failure's SHAPE, green after, both trees, its own pull request with the trees' books re-recorded; every filed failure repaired or carried to phase 4 by Wouter's word | NOT STARTED |
+| 3 | **The repairs, red first** (Mon–Sun) | so that what will be published carries no known fault | section 3.23's repairs, register C5 and F12 *(Wouter, 2026-12-07)*, and every failure steps 1 and 2 file | first `PLAN-3-opus5-migration.md` to `archive/` (its citations swept, the four confidentiality and table tools that name it given the `archive/` folder, the link count compared); then 3.23's items 2, 3, 4 and 6 (1, 5 and 7 confirmed on the same fixtures), C5's coverage check at skill Step 5, F12's report-before-acting mode, and each filed failure; the short-document gear designed from step 2's timing and put to Wouter | HEAVY | each repair red first on a synthetic fixture of the failure's SHAPE, green after, both trees, its own pull request with the trees' books re-recorded; every filed failure repaired or carried to phase 4 by Wouter's word | IN PROGRESS 2026-12-14 — section 3 |
 | 4 | **Confirm, INPUT POINT 2, close** (Mon 12-21) | so that the repairs are proved on real documents and Wouter's own reading decides what is good enough to publish | the never-regress rule *(`CLAUDE.md` 5.3)* and INPUT POINT 2 *(5.4)* | every repair re-checked mechanically on frozen intermediates of phase 3's own runs (outside the repository); D01, D08 and D04 re-run in their original variant on the repaired trees and graded with v3; INPUT POINT 2 triaged per its skill; phase 3 closed | HEAVY | no criterion lower than the baselines; INPUT POINT 2 closed; the grader free to change after this | NOT STARTED |
 
-## 3 — The current step: step 1
+## 3 — The current steps: step 1 (Wouter's, in Cowork) and step 3 (here)
 
 **What it is for** — phase 2 closed with one acceptance outstanding: step 20 reconciled the UK and US trees, and only a
 graded run on real documents can show no translation got worse. It also opens the phase in the real host — the
@@ -72,7 +74,44 @@ criteria compared one by one with section 11 of `evidence/EVIDENCE-a3-structure.
 | 1.3 | the fixed subset, both variants | so that step 20's acceptance is measured | step 20's acceptance (iii) | the six runs, the first through the combination; each graded with v3 after Wouter's view | six delivered and graded | NOT STARTED |
 | 1.4 | the results filed | so that a drop is a register row, not a memory | the never-regress rule | the comparison derived after Wouter's view; any failure filed; step 20's row and section 3.20 closed | the table derived from the reports | NOT STARTED |
 
-## 4 — What was learned that changes what is left
+### Step 3, beside it in this repository — the repairs, red first
+
+**Must NOT** — copy the 2026-12-09 run's working-copy fixes (evidence, not code: `PLAN-2-step-b.md` 3.23); add a
+keyword to `LEGISLATION_KW`; soften rule 5 or 5a; touch a real document. **Verify** — each sub-step's *done when*,
+red on main first. **Test** — the covering suites, both trees; the fast check per push, one full run a day at most.
+
+| # | sub-step | purpose | serves | deliverable | done when | status |
+| --- | --- | --- | --- | --- | --- | --- |
+| 3.1 | the day's rulings logged; this table; the Opus 5 plan archived | so that phase 3 runs on recorded rulings with one live PLAN-3 | Q9; the rulings in section 4 | `DECISIONS-LOG.md`, 2026-12-14; `archive/PLAN-3-opus5-migration.md`, its live citations and the document tools' lists repointed, `archive/PLAN-*.md` globbed | citations 25 before, 26 after (one added), 12 at `archive/`; the three confidentiality controls and `md_tables.py` read it there | IN PROGRESS |
+| 3.2 | the glyph run's other properties (3.23 item 2, A5); items 1 and 7 confirmed | so that English after a symbol glyph takes an ordinary run's properties | A5's two residues | apply's template taken past a glyph-only run, both trees; a fixture of a glyph-led paragraph, checkbox frames alone and beside text, a 9-point declared span | red on main, green after; items 1 and 7 unchanged | NOT STARTED |
+| 3.3 | quality_check's italic twin (item 3, B1) | so that a source italic the notes do not strip no longer blocks skill Step 9 | B1's open half | `check_formatting` asking post_process's question | an undeclared quotation silent; a run the notes strip still fires | NOT STARTED |
+| 3.4 | the legislation tail's other forms (item 4, G12) | so that `Article N GDPR` and `Articles N to M of the GDPR` read as legislation | G12's open forms | the shared tail widened, both scripts | both forms silent; the internal control fires | NOT STARTED |
+| 3.5 | the boundary space (item 6, F27; Q6); item 5 confirmed | so that a space the source paragraph had survives | F27's space half | the strip keeps a boundary space only where the source paragraph has one | source space kept, stray space stripped; item 5's tab unchanged | NOT STARTED |
+| 3.6 | C5: coverage at skill Step 5 (Q8) | so that Hard Rule 3 is true before the English goes in | C5 | the existing coverage check run at skill Step 5, stopping on a gap | an unvalidated batch stops at Step 5 | NOT STARTED |
+| 3.7 | F12: report first (Q7) | so that inspecting a file can never flatten a redline | F12 | `clean_conversion_artifacts.py` changes the file only on an explicit flag | the default leaves the file byte-identical | NOT STARTED |
+| 3.8 | rule 5a's scope stated (Q5) | so that no run patches a script that writes the document | Q5 | one condition added to rule 5a, both `SKILL.md` files, nothing softened | the rest of rule 5 byte-identical | NOT STARTED |
+| 3.9 | each failure steps 1 and 2 file | so that nothing found is published | the phase's purpose | one pull request each, as filed | repaired, or carried by Wouter's word | NOT STARTED |
+| 3.10 | the short-document gear | so that a short document does not wait 25 minutes | step 13's runtime | a design from step 2's timing, put to Wouter | his answer | NOT STARTED |
+
+## 4 — Wouter's rulings of 2026-12-14 (conductor, about 09:45 to 10:05, by the question tool)
+
+- **Q1-Q12 of 2026-12-12 CONFIRMED as taken; Q17 of 2026-12-11 (7c) KEPT DEFERRED** with its trigger. To `DECISIONS-LOG.md`.
+- **Run folders:** fifteen built in the logs folder's `phase3\runNN-<id>-<variant>\` by `temp/s1214_build_run_folders.py`,
+  each with its source copied by test id (found by content; 12 of 12 sources used), `PROMPT.txt`, the harness for runs
+  1-6 and the unzipped US skill for US runs. Wouter picks the folder in Cowork; the delivery lands there.
+- **The structural checker:** build it ("Yes, build it") — source against delivery, numbers only (footnotes, comments,
+  tracked changes, tables, bold, fonts, pages); private in `temp/`, never committed; results shown after his note.
+- **Grading: "I would not like to grade myself."** Claude Code grades with the frozen v3, locally (pandoc is the grader's
+  converter on this host), in a session of its own, after his verdict; reports to the run folder; only scores relayed. **"Grade all 15"**
+  (about 10:20): every run is graded, which replaces Q12's subset-only answer; runs 1-6 still carry step 20's comparison.
+- **Timing:** start and delivery from file times; run 7 (D10) prompts the skill to print the time at each step.
+- **Harness v2.4** (about 10:50): run 1 was stopped by Cowork's safeguards (`reasoning_extraction`) on v2.3's requests to
+  record the operator's reasoning and thinking time. Wouter chose "Harness 2.4, reasoning removed": built by
+  `temp/s1214_harness_v24.py` into the kit, those requests and the narrative journal's demand removed, the automatic
+  record and factual notes unchanged; installed in run folders 1-6. Charter 5.5's harness row to be updated by a hop.
+- **His notes: free text in the chat, "like here in the box"** — never a file name, a party name or a quotation.
+
+## 5 — What was learned that changes what is left
 
 - **The grader installed in Wouter's account is v2** — byte-identical, 3 of 3 files, to the private backup of
   2026-07-30, not the frozen v3 (measured 2026-12-12 by fingerprint). Every phase-3 grade uses v3; the kit swaps it.
