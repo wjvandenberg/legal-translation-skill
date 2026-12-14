@@ -1450,6 +1450,7 @@ G12_ITALIC_TP = (
     ("no notes at all", None),
 )
 G12_LIFT_REF = "c33f001"     # main, #194: lexicon_compliance as 14.4 left it, before the lift
+G12_LIFTED_REF = "5c0c7fb"   # main, #247: the lift in place, before sub-step 3.4 widened the tail
 # --- 14.11 cases: end
 
 
@@ -1522,13 +1523,28 @@ for tree in ("uk", "us"):
     finally:
         sys.path.remove(str(OLD_DIR))
     new_lc = sys.modules.get("lexicon_compliance") or load_new("lexicon_compliance.py", tree)
-    before, after = g12_article_rule(lift_lc), g12_article_rule(new_lc)
-    ok(f"G12 {tree} lexicon_compliance's 'Article N' warning: the same pattern and flags as at {G12_LIFT_REF}",
-       blob.returncode == 0 and before.pattern == after.pattern and before.flags == after.flags)
+    # PHASE 3, SUB-STEP 3.4 widened the tail on purpose (tests/test_legislation_forms.py), so THE LIFT's claim is a
+    # HISTORICAL one and is asked of a pinned revision: main just before 3.4, against main before the lift.
+    blob2 = subprocess.run(["git", "show", f"{G12_LIFTED_REF}:{tree}/scripts/lexicon_compliance.py"],
+                           capture_output=True, cwd=ROOT)
+    lifted = OLD_DIR / f"lifted_{tree}_lexicon_compliance.py"
+    lifted.write_bytes(blob2.stdout)
+    spec2 = importlib.util.spec_from_file_location(f"lifted_{tree}_lexicon_compliance", lifted)
+    lifted_lc = importlib.util.module_from_spec(spec2)
+    sys.path.insert(0, str(OLD_DIR))
+    try:
+        spec2.loader.exec_module(lifted_lc)
+    finally:
+        sys.path.remove(str(OLD_DIR))
+    before, after = g12_article_rule(lift_lc), g12_article_rule(lifted_lc)
+    ok(f"G12 {tree} lexicon_compliance's 'Article N' warning: the same pattern and flags at {G12_LIFTED_REF} as at "
+       f"{G12_LIFT_REF}",
+       blob.returncode == 0 and blob2.returncode == 0 and before.pattern == after.pattern and before.flags == after.flags)
     ahead = getattr(new_lc, "ART_LEGISLATION_AHEAD", "")
     follows = getattr(new_qc, "ART_LEGISLATION_FOLLOWS", None)
     ok(f"G12 {tree} and the shared constant is exactly the look-ahead inside it, the one the rule asks",
-       bool(ahead) and "(?!" + ahead + ")" in after.pattern and follows is not None and follows.pattern == ahead)
+       bool(ahead) and "(?!" + ahead + ")" in g12_article_rule(new_lc).pattern and follows is not None
+       and follows.pattern == ahead)
 
     def arts(mod, text):
         return mod.check_article_refs(doc(para(text)), False)
