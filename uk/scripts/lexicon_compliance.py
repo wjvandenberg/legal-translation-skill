@@ -167,8 +167,10 @@ _ART_SUFFIX = r"(?:\s*-?\s*(?:bis|ter|quater|quinquies|sexies|septies|octies|nov
 _ART_SUBDIV = (r"(?:\s*,?\s*(?:" + _ART_ORDINAL + r"\s+(?:sub-?)?paragraph|(?:sub-?)?paragraphs?\s+" + _ART_ITEM
                + r"|letters?\s+" + _ART_ITEM + r")(?:\s*(?:,|and|or)\s*" + _ART_ITEM + r")*)*")
 _ART_NUMBER = r"\d+(?:\.\d+)*" + _ART_SUFFIX + _ART_SUBDIV
-_ART_LIST = (r"(?:\s*,?\s*(?:and|or)\s+(?:Articles?\s+)?" + _ART_NUMBER
-             + r"(?:\s*(?:,|and|or)\s*" + _ART_NUMBER + r")*)*")
+# PHASE 3, SUB-STEP 3.4 (register G12, the 2026-12-09 Cowork run): a RANGE joins its numbers too - 'Articles 15 to 22
+# of the GDPR' - so `to` and `through` join a further number as `and` and `or` do, never a word.
+_ART_LIST = (r"(?:\s*,?\s*(?:and|or|to|through)\s+(?:Articles?\s+)?" + _ART_NUMBER
+             + r"(?:\s*(?:,|and|or|to|through)\s*" + _ART_NUMBER + r")*)*")
 _ART_GAP = _ART_SUFFIX + _ART_SUBDIV + _ART_LIST + r"\s*,?\s*"
 _ART_HEAD = (r"(?:Codes?|Acts?|Treat(?:y|ies)|Regulations?|Directives?|Constitution|Decrees?(?:-Laws?)?|Laws?"
              r"|Resolutions?|Statutes?|Conventions?|Charter(?!\s*-?\s*part)|Ordinances?|Rules"
@@ -182,8 +184,12 @@ _ART_TAIL = (r"of\s+(?:(?:the|that|those)\s+)?(?:(?!" + _ART_STOP + r")[^\W_][\w
 # quality_check's internal-reference rule asks the same question (register G12; sub-step 14.11): one test, never
 # a second copy that could drift from this one. The warning's own pattern is built from it unchanged, byte for
 # byte. Matched where an 'Article N' reference ends, ART_LEGISLATION_FOLLOWS says that reference cites legislation.
+# PHASE 3, SUB-STEP 3.4: the POST-POSITIVE form names the instrument by its abbreviation straight after the number,
+# with no 'of' - 'Article 6 GDPR', 'Article 102 TFEU' - as 'BW' always could; the abbreviations are _ART_HEAD's own.
+_ART_POSTPOSITIVE = r"(?:GDPR|TFEU|TEU)\b"
 ART_LEGISLATION_AHEAD = (_ART_GAP + r"(?:" + _ART_TAIL
-                         + r"|of Book|BW|of Directive|of Regulation|of the EU|of the European|of Law)")
+                         + r"|of Book|BW|" + _ART_POSTPOSITIVE + r"|of Directive|of Regulation|of the EU|of the European"
+                         + r"|of Law)")
 ART_LEGISLATION_FOLLOWS = _c(ART_LEGISLATION_AHEAD)
 
 # >>> HAND-KEPT RULES - the patterns no Avoid phrase states (the signature label, the 'Article N' warning,

@@ -2,7 +2,7 @@
  "skill": "legal-translation",
  "variant": "uk",
  "version": "unreleased",
- "tree_id": "c442cbfccd94615f9cbe9b4fad58e5d8",
+ "tree_id": "ea6d0109950040f9dfd0fe2b326df5e2",
  "files": 198,
  "how": "each file's length and the first 32 hex digits of the SHA-256 of its content, trailing NUL bytes dropped, SKILL.md from the line after its front matter; checked at skill Step 1 by scripts/extract_paragraphs.py",
  "entries": {
@@ -87,8 +87,8 @@
    "sha256_32": "682a19e6ff8beb91bf464a49298948a4"
   },
   "scripts/lexicon_compliance.py": {
-   "bytes": 49768,
-   "sha256_32": "1101ba3908340bf356c30b19de27b435"
+   "bytes": 50339,
+   "sha256_32": "427df1d7aa14b81689527a95c9223764"
   },
   "scripts/post_process.py": {
    "bytes": 141410,

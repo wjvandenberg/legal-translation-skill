@@ -7,15 +7,15 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.2-glyph-runs",
-   "commit_subject": "Sub-step 3.2 - a glyph run is never the English's template, and a glyph the English opens on keeps its own run",
-   "sha256_now": "9eb4f73bacfe457457b0aa79908149ce52260b1557675074f1297c5aa945797c"
+   "changed_by": "phase3-3.4-legislation",
+   "commit_subject": "Sub-step 3.4 - the legislation tail reads the post-positive and range forms (register G12)",
+   "sha256_now": "6f868fba287a86e9464f8f13706fc7bba537f9cd648b706e678d3f583316bb8a"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.2-glyph-runs",
-   "commit_subject": "Sub-step 3.2 - a glyph run is never the English's template, and a glyph the English opens on keeps its own run",
-   "sha256_now": "b162d98fd2ffba51af7d278fe92079d8d2bc17d2519b62e37d2139d00398f156"
+   "changed_by": "phase3-3.4-legislation",
+   "commit_subject": "Sub-step 3.4 - the legislation tail reads the post-positive and range forms (register G12)",
+   "sha256_now": "44910cae12cc1adfbf106fe72d4e926bb81189fdcbe2b3d0e7ef8fd814ab008e"
   },
   "uk/SKILL.md": {
    "changed_by": "build/21-2-size-budget",
@@ -298,14 +298,14 @@
    "sha256_now": "e8dd91e2d4b4dd8dfd64efd26ae4b9aaebe365d191c92ac6dff7bf0eb525f344"
   },
   "uk/scripts/lexicon_compliance.py": {
-   "changed_by": "build/20-5-three-drift-defects",
-   "commit_subject": "Sub-step 20.5 - C21, U1 and F34 closed: the compliance scan spelling-tolerant and one text, the header map variant-aware, the UK verbs the right way round",
-   "sha256_now": "1101ba3908340bf356c30b19de27b435d10e4b5aefee6b73ddd2acc33eeca460"
+   "changed_by": "phase3-3.4-legislation",
+   "commit_subject": "Sub-step 3.4 - the legislation tail reads the post-positive and range forms (register G12)",
+   "sha256_now": "427df1d7aa14b81689527a95c9223764f8bd57c563fa2e34200b4a77046b5c66"
   },
   "us/scripts/lexicon_compliance.py": {
-   "changed_by": "build/20-5-three-drift-defects",
-   "commit_subject": "Sub-step 20.5 - C21, U1 and F34 closed: the compliance scan spelling-tolerant and one text, the header map variant-aware, the UK verbs the right way round",
-   "sha256_now": "fa4d74ec93f578bdb587552f0a174d0e0332b5bf8325376075a97899c00faaab"
+   "changed_by": "phase3-3.4-legislation",
+   "commit_subject": "Sub-step 3.4 - the legislation tail reads the post-positive and range forms (register G12)",
+   "sha256_now": "1c34b833078c398848561a9934984dbc4d688a38e02cdb40fcb73af80530cb86"
   },
   "uk/scripts/validate_reject_all.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",
