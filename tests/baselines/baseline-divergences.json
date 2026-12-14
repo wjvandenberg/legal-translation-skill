@@ -7,15 +7,15 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "build/19-7-report-fixes",
-   "commit_subject": "Sub-step 19.7's four review fixes - the numeric-token report reads a text box once, counts source entries one by one, leaves clause numbers out, reports an empty source",
-   "sha256_now": "4153a2e0ab2ba837925ca56564f1cea52bb7ac681e7bf1c2aeb9b3b1621d5445"
+   "changed_by": "phase3-3.2-glyph-runs",
+   "commit_subject": "Sub-step 3.2 - a glyph run is never the English's template, and a glyph the English opens on keeps its own run",
+   "sha256_now": "9eb4f73bacfe457457b0aa79908149ce52260b1557675074f1297c5aa945797c"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "build/19-7-report-fixes",
-   "commit_subject": "Sub-step 19.7's four review fixes - the numeric-token report reads a text box once, counts source entries one by one, leaves clause numbers out, reports an empty source",
-   "sha256_now": "b5bee909a43331209d9a95f23c70f9e4c74e850d6ef7dcc6c6e51f0635d489ac"
+   "changed_by": "phase3-3.2-glyph-runs",
+   "commit_subject": "Sub-step 3.2 - a glyph run is never the English's template, and a glyph the English opens on keeps its own run",
+   "sha256_now": "b162d98fd2ffba51af7d278fe92079d8d2bc17d2519b62e37d2139d00398f156"
   },
   "uk/SKILL.md": {
    "changed_by": "build/21-2-size-budget",
@@ -23,9 +23,9 @@
    "sha256_now": "2fee3326b1a74aaf5e83ca0aa6f2f5d039998d16ef129b09cfbcb2d51ef9f763"
   },
   "uk/scripts/apply_translations_textmatch.py": {
-   "changed_by": "build/22-2-scripts-zwsp",
-   "commit_subject": "Sub-step 22.2 - the scripts' zero-width spaces written as the escape: three literals a tree, the parsed programs identical",
-   "sha256_now": "f58f3680505ba6c271b84f5beb59e081bc9abc4554a43f5c9be45dc15cbbc016"
+   "changed_by": "phase3-3.2-glyph-runs",
+   "commit_subject": "Sub-step 3.2 - a glyph run is never the English's template, and a glyph the English opens on keeps its own run",
+   "sha256_now": "dd38a0bd5ee7bdce4d401577e94fbf87c96e404689f1a1b6a4ee6aeabd6fb9ae"
   },
   "uk/scripts/clean_conversion_artifacts.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",
@@ -123,9 +123,9 @@
    "sha256_now": "787092f859752cbe03732bae6351623d8e3653e86bc3cf44f912a139d0611e26"
   },
   "us/scripts/apply_translations_textmatch.py": {
-   "changed_by": "build/22-2-scripts-zwsp",
-   "commit_subject": "Sub-step 22.2 - the scripts' zero-width spaces written as the escape: three literals a tree, the parsed programs identical",
-   "sha256_now": "a9a7be286ef0bd58ed8873703d79d9f1a9dc6c2793584e1f655fef648e44a308"
+   "changed_by": "phase3-3.2-glyph-runs",
+   "commit_subject": "Sub-step 3.2 - a glyph run is never the English's template, and a glyph the English opens on keeps its own run",
+   "sha256_now": "11297aae76c3af29848f6f4c92dd0d3d7d15a88977191d9ad2a76c432f615903"
   },
   "us/scripts/clean_conversion_artifacts.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",
