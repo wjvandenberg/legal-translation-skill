@@ -57,16 +57,24 @@ writes the input's name, ending `.docx`, into `<workdir>` — the `<converted>.d
 **After `.doc` → `.docx` conversion:** LibreOffice may introduce revision markup (`<w:ins>`,
 `<w:del>` elements) that was not visible in the original `.doc`. These conversion artifacts
 will appear as tracked changes in the translated output. Run the conversion cleanup script
-to accept any such artifacts:
+FIRST WITHOUT A FLAG — it only reports: the tracked-change counts, the authors and its verdict,
+the file unchanged:
 
 ```bash
 python <skill-path>/scripts/clean_conversion_artifacts.py <converted>.docx
 ```
 
-This accepts insertions (unwraps `<w:ins>`, keeping content), removes deletions (strips
-`<w:del>` entirely), and removes move markers — but ONLY if the original is expected to be
-a clean document without intentional track changes. If the original intentionally contains
-tracked changes (e.g., a redline), skip this step to preserve them in the translation.
+Read the verdict. **Only where it says conversion noise**, run it again with `--clean`, which
+accepts insertions (unwraps `<w:ins>`, keeping content), removes deletions (strips `<w:del>`
+entirely) and removes move markers:
+
+```bash
+python <skill-path>/scripts/clean_conversion_artifacts.py <converted>.docx --clean
+```
+
+Where it says the file looks like a redline, or the original intentionally contains tracked
+changes, do not clean it: translate it with its tracked changes. Decide from the verdict and
+the document, never from the file's name.
 
 **Do not** strip revision markup during the apply step (Step 5) — that would destroy
 intentional tracked changes in documents that have them.
@@ -214,8 +222,8 @@ subject to the same 35-paragraph batch limit. Include them in validation runs.
 Confirm each item once the step it names has run, one naming no step at the first step's close:
 
 - [ ] **Step 1b — N/A for a `.docx` source:** you converted the `.doc` with soffice, NOT pandoc, and ran
-      `clean_conversion_artifacts.py` only on a document meant to be clean, reading what it printed —
-      on a redline you skipped it
+      `clean_conversion_artifacts.py` first with no flag, read its verdict, and ran it with `--clean` only
+      on conversion noise — on a redline you skipped it
 - [ ] **You declared the source language at Step 1c** — `source_language.json` is in the workdir,
       and you noted whether the command called it supported or NOT SUPPORTED — or, for a source
       already in English, that it opened the variant-conversion mode

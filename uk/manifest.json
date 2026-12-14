@@ -2,13 +2,13 @@
  "skill": "legal-translation",
  "variant": "uk",
  "version": "unreleased",
- "tree_id": "cd03f2a555d2fa6051a2b95eb3721fb2",
+ "tree_id": "188356d7ddeca448e36d97fb361c8d99",
  "files": 198,
  "how": "each file's length and the first 32 hex digits of the SHA-256 of its content, trailing NUL bytes dropped, SKILL.md from the line after its front matter; checked at skill Step 1 by scripts/extract_paragraphs.py",
  "entries": {
   "SKILL.md": {
-   "bytes": 72245,
-   "sha256_32": "8641556a065d226a54a07043ec09e010"
+   "bytes": 72285,
+   "sha256_32": "e356df0fe132e3cbcde55d27e78e7ac0"
   },
   "references/consumer-retail.md": {
    "bytes": 19790,
@@ -75,8 +75,8 @@
    "sha256_32": "9f56fff955c4cd5b96729cb4fd45894c"
   },
   "scripts/clean_conversion_artifacts.py": {
-   "bytes": 6723,
-   "sha256_32": "c83cb1d04e5b6a3fd9952ee7331ad588"
+   "bytes": 7781,
+   "sha256_32": "f2f5c5775be0a7f065484161d4752bd3"
   },
   "scripts/coalesce_fragmented_tcs.py": {
    "bytes": 20504,
@@ -151,8 +151,8 @@
    "sha256_32": "b65f3f3791fe390c374378f0ac262b3c"
   },
   "skill-docs/01-setup-and-extract.md": {
-   "bytes": 17887,
-   "sha256_32": "b53f931448568936ca8f22a28eb82659"
+   "bytes": 18190,
+   "sha256_32": "1b16e0c41ff6327ec7f0d66f9dcb52dd"
   },
   "skill-docs/03-lexicons-and-segments.md": {
    "bytes": 18164,
