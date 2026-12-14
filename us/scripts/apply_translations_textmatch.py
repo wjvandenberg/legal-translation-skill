@@ -242,18 +242,84 @@ def get_default_rpr_et(p_elem):
     SUB-STEP 16.5: where none of the paragraph's OWN runs carries any - its text sits inside a hyperlink, a content
     control or a smart tag - the runs inside the listed containers are read too, in document order (`_run_hosts`),
     so the properties every source run shares reach the English instead of being dropped (measured: 35 corpus
-    paragraphs, D06's character styles among them). The rule is otherwise the one it always was."""
+    paragraphs, D06's character styles among them). The rule is otherwise the one it always was.
+
+    PHASE 3, SUB-STEP 3.2 (register A5's first residue): a GLYPH RUN - a checkbox or a bullet typed in a symbol font,
+    `_is_glyph_run` - is never the template while the paragraph holds ordinary text, so the English takes the text's
+    size and the rest, not the glyph's. A paragraph of glyph runs alone reads them, as before."""
+    skip = _glyph_runs_beside_text(p_elem)
     for r in p_elem.findall(f'{W}r'):
+        if any(r is g for g in skip):
+            continue
         t = r.find(f'{W}t')
         if t is not None and t.text and t.text.strip():
             rpr = r.find(f'{W}rPr')
             if rpr is not None:
                 return copy.deepcopy(rpr)
     for r in _owned_text_runs(p_elem):
+        if any(r is g for g in skip):
+            continue
         rpr = r.find(f'{W}rPr')
         if rpr is not None:
             return copy.deepcopy(rpr)
     return None
+
+
+# PHASE 3, SUB-STEP 3.2: the most characters a glyph run holds - a checkbox, a bullet, an arrow, as a form typed in a
+# symbol font shows them. A run of more is text set in that font, and 16.5's rule for it stands.
+_GLYPH_MAX = 2
+
+
+def _is_glyph_run(r):
+    """PHASE 3, SUB-STEP 3.2 (A5): a run whose text is one or two characters in a symbol font (`_SYMBOL_FONTS`)."""
+    rpr = r.find(f'{W}rPr')
+    text = ''.join(t.text or '' for t in r.findall(f'{W}t')).strip()
+    if rpr is None or not 0 < len(text) <= _GLYPH_MAX:
+        return False
+    for el in rpr.findall(f'{W}rFonts'):
+        faces = {(v or '').strip().lower() for k, v in el.attrib.items()
+                 if k in (f'{W}ascii', f'{W}hAnsi', f'{W}cs', f'{W}eastAsia')}
+        if faces & set(_SYMBOL_FONTS):
+            return True
+    return False
+
+
+def _glyph_runs_beside_text(p_elem):
+    """PHASE 3, SUB-STEP 3.2: the paragraph's glyph runs where it also holds an ordinary text run, else []."""
+    owned = _owned_text_runs(p_elem)
+    glyphs = [r for r in owned if _is_glyph_run(r)]
+    return glyphs if glyphs and len(glyphs) < len(owned) else []
+
+
+def _keep_leading_glyph(p_elem, new_runs):
+    """PHASE 3, SUB-STEP 3.2 (register A5's second residue): a paragraph that OPENS on a glyph run beside ordinary
+    text, whose English opens on the same glyph - as an operator copies a checkbox into `en` - delivers that glyph as
+    its own run in the source glyph run's properties, so it keeps its symbol face and size; the English after it
+    keeps the template. `new_runs` is changed in place. English that does not open on the glyph is left as written."""
+    owned = _owned_text_runs(p_elem)
+    if len(owned) < 2 or not _is_glyph_run(owned[0]) or not _glyph_runs_beside_text(p_elem):
+        return
+    glyph = ''.join(t.text or '' for t in owned[0].findall(f'{W}t')).strip()
+    for i, run in enumerate(new_runs):
+        t = run.find(f'{W}t')
+        if t is None or not t.text:
+            if run.find(f'{W}tab') is not None or run.find(f'{W}br') is not None:
+                return
+            continue
+        if not t.text.startswith(glyph):
+            return
+        rest = t.text[len(glyph):]
+        g = ET.Element(f'{W}r')
+        g.append(copy.deepcopy(owned[0].find(f'{W}rPr')))
+        ET.SubElement(g, f'{W}t').text = glyph
+        if rest:
+            t.text = rest
+            if rest != rest.strip():
+                t.set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
+            new_runs.insert(i, g)
+        else:
+            new_runs[i] = g
+        return
 
 
 def _owned_text_runs(container):
@@ -2740,6 +2806,9 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
             else:
                 new_runs.append(make_run_et(
                     seg_text, seg_rpr, bold=bold, italic=italic, given=seg_given))
+
+        # PHASE 3, SUB-STEP 3.2 (A5): a glyph the English opens on keeps its own run, in its symbol face.
+        _keep_leading_glyph(orig_p, new_runs)
 
         def _first_text_container(container):
             """The container holding the paragraph's FIRST text-bearing run, in
