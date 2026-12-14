@@ -7,15 +7,15 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.4-legislation",
-   "commit_subject": "Sub-step 3.4 - the legislation tail reads the post-positive and range forms (register G12)",
-   "sha256_now": "6f868fba287a86e9464f8f13706fc7bba537f9cd648b706e678d3f583316bb8a"
+   "changed_by": "phase3-3.5-boundary-space",
+   "commit_subject": "Sub-step 3.5 - a boundary space survives where the source paragraph had one (register F27)",
+   "sha256_now": "7fc051bd1fb200216dbded8a66142119a40ee31bd9d3f491b63c111d89069016"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.4-legislation",
-   "commit_subject": "Sub-step 3.4 - the legislation tail reads the post-positive and range forms (register G12)",
-   "sha256_now": "44910cae12cc1adfbf106fe72d4e926bb81189fdcbe2b3d0e7ef8fd814ab008e"
+   "changed_by": "phase3-3.5-boundary-space",
+   "commit_subject": "Sub-step 3.5 - a boundary space survives where the source paragraph had one (register F27)",
+   "sha256_now": "8f4e5c26a08290454fa03ca2747aa82e102e96903cf884762b870b1dc859402a"
   },
   "uk/SKILL.md": {
    "changed_by": "build/21-2-size-budget",
@@ -23,9 +23,9 @@
    "sha256_now": "2fee3326b1a74aaf5e83ca0aa6f2f5d039998d16ef129b09cfbcb2d51ef9f763"
   },
   "uk/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-3.2-glyph-runs",
-   "commit_subject": "Sub-step 3.2 - a glyph run is never the English's template, and a glyph the English opens on keeps its own run",
-   "sha256_now": "dd38a0bd5ee7bdce4d401577e94fbf87c96e404689f1a1b6a4ee6aeabd6fb9ae"
+   "changed_by": "phase3-3.5-boundary-space",
+   "commit_subject": "Sub-step 3.5 - a boundary space survives where the source paragraph had one (register F27)",
+   "sha256_now": "9f56fff955c4cd5b96729cb4fd45894c2dae8365cfb31dfd19e66dada7291eb3"
   },
   "uk/scripts/clean_conversion_artifacts.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",
@@ -123,9 +123,9 @@
    "sha256_now": "787092f859752cbe03732bae6351623d8e3653e86bc3cf44f912a139d0611e26"
   },
   "us/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-3.2-glyph-runs",
-   "commit_subject": "Sub-step 3.2 - a glyph run is never the English's template, and a glyph the English opens on keeps its own run",
-   "sha256_now": "11297aae76c3af29848f6f4c92dd0d3d7d15a88977191d9ad2a76c432f615903"
+   "changed_by": "phase3-3.5-boundary-space",
+   "commit_subject": "Sub-step 3.5 - a boundary space survives where the source paragraph had one (register F27)",
+   "sha256_now": "10dafca93a88caf1add36c2f40c692134956334ee90ba83c24f6dd2a9c0e31d5"
   },
   "us/scripts/clean_conversion_artifacts.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",

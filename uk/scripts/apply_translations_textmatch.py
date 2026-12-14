@@ -203,8 +203,13 @@ def normalize_text(t):
 # them into <w:tab/> and <w:br/> further down.
 _BOUNDARY_SEPARATORS = ('\t', '\n')
 
-def _strip_keeping_separators(s):
+def _strip_keeping_separators(s, source=None):
     """strip(), except a leading or trailing tab or newline SURVIVES.
+
+    PHASE 3, SUB-STEP 3.5 (register F27's space half; Wouter's Q6 of 2026-12-12, confirmed 2026-12-14): a leading or
+    trailing SPACE survives too where `source` - the paragraph's source text - opens or closes on a space, so the
+    English keeps the original's layout (a label set in from the margin, a blank before a field); where the source
+    has none, a translator's stray space is still removed. Without `source`, as before.
 
     FINDING F27 — ONE LINE OF CODE, THREE KINDS OF BOUNDARY STRUCTURE DESTROYED, ACROSS TWO
     DOCUMENTS. `en` was stripped unconditionally, so any tab or newline the operator authored
@@ -229,10 +234,14 @@ def _strip_keeping_separators(s):
     """
     if not s:
         return s
+    keep_lead = bool(source) and source[:1] == ' '
+    keep_trail = bool(source) and source[-1:] == ' '
     i, j = 0, len(s)
-    while i < j and s[i].isspace() and s[i] not in _BOUNDARY_SEPARATORS:
+    while (i < j and s[i].isspace() and s[i] not in _BOUNDARY_SEPARATORS
+           and not (keep_lead and s[i] == ' ')):
         i += 1
-    while j > i and s[j - 1].isspace() and s[j - 1] not in _BOUNDARY_SEPARATORS:
+    while (j > i and s[j - 1].isspace() and s[j - 1] not in _BOUNDARY_SEPARATORS
+           and not (keep_trail and s[j - 1] == ' ')):
         j -= 1
     return s[i:j]
 
@@ -828,11 +837,12 @@ def _place_declared_spans(orig_p, merged_xml, en_segments, en_raw, en_runs_spec,
     return placed
 
 
-def _lead_stripped(s):
+def _lead_stripped(s, source=None):
     """SUB-STEP 17.3, REGISTER A20: how many leading characters `_strip_keeping_separators` removes from `s` - the
     count a span's offsets, which index the raw `en`, are re-based by on the regular path, which cuts the stripped
-    text. A leading tab or line break is kept by the strip, so it counts 0."""
-    kept = _strip_keeping_separators(s)
+    text. A leading tab or line break is kept by the strip, so it counts 0; so does a leading space the source
+    paragraph opens on (sub-step 3.5), the same `source` given to both."""
+    kept = _strip_keeping_separators(s, source)
     return s.find(kept) if kept else 0
 
 
@@ -2505,7 +2515,8 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
         # newlines are structure and must survive. `en_deleted` is left on plain .strip()
         # deliberately: F27's evidence is `en` on D01 and D10, and widening a fix past its
         # evidence is how a branch stops being reviewable.
-        en_text = _strip_keeping_separators(entry.get('en') or '')
+        # PHASE 3, SUB-STEP 3.5: a boundary space kept where the source paragraph has one.
+        en_text = _strip_keeping_separators(entry.get('en') or '', entry.get('text'))
         en_deleted = (entry.get('en_deleted') or '').strip()
         en_runs_spec = entry.get('en_runs')
         original_runs = entry.get('runs', [])
@@ -2646,7 +2657,7 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
             # cells declared italic (register A11) - so it is asked only where nothing is declared, below.
             # SUB-STEP 17.3, REGISTER A20: the offsets index the raw `en` and `en_text` is that text stripped, so each is
             # moved back by the leading characters the strip removed.
-            segments = _rebase_spans(en_runs_spec, _lead_stripped(_raw_en))
+            segments = _rebase_spans(en_runs_spec, _lead_stripped(_raw_en, entry.get('text')))
         else:
             segments = auto_detect_formatting(en_text, original_runs)
             # SUB-STEP 16.3: nothing declared, so the source's formatting in force where its text runs agree. Sub-step
