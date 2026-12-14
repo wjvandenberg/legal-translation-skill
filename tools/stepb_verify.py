@@ -186,6 +186,11 @@ print(f"  {len(CLAIMS)} claims checked, {bad} failed, "
 # Exactly one group per skill finding.  Groups are by CONSEQUENCE, deliberately
 # cutting across the register's root-cause clusters.
 GROUPS = {
+ # C31 D7 E17 E18 F49 F50 G15 G16 ADDED 2026-12-14, filed from phase 3's first Cowork run (D01, UK): D7, a
+ # value pushed one tab stop right with every count equal, looks wrong on the page; C31 (the cap blind to a
+ # rewrite), G15 (check 3 failing a doubling the source carries) and G16 (report lines stating what did not
+ # happen) are checks saying something about the run that is not so; E17 E18 F49 F50 are shipped
+ # instructions or lexicon rows that are wrong or silent, E16's and F46's group.
  # B10 ADDED 2026-09-24 (branch 11 slice 1, found by its delivered-document check). strip_noop
  # removes a tracked-change wrapper WHOLE because its text is a no-op, and the comment anchors
  # inside go with it -- three comments shipped unreachable on D08, which is A2's harm, so it
@@ -224,6 +229,7 @@ GROUPS = {
  "2 looks wrong on the page": """
    A4 A5 A7 A10 A11 A12 A13 A14 A17 A18 A20 A21 A22 O1 D1 D2 D3 D4 D5 D6 B1 B7 F7 F13 F19
    F22 C20 E9 E12 R1 A23 R2
+   D7
    """,
  # G10 added 2026-08-12 (branch 5). THIS LIST IS THE SOURCE and §9.1's table is generated
  # from it — a hand-edit to the document alone leaves the two disagreeing, which is exactly
@@ -244,6 +250,7 @@ GROUPS = {
    C1 C3 C4 C5 C6 C7 C8 C9 C10 C11 C15 C18 C21 C22 C24 C25 C26 C27 G1 G2 G3 G4 G5 G6 G7 G8 G9
    G10 G11 G12 G13 S1 S2 H1 H2 H4 L1 L4 L6 W3 W4 X1 X2 X4 X6 W5 C30
    G14
+   C31 G15 G16
    """,
  # E15 ADDED 2026-10-09 (fix/lexicon-table-widths): two shipped sub-lexicons carried table rows wider
  # or narrower than their header, and nothing read the shipped trees' tables -- the dictionary data's
@@ -287,6 +294,7 @@ GROUPS = {
    F1 F2 F3 F4 F5 F6 F8 F9 F10 F11 F12 F14 F15 F17 F18 F20 F28 F29 F30 F31 F33 F34 F35 F39 F40
    E7 E8 K1 K2 K3 H3 L5 B2 B4 B5 B6 X3 X5 Y2 Y3 Y4 F41 F42 C29 F43 F44 B9 F45 F46 F47 J2
    E16
+   E17 E18 F49 F50
    """,
 }
 # -------------------------------------------- options (a row may need more than one)
@@ -415,6 +423,10 @@ EVIDENCE_ONLY = "T2 T3 T4 T5".split()
 # lawve.ai security flags (build plan section 3.22, Wouter's instruction of 2026-12-09), closes Z1 Z2 Z3, and
 # forcing them into an option would be the false completeness the 2026-08-05 audit removed.
 STEP_22_ONLY = "Z1 Z2 Z3".split()
+# Findings filed in PHASE 3 (the full Cowork test), declared for the same reason: phase 2's options are
+# closed, and these are repaired, if at all, by phase 3's step 3 (PLAN-3-cowork-test.md), which is no
+# option. Filed 2026-12-14 from the first run.
+PHASE_3_ONLY = "C31 D7 E17 E18 F49 F50 G15 G16".split()
 
 def parse(m):
     out = {}
@@ -439,12 +451,13 @@ def audit(name, mapping, exclusive):
         print(f"  {k:<52} {len(mapping[k]):>3}")
     print(f"  {'assignments':<52} {sum(len(v) for v in mapping.values()):>3}")
     if not exclusive:
-        for i in EVIDENCE_ONLY + STEP_22_ONLY:
+        for i in EVIDENCE_ONLY + STEP_22_ONLY + PHASE_3_ONLY:
             seen.setdefault(i, 0)
     missing = [f for f in SKILL if f not in seen]
     tail = "" if exclusive else (f"  (of which {len(EVIDENCE_ONLY)} are EVIDENCE-ONLY, closed by no option: "
                                  f"{' '.join(EVIDENCE_ONLY)}; {len(STEP_22_ONLY)} closed by step 22, which is no "
-                                 f"option: {' '.join(STEP_22_ONLY)})")
+                                 f"option: {' '.join(STEP_22_ONLY)}; {len(PHASE_3_ONLY)} filed in phase 3, "
+                                 f"repaired by its step 3, which is no option: {' '.join(PHASE_3_ONLY)})")
     print(f"  [{'FAIL' if missing else 'OK '}] every one of the {len(SKILL)} skill findings accounted for: "
           f"{len(missing)} missing{tail}")
     if missing:
