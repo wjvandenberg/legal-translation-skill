@@ -56,6 +56,10 @@ section 5.5 of `CLAUDE.md`)*: there are **no `Symbol` or `Wingdings` runs anywhe
 reproduced from a real document; and content controls, smart tags, images with alt text and charts with
 titles appear in **none of the eleven**.
 
+**The July runs' harness** *(moved here from the charter's section 5.5 on 2026-12-14, when phase 3's v2.4 took its
+row)*: v2.2, with two runs at v1, one at v2 and one at v2.1 — re-run, gate and iteration counts are not comparable
+across those versions.
+
 ---
 
 ## 2 — The grader, and the comparison that reads like a different rubric
