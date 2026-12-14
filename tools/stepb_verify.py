@@ -229,7 +229,7 @@ GROUPS = {
  "2 looks wrong on the page": """
    A4 A5 A7 A10 A11 A12 A13 A14 A17 A18 A20 A21 A22 O1 D1 D2 D3 D4 D5 D6 B1 B7 F7 F13 F19
    F22 C20 E9 E12 R1 A23 R2
-   D7 A26 A28
+   D7 A26 A28 J3
    """,
  # G10 added 2026-08-12 (branch 5). THIS LIST IS THE SOURCE and §9.1's table is generated
  # from it — a hand-edit to the document alone leaves the two disagreeing, which is exactly
@@ -250,7 +250,7 @@ GROUPS = {
    C1 C3 C4 C5 C6 C7 C8 C9 C10 C11 C15 C18 C21 C22 C24 C25 C26 C27 G1 G2 G3 G4 G5 G6 G7 G8 G9
    G10 G11 G12 G13 S1 S2 H1 H2 H4 L1 L4 L6 W3 W4 X1 X2 X4 X6 W5 C30
    G14
-   C31 G15 G16 C32 C33 G17
+   C31 G15 G16 C32 C33 G17 G18
    """,
  # E15 ADDED 2026-10-09 (fix/lexicon-table-widths): two shipped sub-lexicons carried table rows wider
  # or narrower than their header, and nothing read the shipped trees' tables -- the dictionary data's
@@ -260,7 +260,7 @@ GROUPS = {
  # trees the way that checker does -- E15's shape, a property of the package's data nothing kept in check.
  "4 hard to keep correct": """
    U1 V1 V2 W1 W2 T1 T2 T3 T4 T5 T6 F21 F23 F32 F36 F37 F38 L2 L3 E1 E2 E3 E5 E6 E10 E11 E13 E14 Q1 Y1
-   E15 Z1 Z2 Z3
+   E15 Z1 Z2 Z3 Y5
    """,
  # C29 added 2026-09-02 (branch 6, fourth slice). A gate crashes printing its own finding and
  # apply announces the crash as "INTENTIONAL BLOCK ... the script is working as intended",
@@ -294,7 +294,7 @@ GROUPS = {
    F1 F2 F3 F4 F5 F6 F8 F9 F10 F11 F12 F14 F15 F17 F18 F20 F28 F29 F30 F31 F33 F34 F35 F39 F40
    E7 E8 K1 K2 K3 H3 L5 B2 B4 B5 B6 X3 X5 Y2 Y3 Y4 F41 F42 C29 F43 F44 B9 F45 F46 F47 J2
    E16
-   E17 E18 F49 F50 F51 F52 F53 F54 F55
+   E17 E18 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58
    """,
 }
 # -------------------------------------------- options (a row may need more than one)
@@ -429,7 +429,7 @@ STEP_22_ONLY = "Z1 Z2 Z3".split()
 # anchors a wrapper took with it) and B11 (a fill-in blank deleted) losses, A26 and A28 (whitespace and a
 # literal tab apply writes) on the page, C32 C33 G17 checks silent or wrong, F51-F55 shipped instructions.
 PHASE_3_ONLY = ("C31 D7 E17 E18 F49 F50 G15 G16 "
-                "A26 A27 A28 B11 C32 C33 F51 F52 F53 F54 F55 G17").split()
+                "A26 A27 A28 B11 C32 C33 F51 F52 F53 F54 F55 G17 F56 F57 J3 G18 Y5 F58").split()
 
 def parse(m):
     out = {}

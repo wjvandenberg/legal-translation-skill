@@ -825,6 +825,31 @@ its least-squares intercept over all twelve runs — indicative only, the whole 
 5. **All twelve runs date from July 2026**, before the repository existed and so before any of phase 2's
    steps changed the gates, apply and the tidy-up script: a gear designed on them is designed on the old
    pipeline.
+6. **PHASE 3, 2026-12-14 — D10 WITHOUT A HARNESS, TIMED: 12 MINUTES 33 SECONDS** *(dated addition; step 13's
+   runtime evidence, per `PLAN-3-cowork-test.md` step 2)*. Run 7: the Guarantee (Polish), 45 paragraphs, UK, in
+   Cowork at `extra` thinking on the installed phase-3 build, the operator printing the clock with `date` at the start
+   of each skill step and at delivery, on a heavily loaded machine. **Against July's 17.8 ACTIVE minutes for the same
+   document with the A1 harness**, and below the fit's harness-free estimate of about 15 minutes at 45 paragraphs
+   (14.3 fixed plus 1.25 seconds a paragraph, conclusion 4). By the stages of the table above, each the gap from one
+   printed step start to the next — so model time before a print counts to the step before it:
+
+   | stage — the skill steps in it | minutes |
+   |---|---|
+   | setting up and extracting — Steps 1 and 2 | 0.5 |
+   | the lexicons — Steps 3 and 3b (3b not applicable; the window to Step 4's print is 2.0 of it) | 3.5 |
+   | translating — Step 4, batches of 35 and 10 | 0.4 |
+   | the per-batch checks — Steps 4b, 4c, 4d | 0.6 |
+   | putting the English back — Steps 5 to 8 and 10, with one re-run of 5 to 10 for a lost highlight | 1.8 |
+   | quality — Step 9, its rule-5a working copy for register G15 included | 2.0 |
+   | the final validate, render and delivery notes — Step 11 to delivery | 3.8 |
+   | **all of it** | **12.6** |
+
+   **Three cautions.** It is ONE run, with no harness and so none of its paperwork, which conclusion 4 put at 28 to 55
+   per cent of a July run's active time; a step's start is the operator's own print, so the 0.4 minutes beside
+   translating almost certainly sit in the 2.0 before Step 4's print, where nothing else was to be done; and Step 9's
+   2.0 minutes are G15's false positive, a cost a fixed check would not pay. **What it does show:** on today's pipeline,
+   a short document runs in about 12 to 13 minutes, of which Step 11 and the reading before translating are the
+   largest parts; with no harness, the script's share was not measured.
 
 ### 3.5 Redundancy and over-engineering — the answer is capabilities, not files
 
