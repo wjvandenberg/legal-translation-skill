@@ -343,7 +343,7 @@ comparison.** The measurement rules load from `.claude/rules/instruments.md` (ro
 | instrument | state | the rule |
 |---|---|---|
 | **Grader** | **v3, FROZEN** until phase 3 ends | **never change it sooner** — a moving ruler breaks never-regress |
-| **Harness** | **v2.2** (two v1, one v2, one v2.1) | re-run, gate, iteration counts NOT comparable across versions |
+| **Harness** | **v2.4** in phase 3, **v2.2** in July | re-run, gate, iteration counts NOT comparable across versions |
 | **Thinking** | **`extra`** on all 12 (`low` < `high` < `extra` < `max`) | `max` never used, so A1 grades are floors |
 | **Batch or single** | two docs batch-run, one has both | reproduce it, or a before/after is not like-for-like |
 
@@ -578,21 +578,22 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-14, HOP SUB-STEPS 3.1 ONWARD, LOG AND KNOWN REPAIRS — INTERIM, AT 3.1
+### HANDOFF — 2026-12-14, HOP SUB-STEPS 3.1 ONWARD, LOG AND KNOWN REPAIRS
 
-**PURPOSE: IN PROGRESS** — 3.1 logged Wouter's 2026-12-14 confirmations in `DECISIONS-LOG.md` (Q1-Q12 as taken, Q17
-kept deferred, *"Grade all 15"* reversing Q12), wrote step 3's sub-step table into `PLAN-3-cowork-test.md` section 3,
-and moved the superseded Opus 5 plan to `archive/`, its live citations and the four document tools repointed.
-Documentation and tool lists only. **NEXT ACTION:** sub-step 3.2, A5's glyph residues, red first, both trees.
+**PURPOSE: PARTLY MET** — five repairs merged, each red first on an invented file, both trees: 3.1 the day's rulings
+logged and the Opus 5 plan archived (#246); 3.2 a symbol glyph never sets the English's size, and keeps its face
+(#247, A5); 3.4 `Article 6 GDPR` and article ranges read as legislation (#248, G12); 3.5 a boundary space kept where the
+source had one (#249, F27); 3.7 the conversion clean-up reports first (#251, F12). **Not merged:** 3.3 (built, green,
+in a side checkout) and 3.11, register I-46 (committed `f946ae5` on `i46-path-probe`, not pushed). **No full run
+today** — the pushes took the reasoned override, the batch ran past 16:30.
+**NEXT ACTION:** by day, the one full run first, then push and merge 3.11 and 3.3; then 3.12 (B3), 3.6 (C5), 3.8.
 
-**LEARNED:** `archive/` did not exist until this move; the three confidentiality controls and `md_tables.py` now glob
-`archive/PLAN-*.md`, so the next archived plan is read without an edit.
+**LEARNED:** the conductor edits `PLAN-3-cowork-test.md` here all day, so VERIFY goes stale mid-run; a side checkout
+avoids that, but its evidence store holds no full run, so its push needs the day's full run first.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** grading only the subset (Wouter: *"Grade all 15"*, Claude Code grading in a
-session of its own after his verdict); naming a test document by file name; editing a skill-tree file without
-`temp/s1211_tree_books.py`; copying the 2026-12-09 run's working-copy fixes, which are evidence, not code; a full run
-overnight.
+**WHAT A NEW SESSION WOULD GET WRONG:** pushing 3.11 or 3.3 before the full run; editing a tree file without
+`temp/s1211_tree_books.py`; writing "Q6" in the register (read as a row id); grading only the subset.
 
-**Open, none blocking:** Q16-Q26 of 12-11; Wouter's ~12:20 quick-check ruling not in DECISIONS-LOG or 5.2 (refused
-twice); #243's three review nits; the three stale house copies; 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02; 11b,
-decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; L2.
+**Open, none blocking:** Q1-Q2 of `temp/s1214-questions.md`; Q16-Q26 of 12-11; Wouter's ~12:20 quick-check ruling
+not in DECISIONS-LOG or 5.2; #243's three review nits; the three stale house copies; 14 Avoid phrases a tree (Q5); Q6,
+Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; L2.

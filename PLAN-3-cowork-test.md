@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS since 2026-12-14** — planned 2026-12-12, its questions confirmed by Wouter on 2026-12-14 *(section 4)*; step 1 is his, in Cowork; step 3's repairs run beside it here, sub-step by sub-step *(section 3)* |
+| **status** | **IN PROGRESS since 2026-12-14** — planned 2026-12-12, its questions confirmed by Wouter on 2026-12-14 *(section 4)*; step 1 is his, in Cowork; step 3's repairs run beside it, five merged on 12-14 (3.1, 3.2, 3.4, 3.5, 3.7); **next: the day's one full run, then 3.11 (I-46) and 3.3 pushed, then 3.12, 3.6, 3.8** *(section 3)* |
 | **purpose** | so that the skill that will be published has run, end to end, on every test document in the place its users run it — every failure seen, recorded and repaired before phase 4 publishes it |
 | **serves** | section 3 of `CLAUDE.md`, phase 3 — **quality first** *(its section 2.2)*: phase 2's build proved on real documents, in the real host, before anything is published |
 | **produces** | every test document run and recorded (outside the repository); step 20's graded run; one short document timed; each failure filed in the register and repaired, red first; INPUT POINT 2 held |
@@ -82,16 +82,18 @@ red on main first. **Test** — the covering suites, both trees; the fast check 
 
 | # | sub-step | purpose | serves | deliverable | done when | status |
 | --- | --- | --- | --- | --- | --- | --- |
-| 3.1 | the day's rulings logged; this table; the Opus 5 plan archived | so that phase 3 runs on recorded rulings with one live PLAN-3 | Q9; the rulings in section 4 | `DECISIONS-LOG.md`, 2026-12-14; `archive/PLAN-3-opus5-migration.md`, its live citations and the document tools' lists repointed, `archive/PLAN-*.md` globbed | citations 25 before, 26 after (one added), 12 at `archive/`; the three confidentiality controls and `md_tables.py` read it there | IN PROGRESS |
-| 3.2 | the glyph run's other properties (3.23 item 2, A5); items 1 and 7 confirmed | so that English after a symbol glyph takes an ordinary run's properties | A5's two residues | apply's template taken past a glyph-only run, both trees; a fixture of a glyph-led paragraph, checkbox frames alone and beside text, a 9-point declared span | red on main, green after; items 1 and 7 unchanged | NOT STARTED |
-| 3.3 | quality_check's italic twin (item 3, B1) | so that a source italic the notes do not strip no longer blocks skill Step 9 | B1's open half | `check_formatting` asking post_process's question | an undeclared quotation silent; a run the notes strip still fires | NOT STARTED |
-| 3.4 | the legislation tail's other forms (item 4, G12) | so that `Article N GDPR` and `Articles N to M of the GDPR` read as legislation | G12's open forms | the shared tail widened, both scripts | both forms silent; the internal control fires | NOT STARTED |
-| 3.5 | the boundary space (item 6, F27; Q6); item 5 confirmed | so that a space the source paragraph had survives | F27's space half | the strip keeps a boundary space only where the source paragraph has one | source space kept, stray space stripped; item 5's tab unchanged | NOT STARTED |
-| 3.6 | C5: coverage at skill Step 5 (Q8) | so that Hard Rule 3 is true before the English goes in | C5 | the existing coverage check run at skill Step 5, stopping on a gap | an unvalidated batch stops at Step 5 | NOT STARTED |
-| 3.7 | F12: report first (Q7) | so that inspecting a file can never flatten a redline | F12 | `clean_conversion_artifacts.py` changes the file only on an explicit flag | the default leaves the file byte-identical | NOT STARTED |
+| 3.1 | the day's rulings logged; this table; the Opus 5 plan archived | so that phase 3 runs on recorded rulings with one live PLAN-3 | Q9; the rulings in section 4 | `DECISIONS-LOG.md`, 2026-12-14; `archive/PLAN-3-opus5-migration.md`, its live citations and the document tools' lists repointed, `archive/PLAN-*.md` globbed | citations 25 before, 26 after (one added), 12 at `archive/`; the three confidentiality controls and `md_tables.py` read it there | DONE 2026-12-14, #246 |
+| 3.2 | the glyph run's other properties (3.23 item 2, A5); items 1 and 7 confirmed | so that English after a symbol glyph takes an ordinary run's properties | A5's two residues | apply's template taken past a glyph-only run, both trees; a fixture of a glyph-led paragraph, checkbox frames alone and beside text, a 9-point declared span | red on main, green after; items 1 and 7 unchanged | DONE 2026-12-14, #247 — 3 of 12 red on main, 12 of 12 green, both trees |
+| 3.3 | quality_check's italic twin (item 3, B1) | so that a source italic the notes do not strip no longer blocks skill Step 9 | B1's open half | `check_formatting` asking post_process's question | an undeclared quotation silent; a run the notes strip still fires | BUILT, NOT MERGED — red 4 of 1528 on main `67c8750`, green 1528; its evidence and pull request are the next hop's (Q1 of `temp/s1214-questions.md`, taken) |
+| 3.4 | the legislation tail's other forms (item 4, G12) | so that `Article N GDPR` and `Articles N to M of the GDPR` read as legislation | G12's open forms | the shared tail widened, both scripts | both forms silent; the internal control fires | DONE 2026-12-14, #248 — 6 of 16 red, 16 of 16 green |
+| 3.5 | the boundary space (item 6, F27; Q6); item 5 confirmed | so that a space the source paragraph had survives | F27's space half | the strip keeps a boundary space only where the source paragraph has one | source space kept, stray space stripped; item 5's tab unchanged | DONE 2026-12-14, #249 — 3 of 6 red, 6 of 6 green |
+| 3.6 | C5: coverage at skill Step 5 (Q8) | so that Hard Rule 3 is true before the English goes in | C5 | the existing coverage check run at skill Step 5, stopping on a gap | an unvalidated batch stops at Step 5 | NOT STARTED — planned: 24 suites run apply through one helper; its own sub-step and full run (Q2 of `temp/s1214-questions.md`) |
+| 3.7 | F12: report first (Q7) | so that inspecting a file can never flatten a redline | F12 | `clean_conversion_artifacts.py` changes the file only on an explicit flag | the default leaves the file byte-identical | DONE 2026-12-14, #251 — 3 of 11 red, 11 of 11 green |
 | 3.8 | rule 5a's scope stated (Q5) | so that no run patches a script that writes the document | Q5 | one condition added to rule 5a, both `SKILL.md` files, nothing softened | the rest of rule 5 byte-identical | NOT STARTED |
 | 3.9 | each failure steps 1 and 2 file | so that nothing found is published | the phase's purpose | one pull request each, as filed | repaired, or carried by Wouter's word | NOT STARTED |
 | 3.10 | the short-document gear | so that a short document does not wait 25 minutes | step 13's runtime | a design from step 2's timing, put to Wouter | his answer | NOT STARTED |
+| 3.11 | register I-46: the path probe's user-folder hole | so that a confidentiality control blocks a home path of the initial-full-stop-surname shape | charter 5.6; register I-46 (PR #250) | `tools/publication_check.py`'s suppressor narrowed; `tests/test_path_probe.py`, vectors built at run time | red on main, green after; every committed document still passes | BUILT AND COMMITTED, NOT PUSHED — `f946ae5` on branch `i46-path-probe`: 2 of 7 red, 7 of 7 green; its push waits on a full run |
+| 3.12 | B3: keep tracked deletions (Wouter, about 16:45 and 17:15, section 4) | so that reject-all always restores the original | register B3 | the tidy-up stops removing punctuation-only and space-only tracked DELETIONS, other debris still tidied | red first on a synthetic fixture; reject-all restores the original | NOT STARTED |
 
 ## 4 — Wouter's rulings of 2026-12-14 (conductor, about 09:45 to 10:05, by the question tool)
 
@@ -109,6 +111,14 @@ red on main first. **Test** — the covering suites, both trees; the fast check 
   record the operator's reasoning and thinking time. Wouter chose "Harness 2.4, reasoning removed": built by
   `temp/s1214_harness_v24.py` into the kit, those requests and the narrative journal's demand removed, the automatic
   record and factual notes unchanged; installed in run folders 1-6. Charter 5.5's harness row to be updated by a hop.
+- **B3 changes** (about 16:45, by the question tool): the independent re-count (`tc-recount-1214.md`) found NO tracked change
+  lost in runs 1-10, D08's three dropped punctuation-only deletions being register B3's designed removal. Wouter chose
+  **"Keep tracked deletions"**: the tidy-up stops removing punctuation-only tracked DELETIONS (other debris still tidied),
+  so reject-all always restores the original. A step-3 repair, red first on a synthetic fixture. **Its scope includes
+  SPACE-only tracked deletions** (conductor, from his stated aim, put to him at about 17:15): run 11's reject-all
+  reading glues two words where a removed space-only deletion was the only space between them.
+- **Blind rule waived for runs 8-10** (about 16:30): *"You can give the grades don't worry"* — his comments to come later
+  in one go; grades shown before his view for those runs only.
 - **His notes: free text in the chat, "like here in the box"** — never a file name, a party name or a quotation.
 
 ## 5 — What was learned that changes what is left

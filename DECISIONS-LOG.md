@@ -4109,3 +4109,22 @@ and the questions with their options are in `temp/s1212-phase3-questions.md`.**
 
 **Where it is written:** `PLAN-3-cowork-test.md` sections 3 (step 3's sub-steps) and 4; Q9's move made at sub-step
 3.1; Q5-Q8 applied by step 3's repairs.
+
+## 2026-12-14 (2), Wouter's rulings at about 10:50 to 17:15 — harness v2.4, the blind rule waived for three runs, tracked deletions kept
+
+**In the conductor session, by the question tool; recorded there in `PLAN-3-cowork-test.md` section 4, which this
+entry follows.**
+
+1. **Harness v2.4** (about 10:50): run 1 was stopped by Cowork's safeguards on harness v2.3's requests to record the
+   operator's reasoning and thinking time. Wouter chose *"Harness 2.4, reasoning removed"*: those requests and the
+   narrative journal's demand removed, the automatic record and the factual notes unchanged; installed for runs 1-6.
+   The charter's section 5.5 names it.
+2. **The blind rule waived for runs 8-10** (about 16:30): *"You can give the grades don't worry"* — his comments come
+   later in one go, and the grades of those three runs may be shown before his view. For those runs only.
+3. **Tracked deletions kept** (about 16:45): an independent re-count found no tracked change lost in runs 1-10, three
+   punctuation-only deletions being register B3's designed removal. Wouter chose *"Keep tracked deletions"*: the
+   tidy-up stops removing punctuation-only tracked DELETIONS, other debris still tidied, so reject-all always restores
+   the original. **Its scope includes space-only tracked deletions** (put to him at about 17:15, from his stated aim):
+   a removed space-only deletion can glue two words when the changes are rejected. A step-3 repair, red first.
+
+**Where it is written:** `PLAN-3-cowork-test.md` sections 3 (sub-step 3.12) and 4; the charter's sections 5.5 and 7.
