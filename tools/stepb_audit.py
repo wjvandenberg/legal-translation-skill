@@ -512,7 +512,7 @@ for L in letters:
     if not owners and not set(ids) <= set(getattr(V, "STEP_22_ONLY", [])):
         fail("8b", f"cluster {L} owned by NO option")
 print(f"  every cluster has at least one owning option or a declared step: "
-      f"{all(any(i in v for v in OPTIONS.values()) or i in getattr(V, 'STEP_22_ONLY', []) for i in SKILL)}")
+      f"{all(any(i in v for v in OPTIONS.values()) or i in getattr(V, 'STEP_22_ONLY', []) + getattr(V, 'PHASE_3_ONLY', []) for i in SKILL)}")
 # 8c: the four OPEN instrument defects
 openi = [f for f in INSTR if "open" in rows[f]["text"].lower().split("|")[-1]]
 openi = [f for f in INSTR if re.search(r"\|\s*open\s*\|?\s*$", rows[f]["text"])]
