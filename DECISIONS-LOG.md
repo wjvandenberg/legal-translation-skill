@@ -4128,3 +4128,18 @@ entry follows.**
    a removed space-only deletion can glue two words when the changes are rejected. A step-3 repair, red first.
 
 **Where it is written:** `PLAN-3-cowork-test.md` sections 3 (sub-step 3.12) and 4; the charter's sections 5.5 and 7.
+
+## 2026-12-14 (3), Wouter's two answers at about 18:15 — the stray-italic check, and a real gate at skill Step 5
+
+**In the conductor session, by the question tool; both CONFIRM the option the hop had taken as recommended.**
+
+1. **Q1, register B1, sub-step 3.3: *"Only flag stray italic"*** — `quality_check.py` reports an italic run only where
+   `post_process.py` would strip it: a run the notes cover and call plain still fires; a run the notes do not cover,
+   and a paragraph they do not reach, go quiet. It replaces the session's own choice (6) of 2026-11-11, never a ruling.
+2. **Q2, register C5, sub-step 3.6: *"Real gate, own sub-step"*** — apply refuses, at skill Step 5, any translated
+   paragraph not validated at skill Step 4b; the test harness validates where it files the read receipt; built in a
+   sub-step of its own with its own full run, never folded into another, and never a sentence in the step doc alone.
+
+**His views of the fifteen runs** (about 18:45) are in `PLAN-3-cowork-test.md` section 4; the failures are the register's.
+
+**Where it is written:** `PLAN-3-cowork-test.md` section 3, sub-steps 3.3 and 3.6.
