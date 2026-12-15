@@ -784,11 +784,9 @@ narrower case. See Rule 1 above for the full recipe and worked examples.
 **Rev18: do NOT use Symbol-other characters (○ □ △ ◯ ■ ●) as placeholders.**
 Japanese, Chinese and Korean documents commonly use ``○`` (U+25CB) for blank
 date/number cells (``○年○月○日`` = year/month/day blanks). These characters are
-Unicode category ``So`` and `strip_noop_tracked_changes._is_noise_only` treats them
-as noise — any `<w:ins>` or `<w:del>` wrapper whose only content is one of those
-symbols is removed during Step 6, leaving holes in the redline and triggering
-validate_apply drift errors at end-of-Step-6. **Use digit ``0``** (or ``X``, ``_``)
-for placeholder cells; those survive `strip_noop` because they are alphanumeric.
+Unicode category ``So``, and the checks count only letters and digits — so one that
+goes missing between the notes and the delivery is seen by no token check.
+**Use digit ``0``** (or ``X``, ``_``) for placeholder cells; those are counted.
 The skill does not auto-substitute because some placeholders are content-bearing
 (a real ``○`` mark on a checkbox), so the operator must choose at translation
 time.

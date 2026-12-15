@@ -401,7 +401,7 @@ as English rather than against the source language's dictionary.
 | `translate_comments.py` | **MANDATORY if the document has comments** — namespace-safe translation of word/comments.xml |
 | `clean_conversion_artifacts.py` | Report the tracked changes a `.doc` → `.docx` conversion introduced, and accept them only with `--clean` |
 | `post_process.py` | Automated terminology, spelling, spacing fixes. **Auto-invokes `strip_noop_tracked_changes.py` at the end on TC documents.** |
-| `strip_noop_tracked_changes.py` | **MANDATORY if source has TCs** — remove del/ins pairs where both sides collapse to identical English (orthographic-only source edits). Bracket-aware: preserves bracket-only ins/del wrappers that flank a content-bearing insertion (e.g. placeholder dates like `[1 May 2020]`). **Auto-runs from `post_process.py` on TC documents.** |
+| `strip_noop_tracked_changes.py` | **MANDATORY if source has TCs** — remove del/ins pairs where both sides collapse to identical English (orthographic-only source edits). Keeps every deletion that holds any text, a bracket or a single space included, so rejecting all changes restores the original. **Auto-runs from `post_process.py` on TC documents.** |
 | `validate_apply.py` | **MANDATORY pre-apply (post-write check inside apply) AND pre-repack** — Compare declared translations in paragraphs.json against the applied document.xml; catches the "dropped date" class of defect where character-fragmented bracket-plus-date ins clusters lose their date tokens. Use `--strict` to block on any miss. Auto-runs from `apply_translations_textmatch.py` (post-write) AND from `repack_docx.py` (pre-bundle — `--paragraphs` is REQUIRED there, and the repack refuses to bundle without it rather than skipping the check). Also supports `--report-clusters` mode that inspects `tc_cluster_hits` flags without requiring document.xml, and `--apply-zwsp` which injects ZWSPs into cluster-flagged en strings as belt-and-suspenders protection behind the apply-time auto-ZWSP. |
 | `quality_check.py` | Comprehensive quality audit (target: zero issues). **Exits 2 when it reports any issue and 0 when clean**, so its verdict reaches `verify_diligence.py` at Step 11a instead of being discarded. If it will not go clean, `skill-docs/08-aux-and-quality.md` routes what happens next: five attempts, then rule 5a for a false positive or rule 5b for a real defect with no compliant repair. With `--with-source` it also prints a numeric-token report, never counted, listing every output figure left in a comma-decimal shape |
 | `reorder_definitions.py` | Sort definitions alphabetically by English term |
@@ -627,7 +627,7 @@ the redline view.
 2. After `apply_translations_textmatch.py` and `post_process.py`: run
    `strip_noop_tracked_changes.py`. It finds adjacent del/ins pairs whose text content
    normalises to the same string, removes the del, and unwraps the ins. It also strips
-   empty/punctuation-only wrappers that survive translation. Meaningful edits (date digits,
+   wrappers left holding no text. A deletion of punctuation or a space is kept. Meaningful edits (date digits,
    term substitutions, real content changes) are preserved untouched.
 
 ### Orphan source characters in English redlines from character-fragmented source edits

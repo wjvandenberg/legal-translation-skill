@@ -1058,9 +1058,9 @@ b3_after = x13.read_bytes().decode("utf-8")
 ok("B3: a bracket-only INSERTION survives — removing it would delete a delivered character",
    b3_after.count("<w:ins") == 2,
    f"an insertion wrapper was stripped: {b3_after.count('<w:ins')} of 2 left")
-ok("B3: a punctuation-only DELETION is still stripped — it touches the reject view only",
-   "<w:del" not in b3_after,
-   "the del wrapper survived, so the pass lost work it should have kept doing")
+ok("B3: a punctuation-only DELETION is kept (phase 3, sub-step 3.6) — rejecting all changes restores it",
+   b3_after.count("<w:del ") == 1 and "<w:delText" in b3_after,
+   "the del wrapper was stripped, so the reject reading no longer restores the original")
 
 # ---- B2: an indeterminate Article reference is left alone and reported.
 B2_DOC = doc([

@@ -178,7 +178,7 @@ correct English equivalents.
   around the date, do not silently resolve them. When the bracketed date is itself the
   subject of a tracked-change edit (bracket ins/del around a date ins/del), keep both
   the bracket wrappers AND the date edit so that a reviewer using Accept/Reject can see
-  the placeholder-resolution gesture. The skill's `strip_noop_tracked_changes.py` is
-  bracket-aware and will not collapse these brackets on its own,
+  the placeholder-resolution gesture. The skill's `strip_noop_tracked_changes.py` keeps
+  every tracked change that holds a bracket,
   but the translator must still render the brackets in the `en` and `en_segments`
   fields.

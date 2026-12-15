@@ -1203,7 +1203,7 @@ def apply_trackchanges_inplace(orig_p, en_text, it_text,
 
     # post-pass — collapse adjacent ins+del with identical English
     # text (source-language-only orthographic edits) and absorb pure-
-    # whitespace ins/del wrappers into adjacent regulars. Both patterns
+    # whitespace ins wrappers into adjacent regulars. Both patterns
     # have no English meaning and produce validate_apply false-positives
     # when left as TC structure.
     _collapse_orthographic_tc_pairs(orig_p)
@@ -1482,14 +1482,16 @@ def _collapse_orthographic_tc_pairs(orig_p):
         orig_p.append(child)
 
 def _absorb_whitespace_only_tc_wrappers(orig_p):
-    """Rev28: absorb pure-whitespace ins/del into adjacent regular run.
+    """Rev28: absorb a pure-whitespace ins into the adjacent regular run.
     ZWSP-only/ZWSP-bearing wrappers are preserved (boundary
-    scaffolding)"""
+    scaffolding). A pure-whitespace DEL is never absorbed (phase 3, sub-step
+    3.6): as ordinary text the space its author deleted came back in the
+    accepted reading; left a deletion, both readings are the author's."""
     children = list(orig_p)
     to_remove = []
     for i, child in enumerate(children):
         tag = child.tag.split('}')[-1] if '}' in child.tag else child.tag
-        if tag not in ('ins', 'del'):
+        if tag != 'ins':
             continue
         text = _tc_text(child)
         if not text:

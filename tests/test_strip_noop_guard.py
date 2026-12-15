@@ -22,7 +22,7 @@ rule. A ref whose script equals the working tree's is a self-comparison and VOID
       anything besides text, not only the anchors the register row names
   REMOVED, as before the guard:
    9  an empty insertion whose run carries run properties with children
-  10  a whitespace-only deletion and a punctuation-only deletion
+  10  a whitespace-only insertion
   11  a no-op pair holding only text: the deletion removed, the insertion unwrapped
   12  a phantom holding only runs, run properties, text and its nested deletion
   13  a no-op pair whose INSERTION holds the anchor: it collapses, the anchor staying in place
@@ -31,6 +31,8 @@ rule. A ref whose script equals the working tree's is a self-comparison and VOID
       phantom pass may take its nested wrapper and does, and it is not counted as kept
   UNCHANGED:
   16  B3: a punctuation-only insertion is preserved
+  21  B3, phase 3 sub-step 3.6: a space-only and a punctuation-only deletion are preserved, so that
+      rejecting all changes restores the original (arm 10's two until then)
   THE SCRIPT'S OWN ACCOUNT, over one document holding every arm:
   17  the printed count of wrappers kept whole equals the wrappers kept
   18  every anchor in the input is in the output, by kind and id
@@ -146,8 +148,7 @@ REMOVED = [
     ("9", "an empty insertion whose run carries run properties with children",
      r("Before") + ins('<w:r><w:rPr><w:b/><w:i/><w:color w:val="FF0000"/></w:rPr><w:t></w:t></w:r>', 51),
      r("Before")),
-    ("10", "a whitespace-only deletion and a punctuation-only deletion",
-     r("A") + dele(dr(" "), 52) + r("B") + dele(dr("."), 53), r("A") + r("B")),
+    ("10", "a whitespace-only insertion", r("A") + ins(r(" "), 52) + r("B"), r("A") + r("B")),
     ("11", "a no-op pair holding only text — the deletion removed, the insertion unwrapped",
      dele(dr("solar energy"), 54) + ins(r("solar energy"), 55), r("solar energy")),
     ("12", "a phantom holding only runs, run properties, text and its nested deletion",
@@ -169,6 +170,8 @@ REMOVED = [
 UNCHANGED = [
     ("16", "B3: a punctuation-only insertion is preserved",
      r("A") + ins(r("-"), 64) + r("B"), None),
+    ("21", "B3: a space-only and a punctuation-only deletion are preserved",
+     r("A") + dele(dr(" "), 65) + r("B") + dele(dr("."), 53), None),
 ]
 ALL = KEPT + REMOVED + UNCHANGED
 ANCHORS = ("commentReference", "commentRangeStart", "commentRangeEnd", "bookmarkStart", "bookmarkEnd",
@@ -234,11 +237,15 @@ rc, out = strip(whole)
 first = whole.read_bytes()
 m = re.search(r"kept (\d+) wrapper\(s\) whole", out)
 kept_arms = [a for a, _, _, _ in KEPT]
+# arm 4 is a deletion holding a space: since sub-step 3.6 its text keeps it, so it is counted with arm 21's two
+BY_TEXT = ("4",)
 got = paragraphs(first)
 exp = paragraphs(src)
 held = sum(1 for k, (arm, _, _, _) in enumerate(ALL) if arm in kept_arms and c14n(got[k]) == c14n(exp[k]))
-ok(f" 17 the printed count of wrappers kept whole equals the wrappers kept ({len(KEPT)} arms, each one "
-   f"wrapper; {held} held)", bool(m) and int(m.group(1)) == len(KEPT) == held,
+ok(f" 17 the printed count of wrappers kept whole equals the wrappers kept for what they hold ({len(KEPT)} arms, "
+   f"each one wrapper, {len(BY_TEXT)} of them kept for its text; {held} held)",
+   bool(m) and int(m.group(1)) == len(KEPT) - len(BY_TEXT) and held == len(KEPT)
+   and f"{len(BY_TEXT) + 2} deletion(s) of punctuation or a space" in out,
    f"printed: {m.group(0) if m else 'no kept count'}; held {held} of {len(KEPT)}")
 lost = anchors(src) - anchors(first)
 ok(f" 18 every anchor in the input is in the output, by kind and id ({sum(anchors(src).values())} in)",

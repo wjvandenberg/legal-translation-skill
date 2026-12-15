@@ -7,25 +7,25 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.3-stray-italic",
-   "commit_subject": "Sub-step 3.3 - quality_check reports only the italic post_process would strip (register B1)",
-   "sha256_now": "72287017fede1e2ae5e956335fd3f35f15854ec10f008ab2e362e686cf26c553"
+   "changed_by": "phase3-3.6-keep-deletions",
+   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
+   "sha256_now": "18d553d2f697550e41c76ce5dec2b65bd1878e43d49fa9764e34b9155dac94f4"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.3-stray-italic",
-   "commit_subject": "Sub-step 3.3 - quality_check reports only the italic post_process would strip (register B1)",
-   "sha256_now": "b21b97aed46a9e3137a2988b72ec0bfc38a6641273ef41539275ec6b53d06112"
+   "changed_by": "phase3-3.6-keep-deletions",
+   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
+   "sha256_now": "93f6c6b3262e40b51a88c189cef70d2a2d923a81387efc121b17e11f88447017"
   },
   "uk/SKILL.md": {
-   "changed_by": "phase3-3.7-report-first",
-   "commit_subject": "Sub-step 3.7 - the conversion clean-up reports first and changes the file only on --clean (register F12)",
-   "sha256_now": "53c6aa24528970ee2683bc04ef91ecb2ce616f0d6085867cb97bb65ba4ffb04c"
+   "changed_by": "phase3-3.6-keep-deletions",
+   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
+   "sha256_now": "7b3f924c33510f3173571e27015263c01c623a03211feb7cdb60e8df1e806bf8"
   },
   "uk/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-3.5-boundary-space",
-   "commit_subject": "Sub-step 3.5 - a boundary space survives where the source paragraph had one (register F27)",
-   "sha256_now": "9f56fff955c4cd5b96729cb4fd45894c2dae8365cfb31dfd19e66dada7291eb3"
+   "changed_by": "phase3-3.6-keep-deletions",
+   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
+   "sha256_now": "4fdd13467a4cc6c6af306c797067985ca20126a20ee10275bbf1249a3506c897"
   },
   "uk/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -58,9 +58,9 @@
    "sha256_now": "bed3e150701aac72df0523dea8c3f09169e9c1c845b5464d33d2c834abf48a61"
   },
   "uk/scripts/strip_noop_tracked_changes.py": {
-   "changed_by": "build/20-4-scripts-one-text",
-   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
-   "sha256_now": "e0e9f2a039afa81ba6547430e11e99244e6a2f1c1dc5759d8614f3baf76e4354"
+   "changed_by": "phase3-3.6-keep-deletions",
+   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
+   "sha256_now": "f5d600f620d6be34ba36a9df79347d005c5c925c855e80811abaa07b735e5387"
   },
   "uk/scripts/translate_headers_footers.py": {
    "changed_by": "build/20-5-three-drift-defects",
@@ -103,9 +103,9 @@
    "sha256_now": "c0f23d6887670e80f20c900cf20e5e916e14604235a2885ab811b29e606e491f"
   },
   "uk/skill-docs/06-postprocess-and-reorder.md": {
-   "changed_by": "feature/step17-formatting-part3",
-   "commit_subject": "Step 17.5 - rule 3 of skill Step 4 rewritten once over the finished code, and the passages that restate it, both trees",
-   "sha256_now": "05fd59f54e1ef9175f72eb5f330b62f04e56bdbabe5318af2785e68fcba47e8d"
+   "changed_by": "phase3-3.6-keep-deletions",
+   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
+   "sha256_now": "31272c4012366b77e00488df6ad6038d35e233777b68317b683f8b821e6b18a6"
   },
   "uk/skill-docs/08-aux-and-quality.md": {
    "changed_by": "build/20-5-three-drift-defects",
@@ -118,14 +118,14 @@
    "sha256_now": "55567b07c2d783f04fdaeddd0e3ff893eabf6982b0cc72497fdafabfd4823912"
   },
   "us/SKILL.md": {
-   "changed_by": "phase3-3.7-report-first",
-   "commit_subject": "Sub-step 3.7 - the conversion clean-up reports first and changes the file only on --clean (register F12)",
-   "sha256_now": "247720832312aebb4d63a8dd2d384bbc3deb9bb83b377eb22e4ea5c0d7a92a5f"
+   "changed_by": "phase3-3.6-keep-deletions",
+   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
+   "sha256_now": "9339329b8fe0a0f6f74110a464eee20b9f12322b71e559ccb6f9a18b83745295"
   },
   "us/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-3.5-boundary-space",
-   "commit_subject": "Sub-step 3.5 - a boundary space survives where the source paragraph had one (register F27)",
-   "sha256_now": "10dafca93a88caf1add36c2f40c692134956334ee90ba83c24f6dd2a9c0e31d5"
+   "changed_by": "phase3-3.6-keep-deletions",
+   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
+   "sha256_now": "7fc6d8562bcba98fa5c654f9b144231b3deb7c841b88e1cc11eaf3aaa66a0485"
   },
   "us/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -158,9 +158,9 @@
    "sha256_now": "99154aea094ab8e6219107726761dba81aea692d19213d4648298c69edc098b1"
   },
   "us/scripts/strip_noop_tracked_changes.py": {
-   "changed_by": "build/20-4-scripts-one-text",
-   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
-   "sha256_now": "62f6a5dd2bf147d8e9398ae6d08a3b929bb1d5e9cac99043fa05c345bd84826d"
+   "changed_by": "phase3-3.6-keep-deletions",
+   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
+   "sha256_now": "d9e224e81ca74f165a2ad0dc8452b806b497333a9bf369abf060bbf09d5671de"
   },
   "us/scripts/translate_headers_footers.py": {
    "changed_by": "build/20-5-three-drift-defects",
@@ -203,9 +203,9 @@
    "sha256_now": "c0f23d6887670e80f20c900cf20e5e916e14604235a2885ab811b29e606e491f"
   },
   "us/skill-docs/06-postprocess-and-reorder.md": {
-   "changed_by": "feature/step17-formatting-part3",
-   "commit_subject": "Step 17.5 - rule 3 of skill Step 4 rewritten once over the finished code, and the passages that restate it, both trees",
-   "sha256_now": "e4e09181a89d02aad247f5289541ed12cf4fcc70cc34630a8c98c808e622e330"
+   "changed_by": "phase3-3.6-keep-deletions",
+   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
+   "sha256_now": "64c9be078e864626ef59035c61a365681b2023ad25231abf3fa615a7d73fce3f"
   },
   "us/skill-docs/08-aux-and-quality.md": {
    "changed_by": "build/20-5-three-drift-defects",
@@ -243,9 +243,9 @@
    "sha256_now": "4d9c2a883f53d8fbe48c1ac6acb8027ab01a79544f5bbd5d8013c8b879f204f5"
   },
   "uk/skill-docs/04-translate.md": {
-   "changed_by": "build/22-3-guide-zwsp",
-   "commit_subject": "Sub-step 22.3 - the translation guide's zero-width spaces written as the JSON code, every example proved to decode to its old string",
-   "sha256_now": "7c39e19ea0816ef8328e167427c32d48c105d4d5e5ac6daf0b7ec440ca185279"
+   "changed_by": "phase3-3.6-keep-deletions",
+   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
+   "sha256_now": "edc6e140fcff8d9b7751fc0ecf5766dcca369ca65f1c7d519cbef93fb8cd5373"
   },
   "us/scripts/coalesce_fragmented_tcs.py": {
    "changed_by": "build/20-4-scripts-one-text",
@@ -263,9 +263,9 @@
    "sha256_now": "f2d0c1a48fed1a002194cdbda789ebd6af9da25dd22d9394947aebde71ff6e9d"
   },
   "us/skill-docs/04-translate.md": {
-   "changed_by": "build/22-3-guide-zwsp",
-   "commit_subject": "Sub-step 22.3 - the translation guide's zero-width spaces written as the JSON code, every example proved to decode to its old string",
-   "sha256_now": "64c02497e20aaafc62ed8c7d158d3fcf0ace9456068a0f0aa1573d9fafc5afc6"
+   "changed_by": "phase3-3.6-keep-deletions",
+   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
+   "sha256_now": "8ad416be9e0e85e999ebfff70cc08fdd52e8bc73994aea78be390b7acbc04dac"
   },
   "uk/scripts/translate_comments.py": {
    "changed_by": "feature/step14-9-1-validator-console-crash",
@@ -573,9 +573,9 @@
    "sha256_now": "7521040921fd7146722cca6bc37f9fbfd808361d55ad49c7f79045de9c93e9b0"
   },
   "uk/sub-lexicons/finnish-general-legal.md": {
-   "changed_by": "build/20-7-sub-lexicons",
-   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
-   "sha256_now": "8a31ac10109c7bb677bd1f4f8b1465480ab705ea9c4eec9f86a708f67c60fe4f"
+   "changed_by": "phase3-3.6-keep-deletions",
+   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
+   "sha256_now": "bd0720d654bd661f6da32c7d88d0e5c8f540ce4ae89d5dcf2b76e660663df96e"
   },
   "uk/sub-lexicons/finnish-ip-it-technology.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -928,9 +928,9 @@
    "sha256_now": "c37db06fe3f9bd1734ace320b1e6c191eab3b3a215ea1f85ac500708fe4151a6"
   },
   "us/sub-lexicons/finnish-general-legal.md": {
-   "changed_by": "build/20-7-sub-lexicons",
-   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
-   "sha256_now": "2bf235abcb0ae84ed43cc8958d50731bc468240cfbe16e4696197f60aea0f39c"
+   "changed_by": "phase3-3.6-keep-deletions",
+   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
+   "sha256_now": "b9349cea3c9ca4631cfcc3d300f4ab71ad0d87f4f01c0d36c0ca79cd51d8ae42"
   },
   "us/sub-lexicons/finnish-ip-it-technology.md": {
    "changed_by": "build/20-7-sub-lexicons",
