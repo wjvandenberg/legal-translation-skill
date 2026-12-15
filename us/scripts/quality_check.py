@@ -1046,11 +1046,15 @@ def check_formatting(root, verbose, notes=None, cascade=None):
                 if len(text) <= 5 and re.match(r'^[\d\.\(\)a-z]+$', text):
                     continue
                 if len(text.split()) > 2:
-                    # Only a True answer silences it: a run the notes call plain, a run they do not
-                    # cover and a paragraph they do not reach are flagged exactly as before.
+                    # PHASE 3, SUB-STEP 3.3 (register B1's twin): post_process's own question. Only a run
+                    # the notes COVER and call plain (False) is reported - the one post_process strips. A
+                    # run they do not cover (None) and a paragraph they do not reach keep the source's
+                    # italic, since apply writes italic from a declaration or the source alone, and
+                    # post_process keeps them, so reporting them stopped skill Step 9 on a faithful
+                    # italic. Without notes nothing can be decided, and it is reported as before.
                     if notes is not None:
                         entry = notes.get(_notes_norm(full))
-                        if entry is not None and _declared_italic(entry, t.text) is True:
+                        if entry is None or _declared_italic(entry, t.text) is not False:
                             continue
                     issues.append(f"Spurious italic run: '{text[:50]}' in para: '{full[:50]}'")
 

@@ -7,15 +7,15 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.7-report-first",
-   "commit_subject": "Sub-step 3.7 - the conversion clean-up reports first and changes the file only on --clean (register F12)",
-   "sha256_now": "693cc6b193d5256b7f01324f323f758cd6725414c720cf4a496f30ae847150a9"
+   "changed_by": "phase3-3.3-stray-italic",
+   "commit_subject": "Sub-step 3.3 - quality_check reports only the italic post_process would strip (register B1)",
+   "sha256_now": "72287017fede1e2ae5e956335fd3f35f15854ec10f008ab2e362e686cf26c553"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.7-report-first",
-   "commit_subject": "Sub-step 3.7 - the conversion clean-up reports first and changes the file only on --clean (register F12)",
-   "sha256_now": "ea466de1e34afdd270c813eb33d822ec614a1bfea4b15cf253e7866efbd3905a"
+   "changed_by": "phase3-3.3-stray-italic",
+   "commit_subject": "Sub-step 3.3 - quality_check reports only the italic post_process would strip (register B1)",
+   "sha256_now": "b21b97aed46a9e3137a2988b72ec0bfc38a6641273ef41539275ec6b53d06112"
   },
   "uk/SKILL.md": {
    "changed_by": "phase3-3.7-report-first",
@@ -43,9 +43,9 @@
    "sha256_now": "46a95665a2f8baf56fdf616553a7dbd332f32882d7560ffb0db712448187ad84"
   },
   "uk/scripts/quality_check.py": {
-   "changed_by": "build/19-7-report-fixes",
-   "commit_subject": "Sub-step 19.7's four review fixes - the numeric-token report reads a text box once, counts source entries one by one, leaves clause numbers out, reports an empty source",
-   "sha256_now": "704086e87f8b457e45550879ef263588e70ce60f964c90a9d2ca8a77504b3506"
+   "changed_by": "phase3-3.3-stray-italic",
+   "commit_subject": "Sub-step 3.3 - quality_check reports only the italic post_process would strip (register B1)",
+   "sha256_now": "f52e44bcaea14733ffad6892b3b97e75c08b4d96ff283c6ff2407183d5d8315a"
   },
   "uk/scripts/repack_docx.py": {
    "changed_by": "build/22-2-scripts-zwsp",
@@ -143,9 +143,9 @@
    "sha256_now": "19dcd1f5a7946c37b3d8fc69a42651dda925d1ec572cd5c473247bb5617d7c1a"
   },
   "us/scripts/quality_check.py": {
-   "changed_by": "build/19-7-report-fixes",
-   "commit_subject": "Sub-step 19.7's four review fixes - the numeric-token report reads a text box once, counts source entries one by one, leaves clause numbers out, reports an empty source",
-   "sha256_now": "a28c5e018d46d2643474bf5f5880ae133b207cbc7e7a740a1ba96477e1b100e0"
+   "changed_by": "phase3-3.3-stray-italic",
+   "commit_subject": "Sub-step 3.3 - quality_check reports only the italic post_process would strip (register B1)",
+   "sha256_now": "01b1dfb7a18a0de8e7fc4f44dbf15c892dffe2abf04a8e54064bc92e72633e8f"
   },
   "us/scripts/repack_docx.py": {
    "changed_by": "build/22-2-scripts-zwsp",

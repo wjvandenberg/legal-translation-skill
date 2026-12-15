@@ -196,7 +196,7 @@ work's second sub-step cannot begin before that check exists, and carries the of
 
 #### Phase 3 — the full Cowork test, and its repairs
 **Opus 5 is DROPPED** *(Wouter, 2026-10-13; `DECISIONS-LOG.md` owns it)*. **After every step of phase 2:** every
-document through Cowork, all recorded, each failure repaired here; one short document timed with no harness notes, the gear designed on it *(Wouter, 2026-10-19 (2))*; and **the first documents also through the Chat-Cowork integration** — load, run, delivery and the Chat-mode warning recorded, the plan first finding out what it does *(Wouter, 2026-12-02)*. **First: step 20's graded run**, the fixed subset in both variants *(Q18 of 2026-12-11)*.
+document through Cowork, all recorded, each failure repaired here; **the short-document gear dropped** *(Wouter, 2026-12-15)*; and **the first documents also through the Chat-Cowork integration** — load, run, delivery and the Chat-mode warning recorded, the plan first finding out what it does *(Wouter, 2026-12-02)*. **First: step 20's graded run**, the fixed subset in both variants *(Q18 of 2026-12-11)*.
 
 #### Phase 4 — Polish, then publish
 The skill's steps renumbered, as §6.3 allows, and smaller repairs; step 21 and the publish step are the build
@@ -578,20 +578,19 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-15, SUB-STEPS 3.11 ONWARD, IN PROGRESS
+### HANDOFF — 2026-12-15, STEP 3'S REPAIRS, IN PROGRESS
 
-**PURPOSE: PARTLY MET** — five repairs merged on 12-14 (3.1, 3.2, 3.4, 3.5, 3.7, #246 to #251), each red first on an
-invented file, both trees; all fifteen Cowork runs delivered, graded and viewed by Wouter, their failures filed in
-the register (#250, #253, #254) and placed as sub-steps 3.13 to 3.22 of `PLAN-3-cowork-test.md`, HIGH first. 3.11,
-register I-46, lands with this text.
-**NEXT ACTION:** 3.3 merged, then 3.12 (B3), 3.6 (C5), then 3.13 onward in the plan's order.
+**PURPOSE: PARTLY MET** — seven repairs merged (3.1 to 3.5, 3.7, 3.11 of `PLAN-3-cowork-test.md`), each red first on an
+invented file, both trees; all fifteen Cowork runs delivered, graded and viewed by Wouter, their failures filed in the
+register (#250, #253, #254, #255) and each placed as a numbered sub-step, HIGH first.
+**NEXT ACTION:** 3.6 (B3, keep tracked deletions), then down that table in its order.
 
-**LEARNED:** build in a side checkout; the main checkout's evidence store is the one that holds the full runs.
+**LEARNED:** build in a side checkout; the manifest must be rebuilt before any script runs there, or it refuses to start.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** editing a tree file without `temp/s1211_tree_books.py`; writing "Q6" in the
-register (read as a row id); treating F57 as ordered — it waits on Wouter's word; running step 4's documents on a
-harness still pinned to the trees of 12-14.
+**WHAT A NEW SESSION WOULD GET WRONG:** starting a full run — ONE comes, when step 3's last repair is merged; editing a
+tree file without `temp/s1211_tree_books.py`; writing "Q6" in the register (read as a row id); running step 4's
+documents on a kit or harness still pinned to the trees of 12-12.
 
-**Open, none blocking:** step 20's comparison and row (1.4); Q16-Q26 of 12-11; Wouter's ~12:20 quick-check ruling
-not in DECISIONS-LOG or 5.2; #243's three review nits; the three stale house copies; 14 Avoid phrases a tree (Q5); Q6,
-Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; L2.
+**Open, none blocking:** step 20's comparison and row (1.4); Q16-Q26 of 12-11; 5.2 still says *covering suites* where
+the ruling is *direct tests only*; #243's three review nits; the three stale house copies; 14 Avoid phrases a tree
+(Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; L2.
