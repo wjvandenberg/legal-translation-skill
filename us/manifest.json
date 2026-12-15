@@ -2,13 +2,13 @@
  "skill": "legal-translation",
  "variant": "us",
  "version": "unreleased",
- "tree_id": "cb8844dc796a5b06fcba44d0e14ed61e",
+ "tree_id": "c297f4ac2a69b47ac86f358d690c5432",
  "files": 198,
  "how": "each file's length and the first 32 hex digits of the SHA-256 of its content, trailing NUL bytes dropped, SKILL.md from the line after its front matter; checked at skill Step 1 by scripts/extract_paragraphs.py",
  "entries": {
   "SKILL.md": {
-   "bytes": 72276,
-   "sha256_32": "acb9b569f8f62ecd6eb7da25d00b3e06"
+   "bytes": 72283,
+   "sha256_32": "c6143afc95d19cb29ce4150890e1c73a"
   },
   "references/consumer-retail.md": {
    "bytes": 19788,
@@ -71,8 +71,8 @@
    "sha256_32": "81a70f8a66bef40508bbc64f544c3375"
   },
   "scripts/apply_translations_textmatch.py": {
-   "bytes": 171237,
-   "sha256_32": "10dafca93a88caf1add36c2f40c69213"
+   "bytes": 171426,
+   "sha256_32": "7fc6d8562bcba98fa5c654f9b144231b"
   },
   "scripts/clean_conversion_artifacts.py": {
    "bytes": 7781,
@@ -111,8 +111,8 @@
    "sha256_32": "99154aea094ab8e6219107726761dba8"
   },
   "scripts/strip_noop_tracked_changes.py": {
-   "bytes": 24053,
-   "sha256_32": "62f6a5dd2bf147d8e9398ae6d08a3b92"
+   "bytes": 21810,
+   "sha256_32": "d9e224e81ca74f165a2ad0dc8452b806"
   },
   "scripts/translate_comments.py": {
    "bytes": 17703,
@@ -159,8 +159,8 @@
    "sha256_32": "f2d0c1a48fed1a002194cdbda789ebd6"
   },
   "skill-docs/04-translate.md": {
-   "bytes": 47952,
-   "sha256_32": "64c02497e20aaafc62ed8c7d158d3fcf"
+   "bytes": 47783,
+   "sha256_32": "8ad416be9e0e85e999ebfff70cc08fdd"
   },
   "skill-docs/04b-translate-gates.md": {
    "bytes": 9612,
@@ -171,8 +171,8 @@
    "sha256_32": "c0f23d6887670e80f20c900cf20e5e91"
   },
   "skill-docs/06-postprocess-and-reorder.md": {
-   "bytes": 20858,
-   "sha256_32": "e4e09181a89d02aad247f5289541ed12"
+   "bytes": 20841,
+   "sha256_32": "64c9be078e864626ef59035c61a36568"
   },
   "skill-docs/08-aux-and-quality.md": {
    "bytes": 27162,
@@ -315,8 +315,8 @@
    "sha256_32": "c37db06fe3f9bd1734ace320b1e6c191"
   },
   "sub-lexicons/finnish-general-legal.md": {
-   "bytes": 9562,
-   "sha256_32": "2bf235abcb0ae84ed43cc8958d50731b"
+   "bytes": 9545,
+   "sha256_32": "b9349cea3c9ca4631cfcc3d300f4ab71"
   },
   "sub-lexicons/finnish-ip-it-technology.md": {
    "bytes": 11199,

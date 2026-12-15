@@ -38,11 +38,13 @@ For each `<w:p>` in the document:
    remove the `<w:del>` entirely and unwrap the `<w:ins>` (its `<w:r>`
    children remain in place as regular text).
 
-2. **`<w:del>` with empty text content** (after whitespace normalisation):
-   remove the wrapper entirely — there is nothing to delete.
+2. **`<w:del>` holding no text at all**: remove the wrapper entirely —
+   there is nothing to delete. **A deletion that holds ANY text — a bracket, a
+   full stop, a single space — is KEPT**, so rejecting all changes always
+   restores the original.
 
-3. **`<w:ins>` with empty text content**: remove the wrapper entirely —
-   there is nothing to insert.
+3. **`<w:ins>` with empty text content** (after whitespace normalisation):
+   remove the wrapper entirely — there is nothing to insert.
 
 4. **Phantom `<w:ins>` wrapping only `<w:del>`** ("author A inserted,
    author B deleted A's insertion"): remove the outer wrapper entirely.
@@ -222,10 +224,8 @@ def _is_noise_only(text):
     """Return True if `text` is empty, whitespace, or contains only punctuation
     and whitespace characters (no letters, digits, or currency symbols).
 
-    Punctuation-only TCs are orthographic fragments carried over from the source
-    language — a straggling period from a Dutch `. .` deletion, a lone comma
-    from a punctuation-style edit. They have no semantic content in English and
-    the reader does not benefit from seeing them flagged in the redline.
+    A wrapper this is False for is never a candidate for the empty-wrapper pass;
+    one it is True for is removed there only where it carries no text of its own.
     """
     if not text:
         return True
@@ -241,93 +241,36 @@ def _is_noise_only(text):
             return False
     return True
 
-# Brackets that commonly signal "to-be-confirmed" placeholders in European
-# legal drafts. When these appear as ins/del content adjacent to a content-
-# bearing ins/del segment, they are NOT noise — they are part of a coherent
-# semantic unit (e.g. `[1.2020]` as a placeholder date). Stripping the bracket
-# wrappers while keeping the date insertion produces an output where the
-# reviewer cannot see the Accept/Reject of the placeholder-resolution gesture.
-_BRACKET_PAIRS = {'[': ']', '(': ')', '{': '}', '〈': '〉', '《': '》'}
-_ALL_BRACKETS = set(_BRACKET_PAIRS.keys()) | set(_BRACKET_PAIRS.values())
+# A zero-width space is apply's seam device, scrubbed before delivery: a deletion
+# holding nothing else holds no text.
+_ZERO_WIDTH = re.compile('[\u200b\u200c\u200d\ufeff]')
 
-def _is_bracket_only(text):
-    """Return True if `text` consists entirely of bracket characters."""
-    if not text:
-        return False
-    norm_text = _normalise(text)
-    if not norm_text:
-        return False
-    return all(ch in _ALL_BRACKETS for ch in norm_text)
-
-def _has_content_bearing_tc_neighbour(paragraph, element, max_skip=8):
-    """Check whether `element` (an ins/del) sits adjacent — within `max_skip`
-    siblings in either direction — to another ins/del whose text is content-
-    bearing (contains alphanumerics). Used to protect bracket ins/del that
-    form a semantic unit with a neighbouring date/number/word insertion."""
-    siblings = list(paragraph)
-    try:
-        idx = siblings.index(element)
-    except ValueError:
-        return False
-    for step in range(1, max_skip + 1):
-        for j in (idx - step, idx + step):
-            if 0 <= j < len(siblings):
-                sib = siblings[j]
-                tag = _localname(sib)
-                if tag not in ('ins', 'del'):
-                    continue
-                sib_text = _element_text(sib)
-                if sib_text and any(ch.isalnum() for ch in sib_text):
-                    return True
-    return False
+def _visible(text):
+    """`text` without its zero-width characters; a plain space is kept."""
+    return _ZERO_WIDTH.sub('', text)
 
 def _strip_empty_wrappers(paragraph, kept=None):
-    """Pass 1: strip any <w:del> or <w:ins> whose text content is empty, all
-    whitespace, or all punctuation after normalisation.
+    """Pass 1: strip any <w:del> or <w:ins> that carries no text.
 
-    Returns (removed, insertions_preserved).
+    Returns (removed, insertions_preserved, deletions_preserved).
 
-    Exception: bracket-only ins/del (`[`, `]`, `(`, `)`, etc.) are PRESERVED
-    when they sit adjacent to a content-bearing ins/del neighbour. This keeps
-    placeholder-date tracked changes coherent in the redline — e.g. in a
-    paragraph with `<ins>[</ins> ... <ins>15 January 2021</ins> ... <ins>]</ins>`,
-    stripping the two bracket wrappers alone would leave the date insertion
-    orphaned and the reviewer's Accept/Reject gesture would lose the "confirm
-    this placeholder" context.
+    **NO WRAPPER IS STRIPPED WHILE IT CARRIES TEXT, BECAUSE REMOVING THE ELEMENT
+    REMOVES EVERYTHING INSIDE IT FROM ONE OF THE TWO READINGS.**
 
-    **B3 — AN INSERTION WRAPPER IS NEVER STRIPPED WHILE IT STILL CARRIES TEXT,
-    AND THE REASON IS WHICH VIEW EACH KIND OF WRAPPER OWNS.** Removing the
-    element removes everything inside it, so the two kinds are NOT symmetrical:
+      * ``<w:ins>X</w:ins>`` — X is in the ACCEPT-ALL reading, the delivered
+        document (register B3). Stripped insertions once took a dash out of a
+        party's address and a closing bracket and full stop out of operative
+        text, with every gate reporting PASS: `]` and `.` are not word tokens.
+        An insertion holding only whitespace is still stripped here.
+      * ``<w:del>X</w:del>`` — X is in the REJECT-ALL reading, so a tracked
+        deletion is kept and rejecting all changes always restores the original
+        (phase 3, sub-step 3.6). A bracket, a full stop or a dotted line was
+        struck by the author and stays struck; a single space is kept too, because
+        where it was the only space between two words, removing it glues them.
 
-      * ``<w:del>X</w:del>`` — X is absent from the accept-all view already and
-        present in reject-all. Removing the wrapper touches the REJECT view
-        only, which is the source-language redline nobody delivers.
-      * ``<w:ins>X</w:ins>`` — X is PRESENT in the accept-all view, which IS the
-        delivered document. Removing the wrapper DELETES A CHARACTER FROM THE
-        DELIVERY.
-
-    Every instance of damage the register records under this row is an
-    insertion. On D07 two content-bearing punctuation-only INSERTION wrappers
-    went — a dash in a party's registered address and a hyphen in a quoted
-    contract title, both visible on page 1. On D08 three bracket-only tracked
-    changes went where **the edit WAS the brackets**, producing an accepted text
-    whose closing bracket landed inside the following sentence and another
-    ending with no closing bracket and no full stop — after which
-    ``validate_apply --strict`` reported 811/811 PASSED, because `]` and `.` are
-    not word tokens, and the quality check printed "ready for delivery".
-
-    The old carve-out could not reach either case: it asks for a content-bearing
-    ins/del within 8 SIBLINGS, and D08's brackets had only regular runs beside
-    them, so survival came down to how many runs the neighbouring text happened
-    to occupy. The condition below needs no window and no neighbour — the
-    wrapper's own tag settles it.
-
-    WHAT IT COSTS, MEASURED ON THE FROZEN CORPUS RATHER THAN ESTIMATED: of 78
-    punctuation-only wrappers, 49 are `del` and 29 are insertion-kind. The pass
-    keeps 63% of its work and loses exactly the half that can damage a delivery.
-    A preserved insertion is COUNTED and reported rather than silently kept,
-    because a pass that quietly stops doing something reads as a pass that had
-    nothing to do.
+    The test is the wrapper's own text, with no window and no neighbour. What is
+    preserved is COUNTED and reported rather than silently kept, because a pass
+    that quietly stops doing something reads as a pass that had nothing to do.
 
     **B10 — A WRAPPER WITH NO TEXT CAN STILL HOLD SOMETHING.** An empty `w:ins`
     carrying a comment reference, a range end or a bookmark is not empty: the
@@ -338,6 +281,7 @@ def _strip_empty_wrappers(paragraph, kept=None):
         kept = []
     removed = 0
     insertions_preserved = 0
+    deletions_preserved = 0
     for element in list(paragraph):
         tag = _localname(element)
         if tag not in ('ins', 'del'):
@@ -352,16 +296,17 @@ def _strip_empty_wrappers(paragraph, kept=None):
         if tag == 'ins' and _normalise(text):
             insertions_preserved += 1
             continue
-        # Bracket-aware exception: keep bracket-only wrappers that flank a
-        # content-bearing insertion/deletion.
-        if _is_bracket_only(text) and _has_content_bearing_tc_neighbour(paragraph, element):
+        # Sub-step 3.6: a deletion holding any text at all, a space included,
+        # is what rejecting the changes puts back.
+        if tag == 'del' and _visible(text):
+            deletions_preserved += 1
             continue
         # B10: nothing besides runs, run properties and text goes with it.
         if _keep_whole(element, kept):
             continue
         element.getparent().remove(element)
         removed += 1
-    return removed, insertions_preserved
+    return removed, insertions_preserved, deletions_preserved
 
 def _strip_matching_pairs(paragraph, kept=None):
     """Pass 2: strip adjacent (w:del, w:ins) and (w:ins, w:del) pairs whose
@@ -394,6 +339,12 @@ def _strip_matching_pairs(paragraph, kept=None):
             # No-op substitution: remove the del, unwrap the ins.
             ins_el = el if tag == 'ins' else partner
             del_el = el if tag == 'del' else partner
+            # Sub-step 3.6: normalised, a space equals nothing. A deleted space
+            # beside an empty insertion is no pair: the space is kept.
+            del_text = _visible(_element_text(del_el))
+            if del_text and not _normalise(del_text) \
+                    and del_text != _visible(_element_text(ins_el)):
+                continue
             if _keep_whole(del_el, kept):
                 continue
             del_el.getparent().remove(del_el)
@@ -474,15 +425,17 @@ def strip_noops(document_xml_path, keep_phantom_tcs=False):
     pairs = 0
     phantoms = 0
     preserved = 0
+    deletions = 0
     kept_whole = 0
     for paragraph in root.iter(f'{{{W}}}p'):
         # B10: the wrappers this paragraph's passes kept whole, shared so one
         # seen by two passes is counted once.
         guarded = []
         pairs += _strip_matching_pairs(paragraph, guarded)
-        stripped, kept = _strip_empty_wrappers(paragraph, guarded)
+        stripped, kept, kept_del = _strip_empty_wrappers(paragraph, guarded)
         empties += stripped
         preserved += kept
+        deletions += kept_del
         # Run the pair pass once more because stripping empties may have
         # exposed new adjacencies.
         pairs += _strip_matching_pairs(paragraph, guarded)
@@ -518,6 +471,9 @@ def strip_noops(document_xml_path, keep_phantom_tcs=False):
         # as a pass that had nothing to do, so what it DECLINED to strip is
         # reported beside what it stripped.
         'insertions_preserved': preserved,
+        # Sub-step 3.6's: deletions of punctuation or a space, kept for the
+        # reject-all reading.
+        'deletions_preserved': deletions,
         # B10's, for the same reason: a wrapper kept whole for what it holds.
         'wrappers_kept_whole': kept_whole,
     }
@@ -552,7 +508,8 @@ def main():
         '{empty_wrappers_stripped} empty wrapper(s) and '
         '{phantom_ins_del_stripped} phantom ins-wraps-del wrapper(s); '
         'kept {wrappers_kept_whole} wrapper(s) whole for holding more than '
-        'text.'.format(**summary)
+        'text, and {deletions_preserved} deletion(s) of punctuation or a space '
+        'so that rejecting all changes restores the original.'.format(**summary)
     )
     return 0
 
