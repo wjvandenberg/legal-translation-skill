@@ -366,7 +366,7 @@ from 22 to 21**; `DECISIONS-LOG.md`, 2026-12-07, holds his three answers.)*
 
 | # | step | why it comes last | behaviour change? |
 |---|---|---|---|
-| **20** | **Reconciling the two trees** — the marker restoration, the drifted rule tables in both the tidy-up script and the checker, the parameterisation of the three drifted scripts, and the four substantive adjudications. **Decided 2026-08-05** *(§3.3)* | **It is the only change in the plan that requires re-grading both variants of every document** — a re-grade it now runs for itself, inside phase 2, the later run it was deferred to fold into having been dropped *(Wouter, 2026-10-13 (4))*. And the drift cannot grow while it waits, because the parity check lands at **step 2** and catches every new divergence as it is introduced | **DONE 2026-12-11 but for the graded run, carried to phase 3** — on 20.8's pull request and the step's one full run; **the graded run DONE 2026-12-14, compared 2026-12-15: *(iii)* NOT MET — 4 of 48 criterion scores lower, none from this step's edits; the row stays OPEN for Wouter's answer** *(section 11.1 of `EVIDENCE-a3-structure.md`)* · **yes** — on both variants · **PLANNED 2026-12-04 in section 3.20**, eight sub-steps, **APPROVED by Wouter the same day** (Q1-Q8) |
+| **20** | **Reconciling the two trees** — the marker restoration, the drifted rule tables in both the tidy-up script and the checker, the parameterisation of the three drifted scripts, and the four substantive adjudications. **Decided 2026-08-05** *(§3.3)* | **It is the only change in the plan that requires re-grading both variants of every document** — a re-grade it now runs for itself, inside phase 2, the later run it was deferred to fold into having been dropped *(Wouter, 2026-10-13 (4))*. And the drift cannot grow while it waits, because the parity check lands at **step 2** and catches every new divergence as it is introduced | **DONE 2026-12-11 but for the graded run, carried to phase 3** — on 20.8's pull request and the step's one full run; **the graded run DONE 2026-12-14, compared 2026-12-15: *(iii)* NOT MET as written — 4 of 48 criterion scores lower; CLOSED by Wouter 2026-12-15, none of the four coming from this step's edits, all four checked again in phase 3's step 4** *(section 11.1 of `EVIDENCE-a3-structure.md`)* · **yes** — on both variants · **PLANNED 2026-12-04 in section 3.20**, eight sub-steps, **APPROVED by Wouter the same day** (Q1-Q8) |
 | **21** | The coverage-and-manifest work, and the size discipline *(numbered 22 until 2026-12-07)* — its brief section 3.6, its plan section 3.21 | It belongs with the **skill's** publication, and the manifest is a packaging change | **yes, at install only** — a truncated install now STOPS at skill Step 1; no document output changes · **DONE 2026-12-11** at 21.4, on its pull request and the step's one full run · **PLANNED 2026-12-11 in section 3.21**, four sub-steps, under Wouter's go of that day (Q19-Q26, recommended, TAKEN) |
 
 **And one step added after them, NOT deferrable — step 22, 2026-12-09** *(Wouter's instruction of that day,
@@ -5155,7 +5155,7 @@ tasklist), then `auto_mode_guard.py` v9 (an `Agent` call refused in a conductor'
 `check_checkers.py` 19 tracked, 0 needing a decision; `install_hooks.py` re-run, its `--check` clean, 19 of 19 backed-up
 hook files byte-identical. `PLAN-3-opus5-migration.md` given the status row the currency check reads. No tree edited.
 
-### 3.20 Reconciling the two trees — step 20 · *option 7, its 7b* · **PLANNED 2026-12-04; APPROVED by Wouter 2026-12-04, Q1-Q8, every recommended option** *(`DECISIONS-LOG.md`, 2026-12-04)* · **CLOSED 2026-12-11 at 20.8, but for the graded run, carried to phase 3** *(Q18 of `temp/s1211-questions.md`, TAKEN)* · **GRADED 2026-12-14: *(iii)* NOT MET, open for Wouter's answer**
+### 3.20 Reconciling the two trees — step 20 · *option 7, its 7b* · **PLANNED 2026-12-04; APPROVED by Wouter 2026-12-04, Q1-Q8, every recommended option** *(`DECISIONS-LOG.md`, 2026-12-04)* · **CLOSED 2026-12-11 at 20.8, but for the graded run, carried to phase 3** *(Q18 of `temp/s1211-questions.md`, TAKEN)* · **GRADED 2026-12-14: *(iii)* NOT MET as written; CLOSED by Wouter 2026-12-15**
 
 > **WOUTER'S ANSWERS, BINDING** *(Q1-Q8 of `temp/s1204-questions.md`, "hop LT - 20 plan", about 16:55)*: **go, as
 > written** (Q1). **Q2 — the re-grade at 20.8 is the never-regress fixed subset, in BOTH variants:** the original
@@ -5399,7 +5399,7 @@ and the v3 grade baselines — mechanical at every sub-step, graded once, at 20.
 > | --- | --- |
 > | *(ii)* the parity check clean — **PASS, 0 known** | `tools/parity_check.py` rc 0, **PASS, 0 known**; `known-divergences.json` count 0, no entry; its own negative tests the control |
 > | *(i)* the probe — **0 untraced** | `tools/drift_probe.py --rev main`, rc 0: **13 of 13** workdirs, 112 chain runs, **0 of 26** document-flag pairs differ, untraced 0; the planted rule FIRED AND TRACED at both flags; determinism 13 of 13; all 26 rows identical to 20.7's, the same repack gates stopping the same documents in both trees |
-> | *(iii)* no criterion regressed against v3 — **the graded run** | **NOT RUN — CARRIED TO PHASE 3, run first there** (Q18): it needs real translations in Cowork and the frozen grader, which cannot run unattended here; **step 20's one open item** — **RUN 2026-12-14, below** |
+> | *(iii)* no criterion regressed against v3 — **the graded run** | **NOT RUN — CARRIED TO PHASE 3, run first there** (Q18): it needs real translations in Cowork and the frozen grader, which cannot run unattended here; **step 20's one open item** — **RUN 2026-12-14, not met as written, closed by Wouter 2026-12-15, below** |
 > | the register | **V1, C21, U1, F34 CLOSED**, each re-measured (`temp/s1211_208_rows.py`: the tables 60 · 91 and 40 · 59 in both trees, the tolerant pattern and the header `--variant` in both, F34's verbs right in both, red on the UK file before 20.5); **Q1 RE-STATED** to step 21, item 7 of 3.6 — the reconciliation edits trees, never an installed build; `tools/audit_register.py` PASS before and after |
 > | the 7c number | `tools/classify_drift.py` reproduces **459 of 1919** at 20.2's `7e52410`, and reads **184 of 1762** on main; **25 of 25** escalated lines trace to a ruling — 23 by line in 4.5 of the A3 evidence, 2 in the 4.6 and 4.7 journals — mostly each copy's own default first (Q22-Q24); **7c's decision Wouter's, Q17**, keep-deferred recommended |
 > | nothing else broke | **the step's ONE full run**, on exactly this pull request's content *(Wouter, 2026-12-04)*; its result in the pull request and the squash commit's `Full-Run:` line |
@@ -5414,8 +5414,14 @@ and the v3 grade baselines — mechanical at every sub-step, graded once, at 20.
 > Original variant against July: **12 of 48 criterion scores higher, 32 equal, 4 lower** — D08's 13 (7 → 6) and 14
 > (10 → 8), D04's 13 (9 → 8) and 15 (10 → 9) — and all three overall grades higher. Register rows B3, A14 with A10,
 > F57 with A26, and U1 explain them, but for half of the last, which no row holds. **None traces to this step's
-> edits.** The other variant's grades are its first baseline (Q2). **Open for Wouter: whether the step closes on
-> that**, the four drops carried to phase 3's step 4, which re-runs and re-grades the same three documents.
+> edits.** The other variant's grades are its first baseline (Q2).
+>
+> **STEP 20 CLOSED ON WOUTER'S WORD, 2026-12-15, ABOUT 12:35** *(*"Close it"*, by the question tool, Q1 of
+> `temp/s1215-grades-questions.md`)*. **The condition was not met as written.** He closed the step because none of the
+> four drops comes from its edits. The four — D08's criteria 13 and 14, D04's 13 and 15 — are checked again against
+> July in phase 3's step 4, which re-runs and re-grades the same three documents. **No `Step-Closed:` line on this
+> commit**, as at 20.8: the step-close check passes every item of this plan and refuses on one, that no step row of
+> `PLAN-3-cowork-test.md` turned DONE.
 
 ### 3.21 Coverage and manifest, and the size discipline — step 21 · *option 8, its items 1, 4, 5, 6 and 7* · **PLANNED 2026-12-11, unattended, under Wouter's go of the same day** *(Q19-Q26 of `temp/s1211-questions.md`, each the recommended answer, TAKEN)* · **CLOSED 2026-12-11 at 21.4**
 
