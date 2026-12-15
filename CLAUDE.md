@@ -578,22 +578,20 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-14, HOP SUB-STEPS 3.1 ONWARD, LOG AND KNOWN REPAIRS
+### HANDOFF — 2026-12-15, SUB-STEPS 3.11 ONWARD, IN PROGRESS
 
-**PURPOSE: PARTLY MET** — five repairs merged, each red first on an invented file, both trees: 3.1 the day's rulings
-logged and the Opus 5 plan archived (#246); 3.2 a symbol glyph never sets the English's size, and keeps its face
-(#247, A5); 3.4 `Article 6 GDPR` and article ranges read as legislation (#248, G12); 3.5 a boundary space kept where the
-source had one (#249, F27); 3.7 the conversion clean-up reports first (#251, F12). **Not merged:** 3.3 (built, green,
-in a side checkout) and 3.11, register I-46 (committed `f946ae5` on `i46-path-probe`, not pushed). **No full run
-today** — the pushes took the reasoned override, the batch ran past 16:30.
-**NEXT ACTION:** by day, the one full run first, then push and merge 3.11 and 3.3; then 3.12 (B3), 3.6 (C5), 3.8.
+**PURPOSE: PARTLY MET** — five repairs merged on 12-14 (3.1, 3.2, 3.4, 3.5, 3.7, #246 to #251), each red first on an
+invented file, both trees; all fifteen Cowork runs delivered, graded and viewed by Wouter, their failures filed in
+the register (#250, #253, #254) and placed as sub-steps 3.13 to 3.22 of `PLAN-3-cowork-test.md`, HIGH first. 3.11,
+register I-46, lands with this text.
+**NEXT ACTION:** 3.3 merged, then 3.12 (B3), 3.6 (C5), then 3.13 onward in the plan's order.
 
-**LEARNED:** the conductor edits `PLAN-3-cowork-test.md` here all day, so VERIFY goes stale mid-run; a side checkout
-avoids that, but its evidence store holds no full run, so its push needs the day's full run first.
+**LEARNED:** build in a side checkout; the main checkout's evidence store is the one that holds the full runs.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** pushing 3.11 or 3.3 before the full run; editing a tree file without
-`temp/s1211_tree_books.py`; writing "Q6" in the register (read as a row id); grading only the subset.
+**WHAT A NEW SESSION WOULD GET WRONG:** editing a tree file without `temp/s1211_tree_books.py`; writing "Q6" in the
+register (read as a row id); treating F57 as ordered — it waits on Wouter's word; running step 4's documents on a
+harness still pinned to the trees of 12-14.
 
-**Open, none blocking:** Q1-Q2 of `temp/s1214-questions.md`; Q16-Q26 of 12-11; Wouter's ~12:20 quick-check ruling
+**Open, none blocking:** step 20's comparison and row (1.4); Q16-Q26 of 12-11; Wouter's ~12:20 quick-check ruling
 not in DECISIONS-LOG or 5.2; #243's three review nits; the three stale house copies; 14 Avoid phrases a tree (Q5); Q6,
 Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; L2.

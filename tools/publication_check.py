@@ -157,9 +157,14 @@ for name in FILES:
             # which is NOT committable because it holds one real string per vector by design.
             # (This comment used to quote the path itself, which would have carried a home
             # path into `tools/` inside the very check that blocks home paths.)
+            # FIXED AGAIN 2026-12-14 (register I-46): a user folder written as an initial, a full stop and a
+            # surname - a segment of one of those four letters and then a full stop - read as the escape too,
+            # so a home path of that shape reported 0 blocking. An escape is not followed by a full stop and
+            # a letter either; a full stop and a quantifier still is. Vectors: tests/test_path_probe.py,
+            # built at run time, never written down.
             hits = [h for h in hits
                     if not re.match(r"^[a-z]:\\[a-z]$", h)
-                    and not re.search(r"\\[bsdwSDW](?![A-Za-z0-9])|\[[a-z]{2}\]|\*\$", h)]
+                    and not re.search(r"\\[bsdwSDW](?![A-Za-z0-9])(?!\.[A-Za-z])|\[[a-z]{2}\]|\*\$", h)]
         if not hits:
             continue
         clean = False
