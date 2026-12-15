@@ -2,13 +2,13 @@
  "skill": "legal-translation",
  "variant": "us",
  "version": "unreleased",
- "tree_id": "8e9f4f92d8b0cc236e9f0649687b91d7",
+ "tree_id": "dad30982d2ec9195125293e67a5fb1da",
  "files": 198,
  "how": "each file's length and the first 32 hex digits of the SHA-256 of its content, trailing NUL bytes dropped, SKILL.md from the line after its front matter; checked at skill Step 1 by scripts/extract_paragraphs.py",
  "entries": {
   "SKILL.md": {
-   "bytes": 72669,
-   "sha256_32": "bc2f8e93290c41166537a7aa41dec1d9"
+   "bytes": 73009,
+   "sha256_32": "9c66424687bd597c206869a3989ae3d1"
   },
   "references/consumer-retail.md": {
    "bytes": 19788,
@@ -31,8 +31,8 @@
    "sha256_32": "5adfb95cef053f975f72ffaf071b41ee"
   },
   "references/general-legal.md": {
-   "bytes": 28227,
-   "sha256_32": "9d0fe068c73ecfbb0b870c4394103829"
+   "bytes": 28273,
+   "sha256_32": "46466831b4d8fde0f37d4c779e7e34b1"
   },
   "references/ip-it-technology.md": {
    "bytes": 38608,
@@ -115,8 +115,8 @@
    "sha256_32": "d9e224e81ca74f165a2ad0dc8452b806"
   },
   "scripts/translate_comments.py": {
-   "bytes": 17703,
-   "sha256_32": "e544a18fd6d3d50bb1b0ccacbb1c671d"
+   "bytes": 17716,
+   "sha256_32": "973dbc66cae07d512e40f310103e028b"
   },
   "scripts/translate_headers_footers.py": {
    "bytes": 62781,
@@ -143,44 +143,44 @@
    "sha256_32": "9667c1d2b66079e759aea620e274690e"
   },
   "scripts/validate_translations.py": {
-   "bytes": 44823,
-   "sha256_32": "72d9b6afb3ed5ba3288a3bc085f04e81"
+   "bytes": 44956,
+   "sha256_32": "73d95feecd5da4de035d05a6a5ec5c80"
   },
   "scripts/verify_diligence.py": {
    "bytes": 29697,
    "sha256_32": "ca21036a388fce7874d935297aa1d01c"
   },
   "skill-docs/01-setup-and-extract.md": {
-   "bytes": 18190,
-   "sha256_32": "1b16e0c41ff6327ec7f0d66f9dcb52dd"
+   "bytes": 19265,
+   "sha256_32": "cf75af2bd049e71f2549a823c2e94557"
   },
   "skill-docs/03-lexicons-and-segments.md": {
    "bytes": 18245,
    "sha256_32": "f2d0c1a48fed1a002194cdbda789ebd6"
   },
   "skill-docs/04-translate.md": {
-   "bytes": 47783,
-   "sha256_32": "8ad416be9e0e85e999ebfff70cc08fdd"
+   "bytes": 48211,
+   "sha256_32": "0046a0e68f17b995ed177caaba58cdf9"
   },
   "skill-docs/04b-translate-gates.md": {
-   "bytes": 9612,
-   "sha256_32": "4af7bb7895ad4c6cda5386846f053c0d"
+   "bytes": 9748,
+   "sha256_32": "b94196be96319745aa215d4989398f1b"
   },
   "skill-docs/05-apply.md": {
    "bytes": 6638,
    "sha256_32": "c0f23d6887670e80f20c900cf20e5e91"
   },
   "skill-docs/06-postprocess-and-reorder.md": {
-   "bytes": 20841,
-   "sha256_32": "64c9be078e864626ef59035c61a36568"
+   "bytes": 21344,
+   "sha256_32": "5ab812362b56905608ae04deb019264f"
   },
   "skill-docs/08-aux-and-quality.md": {
-   "bytes": 27162,
-   "sha256_32": "fbaf6f18fd9ff91cdf0122e34bc433af"
+   "bytes": 27461,
+   "sha256_32": "5296eecc7680d74be7b446931a2d6867"
   },
   "skill-docs/10-repack-and-validate.md": {
-   "bytes": 22258,
-   "sha256_32": "068263dbef93e854ca257312139a925b"
+   "bytes": 22518,
+   "sha256_32": "aaa1e19462e22036f15547720d1199db"
   },
   "sub-lexicons/chinese-consumer-retail.md": {
    "bytes": 6855,

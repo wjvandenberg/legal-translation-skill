@@ -79,7 +79,10 @@ edits — MANDATORY" in Step 4). The auto-strip relies on that. If you translate
 and ins to different English where the source edit was orthographic-only, the
 auto-strip cannot detect the no-op and the marker stays visible.
 
-Idempotent. Running `post_process.py --fix` twice has no effect on the second pass.
+**Run `post_process.py --fix` once; never again just to confirm.** A second pass changes nothing in the
+document, but it writes the change journal below afresh, without what the first pass stripped — and
+Step 10's delivered-document check, which reads the journal, then blocks those changes. If you must
+run it again, start from Step 5.
 
 **A change journal is written, and it is the first thing to read when Step 6 blocks.**
 `post_process.py` writes `post_process_journal.json` into the workdir — beside
@@ -287,8 +290,11 @@ a definitions section, the cause is almost always a structurally-definition-shap
 paragraph that the rev45 stop-list did not catch (a Subject line in an unsupported
 language, an unusual notice-block label, an exotic recital opener). Use `--dry-run` to
 inspect the cluster candidates: search the dry-run output for any extracted "term" that
-clearly is not a defined term, and extend `_NON_DEFINITION_BOLD_PREFIXES_EXACT` or
-`_NON_DEFINITION_BOLD_PREFIX_STARTS` in `reorder_definitions.py`. If the section
+clearly is not a defined term. **Do not extend the script's stop-list yourself:**
+`reorder_definitions.py` writes the document, so `SKILL.md` rule 5a does not cover it. Mark every
+paragraph of the section `"role": "definition"` in `paragraphs.json` and re-run with `--notes`, which
+sorts the section you marked; if it still will not sort, ship in source order and report it in the
+delivery notes. If the section
 nonetheless gets detected via the heading+predicate fallback, that path is fine to ship —
 just review the dry-run output to confirm the real definitions are the ones being sorted.
 

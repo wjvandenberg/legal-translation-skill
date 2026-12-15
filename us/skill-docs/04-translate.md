@@ -170,7 +170,8 @@ anything else.
 
 #### Working in batches — MANDATORY SIZE LIMIT (MAX 35 PARAGRAPHS)
 
-**HARD LIMIT: Every batch MUST contain at most 35 paragraphs. No exceptions.**
+**HARD LIMIT: Every batch MUST contain at most 35 paragraphs. No exceptions.** Count the paragraphs
+with text whose `en` you newly fill; an empty entry inside the range does not count.
 
 This limit applies equally to batch 1, batch 5, and batch 15. A known failure mode is that
 batch sizes creep upward as the translation progresses — the first few batches are 30–35,
@@ -609,8 +610,8 @@ fills the trailing non-cluster `regular` entry with the rest of the heading:
 
 ```json
 [
-  {"type": "ins",     "en": "Section 13"},
-  {"type": "del",     "en": "Section 12"},
+  {"type": "ins",     "en": "Section 13\u200B"},
+  {"type": "del",     "en": "\u200BSection 12"},
   {"type": "ins",     "en": ""},
   {"type": "del",     "en": ""},
   {"type": "regular", "en": ""},
@@ -628,9 +629,13 @@ contribute "" and ". Governing law…" — the paragraph reads
 "Section 12. Governing law, venue and jurisdiction". No orphan source letters
 leak through.
 
+The zero-width space (`\u200B`) on each side of the seam is Rule 1 of the sub-appendix below: where an
+insertion touches a deletion, each carries one on the edge facing the other, whichever comes first.
+Without it Step 6's spacing pass puts a visible space in front of the second.
+
 **Option B (manual fallback).** If you skipped Option A, write the same shape
 by hand: full English `del` phrase on the first `del` of the cluster, full
-English `ins` phrase on the first `ins`, `"en": ""` on every other cluster
+English `ins` phrase on the first `ins`, the same zero-width spaces, `"en": ""` on every other cluster
 segment, normal translations on non-cluster segments. This relies on the
 empty-string behavior of `apply_translations_textmatch.py`: `"en": ""`
 (key present, value empty) **clears** the matching runs; no `"en"` key at

@@ -7,8 +7,8 @@
 #### Step 1a — Chat-mode user warning (rev41) — MANDATORY
 
 **Detect your host environment** before doing anything else:
-- **Cowork mode** if any of these hold: your `<application_details>` system block names "Cowork mode"; an `mcp__cowork__*` MCP tool is available (e.g. `mcp__cowork__create_artifact`, `mcp__cowork__request_cowork_directory`); or `<env>` reports a selected workspace folder.
-- **Chat mode** if none of the above hold.
+- **Cowork mode** if any of these hold: your `<application_details>` system block names "Cowork mode"; an `mcp__cowork__*` MCP tool is available (e.g. `mcp__cowork__create_artifact`, `mcp__cowork__request_cowork_directory`); `<env>` reports a selected workspace folder; or the user chose a folder for this work — by whatever route you reach it, a bridge tool and a cloud folder included — and your files persist between steps.
+- **Chat mode** if none of the above hold. A temporary folder of the chat's own is not a folder the user chose.
 
 **If you are in Chat mode, post the following warning to the user verbatim before any tool call.** Adjust `this document` / `these N documents` based on how many documents the user has presented for translation in this session (1 → "this document"; ≥2 → "these N documents", e.g. "these 3 documents"):
 
@@ -41,6 +41,11 @@ through that way,
 and every gate after this one was bypassed.
 
 **If a script fails with `SyntaxError`, `NameError`, or prints a `FILE INTEGRITY CHECK FAILED — script truncated` banner, the install copy was truncated during marketplace transfer.** The packaged `.skill` / `.zip` archive is intact; only the local install was cut. Re-install the skill from the archive. The integrity check runs at every CLI invocation of apply / extract / validate scripts, so truncation is caught at the start of any step rather than failing mysteriously partway through. Do not work around an integrity-check failure by editing the script — re-install the archive instead. **The check also covers every other file of the skill** — the step documents, the references and the sub-lexicons, which cannot check themselves: before it reads its arguments, `extract_paragraphs.py` compares each installed file with the skill's `manifest.json` and, if any is cut, changed or missing, prints `FILE INTEGRITY CHECK FAILED — the install does not match its manifest`, names the files and exits 3 — the same STOP and the same remedy: re-install. On success it prints one `install verified` line. It cannot repair a cut install; it only shows one.
+
+**Work in the session's own workspace; deliver to the user's folder.** Where you reach the user's folder through a
+bridge or another machine's shell, copy the source into the session's own workspace, put `<workdir>` and run every
+script there, and copy the finished `.docx` back at the end. Through a bridge a script can hit the shell's time limit
+and stop with nothing written: that is a step not run, never a step to skip — run it again in the workspace.
 
 ```bash
 mkdir -p <workdir>
@@ -211,11 +216,16 @@ every part it named, and `--strict` turns the auxiliary work list into a verdict
 For each file that exists and contains substantive text (footnote IDs -1 and 0 are standard
 empty separator/continuation entries — skip those), extract paragraphs using the same
 approach as for `document.xml`: find all `<w:p>` elements, collect `<w:t>` text from all
-runs. Store them in a separate JSON file per XML (e.g. `footnotes.json`, `endnotes.json`,
-`comments.json`) with the same structure as `paragraphs.json`.
+runs. Store them in a separate JSON file per XML — `footnotes_capture.json`, `endnotes_capture.json`,
+`comments_capture.json` — with the same structure as `paragraphs.json`: whole paragraphs of source
+text, which is what the completeness check above reads.
 
-**Translate these alongside the main body** — they count toward your batch totals and are
-subject to the same 35-paragraph batch limit. Include them in validation runs.
+**A capture is not the file Step 8 takes.** Step 8c reads `comments_translations.json`, each comment's
+ID to its English; Step 8d reads `footnotes_translations.json` and `endnotes_translations.json`, each
+source text to its English. Write those at Step 8, and keep both.
+
+**Translate these at Step 8**, subject to the same 35-paragraph batch limit. Hold to it yourself:
+`validate_translations.py` runs on `paragraphs.json` only and cannot count them.
 
 ## Internal compliance check — 01-setup-and-extract
 

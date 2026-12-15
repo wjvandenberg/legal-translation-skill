@@ -382,6 +382,31 @@ REQUIRED = [
     # G13: apply's scan drops a name the lexicon keeps, as skill Step 9 does, and says so.
     ("G13", "scripts/apply_translations_textmatch.py",
      'print(f"  Kept names: {kept_name_hits} hit(s) inside a name the lexicon keeps in the source "'),
+
+    # ---- PHASE 3, SUB-STEP 3.25 (2026-12-15) - the instructions fifteen Cowork runs tripped on -----------------
+    ("F49", "skill-docs/01-setup-and-extract.md", "the user chose a folder for this work — by whatever route you reach it"),
+    ("F49", "skill-docs/01-setup-and-extract.md", "A temporary folder of the chat's own is not a folder the user chose"),
+    ("F49", "skill-docs/10-repack-and-validate.md", "workspace-folder flag, a folder the user chose)"),
+    ("Y5", "skill-docs/01-setup-and-extract.md", "Work in the session's own workspace; deliver to the user's folder."),
+    ("Y5", "skill-docs/01-setup-and-extract.md", "that is a step not run, never a step to skip"),
+    ("F52", "skill-docs/08-aux-and-quality.md", "no attempts first: the loop above is for a real issue, and here each attempt would"),
+    ("F52", "skill-docs/08-aux-and-quality.md", "run Steps 9 and 11a from that copy so that both read the corrected check"),
+    ("F52", "SKILL.md", "rule 5a at once for a false positive you can show; five attempts, then rule 5b"),
+    ("F52", "SKILL.md", "follow rule 5a (correct the check in a working copy, record it in the delivery notes), and proceed"),
+    ("F55", "skill-docs/04-translate.md", "insertion touches a deletion, each carries one on the edge facing the other"),
+    ("F56", "skill-docs/10-repack-and-validate.md", "English is never re-worded for layout** — not shortened, not left unexpanded"),
+    ("F56", "skill-docs/10-repack-and-validate.md", "see; never re-word the English to fit the line"),
+    ("F51", "SKILL.md", "The cap counts paragraphs with text whose `en` you newly fill; an empty entry inside the range does not count."),
+    ("F51", "skill-docs/04-translate.md", "with text whose `en` you newly fill; an empty entry inside the range does not count."),
+    ("F51", "skill-docs/04b-translate-gates.md", "Its 35-paragraph cap counts paragraphs with text whose `en` is new since the last run"),
+    ("F51", "scripts/validate_translations.py", "It counts paragraphs with text whose `en` is new; an"),
+    ("F53", "skill-docs/06-postprocess-and-reorder.md", "Do not extend the script's stop-list yourself:"),
+    ("F53", "SKILL.md", "is the culprit, do not edit the script: it writes the"),
+    ("F54", "skill-docs/01-setup-and-extract.md", "A capture is not the file Step 8 takes."),
+    ("F54", "skill-docs/01-setup-and-extract.md", "Step 8c reads `comments_translations.json`, each comment's"),
+    ("F54", "scripts/translate_comments.py", "--translations comments_translations.json"),
+    ("F58", "skill-docs/06-postprocess-and-reorder.md", "Run `post_process.py --fix` once; never again just to confirm."),
+    ("E18", "references/general-legal.md", "and `Signature:` for the line that is signed"),
 ]
 
 # One-tree rules: (row, tree, file, phrase, must be present). US rule 7a and the US Japanese examples,
@@ -502,6 +527,15 @@ FORBIDDEN = [
     ("C26", "scripts/apply_translations_textmatch.py", "Auto-invokes the five"),
     ("C26", "SKILL.md", "proves the lexicons were read"),
     ("C26", "skill-docs/03-lexicons-and-segments.md", "proves the lexicons were read"),
+    # Phase 3, sub-step 3.25: each sentence that sent an operator the wrong way.
+    ("F52", "skill-docs/08-aux-and-quality.md", "note the false positive in delivery notes, and"),
+    ("F52", "SKILL.md", "document the false positive in delivery notes, and proceed"),
+    ("F52", "SKILL.md", "five attempts, then rule 5a for a false positive"),
+    ("F53", "skill-docs/06-postprocess-and-reorder.md", "and extend `_NON_DEFINITION_BOLD_PREFIXES_EXACT`"),
+    ("F53", "SKILL.md", "is the culprit, extend `is_on()`"),
+    ("F54", "skill-docs/01-setup-and-extract.md", "`comments.json`) with the same structure as `paragraphs.json`"),
+    ("F54", "skill-docs/01-setup-and-extract.md", "they count toward your batch totals"),
+    ("F58", "skill-docs/06-postprocess-and-reorder.md", "twice has no effect on the second pass"),
 ]
 
 # --------------------------------------------------------------------------------------
@@ -972,6 +1006,38 @@ for tree in TREES if PY else []:
               "Fix paragraphs.json and re-run from Step 5" not in out)
         check(f"{tree}: and still refuses to be worked around",
               "Do NOT work around this gate" in out)
+
+# --------------------------------------------------------------------------------------
+# 7b. THE GUIDE'S OWN EXAMPLE FOR A RENUMBERED HEADING, PUT THROUGH POST_PROCESS (F55, sub-step 3.25).
+# A needle proves the zero-width space is printed; this proves it is the right one. The example's JSON is read
+# out of the guide, decoded as an operator's editor decodes it, and laid into an invented tracked-change
+# paragraph of the same shape. Printed without the separator, the spacing pass moved text in it.
+# --------------------------------------------------------------------------------------
+print("\n7b. THE RENUMBERED-HEADING EXAMPLE, FOLLOWED VERBATIM, LEAVES THE SPACING PASS NOTHING TO DO  (F55)")
+for tree in TREES:
+    guide = read(tree, "skill-docs/04-translate.md")
+    at = guide.find("fills the trailing non-cluster `regular` entry")
+    a = guide.find("```json", at)
+    segs = json.loads(guide[a + 7:guide.find("```", a + 7)]) if at >= 0 and a >= 0 else []
+    check(f"{tree}: the example is found in the guide and holds its 8 entries", len(segs) == 8, f"{len(segs)} entries")
+    kinds = {"ins": ("<w:ins w:id='{n}' w:author='A' w:date='2026-01-01T00:00:00Z'>", "t", "</w:ins>"),
+             "del": ("<w:del w:id='{n}' w:author='A' w:date='2026-01-01T00:00:00Z'>", "delText", "</w:del>"),
+             "regular": ("", "t", "")}
+    body = "".join(kinds[s["type"]][0].format(n=n + 1) + f"<w:r><w:{kinds[s['type']][1]} xml:space=\"preserve\">{s['en']}"
+                   f"</w:{kinds[s['type']][1]}></w:r>" + kinds[s["type"]][2] for n, s in enumerate(segs))
+    with tempfile.TemporaryDirectory() as tmp:
+        doc = Path(tmp) / "final" / "word" / "document.xml"
+        doc.parent.mkdir(parents=True)
+        doc.write_bytes(('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.'
+                         'openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p>' + body +
+                         "</w:p></w:body></w:document>").encode("utf-8"))
+        rr = subprocess.run(SKILL_PY + [str(ROOT / tree / "scripts" / "post_process.py"), str(doc), "--fix",
+                                        "--variant", tree], capture_output=True, text=True, encoding="utf-8",
+                            errors="replace", cwd=ROOT,
+                            env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8", PYTHONUTF8="1"))
+        out = (rr.stdout or "") + (rr.stderr or "")
+        check(f"{tree}: the spacing pass ran and moved nothing in it", "TOTAL: 0 fixes" in out,
+              next((ln.strip() for ln in out.splitlines() if "spacing:" in ln), f"exit {rr.returncode}, no total"))
 
 # --------------------------------------------------------------------------------------
 # 8. NOTHING WAS LEFT BEHIND IN THE SHIPPED TREES.

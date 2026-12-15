@@ -36,7 +36,7 @@ Usage
     python translate_comments.py <original.docx> --list
 
     # Step 2 — supply translations via a JSON file (comment-id -> English)
-    python translate_comments.py <original.docx> <output_dir> --translations comments.json
+    python translate_comments.py <original.docx> <output_dir> --translations comments_translations.json
 
 Inputs
 ------
