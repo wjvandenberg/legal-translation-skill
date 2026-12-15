@@ -2,7 +2,7 @@
  "skill": "legal-translation",
  "variant": "us",
  "version": "unreleased",
- "tree_id": "963a43329f9a43a415040eb1d191d279",
+ "tree_id": "024ce40c06a6626c252c89b2958c55fe",
  "files": 198,
  "how": "each file's length and the first 32 hex digits of the SHA-256 of its content, trailing NUL bytes dropped, SKILL.md from the line after its front matter; checked at skill Step 1 by scripts/extract_paragraphs.py",
  "entries": {
@@ -71,8 +71,8 @@
    "sha256_32": "81a70f8a66bef40508bbc64f544c3375"
   },
   "scripts/apply_translations_textmatch.py": {
-   "bytes": 171736,
-   "sha256_32": "b0c63aced393d400fc8c813d1a90376d"
+   "bytes": 172788,
+   "sha256_32": "2b463f6ba7bc4ff187697616882d21ee"
   },
   "scripts/clean_conversion_artifacts.py": {
    "bytes": 7781,
@@ -111,8 +111,8 @@
    "sha256_32": "99154aea094ab8e6219107726761dba8"
   },
   "scripts/strip_noop_tracked_changes.py": {
-   "bytes": 21810,
-   "sha256_32": "d9e224e81ca74f165a2ad0dc8452b806"
+   "bytes": 21749,
+   "sha256_32": "a1196c8cc0e2b7400dc3facd1a0daf0f"
   },
   "scripts/translate_comments.py": {
    "bytes": 17716,
@@ -171,8 +171,8 @@
    "sha256_32": "c0f23d6887670e80f20c900cf20e5e91"
   },
   "skill-docs/06-postprocess-and-reorder.md": {
-   "bytes": 21344,
-   "sha256_32": "5ab812362b56905608ae04deb019264f"
+   "bytes": 21308,
+   "sha256_32": "2ae6f278d0315babe7b0272334edd56c"
   },
   "skill-docs/08-aux-and-quality.md": {
    "bytes": 27683,

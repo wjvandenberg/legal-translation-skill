@@ -43,8 +43,9 @@ For each `<w:p>` in the document:
    full stop, a single space — is KEPT**, so rejecting all changes always
    restores the original.
 
-3. **`<w:ins>` with empty text content** (after whitespace normalisation):
-   remove the wrapper entirely — there is nothing to insert.
+3. **`<w:ins>` holding no text at all**: remove the wrapper entirely — there
+   is nothing to insert. One holding a single space is KEPT: the space is in
+   the delivered text.
 
 4. **Phantom `<w:ins>` wrapping only `<w:del>`** ("author A inserted,
    author B deleted A's insertion"): remove the outer wrapper entirely.
@@ -261,7 +262,7 @@ def _strip_empty_wrappers(paragraph, kept=None):
         document (register B3). Stripped insertions once took a dash out of a
         party's address and a closing bracket and full stop out of operative
         text, with every gate reporting PASS: `]` and `.` are not word tokens.
-        An insertion holding only whitespace is still stripped here.
+        An insertion holding only a space is kept for the same reason.
       * ``<w:del>X</w:del>`` — X is in the REJECT-ALL reading, so a tracked
         deletion is kept and rejecting all changes always restores the original
         (phase 3, sub-step 3.6). A bracket, a full stop or a dotted line was
@@ -290,10 +291,9 @@ def _strip_empty_wrappers(paragraph, kept=None):
         if not _is_noise_only(text):
             continue
         # B3: an insertion still carrying text is part of the DELIVERED
-        # document. `_is_noise_only` returns True for empty and whitespace-only
-        # text as well, and those are genuine no-ops in both views, so the test
-        # is on what survives normalisation rather than on the tag alone.
-        if tag == 'ins' and _normalise(text):
+        # document, a single space included (sub-step 3.10, register A26):
+        # stripped, it glued the words on either side of it.
+        if tag == 'ins' and _visible(text):
             insertions_preserved += 1
             continue
         # Sub-step 3.6: a deletion holding any text at all, a space included,
@@ -339,10 +339,10 @@ def _strip_matching_pairs(paragraph, kept=None):
             # No-op substitution: remove the del, unwrap the ins.
             ins_el = el if tag == 'ins' else partner
             del_el = el if tag == 'del' else partner
-            # Sub-step 3.6: normalised, a space equals nothing. A deleted space
-            # beside an empty insertion is no pair: the space is kept.
+            # Sub-steps 3.6 and 3.10: normalised, a space equals nothing. A space
+            # beside an empty wrapper is no pair: the space is kept, tracked.
             del_text = _visible(_element_text(del_el))
-            if del_text and not _normalise(del_text) \
+            if not _normalise(del_text) \
                     and del_text != _visible(_element_text(ins_el)):
                 continue
             if _keep_whole(del_el, kept):

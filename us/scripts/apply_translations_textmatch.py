@@ -521,6 +521,10 @@ def snap_to_whitespace(pos, text, window=20):
                 return candidate
     return pos
 
+# No space stands before the first kind, or after the second (sub-step 3.10).
+_CLOSING_MARKS = frozenset('.,;:!?)]}')
+_OPENING_MARKS = frozenset('([{')
+
 def distribute_text_across_elements(elements, text, preserve_source_boundary_whitespace=True,
                                     prev_boundary_has_ws=False, next_boundary_has_ws=False):
     """Distribute text proportionally across w:t/w:delText elements,
@@ -603,9 +607,15 @@ def distribute_text_across_elements(elements, text, preserve_source_boundary_whi
         slice_text = text[boundaries[i]:boundaries[i + 1]]
         # Restore source boundary whitespace if upstream .strip() removed it.
         if preserve_source_boundary_whitespace:
-            if i == 0 and src_leading_ws and not slice_text.startswith((' ', '\t')):
+            # Sub-step 3.10 (register A26): asked of the whole segment's text, never of this slice. An
+            # EMPTY last slice ends in nothing, so a space the element before it already carries was
+            # doubled; and no space goes before English that opens with a closing mark, or after
+            # English that ends with an opening one - `a date .` reached the accepted text that way.
+            if i == 0 and src_leading_ws and not text.startswith((' ', '\t')) \
+                    and text[0] not in _CLOSING_MARKS:
                 slice_text = src_leading_ws + slice_text
-            if i == len(elements) - 1 and src_trailing_ws and not slice_text.endswith((' ', '\t')):
+            if i == len(elements) - 1 and src_trailing_ws and not text.endswith((' ', '\t')) \
+                    and text[-1] not in _OPENING_MARKS:
                 slice_text = slice_text + src_trailing_ws
         elem.text = slice_text
         if slice_text and (slice_text[0] == ' ' or slice_text[-1] == ' '):
@@ -645,6 +655,17 @@ def nearest_supplies_ws(effective, i, back):
             return effective[j].endswith((' ', '\t')) if back \
                 else effective[j].startswith((' ', '\t'))
     return False
+
+def closing_mark_follows(effective, types, i):
+    """Does a closing mark stand straight after segment `i` in EVERY reading it belongs to? Then the
+    source's edge space is not restored onto it (sub-step 3.10). Asked per reading, because the
+    segment after may be a deletion: a struck full stop followed by a kept word still needs its space."""
+    out = {'ins': ('del', 'ins_then_del'), 'del': ('ins', 'ins_then_del')}
+    readings = [out[types[i]]] if types[i] in out else [('del', 'ins_then_del'), ('ins', 'ins_then_del')]
+    follows = [next((t for t, kind in zip(effective[i + 1:], types[i + 1:]) if t and kind not in hidden), '')
+               for hidden in readings]
+    # nothing after it in one reading is no word that needs the space
+    return any(follows) and all(not t or t[0] in _CLOSING_MARKS for t in follows)
 
 # SUB-STEP 17.3 - REGISTER A10: A DECLARED SPAN PLACED ON A TRACKED-CHANGE PARAGRAPH. Until now the spans on a
 # paragraph carrying `en_segments` were read for one boolean only (the rev38 bypass below), so a tracked-change
@@ -1088,7 +1109,8 @@ def apply_trackchanges_inplace(orig_p, en_text, it_text,
                     distribute_text_across_elements(
                         xml_seg['elements'], en_seg_text,
                         prev_boundary_has_ws=_boundary_ws(seg_i, True),
-                        next_boundary_has_ws=_boundary_ws(seg_i, False))
+                        next_boundary_has_ws=(_boundary_ws(seg_i, False)
+                                              or closing_mark_follows(effective, en_types, seg_i)))
                     # Inject ZWSP at wrapper boundaries inside cluster-
                     # merged xml_segs to defeat fix_spacing's alpha+alpha
                     # rule. Skip if edges already have non-alpha chars.
@@ -1202,12 +1224,13 @@ def apply_trackchanges_inplace(orig_p, en_text, it_text,
             b_elem.set(val_attr, '0')
 
     # post-pass — collapse adjacent ins+del with identical English
-    # text (source-language-only orthographic edits) and absorb pure-
-    # whitespace ins wrappers into adjacent regulars. Both patterns
-    # have no English meaning and produce validate_apply false-positives
-    # when left as TC structure.
+    # text (source-language-only orthographic edits): the pair has no
+    # English meaning and produces validate_apply false-positives when
+    # left as TC structure. A wrapper holding only a space stays the
+    # tracked change it is (sub-steps 3.6 and 3.10): folding it into kept
+    # text gave a reading a space its segments never declared, and took
+    # every comment anchor and bookmark inside it along (A26, A27).
     _collapse_orthographic_tc_pairs(orig_p)
-    _absorb_whitespace_only_tc_wrappers(orig_p)
 
     return True
 
@@ -1438,6 +1461,23 @@ def _tc_text(elem):
             pieces.append(child.text)
     return ''.join(pieces)
 
+_TEXT_ONLY = frozenset(f'{W}{n}' for n in ('rPr', 't', 'delText'))
+
+def _pair_remainder(elem):
+    """What a folded pair's wrapper holds besides its text, to be kept beside the new run - a comment's
+    marks, a bookmark (register A27) - or None where one run holds text and something more, a tab say,
+    which cannot be parted from it: that pair is not folded."""
+    kept = []
+    for child in elem:
+        if child.tag != f'{W}r':
+            kept.append(child)
+        elif _run_is_text_bearing(child):
+            if any(x.tag not in _TEXT_ONLY for x in child):
+                return None
+        elif any(x.tag not in _TEXT_ONLY for x in child):
+            kept.append(child)
+    return kept
+
 def _is_orthographic_xml_pair(elem_a, elem_b):
     """Rev28: True if a/b are adjacent <w:ins>+<w:del> with identical
     normalized English text — source-language-only ortho edits."""
@@ -1447,7 +1487,8 @@ def _is_orthographic_xml_pair(elem_a, elem_b):
         return False
     norm_a = _norm_ortho_text(_tc_text(elem_a))
     norm_b = _norm_ortho_text(_tc_text(elem_b))
-    return bool(norm_a) and norm_a == norm_b
+    return (bool(norm_a) and norm_a == norm_b
+            and _pair_remainder(elem_a) is not None and _pair_remainder(elem_b) is not None)
 
 def _collapse_orthographic_tc_pairs(orig_p):
     """Rev28: collapse adjacent ins+del pairs with identical English
@@ -1455,87 +1496,47 @@ def _collapse_orthographic_tc_pairs(orig_p):
     proactivelyproactively false positive in validate_apply"""
     children = list(orig_p)
     new_children = []
+    folded = False
     i = 0
     while i < len(children):
         cur = children[i]
         nxt = children[i + 1] if i + 1 < len(children) else None
         if nxt is not None and _is_orthographic_xml_pair(cur, nxt):
-            # Build replacement: a regular <w:r> with the merged text.
-            merged_text = _norm_ortho_text(_tc_text(cur))
+            # Build replacement: a regular <w:r> with the inserted text, its
+            # edge spaces and its run properties (register A30: without them
+            # a highlighted word fell back to the paragraph's style).
+            ins_el = cur if cur.tag == f'{W}ins' else nxt
+            merged_text = _tc_text(ins_el).replace('\u200b', '')
             new_r = ET.Element(f'{W}r')
+            src_r = next((x for x in ins_el.iter(f'{W}r') if _run_is_text_bearing(x)), None)
+            src_rpr = src_r.find(f'{W}rPr') if src_r is not None else None
+            if src_rpr is not None:
+                new_r.append(copy.deepcopy(src_rpr))
             t = ET.SubElement(new_r, f'{W}t')
             t.text = merged_text
             if merged_text and (merged_text[0] == ' '
                                 or merged_text[-1] == ' '):
                 t.set('{http://www.w3.org/XML/1998/namespace}space',
                       'preserve')
-            new_children.append(new_r)
+            for el in (cur, nxt):
+                kept = _pair_remainder(el)
+                if el is ins_el:    # the new run stands where the inserted text stood among them
+                    at = list(el).index(src_r) if src_r in list(el) else 0
+                    ahead = [x for x in kept if list(el).index(x) < at]
+                    new_children += ahead + [new_r] + kept[len(ahead):]
+                else:
+                    new_children += kept
             i += 2
+            folded = True
         else:
             new_children.append(cur)
             i += 1
-    if len(new_children) == len(children):
+    if not folded:
         return  # No collapse needed.
     for child in children:
         orig_p.remove(child)
     for child in new_children:
         orig_p.append(child)
-
-def _absorb_whitespace_only_tc_wrappers(orig_p):
-    """Rev28: absorb a pure-whitespace ins into the adjacent regular run.
-    ZWSP-only/ZWSP-bearing wrappers are preserved (boundary
-    scaffolding). A pure-whitespace DEL is never absorbed (phase 3, sub-step
-    3.6): as ordinary text the space its author deleted came back in the
-    accepted reading; left a deletion, both readings are the author's."""
-    children = list(orig_p)
-    to_remove = []
-    for i, child in enumerate(children):
-        tag = child.tag.split('}')[-1] if '}' in child.tag else child.tag
-        if tag != 'ins':
-            continue
-        text = _tc_text(child)
-        if not text:
-            continue
-        if '\u200b' in text:
-            continue  # ZWSP-only or ZWSP-bearing — leave alone
-        if text.strip():
-            continue  # Has non-whitespace content — leave alone
-        # Pure whitespace; absorb into adjacent regular run.
-        absorbed = False
-        # Prefer preceding regular w:r.
-        for j in range(i - 1, -1, -1):
-            prev = children[j]
-            ptag = prev.tag.split('}')[-1] if '}' in prev.tag else prev.tag
-            if ptag == 'r':
-                # Append whitespace to the LAST <w:t> in this run.
-                ts = list(prev.iter(f'{W}t'))
-                if ts:
-                    last_t = ts[-1]
-                    last_t.text = (last_t.text or '') + text
-                    last_t.set(
-                        '{http://www.w3.org/XML/1998/namespace}space',
-                        'preserve')
-                    absorbed = True
-                break
-        if not absorbed:
-            # Try following regular w:r.
-            for j in range(i + 1, len(children)):
-                nxt = children[j]
-                ntag = nxt.tag.split('}')[-1] if '}' in nxt.tag else nxt.tag
-                if ntag == 'r':
-                    ts = list(nxt.iter(f'{W}t'))
-                    if ts:
-                        first_t = ts[0]
-                        first_t.text = text + (first_t.text or '')
-                        first_t.set(
-                            '{http://www.w3.org/XML/1998/namespace}space',
-                            'preserve')
-                        absorbed = True
-                    break
-        if absorbed:
-            to_remove.append(child)
-    for child in to_remove:
-        orig_p.remove(child)
 
 _PRESERVED_RUN_CHILDREN = (
     # --- present since rev26 ---
