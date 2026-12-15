@@ -819,8 +819,8 @@ def extract_to_scaffold(docx_path, out_json):
             and n.endswith('.xml')
         ])
         if not hf_names:
-            print('No word/header*.xml or word/footer*.xml found in this .docx.')
-            return False
+            print('No word/header*.xml or word/footer*.xml found in this .docx: nothing to translate.')
+            return True  # a no-op, exit 0, as the numbering and comment scripts answer it (register G16)
         for name in hf_names:
             data = zf.read(name)
             tree = ET.fromstring(data)

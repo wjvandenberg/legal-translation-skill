@@ -7,15 +7,15 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "5f023ff61847c29ea65db1686affd701d9440fb9ac61e07e261ff57c103de9cc"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "a262835d6726e94498c14b94e7655bc8fadf8035c2d7274f6b2ee101e9b27f13"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "0703cc5b06ebbb71509a079bf9a791ab448f3ee72ee0a16969c84807205aa95e"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "9875802610e07a90c226bdc748fa007d1aff9703d1a7c8b464dec3eba51efc34"
   },
   "uk/SKILL.md": {
    "changed_by": "phase3-3.25-instructions",
@@ -23,9 +23,9 @@
    "sha256_now": "42819446acd848e2c9bae48ae34549c5f1424090410a5f599a1bc50ed706ad95"
   },
   "uk/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-3.6-keep-deletions",
-   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
-   "sha256_now": "4fdd13467a4cc6c6af306c797067985ca20126a20ee10275bbf1249a3506c897"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "cd2c8f0bbb17fee0aea79264a977c3e11e58804b963d6566d60ec9f1f72aed10"
   },
   "uk/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -48,9 +48,9 @@
    "sha256_now": "f52e44bcaea14733ffad6892b3b97e75c08b4d96ff283c6ff2407183d5d8315a"
   },
   "uk/scripts/repack_docx.py": {
-   "changed_by": "build/22-2-scripts-zwsp",
-   "commit_subject": "Sub-step 22.2 - the scripts' zero-width spaces written as the escape: three literals a tree, the parsed programs identical",
-   "sha256_now": "6e3da7755bc020a10af624ddf99be20d4ef4e84ddcdfb68dfa9862d380e321f2"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "903255ead99cb75bf9baef02ba7ed8cb247b5aae1ad8197ee564cb0e6267ae69"
   },
   "uk/scripts/source_language_markers.py": {
    "changed_by": "feature/step14-9-7-language-widenings",
@@ -63,19 +63,19 @@
    "sha256_now": "f5d600f620d6be34ba36a9df79347d005c5c925c855e80811abaa07b735e5387"
   },
   "uk/scripts/translate_headers_footers.py": {
-   "changed_by": "build/20-5-three-drift-defects",
-   "commit_subject": "Sub-step 20.5 - C21, U1 and F34 closed: the compliance scan spelling-tolerant and one text, the header map variant-aware, the UK verbs the right way round",
-   "sha256_now": "662370441d49f2fcf9cd89b9c4859f9c6b474e0d692f61d78cfac6ef80b129de"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "0b816b532eabc52be5729f247d6f23af0c3d422ee1fbf18f333903dc2d3ab948"
   },
   "uk/scripts/translate_numbering.py": {
-   "changed_by": "feature/step14-9-1-validator-console-crash",
-   "commit_subject": "Step 14.9.1 - every shipped script prints on any console, and apply tells a crash from a gate (C29)",
-   "sha256_now": "043bfc59f88175b316b112c8d62bde324b24d4d3b0824e4bd6a83df5186e75db"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "b195da71815acc353dee655208840f83344339afd477d95832e1a9c617eaf07b"
   },
   "uk/scripts/validate_apply.py": {
-   "changed_by": "build/20-4-scripts-one-text",
-   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
-   "sha256_now": "947a75672da15678bb83dc2cd80cae98499b5533b5a4aa94fb8d618be28819d2"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "8d2a9194ca56b7c9c5d978dfa2c5cde0778e337138b00614a502173dc1f7da46"
   },
   "uk/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",
@@ -93,9 +93,9 @@
    "sha256_now": "cf75af2bd049e71f2549a823c2e945574aedce09b7a5a8a421f9fda80b4909d9"
   },
   "uk/skill-docs/04b-translate-gates.md": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "62aeb867e1bb4d5bd75ee918d48f0198d6e2c23df905ad5da0a4fc23d99be245"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "3c5372541b25011d3d9a651e18e9399ad9e9ca41684239388d0c14366fa79251"
   },
   "uk/skill-docs/05-apply.md": {
    "changed_by": "feature/step14-9-6-small-loose-ends",
@@ -123,9 +123,9 @@
    "sha256_now": "7bc291d67d6e3edba5835bf13170f0fba797f8b8cf298f8aaaa20e7f46fec751"
   },
   "us/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-3.6-keep-deletions",
-   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
-   "sha256_now": "7fc6d8562bcba98fa5c654f9b144231b3deb7c841b88e1cc11eaf3aaa66a0485"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "e01139cdfddef3d96a409de0449b6fea377090df08e8d977e60fba6095366a60"
   },
   "us/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -148,9 +148,9 @@
    "sha256_now": "01b1dfb7a18a0de8e7fc4f44dbf15c892dffe2abf04a8e54064bc92e72633e8f"
   },
   "us/scripts/repack_docx.py": {
-   "changed_by": "build/22-2-scripts-zwsp",
-   "commit_subject": "Sub-step 22.2 - the scripts' zero-width spaces written as the escape: three literals a tree, the parsed programs identical",
-   "sha256_now": "780a5d68338199fccb4aae20af0c9dc261838b88659f326f40687329844b5949"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "e9a22fac3ee8573fb07981257306e0967a5c3f0de528281092a2ce44208edb14"
   },
   "us/scripts/source_language_markers.py": {
    "changed_by": "feature/step14-9-7-language-widenings",
@@ -163,19 +163,19 @@
    "sha256_now": "d9e224e81ca74f165a2ad0dc8452b806b497333a9bf369abf060bbf09d5671de"
   },
   "us/scripts/translate_headers_footers.py": {
-   "changed_by": "build/20-5-three-drift-defects",
-   "commit_subject": "Sub-step 20.5 - C21, U1 and F34 closed: the compliance scan spelling-tolerant and one text, the header map variant-aware, the UK verbs the right way round",
-   "sha256_now": "34816054d2d843effedf75e013e914fc02efa1d1d2d70ca06ead3f5b72c403de"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "43879dc9ab9c84caa84d4a561f04b84f6df6b649a0ba02ba327fda9876b826a3"
   },
   "us/scripts/translate_numbering.py": {
-   "changed_by": "feature/step14-9-1-validator-console-crash",
-   "commit_subject": "Step 14.9.1 - every shipped script prints on any console, and apply tells a crash from a gate (C29)",
-   "sha256_now": "043bfc59f88175b316b112c8d62bde324b24d4d3b0824e4bd6a83df5186e75db"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "b195da71815acc353dee655208840f83344339afd477d95832e1a9c617eaf07b"
   },
   "us/scripts/validate_apply.py": {
-   "changed_by": "build/20-4-scripts-one-text",
-   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
-   "sha256_now": "66198bf8eff8b166f88489418d8807b57f5b6a2afd19173caaae7a8ff1869e90"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "7ef00f9312105bf64a2a961b97fe522c9eadaf45a706d5bec02991eef06288da"
   },
   "us/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",
@@ -193,9 +193,9 @@
    "sha256_now": "cf75af2bd049e71f2549a823c2e945574aedce09b7a5a8a421f9fda80b4909d9"
   },
   "us/skill-docs/04b-translate-gates.md": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "b94196be96319745aa215d4989398f1bd69c356ea194c6b727fc45b3cff49a9c"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "1c2135a25a6001b753367e87de75db9444d9a91d7d29d5929d8f9034fbfc640f"
   },
   "us/skill-docs/05-apply.md": {
    "changed_by": "feature/step14-9-6-small-loose-ends",
@@ -233,9 +233,9 @@
    "sha256_now": "2ef246c1ffea2d2f30d6ca80d1764d1ca4e7d0adab46e8439c5a986d6296feb2"
   },
   "uk/scripts/validate_translations.py": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "73d95feecd5da4de035d05a6a5ec5c80ce82f66d20eaef317876b6a84783e96d"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "447d0ef2a09b6c1b14cfbdabe05a184e7c6ef79cbb0a49eca48fe642a712d7b5"
   },
   "uk/skill-docs/03-lexicons-and-segments.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -243,9 +243,9 @@
    "sha256_now": "4d9c2a883f53d8fbe48c1ac6acb8027ab01a79544f5bbd5d8013c8b879f204f5"
   },
   "uk/skill-docs/04-translate.md": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "1cf1ebd62998d2da0038d3f05dca234e39fb0c97419e9111caf7b2168c19e201"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "19e17a19288b51367b21f1e8e7e9618a8d268bbb32b6a3c2e13f67b32116dd4b"
   },
   "us/scripts/coalesce_fragmented_tcs.py": {
    "changed_by": "build/20-4-scripts-one-text",
@@ -253,9 +253,9 @@
    "sha256_now": "6b7e988f0c2c2f63922b1a966e6e862539ef695d5fefdf54115bec47fb9fbf87"
   },
   "us/scripts/validate_translations.py": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "73d95feecd5da4de035d05a6a5ec5c80ce82f66d20eaef317876b6a84783e96d"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "447d0ef2a09b6c1b14cfbdabe05a184e7c6ef79cbb0a49eca48fe642a712d7b5"
   },
   "us/skill-docs/03-lexicons-and-segments.md": {
    "changed_by": "feature/step19-6",
@@ -263,9 +263,9 @@
    "sha256_now": "f2d0c1a48fed1a002194cdbda789ebd6af9da25dd22d9394947aebde71ff6e9d"
   },
   "us/skill-docs/04-translate.md": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "0046a0e68f17b995ed177caaba58cdf908e5798ae62e171787115853deeb7abf"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "6eec3ce4645595b87bf30259f440b1653314d28cf9c3d8e80ffe48d1ad23deea"
   },
   "uk/scripts/translate_comments.py": {
    "changed_by": "phase3-3.25-instructions",
@@ -308,14 +308,14 @@
    "sha256_now": "1c34b833078c398848561a9934984dbc4d688a38e02cdb40fcb73af80530cb86"
   },
   "uk/scripts/validate_reject_all.py": {
-   "changed_by": "feature/step14-9-1-validator-console-crash",
-   "commit_subject": "Step 14.9.1 - every shipped script prints on any console, and apply tells a crash from a gate (C29)",
-   "sha256_now": "a4f89fd02359303772e7d5ad902e0c223c5ded0de5b029141139bc4335864d1c"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "6a28a65d653096df8d311cc42dcd0c9214868bee0fc2f3d3633dc1fa35b46c0f"
   },
   "us/scripts/validate_reject_all.py": {
-   "changed_by": "feature/step14-9-1-validator-console-crash",
-   "commit_subject": "Step 14.9.1 - every shipped script prints on any console, and apply tells a crash from a gate (C29)",
-   "sha256_now": "698f6b47929884980ab5771605b90a1a1afefd8f7664888ca306fd7d3c3decc7"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "b8ae9c073cab512015370e24082c49607adf49aafbf5993c384f5c8d552245fd"
   },
   "uk/scripts/reorder_definitions.py": {
    "changed_by": "feature/step17-formatting-part3",
@@ -353,9 +353,9 @@
    "sha256_now": "8fdac0b286a97207fdc0b38177864316655295cc4b123ad37452e527dc08ab7b"
   },
   "uk/references/energy-infrastructure.md": {
-   "changed_by": "build/20-6-references",
-   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
-   "sha256_now": "c62494b5a11e2addce2f11cda558cac7f1d4a8b1d388626aaf5cfe10a5d70137"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "b30f46c51838080fbb44fc0e09be4bda363e7fc0ad1c0a643f027e8edae95a07"
   },
   "uk/sub-lexicons/dutch-energy-infrastructure.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -373,9 +373,9 @@
    "sha256_now": "6227d92140f0568481e9f5fe1caa698fec46e5417ee23ce48db6be57dba52138"
   },
   "us/references/energy-infrastructure.md": {
-   "changed_by": "feature/step19-2",
-   "commit_subject": "Step 19.2 - the harvest: every phrase the compliance scan blocks written as an Avoid row in the lexicon it cites; both trees",
-   "sha256_now": "f86616248c2d568062c267589f75f51cdca670e5b64e2652ab9b03f4df72ef8b"
+   "changed_by": "phase3-3.27-noise-and-data",
+   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
+   "sha256_now": "1e9f66867c8d85cb09a7103c2dab9a83b070474b63d705d08eafeb50ac2ccd37"
   },
   "us/sub-lexicons/dutch-energy-infrastructure.md": {
    "changed_by": "build/20-7-sub-lexicons",

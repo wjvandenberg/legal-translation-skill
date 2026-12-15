@@ -324,8 +324,8 @@ def detect_language_from_numbering(numbering_xml_text):
 # THIS BLOCK NEVER EXITS AND NEVER RAISES: a label choice is never a reason to stop a run. The
 # script as a whole stops on one thing only, since branch 12 slice 12b -- a word left untranslated
 # in numbering the document uses, on a declared language (see WHAT THE MAPS LEFT below).
-_ANNEX_LABEL_RE = re.compile(r'\bAnnex(?:es)?\s+(?:\d+|[IVXLC]+\b|[A-Z]\b)')
-_SCHEDULE_LABEL_RE = re.compile(r'\bSchedules?\s+(?:\d+|[IVXLC]+\b|[A-Z]\b)')
+_ANNEX_LABEL_RE = re.compile(r'\b(?:Annex(?:es)?|ANNEX(?:ES)?)\s+(?:\d+|[IVXLC]+\b|[A-Z]\b)')
+_SCHEDULE_LABEL_RE = re.compile(r'\b(?:Schedules?|SCHEDULES?)\s+(?:\d+|[IVXLC]+\b|[A-Z]\b)')
 # A legislation reference is not a label choice. The SAME keywords as post_process's
 # ANNEX_EXCLUDE, so the two scripts agree on what counts; tests/test_lexicon_choice.py
 # asserts the two lists are equal.

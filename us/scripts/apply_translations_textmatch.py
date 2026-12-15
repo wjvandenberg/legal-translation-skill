@@ -2503,6 +2503,7 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
     # a fallback nobody can see is indistinguishable from a rule that never ran.
     toc_placed = 0
     toc_declined = 0
+    toc_authored = 0  # declined, but `en` carries the operator's own tabs (register G16)
     tab_props_carried = 0
     tab_counts_differ = 0
 
@@ -2682,6 +2683,7 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
             toc_placed += 1
         elif _is_toc_shaped(orig_p):
             toc_declined += 1
+            toc_authored += '\t' in (entry.get('en') or '')
 
         # SUB-STEP 18.5 (b): an authored tab takes its source tab's run properties - in order, between-text tab for
         # between-text tab, and only where the two counts agree, so an underlined tab (a line to sign on) keeps its
@@ -3036,7 +3038,8 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
     # rule could not prove where its tabs belonged, so it dropped them rather than guess.
     if toc_placed or toc_declined:
         print(f"  TOC tab placement: {toc_placed} placed, {toc_declined} declined "
-              f"(a decline drops the tabs, as before)")
+              f"({toc_authored} of the declined keep the tabs authored in `en`; "
+              f"{toc_declined - toc_authored} author none, so theirs are dropped)")
     # SUB-STEP 18.5 (b): how many authored tabs took their source tab's run properties, and on how many
     # paragraphs the between-text counts differed, so the authored tabs were built bare, as before.
     if tab_props_carried or tab_counts_differ:

@@ -511,7 +511,8 @@ def _cross_check_language(declared, agreed):
               "re-run from Step 4d.")
     else:
         print(f"  [repack] source language: {lang}, declared at Step 1c — the cross-check "
-              "could not rule: the two detectors do not agree on the original.")
+              "could not rule: its two detectors did not both name one language for the original. "
+              "The declaration is used.")
 
 
 # A CHILD THAT DIED ON A PYTHON ERROR, told by the crash report the interpreter itself

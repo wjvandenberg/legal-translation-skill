@@ -931,6 +931,11 @@ def _completeness_parts(zf):
     return parts, unreadable
 
 
+# The pipeline's own records beside the notes: none is a capture, so none is read or listed as one (register G16).
+_NOT_CAPTURES = ('source_language.json', 'lexicon_read_receipt.json', JOURNAL_NAME, '.validate-state.json',
+                 'accepted_consequences.json')
+
+
 def _completeness_captures(directory):
     """Every string value in every JSON beside the notes file, at any depth.
 
@@ -956,7 +961,7 @@ def _completeness_captures(directory):
     except OSError as exc:
         return set(), [], [(directory, type(exc).__name__)]
     for name in names:
-        if not name.endswith('.json'):
+        if not name.endswith('.json') or name in _NOT_CAPTURES:
             continue
         path = os.path.join(directory, name)
         try:

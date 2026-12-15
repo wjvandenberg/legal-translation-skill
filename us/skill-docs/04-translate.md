@@ -408,7 +408,9 @@ articles (`the respective the`), repeated words, stranded prepositions,
 punctuation-then-letter run-together, double spaces, empty brackets/quotes,
 and a list of forbidden collocations. Fix every hit by rewriting the
 offending segments so the article/preposition lives on the correct side of
-the TC boundary, then re-run. A clean run is required before apply.
+the TC boundary, then re-run. Before apply, every hit is either fixed this way or shown wrong in
+scope under `SKILL.md` rule 5a — English that is faithful and reads well in both views is never
+re-worded to clear one. Step 5 runs the scan again but only prints its hits.
 
 **A seam without whitespace has additional segment-shape rules.** Read the
 **Seams without whitespace** appendix at the end of Step 4 *before* writing

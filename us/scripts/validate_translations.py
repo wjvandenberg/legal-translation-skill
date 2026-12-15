@@ -766,8 +766,8 @@ def validate(json_path, accept_large_batch=False):
         print(f"  These are almost certainly truncated. Re-translate before proceeding.\n")
         for b in blocks:
             print(f"    idx {b['idx']}: ratio={b['ratio']:.2f} "
-                  f"(IT={b['it_len']} chars, EN={b['en_len']} chars)")
-            print(f"      IT: {b['it_preview']}...")
+                  f"(source={b['it_len']} chars, EN={b['en_len']} chars)")
+            print(f"      source: {b['it_preview']}...")
             print(f"      EN: {b['en_preview']}...")
             print()
 
@@ -776,8 +776,8 @@ def validate(json_path, accept_large_batch=False):
         print(f"  Review these paragraphs — they may be truncated.\n")
         for w in warnings:
             print(f"    idx {w['idx']}: ratio={w['ratio']:.2f} "
-                  f"(IT={w['it_len']} chars, EN={w['en_len']} chars)")
-            print(f"      IT: {w['it_preview']}...")
+                  f"(source={w['it_len']} chars, EN={w['en_len']} chars)")
+            print(f"      source: {w['it_preview']}...")
             print(f"      EN: {w['en_preview']}...")
             print()
 
@@ -798,7 +798,7 @@ def validate(json_path, accept_large_batch=False):
             for style, phrase in w['phrases']:
                 quote_label = 'single' if style == 'single' else 'double/guillemet'
                 print(f"      missing ({quote_label}): {phrase!r}")
-            print(f"      IT: {w['it_preview']}...")
+            print(f"      source: {w['it_preview']}...")
             print(f"      EN: {w['en_preview']}...")
             print()
 

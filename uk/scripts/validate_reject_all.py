@@ -116,7 +116,8 @@ _RULES = [
         re.compile(r'\b(?:to|of|in|for|on|at|by|with|from|into|under|over|within|between|among)\s*[.,;:)]'),
         'Preposition followed immediately by punctuation. Usually means a '
         'noun was removed from one view but its preposition was left behind '
-        'in the adjacent regular segment.',
+        'in the adjacent regular segment. '
+        'Reported only where it touches a tracked-change seam.',
     ),
     (
         'missing_space_between_words',
@@ -195,7 +196,11 @@ def _reconstruct(en_segments, mode):
     ``ins_then_del`` (the phantom "inserted then deleted" wrapper) is a
     true no-op in both views, so we drop it from both reconstructions.
     """
-    pieces = []
+    return _view(en_segments, mode)[0]
+
+def _view(en_segments, mode):
+    """(text, seams): the view and the offsets in it where a tracked change begins, ends or was dropped."""
+    pieces, at, seams = [], 0, set()
     for seg in en_segments:
         if not isinstance(seg, dict):
             continue
@@ -203,20 +208,28 @@ def _reconstruct(en_segments, mode):
         text = seg.get('en') or ''
         if not text:
             continue
-        if mode == 'accept':
-            if stype in ('regular', 'ins'):
-                pieces.append(text)
-        elif mode == 'reject':
-            if stype in ('regular', 'del'):
-                pieces.append(text)
-    return ''.join(pieces)
+        if stype != 'regular':
+            seams.add(at)
+        if stype == 'regular' or stype == {'accept': 'ins', 'reject': 'del'}.get(mode):
+            pieces.append(text)
+            at += len(text)
+        if stype != 'regular':
+            seams.add(at)
+    return ''.join(pieces), seams
 
-def _scan_view(text, extra_collocations):
-    """Return a list of (rule_name, snippet) hits."""
+# A sentence may end on its verb's particle, or share one object between two verbs, anywhere; only beside a
+# seam can the noun have gone with the change (register G17). Every other rule reads the whole view.
+_SEAM_ONLY = ('stranded_preposition',)
+
+def _scan_view(text, extra_collocations, seams=None):
+    """Return a list of (rule_name, snippet) hits. `seams` None (a caller with no segments) reads every rule
+    over the whole text, as before."""
     hits = []
     for name, pattern, _desc in _RULES:
         for m in pattern.finditer(text):
             start, end = m.span()
+            if name in _SEAM_ONLY and seams is not None and not any(start <= s <= end for s in seams):
+                continue
             snippet = text[max(0, start - 25): end + 25]
             hits.append((name, snippet.strip()))
     lower = text.lower()
@@ -261,11 +274,11 @@ def validate(paragraphs_json_path, extra_collocations):
             continue
         total_checked += 1
 
-        accept = _reconstruct(segs, 'accept')
-        reject = _reconstruct(segs, 'reject')
+        accept, accept_seams = _view(segs, 'accept')
+        reject, reject_seams = _view(segs, 'reject')
 
-        accept_hits = _scan_view(accept, extra_collocations)
-        reject_hits = _scan_view(reject, extra_collocations)
+        accept_hits = _scan_view(accept, extra_collocations, accept_seams)
+        reject_hits = _scan_view(reject, extra_collocations, reject_seams)
 
         if accept_hits or reject_hits:
             hits_by_para.append({
