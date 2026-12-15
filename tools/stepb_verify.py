@@ -204,7 +204,7 @@ GROUPS = {
  # E4's shape on a covered language, so it sits beside them.
  "1 loses content": """
    A1 A2 A3 A6 A8 A9 A16 A19 N1 C19 C17 C23 C28 C12 M1 B3 B8 A15 J1 C16 C13 C14 F16 F27 E4 S3 C2
-   B10 A24 A25 F48 B11 A27
+   B10 A24 A25 F48 B11 A27 A29
    """,
  # A20 added 2026-09-02 (branch 6, fourth slice). Apply slices the STRIPPED `en` with offsets
  # authored against the UNSTRIPPED one, so leading whitespace shifts every declared span and
@@ -229,7 +229,7 @@ GROUPS = {
  "2 looks wrong on the page": """
    A4 A5 A7 A10 A11 A12 A13 A14 A17 A18 A20 A21 A22 O1 D1 D2 D3 D4 D5 D6 B1 B7 F7 F13 F19
    F22 C20 E9 E12 R1 A23 R2
-   D7 A26 A28 J3
+   D7 A26 A28 J3 A30 A31
    """,
  # G10 added 2026-08-12 (branch 5). THIS LIST IS THE SOURCE and §9.1's table is generated
  # from it — a hand-edit to the document alone leaves the two disagreeing, which is exactly
@@ -250,7 +250,7 @@ GROUPS = {
    C1 C3 C4 C5 C6 C7 C8 C9 C10 C11 C15 C18 C21 C22 C24 C25 C26 C27 G1 G2 G3 G4 G5 G6 G7 G8 G9
    G10 G11 G12 G13 S1 S2 H1 H2 H4 L1 L4 L6 W3 W4 X1 X2 X4 X6 W5 C30
    G14
-   C31 G15 G16 C32 C33 G17 G18
+   C31 G15 G16 C32 C33 G17 G18 C34
    """,
  # E15 ADDED 2026-10-09 (fix/lexicon-table-widths): two shipped sub-lexicons carried table rows wider
  # or narrower than their header, and nothing read the shipped trees' tables -- the dictionary data's
@@ -294,7 +294,7 @@ GROUPS = {
    F1 F2 F3 F4 F5 F6 F8 F9 F10 F11 F12 F14 F15 F17 F18 F20 F28 F29 F30 F31 F33 F34 F35 F39 F40
    E7 E8 K1 K2 K3 H3 L5 B2 B4 B5 B6 X3 X5 Y2 Y3 Y4 F41 F42 C29 F43 F44 B9 F45 F46 F47 J2
    E16
-   E17 E18 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58
+   E17 E18 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 E19
    """,
 }
 # -------------------------------------------- options (a row may need more than one)
@@ -427,9 +427,12 @@ STEP_22_ONLY = "Z1 Z2 Z3".split()
 # closed, and these are repaired, if at all, by phase 3's step 3 (PLAN-3-cowork-test.md), which is no
 # option. Filed 2026-12-14 from the first run; the second line from runs 2 to 6 the same day - A27 (comment
 # anchors a wrapper took with it) and B11 (a fill-in blank deleted) losses, A26 and A28 (whitespace and a
-# literal tab apply writes) on the page, C32 C33 G17 checks silent or wrong, F51-F55 shipped instructions.
+# literal tab apply writes) on the page, C32 C33 G17 checks silent or wrong, F51-F55 shipped instructions. The
+# last line, 2026-12-15, from runs 13 to 15 and a reverse-direction run: A29 (a comment range collapsed) a loss,
+# A30 and A31 on the page, C34 a check fooled, E19 the UK lexicon's own default.
 PHASE_3_ONLY = ("C31 D7 E17 E18 F49 F50 G15 G16 "
-                "A26 A27 A28 B11 C32 C33 F51 F52 F53 F54 F55 G17 F56 F57 J3 G18 Y5 F58").split()
+                "A26 A27 A28 B11 C32 C33 F51 F52 F53 F54 F55 G17 F56 F57 J3 G18 Y5 F58 "
+                "A29 A30 A31 C34 E19").split()
 
 def parse(m):
     out = {}
