@@ -7,20 +7,20 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.6-keep-deletions",
-   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
-   "sha256_now": "18d553d2f697550e41c76ce5dec2b65bd1878e43d49fa9764e34b9155dac94f4"
+   "changed_by": "phase3-3.17-rule-5a",
+   "commit_subject": "Sub-step 3.17 - rule 5a covers checks only (Q5)",
+   "sha256_now": "375bada50dcb8650a8a7c775cdcd03b68bd09b001d9b9fcc38a2dde0748b5623"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.6-keep-deletions",
-   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
-   "sha256_now": "93f6c6b3262e40b51a88c189cef70d2a2d923a81387efc121b17e11f88447017"
+   "changed_by": "phase3-3.17-rule-5a",
+   "commit_subject": "Sub-step 3.17 - rule 5a covers checks only (Q5)",
+   "sha256_now": "3df8c2a6e2a79626626e27e64323db6d92c463b622d9738293e4fe6c5020f6af"
   },
   "uk/SKILL.md": {
-   "changed_by": "phase3-3.6-keep-deletions",
-   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
-   "sha256_now": "7b3f924c33510f3173571e27015263c01c623a03211feb7cdb60e8df1e806bf8"
+   "changed_by": "phase3-3.17-rule-5a",
+   "commit_subject": "Sub-step 3.17 - rule 5a covers checks only (Q5)",
+   "sha256_now": "c63e721b4005c144afb08847c31d9e802b9b194d42c1624c25ec052ae0f0d126"
   },
   "uk/scripts/apply_translations_textmatch.py": {
    "changed_by": "phase3-3.6-keep-deletions",
@@ -118,9 +118,9 @@
    "sha256_now": "55567b07c2d783f04fdaeddd0e3ff893eabf6982b0cc72497fdafabfd4823912"
   },
   "us/SKILL.md": {
-   "changed_by": "phase3-3.6-keep-deletions",
-   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
-   "sha256_now": "9339329b8fe0a0f6f74110a464eee20b9f12322b71e559ccb6f9a18b83745295"
+   "changed_by": "phase3-3.17-rule-5a",
+   "commit_subject": "Sub-step 3.17 - rule 5a covers checks only (Q5)",
+   "sha256_now": "502860476d8fdde280a4c44ed56f98f2a43e3340ee14bd350d80ef3461dfa473"
   },
   "us/scripts/apply_translations_textmatch.py": {
    "changed_by": "phase3-3.6-keep-deletions",

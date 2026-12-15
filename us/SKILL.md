@@ -231,6 +231,8 @@ The defenses are layered and they are non-optional:
 
    **This is a rule about SCOPE, not about severity.** It is never a reason to proceed past a check that is right. If you cannot show the check is wrongly scoped, it is not wrongly scoped, and rule 5 governs: fix the input and re-run.
 
+   **And it is a rule about CHECKS only.** What you may correct in a working copy is the test that decides whether a finding is raised, even where it sits in a script that also writes. **A fault in code that extracts, writes, converts or packages the document is never patched, not even in a working copy: stop and report it as rule 5b does**, naming the script and what it did wrong.
+
    **"FIX THE CHECK" AND "NEVER PATCH THE SCRIPT" WERE THE SAME SENTENCE POINTING TWO WAYS. THIS IS THE RESOLUTION.** Where a check is a pattern in a Python file, narrowing that pattern **is** editing a script — so the rule as first written forbade the repair it mandated, and an operator meeting a wrongly-scoped blocking check had no compliant move at all. **Correcting a wrongly-scoped check is not working around it: the check is the defect.** All five conditions must hold. **If any one of them fails this does not apply, and rule 5 governs.**
    - **(a) The check has actually fired.** Never pre-emptively, never for a check you did not run.
    - **(b) You can show the wrong scope from the check's OWN source or stated contract** — a docstring, a documented exit contract, a comment describing the interaction. **That the finding is inconvenient, slow or awkward to satisfy is evidence of nothing.** If your only argument is that the translation is fine, you have not shown the check is wrong; you have asserted it.

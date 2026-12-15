@@ -99,6 +99,10 @@ REQUIRED = [
     ("F1", "SKILL.md", "narrowed until it fires on nothing is not a fix"),
     ("F1", "SKILL.md", "that the INSTALLED skill still carries the defect"),
     ("F1", "SKILL.md", "AND CHECK 5a BEFORE 5b, NOT AFTER"),
+    # Sub-step 3.17 (Wouter, Q5 of 2026-12-12): 5a covers CHECKS only. A 2026-12-09 run patched two scripts that
+    # write the document and cited 5a for it; a fault there is stop-and-report, and 5a says so itself.
+    ("Q5", "SKILL.md", "And it is a rule about CHECKS only"),
+    ("Q5", "SKILL.md", "packages the document is never patched, not even in a working copy: stop and report it as rule 5b does"),
     ("F1", "SKILL.md", "Read the check's source before concluding that no repair exists"),
 
     # ---- STEP 4 — the exception channel -------------------------------------------
