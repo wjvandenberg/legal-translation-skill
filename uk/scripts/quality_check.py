@@ -387,15 +387,56 @@ def check_definition_boundaries(root, verbose):
                 issues.append(f"'{full[max(0,m.start()-10):m.end()+10]}'")
     return issues
 
-def check_double_punctuation(root, verbose):
-    """Check 3: Double colons, periods, commas, semicolons."""
+# A doubled mark and the whole run of it that it stands in: a dotted signature rule is one
+# leader of full stops and ellipses, and the doubling inside it is part of that rule.
+_DOUBLED = (('::', re.compile('::'), re.compile('[:：]{2,}')),
+            ('..', re.compile(r'\.\.(?!\.)'), re.compile(r'[.…]{2,}')),
+            (',,', re.compile(',,'), re.compile('[,，]{2,}')),
+            (';;', re.compile(';;'), re.compile('[;；]{2,}')))
+
+
+def _leaders(text, run):
+    return Counter(m.group(0) for m in run.finditer(text))
+
+
+def _paragraph_texts(root):
+    """Each paragraph's own w:t texts, in order - a paragraph inside a text box is its own."""
+    out = []
+    for p in root.iter(f'{{{W}}}p'):
+        out.append([t.text for t in p.iter(f'{{{W}}}t')
+                    if t.text and next((a for a in t.iterancestors(f'{{{W}}}p')), None) is p])
+    return out
+
+
+def check_double_punctuation(root, verbose, source_root=None, source_data=None):
+    """Check 3: Double colons, periods, commas, semicolons.
+
+    A DOUBLED MARK THE SOURCE CARRIES IS THE SOURCE'S (phase 3, sub-step 3.9, register G15): a
+    hand-typed dotted rule, copied faithfully, failed skill Steps 9 and 11a on four documents.
+    So with the untranslated body (--original), or failing that the notes' source text
+    (--with-source), a doubled mark is reported only where the delivery holds its whole leader
+    MORE OFTEN than the source does. A leader of another length, or a doubling the source does
+    not have, fires as before - and without either input, so does every one.
+    """
+    if source_root is not None:
+        source = [''.join(ts) for ts in _paragraph_texts(source_root)]
+    elif isinstance(source_data, list):
+        source = [str(e.get('text') or '') for e in source_data if isinstance(e, dict)]
+    else:
+        source = None
+    paras = _paragraph_texts(root)
     issues = []
-    for t in root.iter(f'{{{W}}}t'):
-        if t.text:
-            if '::' in t.text: issues.append(f"'::' in '{t.text[:50]}'")
-            if re.search(r'\.\.(?!\.)', t.text): issues.append(f"'..' in '{t.text[:50]}'")
-            if ',,' in t.text: issues.append(f"',,' in '{t.text[:50]}'")
-            if ';;' in t.text: issues.append(f"';;' in '{t.text[:50]}'")
+    for mark, pair, run in _DOUBLED:
+        hits = [(ts, t) for ts in paras for t in ts if pair.search(t)]
+        if not hits:
+            continue
+        if source is not None:
+            held = sum((_leaders(s, run) for s in source), Counter())
+            ours = sum((_leaders(''.join(ts), run) for ts in paras), Counter())
+            extra = {leader for leader, n in ours.items() if n > held[leader]}
+            hits = [(ts, t) for ts, t in hits
+                    if any(pair.search(leader) and leader in extra for leader in _leaders(''.join(ts), run))]
+        issues.extend(f"'{mark}' in '{t[:50]}'" for _ts, t in hits)
     return issues
 
 def check_terminology(root, verbose):
@@ -1381,6 +1422,15 @@ def numeric_report(root, source_data):
     return counts, left
 
 
+def _original_body(path):
+    """The untranslated body's root from --original: the source .docx, or its word/document.xml."""
+    import zipfile
+    if zipfile.is_zipfile(path):
+        with zipfile.ZipFile(path) as zf:
+            return etree.fromstring(zf.read('word/document.xml'))
+    return etree.parse(path).getroot()
+
+
 def check(xml_path, verbose=False, source_json=None, variant='uk',
           source_language=None, aux_dir=None, original_xml=None, styles=None):
     bare_months = []
@@ -1406,7 +1456,7 @@ def check(xml_path, verbose=False, source_json=None, variant='uk',
     # before and say below that they could not tell inherited from introduced.
     source_root = None
     if original_xml:
-        source_root = etree.parse(original_xml).getroot()
+        source_root = _original_body(original_xml)
 
     # THE SOURCE LANGUAGE (branch 12 slice 12a): an explicit --language, else the one
     # DECLARED at Step 1c beside --with-source, read through the shared reader. A language
@@ -1429,7 +1479,7 @@ def check(xml_path, verbose=False, source_json=None, variant='uk',
     checks = [
         ('spacing', check_spacing),
         ('definition_boundaries', check_definition_boundaries),
-        ('double_punctuation', check_double_punctuation),
+        ('double_punctuation', lambda r, v: check_double_punctuation(r, v, source_root, source_data)),
         ('terminology', check_terminology),
         ('standalone_financing', check_standalone_financing),
         ('duplicates', check_duplicates),
@@ -1504,7 +1554,7 @@ def check(xml_path, verbose=False, source_json=None, variant='uk',
         print(f"\n  NOTE: numbering reported {len(results['numbering'])} issue(s) and "
               "--original was not\n        supplied, so it cannot tell an anomaly "
               "INHERITED from the source document\n        from one introduced by the "
-              "pipeline. Re-run with --original <original document.xml>\n        before "
+              "pipeline. Re-run with --original <original>.docx\n        before "
               "treating these as ours.")
 
     if bare_months:
@@ -1576,9 +1626,9 @@ if __name__ == '__main__':
                     default=None,
                     help='Source language (overrides auto-detection from paragraphs.json).')
     ap.add_argument('--original', dest='original_xml', default=None,
-                    help='The UNTRANSLATED word/document.xml. Lets the numbering '
-                         'check report only anomalies the source did not already '
-                         'have — a legacy .doc conversion rewrites list structure '
+                    help='The ORIGINAL .docx, or its word/document.xml. Lets the '
+                         'doubled-mark and numbering checks report only what the source '
+                         'did not already have — a legacy .doc conversion rewrites list structure '
                          'wholesale, and those anomalies are not the translation\'s. '
                          'Strongly recommended whenever numbering is reported.')
     ap.add_argument('--aux-dir', dest='aux_dir', default=None,

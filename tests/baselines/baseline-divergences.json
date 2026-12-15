@@ -7,15 +7,15 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.8-coverage",
-   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
-   "sha256_now": "d5ab3f70fc57355532c67ecdd48463ba5eb41a77529fc185d6d561e395b7afd2"
+   "changed_by": "phase3-3.9-source-doubling",
+   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
+   "sha256_now": "7e31763fbf902c258ffe71fe3165641ce1c05fce14cf23fb48cfa1f0a130df42"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.8-coverage",
-   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
-   "sha256_now": "6f0d7e98619292b63f10ede422e5af9d1737ab84f0367afc3a60ef3b72f92d5a"
+   "changed_by": "phase3-3.9-source-doubling",
+   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
+   "sha256_now": "95e424054aa8caa036444b1effd4ee33cbdd81865fc545ded1db97049e3017df"
   },
   "uk/SKILL.md": {
    "changed_by": "phase3-3.8-coverage",
@@ -43,9 +43,9 @@
    "sha256_now": "46a95665a2f8baf56fdf616553a7dbd332f32882d7560ffb0db712448187ad84"
   },
   "uk/scripts/quality_check.py": {
-   "changed_by": "phase3-3.3-stray-italic",
-   "commit_subject": "Sub-step 3.3 - quality_check reports only the italic post_process would strip (register B1)",
-   "sha256_now": "f52e44bcaea14733ffad6892b3b97e75c08b4d96ff283c6ff2407183d5d8315a"
+   "changed_by": "phase3-3.9-source-doubling",
+   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
+   "sha256_now": "5ef88f3d5e9172b4aca0f9530bd17b5249ccf9b958b8cda8e3d127ac0f2ecdba"
   },
   "uk/scripts/repack_docx.py": {
    "changed_by": "phase3-3.27-noise-and-data",
@@ -83,9 +83,9 @@
    "sha256_now": "24c72b2eff248fe9cc197a72bb6b2bfe51b4bfb4891e797600e387d852d387a2"
   },
   "uk/scripts/verify_diligence.py": {
-   "changed_by": "feature/step14-9-1-validator-console-crash",
-   "commit_subject": "Step 14.9.1 - every shipped script prints on any console, and apply tells a crash from a gate (C29)",
-   "sha256_now": "b65f3f3791fe390c374378f0ac262b3c01229959a470a54a087e7764679c2ba7"
+   "changed_by": "phase3-3.9-source-doubling",
+   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
+   "sha256_now": "c557c8d9661bac49a4a4834e787e4fb075cf4bbb23e51b9f6914f20466e7bd68"
   },
   "uk/skill-docs/01-setup-and-extract.md": {
    "changed_by": "phase3-3.25-instructions",
@@ -108,14 +108,14 @@
    "sha256_now": "e876aa7870457e02552fea376dc367740c10c4ed2864444cbfd09ff0dd4878de"
   },
   "uk/skill-docs/08-aux-and-quality.md": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "c88e6f5937b58b777e605e1d5200f725f951d7cb5ea7dc28bcb87e569803a8b8"
+   "changed_by": "phase3-3.9-source-doubling",
+   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
+   "sha256_now": "b95996e90301dd8c2c967c2b23cf9ce1dc0271c4f2ea13de9e50952828402570"
   },
   "uk/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "471721f88691b083aeb382289e127eba9938be9e789c7e5bbfa5b980c4e9c59e"
+   "changed_by": "phase3-3.9-source-doubling",
+   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
+   "sha256_now": "d8ca9d37af39a02f9aa56b302729005fea8ace3a5cd4ea452546caf21d478807"
   },
   "us/SKILL.md": {
    "changed_by": "phase3-3.8-coverage",
@@ -143,9 +143,9 @@
    "sha256_now": "19dcd1f5a7946c37b3d8fc69a42651dda925d1ec572cd5c473247bb5617d7c1a"
   },
   "us/scripts/quality_check.py": {
-   "changed_by": "phase3-3.3-stray-italic",
-   "commit_subject": "Sub-step 3.3 - quality_check reports only the italic post_process would strip (register B1)",
-   "sha256_now": "01b1dfb7a18a0de8e7fc4f44dbf15c892dffe2abf04a8e54064bc92e72633e8f"
+   "changed_by": "phase3-3.9-source-doubling",
+   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
+   "sha256_now": "8cdd4aed44ee5b7b63d95062e2d7a2a44d67350bbbd7150e3a28682915514344"
   },
   "us/scripts/repack_docx.py": {
    "changed_by": "phase3-3.27-noise-and-data",
@@ -183,9 +183,9 @@
    "sha256_now": "9667c1d2b66079e759aea620e274690e2426e82f89d401212cbd4ce6ce761a5d"
   },
   "us/scripts/verify_diligence.py": {
-   "changed_by": "feature/step14-9-1-validator-console-crash",
-   "commit_subject": "Step 14.9.1 - every shipped script prints on any console, and apply tells a crash from a gate (C29)",
-   "sha256_now": "ca21036a388fce7874d935297aa1d01c24a780f83a22339846ed653d4b66cb6b"
+   "changed_by": "phase3-3.9-source-doubling",
+   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
+   "sha256_now": "db0a6b039f269ec8b711bff328810e878dfa5eeeaec2e016bd5e544559c1077b"
   },
   "us/skill-docs/01-setup-and-extract.md": {
    "changed_by": "phase3-3.25-instructions",
@@ -208,14 +208,14 @@
    "sha256_now": "5ab812362b56905608ae04deb019264f930427f63064a093b3b67d859db5bdda"
   },
   "us/skill-docs/08-aux-and-quality.md": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "5296eecc7680d74be7b446931a2d686794999d5c102afe70283663ea75943cc6"
+   "changed_by": "phase3-3.9-source-doubling",
+   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
+   "sha256_now": "9321e21e3952907e779dffb519d658bc5c23f652477c3124470863a2f2f17026"
   },
   "us/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "aaa1e19462e22036f15547720d1199dbf111fa6879b49bbf16025e25ff2e41fb"
+   "changed_by": "phase3-3.9-source-doubling",
+   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
+   "sha256_now": "55646584c6012a381bd838bde912a87d099c8343610fcc25bbbdcb7a8ccece8a"
   },
   "uk/scripts/validate_en_runs.py": {
    "changed_by": "feature/step17-formatting-part3",

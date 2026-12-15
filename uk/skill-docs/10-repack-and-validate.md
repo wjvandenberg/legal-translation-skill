@@ -260,7 +260,7 @@ The script audits:
 - **Step 4 + 4b** — `paragraphs.json` exists, `.validate-state.json` shows every translated paragraph was validated, no batch exceeded the 35-paragraph cap (or set `accept_large_batch`).
 - **Step 5** — `final/word/document.xml` exists and is non-trivially sized (apply ran).
 - **Step 8** — every aux file present in the source (`numbering.xml`, `header*.xml`, `footer*.xml`, `comments.xml`, `footnotes.xml`, `endnotes.xml`) has a translated copy in `<workdir>/final/word/`.
-- **Step 9** — `quality_check.py` re-runs against the final document and exits 0. Includes `--aux-dir` and `--with-source` automatically.
+- **Step 9** — `quality_check.py` re-runs against the final document and exits 0. Includes `--aux-dir` and `--with-source` automatically, and `--original` whenever you pass `--orig-docx`.
 - **Step 10 + 11** — final `.docx` exists, opens as a valid ZIP, contains `word/document.xml`.
 
 Exit codes: `0` PASS (deliver), `1` WARN (review and proceed if intentional, or pass `--strict` to treat as FAIL), `2` FAIL (a step was clearly skipped — fix before delivery), `3` script-integrity check failed (re-install the skill).

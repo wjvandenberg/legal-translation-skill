@@ -473,7 +473,7 @@ def _part_carries_text(raw):
     return any((el.get(a) or '').strip() for el in root.iter() for a in ('descr', 'title', 'alt'))
 
 
-def check_step_9(report, workdir, variant):
+def check_step_9(report, workdir, variant, orig_docx=None):
     """Step 9: quality_check.py runs clean on the final document.xml."""
     label = 'Step 9: quality_check'
     final_doc = os.path.join(workdir, 'final', 'word', 'document.xml')
@@ -494,6 +494,11 @@ def check_step_9(report, workdir, variant):
         args.extend(['--with-source', para_path])
     if os.path.isdir(aux_dir):
         args.extend(['--aux-dir', aux_dir])
+    # Sub-step 3.9 (register G15): without the original, quality_check cannot tell what the document
+    # ARRIVED with - a doubled full stop in a dotted rule, a list that opens at level 2 - from what
+    # the translation added, and this audit failed faithful documents on both.
+    if orig_docx and os.path.isfile(orig_docx):
+        args.extend(['--original', orig_docx])
     try:
         r = subprocess.run(args, capture_output=True, text=True, timeout=120)
     except subprocess.TimeoutExpired:
@@ -576,7 +581,8 @@ def main(argv=None):
     ap.add_argument('--docx', dest='docx', default=None,
                     help='path to the final repacked .docx for Step 10/11 audit')
     ap.add_argument('--orig-docx', dest='orig_docx', default=None,
-                    help='path to the ORIGINAL source .docx for Step 8 audit')
+                    help='path to the ORIGINAL source .docx for the Step 8 audit and the '
+                         'Step 9 re-run')
     ap.add_argument('--variant', choices=('uk', 'us'), default='us',
                     help='target English variant for the quality_check re-run '
                          '(default: us; pass uk only if Step 6 used --variant uk)')
@@ -601,7 +607,7 @@ def main(argv=None):
     check_step_4_4b(report, workdir)
     check_step_5(report, workdir)
     check_step_8(report, workdir, args.orig_docx)
-    check_step_9(report, workdir, args.variant)
+    check_step_9(report, workdir, args.variant, args.orig_docx)
     check_step_10_11(report, workdir, args.docx)
 
     print(report.render(mode=args.mode))
