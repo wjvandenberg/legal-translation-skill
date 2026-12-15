@@ -2427,13 +2427,14 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
         block_codes={2},
     )
 
-    # Pre-apply: validate_translations (final pass; also enforces the
-    #  per-batch cap if the operator skipped batching).
+    # Pre-apply: validate_translations (final pass: refuses any translated
+    #  paragraph skill Step 4b never validated - Hard Rule 3, register C5).
     _run_validator(
         'validate_translations.py (final pre-apply pass)',
         [sys.executable,
          os.path.join(scripts_dir, 'validate_translations.py'),
-         paragraphs_json_path],
+         paragraphs_json_path,
+         '--final-pass'],
         block_codes={2},
     )
 

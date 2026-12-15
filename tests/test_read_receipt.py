@@ -323,6 +323,7 @@ rc, out, wrote = apply(wa, srca, nja)
 ok("A4: apply on a wrong quote exits 1 under the gate's banner, writing nothing", rc == 1 and GATE in out
    and not wrote, f"exit {rc}, wrote {wrote}: {out[-300:]}")
 RR.quote_all(nja, TREE) if gw else None
+RR.validate_notes(nja, TREE)   # skill Step 4b, which apply asks for since sub-step 3.8
 rc, out, wrote = apply(wa, srca, nja)
 i_rr, i_en = out.find("auto-running lexicon_compliance.py --check-read-receipt"), out.find("auto-running validate_en_runs")
 ok("A5: with right quotes apply exits 0, writes its output and prints the check's verdict",

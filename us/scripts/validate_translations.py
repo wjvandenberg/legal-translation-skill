@@ -553,7 +553,9 @@ def _save_state(json_path, state):
     with open(sp, 'w', encoding='utf-8') as f:
         json.dump(state, f, indent=2)
 
-def validate(json_path, accept_large_batch=False):
+def validate(json_path, accept_large_batch=False, final_pass=False):
+    """Validate the notes; exit code 0, 1 (WARN) or 2 (BLOCK). `final_pass` is how apply calls it at
+    skill Step 5: paragraphs no earlier run validated are then refused, never taken for one more batch."""
     with open(json_path, 'r', encoding='utf-8') as f:
         paras = json.load(f)
 
@@ -824,6 +826,30 @@ def validate(json_path, accept_large_batch=False):
         # re-run, and the re-run should re-validate the same indices.
         return 2
 
+    # HARD RULE 3, A GATE SINCE PHASE 3's SUB-STEP 3.8 (register C5). At skill Step 5 every
+    # unvalidated paragraph used to be read as this batch, so a document of 35 paragraphs or
+    # fewer passed with no Step 4b run at all, and a longer one with its last batch unchecked;
+    # only the Step 11a audit counted coverage, after the document was called ready. The state
+    # is left unwritten: the repair is the per-batch run itself, not a second try at this one.
+    if final_pass and newly_translated:
+        shown = ', '.join(str(i) for i in newly_translated[:20])
+        more = f' (+{len(newly_translated) - 20} more)' if len(newly_translated) > 20 else ''
+        print(
+            "\n" + "=" * 60 + "\n"
+            f"[validate_translations] SKILL GATE FIRED — INTENTIONAL BLOCK,\n"
+            f"NOT A SCRIPT ERROR. The script is working as designed.\n"
+            + "=" * 60 + "\n"
+            f"[validate_translations] BLOCK — {len(newly_translated)} translated paragraph(s)\n"
+            f"were never validated at skill Step 4b: idx {shown}{more}\n"
+            f"\n"
+            f"Hard Rule 3: apply accepts only paragraphs a per-batch run has\n"
+            f"validated. Run validate_translations.py on paragraphs.json as after\n"
+            f"every batch, read its report, then re-run apply.\n"
+            + "=" * 60 + "\n",
+            file=sys.stderr,
+        )
+        return 2
+
     # Persist state: every paragraph in `newly_translated` is now
     # validated. Append a history entry for audit (also lets the
     # ``apply`` step gate later check that no single batch exceeded
@@ -884,8 +910,12 @@ if __name__ == '__main__':
                               'Use only when re-validating after a bulk fix '
                               'that legitimately touches every paragraph at '
                               'once. Audit trail kept in .validate-state.json.'))
+    parser.add_argument('--final-pass', action='store_true',
+                        help=('How apply calls this at skill Step 5: refuse any translated '
+                              'paragraph no per-batch run has validated.'))
     args = parser.parse_args()
     sys.exit(validate(args.paragraphs_json,
-                      accept_large_batch=args.accept_large_batch))
+                      accept_large_batch=args.accept_large_batch,
+                      final_pass=args.final_pass))
 
 # === SKILL FILE COMPLETE ===

@@ -3,9 +3,10 @@
 ### Step 4b: Validate translations between batches
 
 `validate_translations.py` runs after **every batch** in Step 4 to catch truncated
-translations before the operator moves on. The final pre-apply pass that used to live
-here is now auto-invoked inside Step 5 (`apply_translations_textmatch.py`), so there is
-no separate Step 4b command after the last batch — Step 5 fires it automatically.
+translations before the operator moves on. **The last batch is no exception:** Step 5
+(`apply_translations_textmatch.py`) re-runs it as a final pass and REFUSES any translated
+paragraph no run of yours has validated, naming each by idx. Run it after the last batch,
+read its report, then apply.
 
 Per-batch invocation (still required after every batch in Step 4):
 
@@ -155,7 +156,7 @@ the per-batch cap and to audit batch coverage. Two operational notes:
 
 Before moving to the next step, confirm:
 
-- [ ] You ran `validate_translations.py` after each batch (mandatory)
+- [ ] You ran `validate_translations.py` after each batch, the last one included (mandatory; Step 5 refuses otherwise)
 - [ ] You resolved any cross-references flagged by Step 4c
 - [ ] You ran the lexicon-compliance scan (Step 4d) and acted on any hits
 - [ ] You did NOT skip a gate by passing override flags
