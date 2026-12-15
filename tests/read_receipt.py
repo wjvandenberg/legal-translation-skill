@@ -15,7 +15,7 @@ A tree whose `lexicon_compliance.py` predates the receipt (an old copy a before-
 and gets none: `file_receipt` returns None. A tree that has the receipt but cannot issue one raises.
 
     from read_receipt import file_receipt
-    file_receipt(notes_path, tree_dir)              # before every apply run
+    file_receipt(notes_path, tree_dir)              # before every apply run; it runs skill Step 4b too
 
 Synthetic or frozen workdirs only, and always a COPY: the receipt is written beside the notes.
 """
@@ -81,10 +81,23 @@ def lexicons_beside(scripts_copy, tree):
             shutil.copytree(Path(tree) / name, parent / name)
 
 
+def validate_notes(notes, tree):
+    """SKILL STEP 4b, as the operator runs it after the last batch: since phase 3's sub-step 3.8 (register C5) apply
+    refuses a translated paragraph no such run has validated. Run whole, with the script's own large-batch flag, through
+    the tree's own script; its verdict is not judged here - a suite testing a block meets it in apply, as before. A tree
+    whose apply predates the refusal gets no run, so a before-and-after arm's old side is untouched."""
+    script = Path(tree) / "scripts" / "validate_translations.py"
+    if not script.is_file() or "--final-pass" not in script.read_text(encoding="utf-8", errors="replace"):
+        return None
+    return subprocess.run([sys.executable, str(script), str(notes), "--accept-large-batch"], capture_output=True,
+                          env=_ENV, timeout=300).returncode
+
+
 def file_receipt(notes, tree, files=None):
     """Issue the receipt beside `notes` through `tree`'s own script and quote every line. Returns its path, or None
     for a tree whose script predates the receipt."""
     tree = Path(tree)
+    validate_notes(notes, tree)
     if not has_receipt(tree):
         return None
     rc, out = issue(notes, tree, files or minimum_set(notes, tree))

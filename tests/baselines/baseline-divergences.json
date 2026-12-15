@@ -7,25 +7,25 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "a262835d6726e94498c14b94e7655bc8fadf8035c2d7274f6b2ee101e9b27f13"
+   "changed_by": "phase3-3.8-coverage",
+   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
+   "sha256_now": "d5ab3f70fc57355532c67ecdd48463ba5eb41a77529fc185d6d561e395b7afd2"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "9875802610e07a90c226bdc748fa007d1aff9703d1a7c8b464dec3eba51efc34"
+   "changed_by": "phase3-3.8-coverage",
+   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
+   "sha256_now": "6f0d7e98619292b63f10ede422e5af9d1737ab84f0367afc3a60ef3b72f92d5a"
   },
   "uk/SKILL.md": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "42819446acd848e2c9bae48ae34549c5f1424090410a5f599a1bc50ed706ad95"
+   "changed_by": "phase3-3.8-coverage",
+   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
+   "sha256_now": "0c26218c76e6338d5778115aa024103bbc71150580ff8e8045fe51e9e4095e99"
   },
   "uk/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "cd2c8f0bbb17fee0aea79264a977c3e11e58804b963d6566d60ec9f1f72aed10"
+   "changed_by": "phase3-3.8-coverage",
+   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
+   "sha256_now": "b2a2f432f87f9406d97003bc0d50a0f65915ae4cc446078e9818cf5e4742fe91"
   },
   "uk/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -93,9 +93,9 @@
    "sha256_now": "cf75af2bd049e71f2549a823c2e945574aedce09b7a5a8a421f9fda80b4909d9"
   },
   "uk/skill-docs/04b-translate-gates.md": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "3c5372541b25011d3d9a651e18e9399ad9e9ca41684239388d0c14366fa79251"
+   "changed_by": "phase3-3.8-coverage",
+   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
+   "sha256_now": "39e773f2536fac0acf07948627503730bd885f54f29fdebcbf21a5fc9551fae3"
   },
   "uk/skill-docs/05-apply.md": {
    "changed_by": "feature/step14-9-6-small-loose-ends",
@@ -118,14 +118,14 @@
    "sha256_now": "471721f88691b083aeb382289e127eba9938be9e789c7e5bbfa5b980c4e9c59e"
   },
   "us/SKILL.md": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "7bc291d67d6e3edba5835bf13170f0fba797f8b8cf298f8aaaa20e7f46fec751"
+   "changed_by": "phase3-3.8-coverage",
+   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
+   "sha256_now": "9cc0a82b9ecb81e0673886a86e4f0be6d24aa0b82200cd6a21e935cc5bc7100a"
   },
   "us/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "e01139cdfddef3d96a409de0449b6fea377090df08e8d977e60fba6095366a60"
+   "changed_by": "phase3-3.8-coverage",
+   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
+   "sha256_now": "b0c63aced393d400fc8c813d1a90376d650b20362b1577721ea92872db22f536"
   },
   "us/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -193,9 +193,9 @@
    "sha256_now": "cf75af2bd049e71f2549a823c2e945574aedce09b7a5a8a421f9fda80b4909d9"
   },
   "us/skill-docs/04b-translate-gates.md": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "1c2135a25a6001b753367e87de75db9444d9a91d7d29d5929d8f9034fbfc640f"
+   "changed_by": "phase3-3.8-coverage",
+   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
+   "sha256_now": "7416431bfd14d4ca53a5bed2aa3441fa16edea70b3a1eddc4436a1c53f7f0caf"
   },
   "us/skill-docs/05-apply.md": {
    "changed_by": "feature/step14-9-6-small-loose-ends",
@@ -233,9 +233,9 @@
    "sha256_now": "2ef246c1ffea2d2f30d6ca80d1764d1ca4e7d0adab46e8439c5a986d6296feb2"
   },
   "uk/scripts/validate_translations.py": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "447d0ef2a09b6c1b14cfbdabe05a184e7c6ef79cbb0a49eca48fe642a712d7b5"
+   "changed_by": "phase3-3.8-coverage",
+   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
+   "sha256_now": "f08260a3c4ad5f38945d85994df14fb8d0564405fc2047419dbfd1e38c668f61"
   },
   "uk/skill-docs/03-lexicons-and-segments.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -253,9 +253,9 @@
    "sha256_now": "6b7e988f0c2c2f63922b1a966e6e862539ef695d5fefdf54115bec47fb9fbf87"
   },
   "us/scripts/validate_translations.py": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "447d0ef2a09b6c1b14cfbdabe05a184e7c6ef79cbb0a49eca48fe642a712d7b5"
+   "changed_by": "phase3-3.8-coverage",
+   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
+   "sha256_now": "f08260a3c4ad5f38945d85994df14fb8d0564405fc2047419dbfd1e38c668f61"
   },
   "us/skill-docs/03-lexicons-and-segments.md": {
    "changed_by": "feature/step19-6",
