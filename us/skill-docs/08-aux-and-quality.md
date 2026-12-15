@@ -379,8 +379,11 @@ control that is currently empty (glossary). Grading: Step 8 outputs are penalize
 ```bash
 python <skill-path>/scripts/quality_check.py <workdir>/final/word/document.xml \
   --verbose --with-source <workdir>/paragraphs.json --variant us \
-  --aux-dir <workdir>/final --styles <original>.docx
+  --aux-dir <workdir>/final --styles <original>.docx --original <original>.docx
 ```
+
+**`--original` is mandatory here too:** a doubled full stop in the source's own dotted line, or a
+list the source opens at level 2, is the source's and no finding; without it both are reported.
 
 **`--aux-dir` is mandatory here, though the script runs without it.** It points at the directory
 containing translated `word/numbering.xml`, `word/headerN.xml`, `word/footerN.xml`,
