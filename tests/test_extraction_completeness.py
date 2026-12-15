@@ -332,6 +332,87 @@ else:
     ok("a file that is not a ZIP exits 2 (IO error), not 0", rc == 2, f"rc={rc}")
 
 # =========================================================================================
+# ARM 10 — A FOOTER'S FIELDS ARE READ AS THE CAPTURE WRITES THEM (register G18), AND A NOTE'S
+# FRAGMENTS ARE JOINED (F54). Sub-step 3.19. Invented parts, added to the fixture's archive.
+# =========================================================================================
+print("\nARM 10 — a page-number footer as Step 8b captures it, and a note as Step 8d saves it")
+NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+
+
+def wt(s):
+    return f'<w:r><w:t xml:space="preserve">{s}</w:t></w:r>'
+
+
+def field(name, cached):
+    return ('<w:r><w:fldChar w:fldCharType="begin"/></w:r>'
+            f'<w:r><w:instrText xml:space="preserve"> {name} </w:instrText></w:r>'
+            f'<w:r><w:fldChar w:fldCharType="separate"/></w:r>{wt(cached)}'
+            '<w:r><w:fldChar w:fldCharType="end"/></w:r>')
+
+
+FOOTER = (f'<w:ftr {NS}><w:p>{wt("Blad ")}{field("PAGE", "4")}{wt(" van ")}{field("NUMPAGES", "9")}</w:p>'
+          f'<w:p>{field("PAGE", "4")}</w:p></w:ftr>')
+NOTE = (f'<w:footnotes {NS}><w:footnote w:id="7"><w:p>{wt("Behoudens het ")}{wt("bepaalde &amp; ")}'
+        f'{wt("overige in bijlage twee.")}</w:p></w:footnote></w:footnotes>')
+
+
+def with_parts(d, **members):
+    """The fixture with the named parts replaced or added, and only those auxiliary parts."""
+    import zipfile
+    out = d / "orig10.docx"
+    with zipfile.ZipFile(FIX) as zi, zipfile.ZipFile(out, "w") as zo:
+        for n in zi.namelist():
+            if n not in members and n not in ("word/footnotes.xml", "word/header1.xml"):
+                zo.writestr(n, zi.read(n))
+        for n, x in members.items():
+            zo.writestr(n, '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + x)
+    return out
+
+
+def arm10(name, members, captures):
+    d = TMP / name
+    shutil.copytree(base, d)
+    for fn, obj in captures.items():
+        (d / fn).write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
+    return check(d, with_parts(d, **members), strict=True)
+
+
+if base is None:
+    void("arm 10", "no conforming notes")
+else:
+    FT, FN = {"word/footer1.xml": FOOTER}, {"word/footnotes.xml": NOTE}
+    d10 = TMP / "scaffold10"
+    shutil.copytree(base, d10)
+    r = run([SCRIPTS / "translate_headers_footers.py", with_parts(d10, **FT), "--extract", d10 / "hf.json"])
+    scaffold = json.loads((d10 / "hf.json").read_text(encoding="utf-8")) if r.returncode == 0 else []
+    ok("the script's own capture writes the fields as placeholders",
+       [e["text"] for e in scaffold][:1] == ["Blad <<PAGE>> van <<NUMPAGES>>"], str(scaffold)[:200])
+    rc, out = arm10("footer-captured", FT, {"headers_footers.json": scaffold})
+    ok("a footer with page numbers, captured by Step 8b, passes --strict", rc == 0, f"rc={rc}")
+    rc, out = arm10("footer-shown", FT, {"footer_capture.json": ["Blad 4 van 9"]})
+    ok("a capture of the footer as Word shows it still passes", rc == 0, f"rc={rc}")
+    rc, out = arm10("footer-missing", FT, {})
+    ok("an uncaptured page-number footer FAILS", rc == 1, f"rc={rc}")
+    ok("and only its lettered paragraph is counted, the bare page number is not",
+       "1 carrying letters,   1 unaccounted" in out)
+    rc, out = arm10("footer-wrong", FT, {"headers_footers.json": [{"text": "Zijde <<PAGE>> uit <<NUMPAGES>>"}]})
+    ok("a capture of other words FAILS", rc == 1, f"rc={rc}")
+    two = FOOTER.replace(wt(" van "), '<w:r><w:t xml:space="preserve"> van </w:t><w:t>ontwerpversie </w:t></w:r>')
+    rc, out = arm10("footer-second-text", {"word/footer1.xml": two}, {"headers_footers.json": [
+        {"text": "Blad <<PAGE>> van <<NUMPAGES>>"}]})
+    ok("a capture that lost a run's second text FAILS: the check does not share the capture's reader",
+       rc == 1, f"rc={rc}")
+    frag = {"Behoudens het ": "Subject to ", "bepaalde &amp; ": "what is provided &amp; ",
+            "overige in bijlage twee.": "the rest in schedule two."}
+    rc, out = arm10("note-fragments", FN, {"footnotes_translations.json": frag})
+    ok("a footnote split over three runs, saved as Step 8d says, passes --strict", rc == 0, f"rc={rc}")
+    rc, out = arm10("note-fragment-missing", FN,
+                    {"footnotes_translations.json": {k: v for k, v in frag.items() if "bijlage" not in k}})
+    ok("the same file with one fragment missing FAILS", rc == 1, f"rc={rc}")
+    rc, out = arm10("note-other-part", FN, {"endnotes_translations.json": frag})
+    ok("another part's file does not account for it", rc == 1, f"rc={rc}")
+
+# =========================================================================================
 # ARM 9 — THE TWO TREES CARRY THE SAME CHECK. A fix that lands in one variant and is
 # forgotten in the other has shipped to a client before.
 # =========================================================================================

@@ -926,9 +926,67 @@ def _completeness_parts(zf):
             unreadable.append((name, type(exc).__name__))
             continue
         found = _completeness_para_texts(root)
+        if found and _side_kind(name) in ('header', 'footer'):
+            found = _completeness_hf_texts(root)
         if found:
             parts[name] = found
     return parts, unreadable
+
+
+class _HfText(str):
+    """A header or footer paragraph as Step 8b's capture writes it, a field as
+    <<PAGE>> (register G18), with its text as Word shows it in `shown`."""
+    shown = ''
+
+
+def _completeness_hf_texts(root):
+    """What the header and footer script writes, read here again and not imported, so
+    that a text its reader skips is still missed here: a paragraph's own w:t texts
+    in order, each cached result of a field read as <<TYPE>>."""
+    out, shown, p_tag = [], dict(_completeness_para_texts(root)), f'{{{W}}}p'
+    for idx, p in enumerate(root.iter(p_tag)):
+        pieces, state, kind = [], '', None       # state: '' | 'begin' | 'separate'
+        for el in p.iter(f'{{{W}}}t', f'{{{W}}}br', f'{{{W}}}fldChar', f'{{{W}}}instrText'):
+            up = el.getparent()
+            while up is not p and up.tag != p_tag:
+                up = up.getparent()
+            if up is not p:                      # a text box's paragraph is read as its own
+                continue
+            if el.tag == f'{{{W}}}fldChar':
+                state = el.get(f'{{{W}}}fldCharType', '').replace('end', '')
+                kind = kind if state == 'separate' else None
+            elif el.tag == f'{{{W}}}instrText':
+                kind = kind or ((el.text or '').split() or [None])[0]
+            elif state == 'separate':
+                if el.text:
+                    pieces.append(f"<<{(kind or 'FIELD').upper()}>>")
+            elif el.tag == f'{{{W}}}t' and not state:
+                pieces.append(el.text or '')
+        text = _HfText(''.join(pieces).strip())
+        if text:
+            text.shown = shown.get(idx, '')
+            out.append((idx, text))
+    return out
+
+
+def _completeness_fragments(zf, name, directory):
+    """Indices of the paragraphs of a footnote, endnote or glossary part whose
+    every letter-bearing w:t is a key of that part's own file, saved at Step 8d
+    or 8e fragment by fragment, so no whole paragraph stands in it (F54)."""
+    fname = _SIDE_NOTE_DECL.get(_side_kind(name))
+    if not fname:
+        return set()
+    try:
+        with open(os.path.join(directory, fname), 'r', encoding='utf-8') as handle:
+            kept, translated = _side_table(json.load(handle))
+    except (OSError, ValueError, TypeError, AttributeError):
+        return set()              # absent or unreadable: the glob above has already said which
+    keys, out = kept | translated, set()
+    for idx, p in enumerate(etree.fromstring(zf.read(name)).iter(f'{{{W}}}p')):
+        texts = [t.text for t in p.iter(f'{{{W}}}t') if _side_letters(t.text)]
+        if texts and all(t in keys for t in texts):
+            out.add(idx)
+    return out
 
 
 # The pipeline's own records beside the notes: none is a capture, so none is read or listed as one (register G16).
@@ -1032,6 +1090,8 @@ def check_extraction_completeness(original_docx, paragraphs_json, strict=False):
     with archive as zf:
         parts, unreadable = _completeness_parts(zf)
         producer = _completeness_producer(zf)
+        by_fragment = {n: _completeness_fragments(zf, n, os.path.dirname(os.path.abspath(paragraphs_json)))
+                       for n in parts}
 
     print('=' * 76)
     print('EXTRACTION COMPLETENESS — the ORIGINAL document against what was captured')
@@ -1121,10 +1181,14 @@ def check_extraction_completeness(original_docx, paragraphs_json, strict=False):
             continue
         aux_parts += 1
         texts = parts[name]
-        letters = [(i, t) for i, t in texts if _COMPLETENESS_LETTER.search(t)]
+        letters = [(i, t) for i, t in texts if _side_letters(_SIDE_FIELD.sub('', t))]
         unaccounted = []
         for idx, text in letters:
+            if idx in by_fragment[name]:
+                continue
             ok, fraction = _completeness_accounted(text, captured, captured_list)
+            if not ok and getattr(text, 'shown', ''):
+                ok, fraction = _completeness_accounted(text.shown, captured, captured_list)
             if not ok:
                 unaccounted.append((idx, len(text), fraction))
         aux_missing += len(unaccounted)

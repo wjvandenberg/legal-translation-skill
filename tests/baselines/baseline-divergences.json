@@ -7,15 +7,15 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.9-source-doubling",
-   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
-   "sha256_now": "7e31763fbf902c258ffe71fe3165641ce1c05fce14cf23fb48cfa1f0a130df42"
+   "changed_by": "phase3-3.19-completeness-fields",
+   "commit_subject": "Sub-step 3.19 - the completeness check reads a footer's page number as the capture writes it, and joins a note's fragments (register G18, F54)",
+   "sha256_now": "de1fb86d7b4418249024ce445fc0a1acd1396e058671f0b6c02de2e7b8bb09c3"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.9-source-doubling",
-   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
-   "sha256_now": "95e424054aa8caa036444b1effd4ee33cbdd81865fc545ded1db97049e3017df"
+   "changed_by": "phase3-3.19-completeness-fields",
+   "commit_subject": "Sub-step 3.19 - the completeness check reads a footer's page number as the capture writes it, and joins a note's fragments (register G18, F54)",
+   "sha256_now": "862a5e3f12bd1e94cd1efaf554723bd255e9ea87adfefe67ad45fde0a4ca69a3"
   },
   "uk/SKILL.md": {
    "changed_by": "phase3-3.8-coverage",
@@ -73,9 +73,9 @@
    "sha256_now": "b195da71815acc353dee655208840f83344339afd477d95832e1a9c617eaf07b"
   },
   "uk/scripts/validate_apply.py": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "8d2a9194ca56b7c9c5d978dfa2c5cde0778e337138b00614a502173dc1f7da46"
+   "changed_by": "phase3-3.19-completeness-fields",
+   "commit_subject": "Sub-step 3.19 - the completeness check reads a footer's page number as the capture writes it, and joins a note's fragments (register G18, F54)",
+   "sha256_now": "96a1ec3b33b3b78d29ace799bc876947d905b05529d0c5101d0fc4037567e013"
   },
   "uk/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",
@@ -173,9 +173,9 @@
    "sha256_now": "b195da71815acc353dee655208840f83344339afd477d95832e1a9c617eaf07b"
   },
   "us/scripts/validate_apply.py": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "7ef00f9312105bf64a2a961b97fe522c9eadaf45a706d5bec02991eef06288da"
+   "changed_by": "phase3-3.19-completeness-fields",
+   "commit_subject": "Sub-step 3.19 - the completeness check reads a footer's page number as the capture writes it, and joins a note's fragments (register G18, F54)",
+   "sha256_now": "e2aacad226a1021dabe491b753cba4ce2193aa29bc886258659bd11426bf227b"
   },
   "us/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",
