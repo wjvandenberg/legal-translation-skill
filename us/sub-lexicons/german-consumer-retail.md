@@ -42,7 +42,7 @@ their correct English equivalents.
 | Rückerstattung / Rückzahlung | refund |
 | Umtausch | exchange |
 | Ausnahmen vom Widerrufsrecht | exceptions to the right of withdrawal |
-| Erlöschen des Widerrufsrechts | expiry of the right of withdrawal |
+| Erlöschen des Widerrufsrechts | expiration of the right of withdrawal |
 
 ## Warranty and Guarantee Terms
 

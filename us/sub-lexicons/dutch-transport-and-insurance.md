@@ -378,7 +378,7 @@ comprehensive codification from 2006 — supplemented by the Financial Supervisi
 | Dutch | English | Notes |
 |---|---|---|
 | ingangsdatum | inception date / commencement date | |
-| einddatum | expiry date | |
+| einddatum | expiration date | |
 | verzekeringsjaar | policy year | |
 | looptijd | term / duration | |
 | stilzwijgende verlenging | tacit renewal | Consumer policies: one-year renewals, daily cancellable after first year (since 2010 Wet van Dam) |

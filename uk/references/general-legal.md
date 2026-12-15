@@ -148,6 +148,7 @@ that are not in the source text.
 | Element | Correct English | Avoid | Notes |
 |---|---|---|---|
 | Internal sections | Clause (UK) / Section (US) | Article (for internal refs) | "Article" is correct for legislation and articles of association/by-laws |
+| The heading over them all | CLAUSES (UK default) / SECTIONS (US) | "Stipulations" | The heading takes the word its units take, whatever a sub-lexicon row prints for it |
 | Sub-sections | paragraph | subsection, comma | — |
 | Attachments | Schedule (UK) or Annex (EU/international) | — | Match the source document's convention; Appendix also acceptable |
 | Introductory statements | Recital | Preamble, Whereas clause | — |
@@ -253,6 +254,7 @@ Key differences to maintain consistently:
 | completion | closing |
 | indemnity | indemnification |
 | best endeavours (traditional UK) / best efforts | best efforts |
+| expiry | expiration |
 | whilst (traditional) | while |
 
 When producing UK English output, be consistent throughout the document. Do not mix UK

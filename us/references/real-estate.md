@@ -64,7 +64,7 @@ Standard English terminology for real estate agreements: leases (commercial and 
 | tenant / lessee | Party that leases the property. | — |
 | sublease / subletting | Lease granted by the tenant to a third party, for part of the lease term. | — |
 | lease term | Period during which the lease is in effect. | — |
-| automatic renewal | Renewal of a lease on expiry unless notice to terminate is given. "Tacit renewal" is a common civil-law calque (It. *rinnovo tacito*, Fr. *tacite reconduction*, Sp. *prórroga tácita*); acceptable where deliberately retained to preserve a civil-law nuance, but default English-law idiom is "automatic renewal". See ndas-service-agreements.md. | tacit renewal (civil-law calque — use only where nuance is material) |
+| automatic renewal | Renewal of a lease on expiration unless notice to terminate is given. "Tacit renewal" is a common civil-law calque (It. *rinnovo tacito*, Fr. *tacite reconduction*, Sp. *prórroga tácita*); acceptable where deliberately retained to preserve a civil-law nuance, but default English-law idiom is "automatic renewal". See ndas-service-agreements.md. | tacit renewal (civil-law calque — use only where nuance is material) |
 | notice of termination / notice to quit | Formal notice by tenant or landlord to end the lease. UK: "notice to quit" or "notice of termination". | — |
 | early termination | Ending of lease before the agreed term expiration. | — |
 | rent review / rent adjustment | Change in rent amount, often through indexation or renegotiation. | — |

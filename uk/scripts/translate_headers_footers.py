@@ -530,221 +530,151 @@ def _iter_own_runs(p_elem):
             ancestor = ancestor.getparent()
         if not is_nested:
             yield r
-def _classify_runs(p_elem):
-    """Classify every direct-child <w:r> of p_elem by its semantic role.
 
-    Returns a list of dicts (one per run, in document order):
-      {
-        'run': <w:r element>,
-        'role': 'static_text' | 'field_begin' | 'field_instr' |
-                'field_separate' | 'field_cached_result' | 'field_end' |
-                'other',
-        'field_type': <field type name (e.g. "PAGE")> if inside a field,
-        't_elem': <w:t element> if role is static_text or field_cached_result,
-        'text': <text content> if t_elem present,
-      }
 
-    Field-region detection: a run with <w:fldChar fldCharType="begin"/>
-    opens a region; subsequent runs with <w:instrText> name the field
-    type; a run with <w:fldChar fldCharType="separate"/> ends the
-    instruction phase; subsequent <w:t> runs are field-cached results;
-    a <w:fldChar fldCharType="end"/> closes the region.
+# WHAT STANDS BETWEEN TWO COLUMNS OR LINES IS PART OF THE TEXT (register A31). A tab is
+# written into the scaffold as \t and a line break as \n, and --apply splits the English
+# at them, so a footer's left, centre and right texts stay in their columns.
+_SEPARATORS = {f'{{{W}}}tab': '\t', f'{{{W}}}ptab': '\t', f'{{{W}}}br': '\n', f'{{{W}}}cr': '\n'}
+_SEP_RE = re.compile(r'([\t\n])')
+_PLACEHOLDER_RE = re.compile(r'<<[A-Z][A-Z0-9_]*>>')
 
-    Runs that are NOT inside any field region and that have a <w:t>
-    are role 'static_text'. Runs that are inside a field region's
-    cached-result phase are role 'field_cached_result'.
+
+def _separator(child, r):
+    """'\\t' or '\\n' where this child of run `r` separates text, else ''. A page or
+    column break is structure, and a deleted tab separates nothing."""
+    mark = _SEPARATORS.get(child.tag, '')
+    if not mark or child.get(f'{{{W}}}type', '') in ('page', 'column'):
+        return ''
+    return '' if any(a.tag == f'{{{W}}}del' for a in r.iterancestors()) else mark
+
+
+def _pieces(p_elem, fields=True):
+    """The paragraph's own content in document order, as [role, w:t or None, text]:
+
+      'text'    a w:t the operator translates
+      'sep'     a tab or a line break between texts, its text \\t or \\n
+      'field'   the w:t holding a field's cached result, its text <<TYPE>>
+
+    A field runs from fldChar begin to fldChar end; its type is the first word of its
+    instruction, and only what follows its separate mark is shown on the page. With
+    fields=False every w:t is 'text', which is how a scaffold without fields reads it.
     """
-    classified = []
-    in_field = False
-    in_cached_result = False
-    current_field_type = None
+    out, state, ftype = [], '', None            # state: '' | 'begin' | 'separate'
     for r in _iter_own_runs(p_elem):
-        fldChar = r.find(f'{{{W}}}fldChar')
-        instrText = r.find(f'{{{W}}}instrText')
-        t = r.find(f'{{{W}}}t')
-        info = {'run': r, 'role': 'other', 'field_type': current_field_type,
-                't_elem': None, 'text': ''}
-        if fldChar is not None:
-            ftype = fldChar.get(f'{{{W}}}fldCharType')
-            if ftype == 'begin':
-                in_field = True
-                in_cached_result = False
-                current_field_type = None
-                info['role'] = 'field_begin'
-            elif ftype == 'separate':
-                in_cached_result = True
-                info['role'] = 'field_separate'
-                info['field_type'] = current_field_type
-            elif ftype == 'end':
-                in_field = False
-                in_cached_result = False
-                ft = current_field_type
-                current_field_type = None
-                info['role'] = 'field_end'
-                info['field_type'] = ft
-        elif instrText is not None and in_field:
-            # Extract field type from the first whitespace-delimited token
-            instr = (instrText.text or '').strip()
-            if instr:
-                # First token is the field type (PAGE, NUMPAGES, DATE, ...)
-                tokens = instr.split()
-                if tokens and current_field_type is None:
-                    current_field_type = tokens[0].upper()
-                info['field_type'] = current_field_type
-            info['role'] = 'field_instr'
-        elif t is not None and t.text is not None:
-            info['t_elem'] = t
-            info['text'] = t.text
-            if in_field and in_cached_result:
-                info['role'] = 'field_cached_result'
-                info['field_type'] = current_field_type
-            elif not in_field:
-                info['role'] = 'static_text'
-            else:
-                # in_field but not in cached_result phase (e.g. between begin
-                # and separate); rare. Treat as 'other' — not translatable.
-                info['role'] = 'other'
-                info['field_type'] = current_field_type
-        classified.append(info)
-    return classified
+        for child in r:
+            if child.tag == f'{{{W}}}fldChar':
+                kind = child.get(f'{{{W}}}fldCharType')
+                if kind in ('begin', 'separate', 'end'):
+                    state = '' if kind == 'end' else kind
+                    ftype = ftype if kind == 'separate' else None
+            elif child.tag == f'{{{W}}}instrText':
+                if state and ftype is None and (child.text or '').split():
+                    ftype = child.text.split()[0].upper()
+            elif child.tag == f'{{{W}}}t':
+                if not state or not fields:
+                    out.append(['text', child, child.text or ''])
+                elif state == 'separate' and child.text:
+                    out.append(['field', child, f"<<{ftype or 'FIELD'}>>"])
+            elif not state or not fields:
+                mark = _separator(child, r)
+                if mark:
+                    out.append(['sep', None, mark])
+    return out
 
 
 def _field_aware_text_and_fields(p_elem):
     """Return (text_with_placeholders, fields_list, has_fields).
 
-    For paragraphs with no field regions: returns the flat text + empty
-    fields list + False — caller can use the legacy code path.
-
-    For paragraphs with fields: returns text with `<<TYPE>>` placeholders
-    substituted at each field's cached-result position; a list of
-    {"type", "cached_result"} dicts in document order; True.
+    The text carries `<<TYPE>>` at each field's cached result and a \\t or \\n at each
+    tab or line break; fields_list holds {"type", "cached_result"} in document order.
+    A field with no cached result adds no placeholder, and its text stays whole.
     """
-    classified = _classify_runs(p_elem)
-    has_field = any(c['role'].startswith('field_') for c in classified)
-    if not has_field:
-        # Legacy path: just concat all static text
-        texts = [c['text'] for c in classified
-                 if c['role'] == 'static_text']
-        return ''.join(texts), [], False
-
-    text_parts = []
-    fields = []
-    seen_types = []
-    for c in classified:
-        if c['role'] == 'static_text':
-            text_parts.append(c['text'])
-        elif c['role'] == 'field_cached_result':
-            ftype = c['field_type'] or 'FIELD'
-            text_parts.append(f'<<{ftype}>>')
-            fields.append({
-                'type': ftype,
-                'cached_result': c['text'],
-            })
-            seen_types.append(ftype)
-        # field_begin / field_instr / field_separate / field_end / other
-        # contribute no visible text
-    # Edge case: a field with no separate (no cached result run) — emit
-    # the placeholder anyway based on instrText alone.
-    # Walk for begin-without-separate: scan classified for begin then
-    # end without an intervening field_cached_result.
-    # (Skip for simplicity in the common case; instrText-only fields are
-    # rare in real documents and are handled by the legacy fall-through
-    # if seen.)
-    return ''.join(text_parts), fields, True
+    pieces = _pieces(p_elem)
+    has_field = any(r.find(f'{{{W}}}fldChar') is not None for r in _iter_own_runs(p_elem))
+    fields = [{'type': text[2:-2], 'cached_result': t.text}
+              for role, t, text in pieces if role == 'field']
+    return ''.join(text for _role, _t, text in pieces), fields, has_field
 
 
-def _apply_with_fields(p_elem, en_text, expected_fields):
-    """Field-aware apply: distribute en_text static segments across the
-    paragraph's static-text runs by field-zone, leaving field-cached-result
-    runs and field-structure runs untouched.
+def _place(columns, marks, part):
+    """The English for each column of one stretch of a paragraph, or None.
 
-    Splits en_text on `<<TYPE>>` placeholders matching the paragraph's
-    field types in document order, producing N+1 static parts for N
-    fields. Each part is placed into the *zone* of static_runs between
-    the corresponding field boundaries:
-
-      zone 0: static_runs before the first field_begin
-      zone i: static_runs between field i's field_end and field (i+1)'s
-              field_begin
-      zone N: static_runs after the last field's field_end
-
-    Within a zone, the entire part text goes into the FIRST run of that
-    zone; remaining runs in the zone are emptied. This preserves the
-    rendered text exactly while keeping every original run shell (so
-    `w:rPr`, `w:rsid`, fonts, and cached field results survive).
-
-    Returns True on success.
+    `columns` lists the w:t elements between the stretch's separators, `marks` those
+    separators. The same separators in `part`: column by column. Otherwise, as many
+    texts as the source has filled columns: in order, the empty columns left alone
+    (None). Anything else cannot be placed without guessing.
     """
-    classified = _classify_runs(p_elem)
-    if not any(c['role'].startswith('field_') for c in classified):
-        return False
+    split = _SEP_RE.split(part)
+    texts = split[::2]
+    if split[1::2] == marks and all(c or not x.strip() for c, x in zip(columns, texts)):
+        return texts
+    texts = [x for x in texts if x.strip()]
+    filled = [i for i, c in enumerate(columns) if any((t.text or '').strip() for t in c)]
+    if len(texts) != len(filled):
+        return None
+    out = [None] * len(columns)
+    for i, x in zip(filled, texts):
+        out[i] = x
+    return out
 
-    # Walk classified, assign each static_run to its zone (counter
-    # increments at every field_end).
-    zone = 0
-    zones = {}  # zone_index -> [list of static_run dicts in document order]
-    for c in classified:
-        if c['role'] == 'field_end':
-            zone += 1
-            continue
-        if c['role'] == 'static_text':
-            zones.setdefault(zone, []).append(c)
 
-    # Number of fields seen.
-    n_fields_in_doc = sum(1 for c in classified if c['role'] == 'field_begin')
+def _apply_paragraph(p_elem, en_text, has_fields, flat=False):
+    """Write `en_text` into the paragraph, column by column. Returns '' when it was
+    written, 'empty' when the paragraph holds no w:t, or the reason it was refused -
+    and then nothing in it has changed.
 
-    # Split en_text on placeholders.
-    placeholder_re = re.compile(r'<<[A-Z][A-Z0-9_]*>>')
-    parts = placeholder_re.split(en_text)
-    if not parts:
-        return False
+    The fields divide the paragraph into stretches, matched to the English at its
+    <<TYPE>> placeholders (a dropped one leaves the later stretches empty, an extra one
+    joins the last); tabs and line breaks divide a stretch into columns. A column's
+    English goes into its first w:t and the others are emptied, so every run keeps its
+    formatting, every tab its place, and a field's cached result is never touched. A
+    column whose formatting changes half-way takes its first run's.
 
-    # If the translator preserved exactly the right number of placeholders
-    # we expect len(parts) == n_fields_in_doc + 1. If they dropped some,
-    # pad with empty strings; if they added some (rare — translator used
-    # extra placeholders), merge the extras into the last part.
-    expected_parts = n_fields_in_doc + 1
-    if len(parts) < expected_parts:
-        parts = parts + [''] * (expected_parts - len(parts))
-    elif len(parts) > expected_parts and expected_parts > 0:
-        head = parts[:expected_parts - 1]
-        tail = ''.join(parts[expected_parts - 1:])
-        parts = head + [tail]
-
-    # Assign each part to its zone.
-    XML_SPACE = '{http://www.w3.org/XML/1998/namespace}space'
-    for zi in range(expected_parts):
-        zone_runs = zones.get(zi, [])
-        part = parts[zi] if zi < len(parts) else ''
-        if not zone_runs:
-            # Translator inserted text in a zone that has no static runs.
-            # Cannot place it without manufacturing new runs; drop it
-            # silently — translator should have used the placeholder.
-            continue
-        # Put all of `part` in the first run of the zone, empty the rest.
-        first = zone_runs[0]
-        if first['t_elem'] is not None:
-            first['t_elem'].text = part
-            first['t_elem'].set(XML_SPACE, 'preserve')
-        for c in zone_runs[1:]:
-            if c['t_elem'] is not None:
-                c['t_elem'].text = ''
-                c['t_elem'].set(XML_SPACE, 'preserve')
-
-    # Field-cached-result runs are LEFT UNTOUCHED — Word will re-compute
-    # them at render time. The cached values stay as-is.
-    return True
-
+    `flat`: the scaffold was written before the text carried separators, so its English
+    cannot say where a column ends; what cannot be placed goes into the first w:t of
+    its stretch, as --apply did then.
+    """
+    stretches = [([[]], [])]
+    for role, t, text in _pieces(p_elem, has_fields):
+        columns, marks = stretches[-1]
+        if role == 'field':
+            stretches.append(([[]], []))
+        elif role == 'sep':
+            marks.append(text)
+            columns.append([])
+        else:
+            columns[-1].append(t)
+    if not any(c for columns, _marks in stretches for c in columns):
+        return 'empty'
+    parts = _PLACEHOLDER_RE.split(en_text) if has_fields else [en_text]
+    n = len(stretches)
+    parts = parts[:n - 1] + [''.join(parts[n - 1:])]
+    parts += [''] * (n - len(parts))
+    plan = []
+    for (columns, marks), part in zip(stretches, parts):
+        texts = _place(columns, marks, part)
+        if texts is None and flat and any(columns):
+            first = next(i for i, c in enumerate(columns) if c)
+            texts = [part if i == first else '' for i in range(len(columns))]
+        if texts is None:
+            filled = sum(1 for c in columns if any((t.text or '').strip() for t in c))
+            return (f'the source has {len(marks)} tab(s) or line break(s) and {filled} text(s) there, '
+                    f'the English {len(_SEP_RE.findall(part))} and '
+                    f'{sum(1 for x in _SEP_RE.split(part)[::2] if x.strip())}')
+        plan += zip(columns, texts)
+    for column, text in plan:
+        for k, t in enumerate(column if text is not None else ()):
+            t.text = text if k == 0 else ''
+            if k == 0 or has_fields:
+                t.set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
+    return ''
 
 
 def _para_text(p_elem):
-    """Concatenate this paragraph's own w:t text (excluding nested paragraphs)."""
-    parts = []
-    for r in _iter_own_runs(p_elem):
-        for t in r.findall(f'{{{W}}}t'):
-            if t.text:
-                parts.append(t.text)
-    return ''.join(parts)
+    """This paragraph's own text, every w:t of it, a tab as \\t and a line break as \\n
+    (excluding nested paragraphs)."""
+    return ''.join(text for _role, _t, text in _pieces(p_elem, fields=False))
 
 def _para_runs(p_elem):
     """Extract per-run metadata for this paragraph's own runs.
@@ -762,6 +692,8 @@ def _para_runs(p_elem):
             ctag = child.tag.split('}')[1] if '}' in child.tag else child.tag
             if ctag == 't' and child.text:
                 text_parts.append(child.text)
+            else:
+                text_parts.append(_separator(child, r))
         text = ''.join(text_parts)
         if not text:
             continue
@@ -798,7 +730,7 @@ def extract_to_scaffold(docx_path, out_json):
           "idx": <global index across all header/footer paragraphs>,
           "source": "word/header1.xml",
           "p_idx": <paragraph index within that source file>,
-          "text": "<source text>",
+          "text": "<source text, a tab as \\t and a line break as \\n>",
           "runs": [ {"start": ..., "end": ..., "text": ..., "bold": ..., ...}, ... ],
           "en": null,
           "en_runs": null
@@ -909,40 +841,6 @@ def extract_to_scaffold(docx_path, out_json):
 # MODE 2 — Apply scaffold JSON back onto header/footer XMLs.
 # ──────────────────────────────────────────────────────────────────────
 
-def _apply_paragraph_text(p_elem, en_text):
-    """Write `en_text` into the paragraph's first non-empty w:t and clear the rest.
-
-    Preserves every run's properties (w:sz, w:rFonts, w:color, w:b, w:i,
-    field codes, tab stops, w:br line breaks). Run structure is unchanged;
-    only text content is replaced. The first run's formatting controls the
-    whole paragraph in the translated output — which is correct for the
-    vast majority of header/footer content (single-formatting paragraphs).
-
-    Paragraphs with mid-paragraph formatting changes (e.g. bold project
-    name followed by italic version label) collapse to the first run's
-    formatting. If that is a problem on a given document, the operator can
-    supply per-run en text via en_runs in a future scaffold version; for
-    now, hand-edit the XML as a last resort.
-
-    Returns True if anything was changed.
-    """
-    # Find w:t elements that sit directly under a real w:r AND that belong
-    # to this paragraph (not to a nested w:p inside a text box or content
-    # control). _iter_own_runs filters out nested-paragraph runs so the
-    # replacement does not clobber adjacent paragraphs' content.
-    t_elems = []
-    for r in _iter_own_runs(p_elem):
-        for t in r.findall(f'{{{W}}}t'):
-            t_elems.append(t)
-    if not t_elems:
-        return False
-    first = t_elems[0]
-    first.text = en_text
-    first.set(f'{{http://www.w3.org/XML/1998/namespace}}space', 'preserve')
-    for t in t_elems[1:]:
-        t.text = ''
-    return True
-
 def _apply_graphic_metadata(tree, graphic_map):
     """Write the English into each matched graphic-metadata ATTRIBUTE. Register A19.
 
@@ -1010,6 +908,7 @@ def apply_from_scaffold(docx_path, scaffold_json, output_dir):
         by_source.setdefault(e['source'], []).append(e)
 
     written = []
+    outputs, refused, flat_count = [], [], 0
     changed_counts = {}
     # Entries that were DEALT WITH without a replacement, kept apart from entries
     # nobody filled in. Conflating the two is register F15.
@@ -1061,7 +960,7 @@ def apply_from_scaffold(docx_path, scaffold_json, output_dir):
                 if e.get('kind') == 'graphic_metadata':
                     graphic_map[(e.get('surface'), e.get('text'))] = en_str
                     continue
-                apply_map[e['p_idx']] = (en_str, e.get('fields'))
+                apply_map[e['p_idx']] = (en_str, bool(e.get('fields')), str(e.get('text') or ''))
 
             data = zf.read(source)
             tree = ET.fromstring(data)
@@ -1070,14 +969,16 @@ def apply_from_scaffold(docx_path, scaffold_json, output_dir):
                 for p_idx, p in enumerate(tree.iter(f'{{{W}}}p')):
                     if p_idx not in apply_map:
                         continue
-                    en_text, fields_list = apply_map[p_idx]
-                    if fields_list:
-                        # Rev37: field-aware apply preserves field structure.
-                        if _apply_with_fields(p, en_text, fields_list):
-                            changes += 1
-                    else:
-                        if _apply_paragraph_text(p, en_text):
-                            changes += 1
+                    en_text, has_fields, src_text = apply_map[p_idx]
+                    # A scaffold written before the text carried tabs (register A31).
+                    flat = (not _SEP_RE.search(src_text)
+                            and any(role == 'sep' for role, _t, _x in _pieces(p, has_fields)))
+                    why = _apply_paragraph(p, en_text, has_fields, flat)
+                    if not why:
+                        changes += 1
+                        flat_count += flat
+                    elif why != 'empty':
+                        refused.append(f'{source}, paragraph {p_idx}: {why}')
             if graphic_map:
                 g = _apply_graphic_metadata(tree, graphic_map)
                 graphic_counts[source] = graphic_counts.get(source, 0) + g
@@ -1090,15 +991,28 @@ def apply_from_scaffold(docx_path, scaffold_json, output_dir):
                           f'were NOT applied. The source value may have changed since '
                           f'--extract; re-run --extract. Register A19.')
 
-            out_path = os.path.join(output_dir, source)
-            os.makedirs(os.path.dirname(out_path), exist_ok=True)
-            serialized = ET.tostring(
+            outputs.append((os.path.join(output_dir, source), ET.tostring(
                 tree, xml_declaration=True, encoding='UTF-8', standalone=True
-            )
-            with open(out_path, 'wb') as f:
-                f.write(serialized)
+            )))
             written.append(source)
             changed_counts[source] = changes
+
+    if refused:
+        print(f'REFUSED, NOTHING WRITTEN: the English of {len(refused)} paragraph(s) does not fit '
+              'its columns or lines.')
+        for line in refused:
+            print(f'  {line}')
+        print('  Write "en" with the same tabs and line breaks as "text", one text for each the\n'
+              '  source has, and re-run. Register A31.')
+        return False
+    for out_path, serialized in outputs:
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
+        with open(out_path, 'wb') as f:
+            f.write(serialized)
+    if flat_count:
+        print(f'NOTE: {flat_count} paragraph(s) laid out with tabs or line breaks came from a scaffold '
+              'that shows none.\n      Re-run --extract and fill the new one, or check their columns '
+              'by eye. Register A31.')
 
     total_changes = sum(changed_counts.values())
     total_verbatim = sum(verbatim_counts.values())

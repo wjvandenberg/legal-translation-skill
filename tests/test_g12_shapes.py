@@ -8,9 +8,9 @@ temporary folder, and three things are asserted:
   1  A PLANTED SHAPE IT MUST REPORT. Each citation shape the classification depends on - an external
      statute by an instrument word, an undecided `thereof` with a statute a paragraph earlier, a
      defined term after a comma, an internal locator, a document's own heading, a source acronym the
-     translation kept, G14's `of the Agreement`, the formatting rule's missing bold, and three spurious
-     italics (paired with an italic source though its note calls it plain; with no note; called plain by
-     its note) - is planted once and its shape line asserted label by label; a paragraph that carries a
+     translation kept, G14's `of the Agreement`, the formatting rule's missing bold, and the spurious
+     italics (paired with an italic source though its note calls it plain; called plain by its note; and,
+     NOT reported since phase 3's sub-step 3.3, one no note reaches) - is planted once and its shape line asserted label by label; a paragraph that carries a
      legislation keyword is planted beside them and must NOT be reported, and since 14.11 neither may a
      citation the rule reads by its legislation tail, nor an italic run its note declares.
   2  A PLANTED STRING IT MUST NEVER PRINT. Every invented name in those paragraphs - two Latin and one
@@ -105,7 +105,7 @@ EXEMPT_A, EXEMPT_B = "Zanzibarcode sits wholly apart now", "(Quillfeather Exempt
 ITALIC_DECLARED = "Quillfeather terms stay italic here"
 FORMAT_DOC = [para('"Zanzibarcode" means the Quillfeather plan of the parties.'),  # no bold on the term
               para(ITALIC_PAIRED, italic=True),                                # italic, the source's too
-              para("Zanzibarcode remains wholly unpaired here", italic=True),    # italic, no note at all
+              para("Zanzibarcode remains wholly unpaired here", italic=True),    # italic, no note: quiet
               para(ITALIC_PLAIN, italic=True),                                 # italic the note calls plain
               '<w:p><w:r><w:rPr><w:i/></w:rPr><w:t>' + EXEMPT_A + '</w:t></w:r>'  # one flagged run, plain by
               '<w:r><w:rPr><w:i/></w:rPr><w:t>' + EXEMPT_B + '</w:t></w:r></w:p>',  # note; one exempt, declared
@@ -188,22 +188,21 @@ with tempfile.TemporaryDirectory() as tmp:
     ok("a spurious italic whose source paragraph, paired by text, is italic too, though its note calls it plain",
        has_all(line_for(out, "D03", "formatting", 2), "rule=spurious_italic", "italic_runs=1",
                "bold_italic_runs=0", "source_italic=yes:exact", "declared=undeclared"))
-    ok("a spurious italic with no note to pair it: unpaired, and why, never guessed",
-       has_all(line_for(out, "D03", "formatting", 3), "rule=spurious_italic", "source_italic=unpaired:notes0",
-               "declared=no_note"))
+    ok("an italic run no note reaches is no finding since phase 3's sub-step 3.3: every reported run has a note",
+       "declared=no_note" not in out and "source_italic=unpaired:notes0" not in out)
     ok("a spurious italic its note calls plain: undeclared, and its source text absent",
-       has_all(line_for(out, "D03", "formatting", 4), "rule=spurious_italic", "source_italic=unpaired:source0",
+       has_all(line_for(out, "D03", "formatting", 3), "rule=spurious_italic", "source_italic=unpaired:source0",
                "declared=undeclared"))
     ok("an exempt parenthesised run beside a flagged one: only the flagged run's verdict, as the rule reads",
-       has_all(line_for(out, "D03", "formatting", 5), "rule=spurious_italic", "italic_runs=2",
+       has_all(line_for(out, "D03", "formatting", 4), "rule=spurious_italic", "italic_runs=2",
                "flagged_runs=1", "declared=undeclared"))
-    ok("a long italic run its note DECLARES is no finding (14.11) - five, not six",
-       not line_for(out, "D03", "formatting", 6))
-    ok("the denominator: 13 of the 13 the two rules make, over 2 workdirs",
-       "findings reported by shape: 13 of 13 the two rules make over 2 workdir(s)" in out)
+    ok("a long italic run its note DECLARES is no finding (14.11) - four, not six",
+       not line_for(out, "D03", "formatting", 5))
+    ok("the denominator: 12 of the 12 the two rules make, over 2 workdirs",
+       "findings reported by shape: 12 of 12 the two rules make over 2 workdir(s)" in out)
     ok("the tally names each class", "    1  article  external  instrument:Civil" in out
        and "    1  formatting  no_bold_definition  none" in out
-       and "    4  formatting  spurious_italic  none" in out)
+       and "    3  formatting  spurious_italic  none" in out)
 
     print("2  A PLANTED STRING IT MUST NEVER PRINT")
     for needle in NEEDLES:

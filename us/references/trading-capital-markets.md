@@ -30,7 +30,7 @@ lending, and related instruments. Includes EMIR, MiFID, and market infrastructur
 | total return swap | Counterparty receives all economic returns (price + coupons) on reference asset | "return swap"; "TRS" (abbreviation acceptable after full first use) |
 | notional amount | Face value amount used to calculate payments (not exchanged in most derivatives) | "principal" (typically refers to amounts actually paid); "contract value" (imprecise) |
 | effective date | Trade date or date when contract terms commence | "start date"; "commencement date" (less technical) |
-| termination date / maturity date | Date when contract ends and final payment is made | "end date"; "expiry date" (less precise) |
+| termination date / maturity date | Date when contract ends and final payment is made | "end date"; "expiration date" (less precise) |
 | payment date | Scheduled date for interim or final cash flow | "settlement date" (different—refers to T+n); "due date" (less technical) |
 | calculation date | Date used to determine payment amount (e.g., end of interest period) | "fixing date" (different—when benchmark is observed); "determination date" (less standard) |
 | calculation agent | Party responsible for computing payment amounts per ISDA Definitions | "agent" (too vague); "paying agent" (different role) |

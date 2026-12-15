@@ -163,6 +163,11 @@ Recognised placeholder types include `<<PAGE>>`, `<<NUMPAGES>>`, `<<SECTIONPAGES
 `<<REF>>`, `<<PAGEREF>>`. If you see a `<<...>>` token in `text`, copy it
 into `en` exactly — never expand, translate, or reorder its internal letters.
 
+**Tabs and line breaks — MANDATORY.** A `\t` in `text` is a tab between two columns (left,
+centre, right), a `\n` a line break. Write `en` with the same ones in the same places, one text
+per column: `"Vertrouwelijk\tBlad <<PAGE>>"` → `"Confidential\tPage <<PAGE>>"`. `--apply`
+refuses, writing nothing, an `en` whose columns do not match, and names the paragraph.
+
 **8b.2b — Graphic metadata: picture alt text — MANDATORY (if the Step 2 report lists any).**
 
 Some translatable text is not in a paragraph at all. It sits in an **XML attribute** on a

@@ -62,7 +62,7 @@ renaming a Word file is common on managed machines, and a run it ends can
 still look finished.
 
 Usage:
-    python repack_docx.py <original.docx> <translated_document.xml> <output.docx> [--numbering <translated_numbering.xml>] [--headers-footers-dir <dir>] [--clean-track-revisions]
+    python repack_docx.py <original.docx> <translated_document.xml> <output.docx> [--numbering <translated_numbering.xml>] [--headers-footers-dir <dir>]
 """
 import sys
 import io
@@ -201,6 +201,28 @@ _CHARDATA_RE = re.compile(rb'>([^<]+)<')
 
 def _zwsp_count(chunk):
     return chunk.count(_ZWSP) + len(_ZWSP_REF_RE.findall(chunk))
+
+
+# A SPACE BESIDE A U+200B (sub-step 3.12, register J3). Step 4 writes a seam as a space and a
+# U+200B; with the U+200B gone the space stands at its run's edge, and Word DROPS an edge space
+# unless the element says xml:space="preserve" - the words either side then run together, in Word
+# alone. So every text element that holds a U+200B says it. A bare edge space the source itself
+# has holds none and is left as it came: Word never showed it.
+_TEXT_ELEMENT_RE = re.compile(rb'<w:(t|delText)((?:\s[^<>]*)?)>([^<]*)(?=</w:(?:t|delText)>)')
+
+
+def _keep_edge_spaces(data):
+    """(data with xml:space="preserve" on every w:t and w:delText holding a U+200B, how many gained it)."""
+    n = 0
+
+    def one(m):
+        nonlocal n
+        if not _zwsp_count(m.group(3)) or re.search(rb'\sxml:space=(["\'])preserve\1', m.group(2)):
+            return m.group(0)
+        n += 1
+        attrs = re.sub(rb'\sxml:space=(["\'])[^"\']*\1', b'', m.group(2))
+        return b'<w:' + m.group(1) + attrs + b' xml:space="preserve">' + m.group(3)
+    return _TEXT_ELEMENT_RE.sub(one, data), n
 
 
 def _scrub_zwsp(data):
@@ -812,7 +834,6 @@ def repack(orig_docx, translated_doc_xml, output_docx,
            translated_comments_xml=None,
            translated_footnotes_xml=None, translated_endnotes_xml=None,
            translated_glossary_xml=None,
-           clean_track_revisions=True,
            paragraphs_json=None,
            variant='uk'):
     """Copy orig_docx to output_docx, replacing word/document.xml and any
@@ -1215,6 +1236,7 @@ def repack(orig_docx, translated_doc_xml, output_docx,
         # So the archive is held in memory, checked there, and written once.
         archive = io.BytesIO()
         scrubbed = {}
+        kept_spaces = 0
         languages = {}
         with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as zout:
             seen_normalized = set()  # track normalized paths to skip duplicates
@@ -1252,12 +1274,6 @@ def repack(orig_docx, translated_doc_xml, output_docx,
                 elif norm_filename in aux_replacements:
                     data = aux_replacements[norm_filename]
 
-                elif norm_filename == 'word/settings.xml' and clean_track_revisions:
-                    content = zin.read(item.filename).decode('utf-8')
-                    content = re.sub(r'<w:trackRevisions[^/]*/>', '', content)
-                    content = re.sub(r'<w:trackRevisions[^>]*>[^<]*</w:trackRevisions>', '', content)
-                    data = content.encode('utf-8')
-
                 elif item.filename in rels_fixups:
                     data = rels_fixups[item.filename]
 
@@ -1272,12 +1288,16 @@ def repack(orig_docx, translated_doc_xml, output_docx,
                 # THE U+200B SCRUB (J1), on every prose part whatever its source —
                 # a part copied from the original carries the defect as surely.
                 if _is_prose_part(norm_filename):
+                    data, n_keep = _keep_edge_spaces(data)
+                    kept_spaces += n_keep
                     data, n_zw = _scrub_zwsp(data)
                     if n_zw:
                         scrubbed[norm_filename] = n_zw
                 zout.writestr(new_item, data)
         for _part, _n in sorted(scrubbed.items()):
             print(f"  U+200B scrubbed: {_n} from {_part}")
+        if kept_spaces:
+            print(f"  Edge spaces kept for Word: {kept_spaces} text element(s) marked xml:space=\"preserve\"")
         for _part, (_found, _changed) in sorted(languages.items()):
             if _found is None:
                 print(f"  WARNING: document language NOT SET in {_part}: its root is not "
@@ -1398,8 +1418,6 @@ if __name__ == '__main__':
                              'named here is copied byte-for-byte from the original and the '
                              'part would ship in the source language. To keep it as it is, '
                              'pass the original part: an explicit decision, not a bypass.')
-    parser.add_argument('--no-clean-track-revisions', action='store_true',
-                        help='Do not remove trackRevisions from settings.xml')
     parser.add_argument('--paragraphs', default=None,
                         help='REQUIRED. Path to paragraphs.json. Enables the '
                              'auto-run of validate_apply.py --strict pre-bundle '
@@ -1419,7 +1437,6 @@ if __name__ == '__main__':
            translated_footnotes_xml=args.footnotes,
            translated_endnotes_xml=args.endnotes,
            translated_glossary_xml=args.glossary,
-           clean_track_revisions=not args.no_clean_track_revisions,
            paragraphs_json=args.paragraphs,
            variant=args.variant)
 

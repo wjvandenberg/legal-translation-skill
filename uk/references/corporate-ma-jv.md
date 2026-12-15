@@ -447,7 +447,7 @@ In civil-law jurisdictions, the same source-language word frequently covers both
 | revocation of the power of attorney | Withdrawal of the POA by the principal | "cancellation of mandate" |
 | notice of revocation | Formal notice that the POA has been revoked | — |
 | renunciation by the attorney | The attorney's act of declining or relinquishing the authority | "resignation of mandate" |
-| lapse / expiry | Automatic termination on a specified date or event | — |
+| lapse / expiry (UK default) / expiration (US) | Automatic termination on a specified date or event | — |
 | termination on death or incapacity | Automatic termination of an ordinary POA on death or incapacity of the principal | — |
 | good-faith protection of third parties | Statutory protection of third parties dealing with an attorney unaware of revocation | — |
 

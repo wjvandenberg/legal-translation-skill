@@ -242,7 +242,7 @@ This file grows over time as new translations are performed.
 | produzione documentale | exhibit (both variants; document adduced as evidence) |
 | Consulenza Tecnica d'Ufficio (CTU) / perizia | expert opinion / expertise (court-appointed expert; CTU is the Italian court-appointed expert witness) |
 | scaduto | expired / matured |
-| decorso | expiry / lapse of time |
+| decorso | expiry (UK default) / expiration (US) / lapse of time |
 | espresso | express (as opposed to implied) |
 | dilazione / proroga | extension (of a time limit) |
 | estorsione | extortion |
@@ -343,7 +343,7 @@ This file grows over time as new translations are performed.
 | matrimonio | marriage |
 | essenziale | material / substantial (contractual term) |
 | clausola essenziale / clausola accessoria | material clause / ancillary clause |
-| scadenza | maturity / due date / expiration |
+| scadenza | maturity / due date / expiry (UK default) / expiration (US) |
 | Sindaco | Mayor |
 | mezzi di prova | means of evidence |
 | mediazione | mediation |

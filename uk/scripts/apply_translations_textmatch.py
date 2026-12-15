@@ -882,6 +882,68 @@ def _rebase_spans(spans, lead):
         out.append(s)
     return out
 
+def _source_edge_tabs(orig_p):
+    """SUB-STEP 3.15 (register F50): (leading, trailing) rendered tabs of the source paragraph, outside all its text."""
+    kinds = [k for k, s in _atoms_with_text(orig_p) if k != 'text' or s.strip()]
+    if 'text' not in kinds:
+        return 0, 0
+    a, b = kinds.index('text'), len(kinds) - 1 - kinds[::-1].index('text')
+    return kinds[:a].count('tab'), kinds[b + 1:].count('tab')
+
+
+def _without_edge_tabs(en_text, segments, lead, trail):
+    """SUB-STEP 3.15: the English and its spans without the tabs authored at an edge where the SOURCE has its own.
+    The source's stay where they are, with their own properties, so one authored beside them was a second tab -
+    and the operator cannot see from the notes which edge has one. An edge the source leaves bare is untouched."""
+    n = len(en_text) - len(en_text.lstrip('\t ')) if lead and en_text.lstrip(' ').startswith('\t') else 0
+    if n:
+        en_text, segments = en_text[n:], _rebase_spans(segments, n)
+    if trail and en_text.rstrip(' ').endswith('\t'):
+        en_text = en_text.rstrip('\t ')
+        segments = [dict(s, start=min(s.get('start', 0), len(en_text)), end=min(s.get('end', len(en_text)), len(en_text)))
+                    if isinstance(s, dict) else s for s in segments]
+    return en_text, segments
+
+
+def _tab_groups(orig_p, elements):
+    """SUB-STEP 3.15 (register A28): a tracked-change segment's text elements, in the groups the source's own rendered
+    tabs part them into, and whether a tab stands straight before the first and straight after the last."""
+    mine, groups, tab_seen, before, after = {id(e) for e in elements}, [], False, False, False
+    for el in orig_p.iter():
+        if el.tag in (f'{W}t', f'{W}delText'):
+            if id(el) in mine:
+                if not groups:
+                    groups, before = [[el]], tab_seen
+                elif tab_seen:
+                    groups.append([el])
+                else:
+                    groups[-1].append(el)
+                after = False
+            tab_seen = False
+        elif el.tag == f'{W}tab' and el.get(f'{W}val') is None and el.get(f'{W}pos') is None:
+            tab_seen = True
+            after = bool(groups)
+    return groups, before, after
+
+
+def _literal_tabs_to_elements(orig_p):
+    """SUB-STEP 3.15: a tab character left inside a w:t or w:delText becomes a w:tab beside it, never literal text."""
+    for run in orig_p.iter(f'{W}r'):
+        for el in [c for c in run if c.tag in (f'{W}t', f'{W}delText') and '\t' in (c.text or '')]:
+            at = list(run).index(el)
+            run.remove(el)
+            for k, piece in enumerate(el.text.split('\t')):
+                if k:
+                    run.insert(at, ET.Element(f'{W}tab'))
+                    at += 1
+                if piece:
+                    new = ET.Element(el.tag)
+                    new.text = piece
+                    new.set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
+                    run.insert(at, new)
+                    at += 1
+
+
 def apply_trackchanges_inplace(orig_p, en_text, it_text,
                                en_deleted=None, it_deleted=None,
                                en_segments=None,
@@ -1106,6 +1168,29 @@ def apply_trackchanges_inplace(orig_p, en_text, it_text,
                     continue
                 if en_seg['en'] != '':
                     en_seg_text = en_seg['en']
+                    if '\t' in en_seg_text:
+                        # SUB-STEP 3.15 (register A28): a tab on this path was written as a literal character while
+                        # the source's own tab stayed in place. The source's tabs are the positions: the English is
+                        # parted at its tabs and each part goes to the text the source's tabs part.
+                        groups, tab_before, tab_after = _tab_groups(orig_p, xml_seg['elements'])
+                        if tab_before and en_seg_text.startswith('\t'):
+                            en_seg_text = en_seg_text[1:]
+                        if tab_after and en_seg_text.endswith('\t'):
+                            en_seg_text = en_seg_text[:-1]
+                        parts = en_seg_text.split('\t')
+                        if len(parts) > 1 and len(parts) == len(groups):
+                            for part, group in zip(parts, groups):
+                                if part:
+                                    distribute_text_across_elements(group, part,
+                                                                    preserve_source_boundary_whitespace=False)
+                                else:
+                                    for el in group:
+                                        el.text = ''
+                            applied = True
+                            continue
+                        if len(parts) > 1 and len(groups) > 1:
+                            print(f"    NOTE: tracked-change paragraph idx {idx}: en authors {len(parts) - 1} tab(s) in "
+                                  f"a segment whose source has {len(groups) - 1} - check the tabs on the page")
                     distribute_text_across_elements(
                         xml_seg['elements'], en_seg_text,
                         prev_boundary_has_ws=_boundary_ws(seg_i, True),
@@ -1231,6 +1316,7 @@ def apply_trackchanges_inplace(orig_p, en_text, it_text,
     # text gave a reading a space its segments never declared, and took
     # every comment anchor and bookmark inside it along (A26, A27).
     _collapse_orthographic_tc_pairs(orig_p)
+    _literal_tabs_to_elements(orig_p)
 
     return True
 
@@ -2061,6 +2147,110 @@ def _holds_text_bearing_run(el):
     return False
 
 
+# PHASE 3, SUB-STEPS 3.13 AND 3.14 - THE PLACE OF A LINK, A COMMENT AND A FOOTNOTE MARK (registers A8, A29, A1).
+# All of a paragraph's English goes in at its first text, so a link in mid-sentence was emptied and dropped, a
+# comment's range closed behind the words it questions, and a footnote's mark slid to the paragraph's end. Where
+# the operator's spans name the source runs they translate (`source_run`), the place is known: the link goes back
+# round its own span, and each mark beside the span of the run it stood beside. Where none does, the paragraph is
+# built as before (the ruling of 2026-09-01: a mark is kept wherever it lands) and the delivered check names it.
+_RANGE_MARKS = ('commentRangeStart', 'commentRangeEnd')
+_REFERENCE_MARKS = ('commentReference', 'footnoteReference', 'endnoteReference')
+
+
+def _source_anchors(orig_p):
+    """(marks, links) of the source paragraph, read before the rebuild. marks: (name, w:id, the listed run before it
+    or None, the listed run after it or None), for those standing directly in the paragraph or in one of its runs;
+    links: (a copy of each w:hyperlink emptied of children, the listed runs inside it), only where the link holds
+    nothing but text runs. Runs are counted as extraction lists them in `runs`."""
+    listed = {id(r): k for k, (r, _t) in enumerate(_source_runs_listed(orig_p))}
+    marks, links, seen = [], [], None
+    for child in orig_p:
+        name = _local(child.tag)
+        runs = [listed[id(r)] for r in child.iter(f'{W}r') if id(r) in listed]
+        if name in _RANGE_MARKS:
+            marks.append([name, child.get(f'{W}id'), seen, None])
+        elif name == 'r':
+            if runs:
+                for m in marks:
+                    m[3] = runs[0] if m[3] is None else m[3]
+            for el in child:
+                if _local(el.tag) in _REFERENCE_MARKS:
+                    marks.append([_local(el.tag), el.get(f'{W}id'), runs[-1] if runs else seen, None])
+        elif runs:
+            for m in marks:
+                m[3] = runs[0] if m[3] is None else m[3]
+            if name == 'hyperlink' and all(
+                    c.tag == f'{W}r' and all(_local(x.tag) in ('rPr', 't') for x in c) for c in child):
+                shell = ET.Element(child.tag, dict(child.attrib))
+                links.append((shell, set(runs)))
+        if runs:
+            seen = runs[-1]
+    return [tuple(m) for m in marks], links
+
+
+def _place_anchors(orig_p, anchors, by_run):
+    """Put the links and marks `_source_anchors` read back at their own English. `by_run` is {listed run: the new runs
+    of the spans naming it}. Only new runs standing directly in the paragraph are used. Returns how many moved."""
+    marks, links = anchors
+    here = list(orig_p)
+    by_run = {k: [r for r in rs if r in here] for k, rs in by_run.items()}
+    by_run = {k: rs for k, rs in by_run.items() if rs}
+    moved = 0
+    for shell, runs in links:
+        mine = [r for k in sorted(runs) for r in by_run.get(k, ())]
+        kids = list(orig_p)
+        at = sorted(kids.index(r) for r in mine)
+        # the source link itself still there (it held the paragraph's first text), or its spans apart: as built
+        if not at or at != list(range(at[0], at[0] + len(at))) \
+                or any(c.tag == shell.tag and dict(c.attrib) == dict(shell.attrib) for c in kids):
+            continue
+        for pos in at:
+            orig_p.remove(kids[pos])
+            shell.append(kids[pos])
+        orig_p.insert(at[0], shell)
+        moved += 1
+
+    def top(run):
+        return next((k for k, c in enumerate(orig_p) if c is run or any(x is run for x in c)), None)
+
+    def find(name, mark_id):
+        for k, c in enumerate(orig_p):
+            if name in _RANGE_MARKS:
+                if c.tag == f'{W}{name}' and c.get(f'{W}id') == mark_id:
+                    return k, c
+            elif c.tag == f'{W}r' and any(x.tag == f'{W}{name}' and x.get(f'{W}id') == mark_id for x in c) \
+                    and not _run_is_text_bearing(c):
+                return k, c
+        return None, None
+
+    ends = {i: b for n, i, b, _a in marks if n == 'commentRangeEnd'}
+    starts = {i: a for n, i, _b, a in marks if n == 'commentRangeStart'}
+    tail = {}
+    for name, mark_id, before, after in marks:
+        if name == 'commentRangeStart':
+            ready = after in by_run and ends.get(mark_id) in by_run and after <= ends[mark_id]
+            run = by_run[after][0] if ready else None
+        elif name == 'commentRangeEnd':
+            ready = before in by_run and starts.get(mark_id) in by_run and starts[mark_id] <= before
+            run = by_run[before][-1] if ready else None
+        else:
+            run = by_run[before][-1] if before in by_run else None
+        if run is None:
+            continue
+        _k, el = find(name, mark_id)
+        if el is None:
+            continue
+        orig_p.remove(el)
+        if name == 'commentRangeStart':
+            orig_p.insert(top(run), el)
+        else:                                   # several marks after one run keep the source's order
+            last = tail.get(id(run), run)
+            orig_p.insert(next(k for k, c in enumerate(orig_p) if c is last or any(x is last for x in c)) + 1, el)
+            tail[id(run)] = el
+        moved += 1
+    return moved
+
+
 def _refuse_unlisted_containers(orig_p, idx):
     """FAIL LOUDLY on a container nothing has listed, and ONLY where text would be stranded.
 
@@ -2506,6 +2696,7 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
     toc_placed = 0
     toc_declined = 0
     toc_authored = 0  # declined, but `en` carries the operator's own tabs (register G16)
+    anchors_placed = 0
     tab_props_carried = 0
     tab_counts_differ = 0
 
@@ -2679,6 +2870,8 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
         # where a between-text tab is put back at all. `_toc_tab_offsets` proves both
         # boundaries against the source or returns None, in which case nothing happens here
         # and clause 2's limit drops the tab exactly as before.
+        # SUB-STEP 3.15 (register F50): an edge tab the source has is the source's, authored or not.
+        en_text, segments = _without_edge_tabs(en_text, segments, *_source_edge_tabs(orig_p))
         toc_at = _toc_tab_offsets(orig_p, en_text)
         if toc_at is not None:
             en_text, segments = _insert_separators(en_text, segments, toc_at)
@@ -2774,8 +2967,10 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
         # Build the English runs FIRST. Clause 3 cannot decide which source tabs
         # are redundant until it knows whether the operator authored any.
         new_runs = []
+        runs_of = {}    # sub-steps 3.13 and 3.14: {a named source run: the new runs of the spans naming it}
         authored_tab = False
         for seg in segments:
+            first_new = len(new_runs)
             start = seg.get('start', 0)
             end = seg.get('end', len(en_text))
             seg_text = en_text[start:end]
@@ -2823,6 +3018,8 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
             else:
                 new_runs.append(make_run_et(
                     seg_text, seg_rpr, bold=bold, italic=italic, given=seg_given))
+            if isinstance(key, int) and not isinstance(key, bool) and keyed.get(key) is not None:
+                runs_of.setdefault(key, []).extend(new_runs[first_new:])
 
         # PHASE 3, SUB-STEP 3.2 (A5): a glyph the English opens on keeps its own run, in its symbol face.
         _keep_leading_glyph(orig_p, new_runs)
@@ -2910,9 +3107,10 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
                             # are replacing is provably redundant. Narrow on
                             # purpose: it fires only when a tab was authored, and
                             # only for runs being rebuilt.
-                            before = [c for c in before if c.tag != f'{W}tab']
+                            # Sub-step 3.15: an edge tab, outside all the text, stays (F50).
+                            before = [c for c in before if c.tag != f'{W}tab' or (is_target and i == first_txt)]
                             mid = [c for c in mid if c.tag != f'{W}tab']
-                            after = [c for c in after if c.tag != f'{W}tab']
+                            after = [c for c in after if c.tag != f'{W}tab' or (is_target and i == last_txt)]
                         # A POINTER IS NEVER DROPPED, WHEREVER IT SAT. A footnoteReference or
                         # a commentReference in `mid` still belongs in the paragraph, because
                         # it works from anywhere in it — so only POSITION-CRITICAL children
@@ -3011,6 +3209,7 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
                 container.append(child)
             return slot
 
+        source_anchors = _source_anchors(orig_p) if runs_of else None
         para_slot = _rebuild_container(orig_p)
 
         # Where the English goes: inside the hyperlink that held the first text,
@@ -3025,6 +3224,8 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
             holder, at = orig_p, len(orig_p)
         for offset, new_run in enumerate(new_runs):
             holder.insert(at + offset, new_run)
+        if source_anchors is not None:
+            anchors_placed += _place_anchors(orig_p, source_anchors, runs_of)
 
         changes += 1
 
@@ -3044,6 +3245,8 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
               f"{toc_declined - toc_authored} author none, so theirs are dropped)")
     # SUB-STEP 18.5 (b): how many authored tabs took their source tab's run properties, and on how many
     # paragraphs the between-text counts differed, so the authored tabs were built bare, as before.
+    if anchors_placed:
+        print(f"  Links and marks put back at the words of their source run: {anchors_placed}")
     if tab_props_carried or tab_counts_differ:
         print(f"  Authored tabs: {tab_props_carried} given their source tab's run properties; "
               f"{tab_counts_differ} paragraph(s) where the tab counts differ, built as before")

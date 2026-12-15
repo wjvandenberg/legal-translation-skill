@@ -3,19 +3,19 @@
  "_what": "Files that DELIBERATELY differ from the rev44 publication archives. Branch 0 committed both trees unmodified so that every later change would be readable against a provable original; this is the register of those changes.",
  "_why_a_list_and_not_a_switch": "Deleting the byte comparison once the trees legitimately changed would have thrown the guarantee away to avoid the paperwork. Naming each divergence keeps it: anything NOT in this list is still an unexplained change and still fails.",
  "_on_changed_by": "changed_by is the branch for a change not yet merged, and the squash-merge commit once it is. A branch author cannot know its own merge hash, and inventing one would be worse than naming the branch.",
- "count": 243,
+ "count": 250,
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.10-spaces",
-   "commit_subject": "Sub-step 3.10 - apply adds no space the English did not declare, and drops no anchor or formatting with a small change (registers A26, A27, A30)",
-   "sha256_now": "91431fe85fd76e8342bf466b8175361277eb9ec3f416a96d660dd3e46ac765a2"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "bbbefb4b975d96127f1d6ec576412242184cf8f2da90dbb36109cc2068b64137"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.10-spaces",
-   "commit_subject": "Sub-step 3.10 - apply adds no space the English did not declare, and drops no anchor or formatting with a small change (registers A26, A27, A30)",
-   "sha256_now": "37ea229e32d7f27e08e5a1ba7e5af4f558e4a08bb0d060fef65febe4dfa37127"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "043d27ddb6661c125a440cd3875ceab800de14d8b9fac11c4e13c177ce4c6c14"
   },
   "uk/SKILL.md": {
    "changed_by": "phase3-3.8-coverage",
@@ -23,9 +23,9 @@
    "sha256_now": "0c26218c76e6338d5778115aa024103bbc71150580ff8e8045fe51e9e4095e99"
   },
   "uk/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-3.10-spaces",
-   "commit_subject": "Sub-step 3.10 - apply adds no space the English did not declare, and drops no anchor or formatting with a small change (registers A26, A27, A30)",
-   "sha256_now": "349be0f488cefce4278a12d3bcff3e57ac0fc9c82719eeecdc53e02b2c815788"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "6657bbe56aede911d2a321ebee457f6abe8ad7d536e765420e6eec0ac7a3c7de"
   },
   "uk/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -38,19 +38,19 @@
    "sha256_now": "682a19e6ff8beb91bf464a49298948a4d98dd574b2b02044ff781e79a5cc2077"
   },
   "uk/scripts/post_process.py": {
-   "changed_by": "build/20-4-scripts-one-text",
-   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
-   "sha256_now": "46a95665a2f8baf56fdf616553a7dbd332f32882d7560ffb0db712448187ad84"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "edcfb7b2cddfabbd9b201ec28ebd8b02ef72fede9c4af30d4d7226cfcc52327e"
   },
   "uk/scripts/quality_check.py": {
-   "changed_by": "phase3-3.9-source-doubling",
-   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
-   "sha256_now": "5ef88f3d5e9172b4aca0f9530bd17b5249ccf9b958b8cda8e3d127ac0f2ecdba"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "b2a4a6b3daa246fc1dbd7bf17e8555d372bcfb20ae50e99c29c5a3fbb27c146f"
   },
   "uk/scripts/repack_docx.py": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "903255ead99cb75bf9baef02ba7ed8cb247b5aae1ad8197ee564cb0e6267ae69"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "cbcb80e9dc122ba586967fff764fc5161d67827a9aac94a4542ebd46b7c28f8f"
   },
   "uk/scripts/source_language_markers.py": {
    "changed_by": "feature/step14-9-7-language-widenings",
@@ -63,9 +63,9 @@
    "sha256_now": "e14e4d2077f760c79d9e5fe7c8a57d78ccf0f449d9cc7ec1867c770f9046f3c9"
   },
   "uk/scripts/translate_headers_footers.py": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "0b816b532eabc52be5729f247d6f23af0c3d422ee1fbf18f333903dc2d3ab948"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "36c4a7e684fa5485f6c2aade60571fd12433e24eca3cf941f75e82f105d2df80"
   },
   "uk/scripts/translate_numbering.py": {
    "changed_by": "phase3-3.27-noise-and-data",
@@ -73,9 +73,9 @@
    "sha256_now": "b195da71815acc353dee655208840f83344339afd477d95832e1a9c617eaf07b"
   },
   "uk/scripts/validate_apply.py": {
-   "changed_by": "phase3-3.19-completeness-fields",
-   "commit_subject": "Sub-step 3.19 - the completeness check reads a footer's page number as the capture writes it, and joins a note's fragments (register G18, F54)",
-   "sha256_now": "96a1ec3b33b3b78d29ace799bc876947d905b05529d0c5101d0fc4037567e013"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "671e3a3ea1e385b2676b5cb05033037a8122e82f6d00b139b5f02e7ed75f8d08"
   },
   "uk/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",
@@ -103,19 +103,19 @@
    "sha256_now": "c0f23d6887670e80f20c900cf20e5e916e14604235a2885ab811b29e606e491f"
   },
   "uk/skill-docs/06-postprocess-and-reorder.md": {
-   "changed_by": "phase3-3.10-spaces",
-   "commit_subject": "Sub-step 3.10 - apply adds no space the English did not declare, and drops no anchor or formatting with a small change (registers A26, A27, A30)",
-   "sha256_now": "ff5683321886d6df49549df5d289ca98ac0ca91c026b5608ded0c0a129282004"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "277ad9aaca51cd5b9857811d911b0bc7888b5de8a4970d93d75b253fe6a7e9ff"
   },
   "uk/skill-docs/08-aux-and-quality.md": {
-   "changed_by": "phase3-3.9-source-doubling",
-   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
-   "sha256_now": "b95996e90301dd8c2c967c2b23cf9ce1dc0271c4f2ea13de9e50952828402570"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "96a8dd0917b2b32d82442687daaba635bd458363f41b5550095e8954a2a466d2"
   },
   "uk/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "phase3-3.9-source-doubling",
-   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
-   "sha256_now": "d8ca9d37af39a02f9aa56b302729005fea8ace3a5cd4ea452546caf21d478807"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "00f5ccff346328396e615b6cee0e5fcd4fc4634fb1a6580fbe9132dfc1e027d5"
   },
   "us/SKILL.md": {
    "changed_by": "phase3-3.8-coverage",
@@ -123,9 +123,9 @@
    "sha256_now": "9cc0a82b9ecb81e0673886a86e4f0be6d24aa0b82200cd6a21e935cc5bc7100a"
   },
   "us/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-3.10-spaces",
-   "commit_subject": "Sub-step 3.10 - apply adds no space the English did not declare, and drops no anchor or formatting with a small change (registers A26, A27, A30)",
-   "sha256_now": "2b463f6ba7bc4ff187697616882d21eee4db3207b23157082de0ee79c883fb8e"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "5c3ddf25ecc2604774f446f2ec9725c550a18c6551d13ac8699fd2c9779c3976"
   },
   "us/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -138,19 +138,19 @@
    "sha256_now": "05827e31039d0c4266bf0a5fb0f05f1304c3c1d5955fd584fb9689f5d045c460"
   },
   "us/scripts/post_process.py": {
-   "changed_by": "build/20-4-scripts-one-text",
-   "commit_subject": "Sub-step 20.4 - the six scripts one program text in both trees, the variant an argument",
-   "sha256_now": "19dcd1f5a7946c37b3d8fc69a42651dda925d1ec572cd5c473247bb5617d7c1a"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "224279d0f5db768f8c4b2bf80506b5c8416906bd1a19de79426efb089418000c"
   },
   "us/scripts/quality_check.py": {
-   "changed_by": "phase3-3.9-source-doubling",
-   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
-   "sha256_now": "8cdd4aed44ee5b7b63d95062e2d7a2a44d67350bbbd7150e3a28682915514344"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "ce0dd03652e58506ee61ffbcb879df252682c03bacfe8c4c87567ce3d6fe4a46"
   },
   "us/scripts/repack_docx.py": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "e9a22fac3ee8573fb07981257306e0967a5c3f0de528281092a2ce44208edb14"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "9ab8eb235b9275c123ded2fcac4bf12432e68341d685b5f21566a4fe8443af26"
   },
   "us/scripts/source_language_markers.py": {
    "changed_by": "feature/step14-9-7-language-widenings",
@@ -163,9 +163,9 @@
    "sha256_now": "a1196c8cc0e2b7400dc3facd1a0daf0fef8f792b983b3c42d72e042689aa264a"
   },
   "us/scripts/translate_headers_footers.py": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "43879dc9ab9c84caa84d4a561f04b84f6df6b649a0ba02ba327fda9876b826a3"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "608d29e1085104d79414a195d730dc59fccdfb89de435299d2bb8ba434f587dc"
   },
   "us/scripts/translate_numbering.py": {
    "changed_by": "phase3-3.27-noise-and-data",
@@ -173,9 +173,9 @@
    "sha256_now": "b195da71815acc353dee655208840f83344339afd477d95832e1a9c617eaf07b"
   },
   "us/scripts/validate_apply.py": {
-   "changed_by": "phase3-3.19-completeness-fields",
-   "commit_subject": "Sub-step 3.19 - the completeness check reads a footer's page number as the capture writes it, and joins a note's fragments (register G18, F54)",
-   "sha256_now": "e2aacad226a1021dabe491b753cba4ce2193aa29bc886258659bd11426bf227b"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "32e8a063a75cb283178348faeea1e03bf1a7f0c6e3000e57c02e5ae02273ce59"
   },
   "us/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",
@@ -203,19 +203,19 @@
    "sha256_now": "c0f23d6887670e80f20c900cf20e5e916e14604235a2885ab811b29e606e491f"
   },
   "us/skill-docs/06-postprocess-and-reorder.md": {
-   "changed_by": "phase3-3.10-spaces",
-   "commit_subject": "Sub-step 3.10 - apply adds no space the English did not declare, and drops no anchor or formatting with a small change (registers A26, A27, A30)",
-   "sha256_now": "2ae6f278d0315babe7b0272334edd56c9ea8255b1eda795ddb6574d738f00450"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "c348ba49678fea1f1b834f55750c26c27237047bb1a471aa926add87263fef1e"
   },
   "us/skill-docs/08-aux-and-quality.md": {
-   "changed_by": "phase3-3.9-source-doubling",
-   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
-   "sha256_now": "9321e21e3952907e779dffb519d658bc5c23f652477c3124470863a2f2f17026"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "8bbac47977499f585f643c6a21c12ef163fa15c227bafeaff3257e4321a8ea49"
   },
   "us/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "phase3-3.9-source-doubling",
-   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
-   "sha256_now": "55646584c6012a381bd838bde912a87d099c8343610fcc25bbbdcb7a8ccece8a"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "bbad280208c34de435acc1308b4eba101255796780d01bec14833e6318e9075c"
   },
   "uk/scripts/validate_en_runs.py": {
    "changed_by": "feature/step17-formatting-part3",
@@ -243,9 +243,9 @@
    "sha256_now": "4d9c2a883f53d8fbe48c1ac6acb8027ab01a79544f5bbd5d8013c8b879f204f5"
   },
   "uk/skill-docs/04-translate.md": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "19e17a19288b51367b21f1e8e7e9618a8d268bbb32b6a3c2e13f67b32116dd4b"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "8caf711765977f36c4ca59d49d512de719c77c57a80c672447cf53587cae3854"
   },
   "us/scripts/coalesce_fragmented_tcs.py": {
    "changed_by": "build/20-4-scripts-one-text",
@@ -263,9 +263,9 @@
    "sha256_now": "f2d0c1a48fed1a002194cdbda789ebd6af9da25dd22d9394947aebde71ff6e9d"
   },
   "us/skill-docs/04-translate.md": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "6eec3ce4645595b87bf30259f440b1653314d28cf9c3d8e80ffe48d1ad23deea"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "991822e4c7c9c320d6ebf294f5f299ef5efbfb231562f1c2c95417c627c314ea"
   },
   "uk/scripts/translate_comments.py": {
    "changed_by": "phase3-3.25-instructions",
@@ -298,14 +298,14 @@
    "sha256_now": "e8dd91e2d4b4dd8dfd64efd26ae4b9aaebe365d191c92ac6dff7bf0eb525f344"
   },
   "uk/scripts/lexicon_compliance.py": {
-   "changed_by": "phase3-3.4-legislation",
-   "commit_subject": "Sub-step 3.4 - the legislation tail reads the post-positive and range forms (register G12)",
-   "sha256_now": "427df1d7aa14b81689527a95c9223764f8bd57c563fa2e34200b4a77046b5c66"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "a7592ee1467d55e3f764c01ce9ca39f6de0f28077d4ebc69a4b533d5b9cd5ef4"
   },
   "us/scripts/lexicon_compliance.py": {
-   "changed_by": "phase3-3.4-legislation",
-   "commit_subject": "Sub-step 3.4 - the legislation tail reads the post-positive and range forms (register G12)",
-   "sha256_now": "1c34b833078c398848561a9934984dbc4d688a38e02cdb40fcb73af80530cb86"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "701044d6f571ac66566cdcecd3c651dfd74046af25b0acdaf0b29cc0b7371371"
   },
   "uk/scripts/validate_reject_all.py": {
    "changed_by": "phase3-3.27-noise-and-data",
@@ -328,9 +328,9 @@
    "sha256_now": "69767c727c806f8dfae1df97be796f7d3d9248cca13a4db0e8583343633caa8e"
   },
   "uk/references/general-legal.md": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "deef6800fd87df9175fa8becd6592ca0c12069c2eef3ca5ab4adfba0f17e82c9"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "43951fc05d3d157c3a2782d7e3ebf8d4e502b9e2d265f8a34672686c26286d3b"
   },
   "uk/sub-lexicons/dutch-general-legal.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -338,9 +338,9 @@
    "sha256_now": "c7038e45c309354d8077a1ee93069fc11c28f7555fab57b783d3d4c98a61bb29"
   },
   "us/references/general-legal.md": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "46466831b4d8fde0f37d4c779e7e34b1d0342da4b8fa2e54908902a0a384c834"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "1d3b19403c4ad55c2b3b77667461caf7322bc0078a764a899059097d40513b0b"
   },
   "us/sub-lexicons/dutch-general-legal.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -368,9 +368,9 @@
    "sha256_now": "724c91099411842d05faa0db4ffabf3bd2e3d2500bf5c47461556e2f65c2c249"
   },
   "uk/sub-lexicons/spanish-general-legal.md": {
-   "changed_by": "build/20-7-sub-lexicons",
-   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
-   "sha256_now": "6227d92140f0568481e9f5fe1caa698fec46e5417ee23ce48db6be57dba52138"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "4a9320f30c1446c340f9b6fa71dd61598ef080d852b977e2898519c0f37ed1cf"
   },
   "us/references/energy-infrastructure.md": {
    "changed_by": "phase3-3.27-noise-and-data",
@@ -388,9 +388,9 @@
    "sha256_now": "9f5f41085b7accb6973d6a2cf6cf0fc133377c475505538593bc6f9f5609c759"
   },
   "us/sub-lexicons/spanish-general-legal.md": {
-   "changed_by": "build/20-7-sub-lexicons",
-   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
-   "sha256_now": "4b7a3c5d631a285b75ca7b073615f11bb7b56ef344f92cc28adbe3207e90c9fc"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "98c2e1a638f0eceb78a092a2a014256d24b559d3c56f7303bc848a7c832fd94c"
   },
   "uk/sub-lexicons/italian-energy-infrastructure.md": {
    "changed_by": "feature/step19-3",
@@ -403,14 +403,14 @@
    "sha256_now": "46922567c36b93ec27c70c201dd0db00a56ed3eaf8e8650491b8a4676a100797"
   },
   "uk/sub-lexicons/italian-general-legal.md": {
-   "changed_by": "build/20-7-sub-lexicons",
-   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
-   "sha256_now": "9c5f5c5bfa6177513f77e9a69f2c1fe4dc736d99f758d72780fddef60c0f062b"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "a13016472aaa241c41c46193f79afceb2ce02dfa515b71a89884ed767fe88e23"
   },
   "us/sub-lexicons/italian-general-legal.md": {
-   "changed_by": "build/20-7-sub-lexicons",
-   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
-   "sha256_now": "4dca26e38b2ef1a4ddd9d2fc67e89bf0b9aac7a4818ac0b6e55a73540ef05e16"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "941a7973f0e3c825f0aec4bd91eedbcbd033550a53ed4cc3f26dd0c3db93be49"
   },
   "uk/references/consumer-retail.md": {
    "changed_by": "build/22-4-lexicon-cells",
@@ -418,9 +418,9 @@
    "sha256_now": "0061f1f60296bd1a732d58482c4783537c0b6081694b2c01c70606aeac7a4807"
   },
   "uk/references/corporate-ma-jv.md": {
-   "changed_by": "build/20-6-references",
-   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
-   "sha256_now": "c0e41d0718d91e3dc79ae7a80afa18264255675af80931a0d99ce3a7bae4013c"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "98c0024308cbe0cede5c0764ec13c2c91846a13449ebe32814872d631f1d170d"
   },
   "uk/references/employment.md": {
    "changed_by": "build/20-6-references",
@@ -463,14 +463,14 @@
    "sha256_now": "cfc6f1c5238722390b8aaed34d2332a54ff0f8856b13ba171cfe18fb69f0c5a4"
   },
   "uk/references/transport-and-insurance.md": {
-   "changed_by": "build/22-4-lexicon-cells",
-   "commit_subject": "Sub-step 22.4 - the lexicon cells lawve.ai reads as access requests or a jailbreak name reworded, meaning and source terms kept",
-   "sha256_now": "fab6b3c5dcfb3e3d484e344518ae2f5112e781563c59ba9da25fdb39a0777e51"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "fe6b69de061a012c0f3b6c30a30ab485685b1dc035aa427d21ded7e2bad3cb75"
   },
   "us/references/corporate-ma-jv.md": {
-   "changed_by": "build/20-6-references",
-   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
-   "sha256_now": "9e5f9d29c82dde5fc2e3d4d34fed5d29b9d343acdbc51b7fb2060884bf63f14e"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "622abee1dba21cf5655cc4809d832cb2620217fec1348c7f2c194a3443fbbaba"
   },
   "us/references/finance-banking.md": {
    "changed_by": "build/20-6-references",
@@ -488,14 +488,14 @@
    "sha256_now": "ca1dcd324d2244a11ce967291f3b514787af77c2782c04f773c405d72b43e3dd"
   },
   "us/references/ndas-service-agreements.md": {
-   "changed_by": "build/20-6-references",
-   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
-   "sha256_now": "4f0353e829e127668e95c1cde879f699f4714477537e48e012c7a6be613ba0f5"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "68479236be8fb9dffe6aa16f09f6bc9ed46a7feae8063e67bc4724c959e2738d"
   },
   "us/references/transport-and-insurance.md": {
-   "changed_by": "build/22-4-lexicon-cells",
-   "commit_subject": "Sub-step 22.4 - the lexicon cells lawve.ai reads as access requests or a jailbreak name reworded, meaning and source terms kept",
-   "sha256_now": "81a70f8a66bef40508bbc64f544c3375e35182dbe9429f18f63191af34d0f660"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "314622742d95714a8ddac7d56810091399c0d821a4329fbbf33b91e0fcadce62"
   },
   "uk/sub-lexicons/chinese-corporate-ma-jv.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -523,9 +523,9 @@
    "sha256_now": "864c123223dfa79490a87b9dd1f7b3ac952e3e26be1c97871ba4cb89fc6c65f6"
   },
   "uk/sub-lexicons/chinese-ndas-service-agreements.md": {
-   "changed_by": "build/20-7-sub-lexicons",
-   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
-   "sha256_now": "6e686ee153df049578c5f2f6fdf35c57e83c2f458750f14b97bbe3d82145746b"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "2fc773acc0276ffc73493d65c657f709a97716a025eab5e7150652dc877b009b"
   },
   "uk/sub-lexicons/chinese-transport-and-insurance.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -793,9 +793,9 @@
    "sha256_now": "46e1ab88b0ec668ded52b5f61d81e466f8719771ce37183079131e9be76fabd3"
   },
   "uk/sub-lexicons/portuguese-general-legal.md": {
-   "changed_by": "build/20-7-sub-lexicons",
-   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
-   "sha256_now": "bc3e1ce2fa45f286b743cf9b0dd4b40a277672ae9d305ed2d0bcaac1cbc60566"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "31ee1baa2fce2f52fab7f7b4977d2d9a6e84c1f19ee34f18f06c9ab9d878b6a1"
   },
   "uk/sub-lexicons/portuguese-ip-it-technology.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -808,9 +808,9 @@
    "sha256_now": "5f34fe0e71ccfbd900f50f220709bf690d530931aeac1cfbdb41326e9509c073"
   },
   "uk/sub-lexicons/portuguese-ndas-service-agreements.md": {
-   "changed_by": "build/20-7-sub-lexicons",
-   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
-   "sha256_now": "4a891d2649937632cb5a6ef7c82ae7a424edcaa041d13eb06b72aa669057684e"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "478d059f46470b610e9ba7ceff6a3ef34517509ce33b900a98fc6a9f0508bd09"
   },
   "uk/sub-lexicons/portuguese-transport-and-insurance.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -878,9 +878,9 @@
    "sha256_now": "467c9274de11dddcd7fa5f4afcb0307907ef36aec5846686d34891213d5dd0ba"
   },
   "us/sub-lexicons/chinese-ndas-service-agreements.md": {
-   "changed_by": "build/20-7-sub-lexicons",
-   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
-   "sha256_now": "ce4d97576173246561fcefba97d9cf73794b9e9b9982919c6d0187a74658757a"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "7a99e94aa363cae00bc7c2b7d62adff0318d1c25272b00a3137bdf9e48100e9e"
   },
   "us/sub-lexicons/chinese-transport-and-insurance.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -903,9 +903,9 @@
    "sha256_now": "e052473b35da7dcb9eb44458f4e3bd9276a9a38794ea84848a528a7be44210f8"
   },
   "us/sub-lexicons/dutch-transport-and-insurance.md": {
-   "changed_by": "build/20-7-sub-lexicons",
-   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
-   "sha256_now": "414ef4b171a46848decfadc986b532aa45e689ee6090ae63ec4cccfd5b74a438"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "2bf544e37ae4356f5de47ce43da485818b36a2d0f3c7266ba3f508fc8f58fa1d"
   },
   "us/sub-lexicons/finnish-corporate-ma-jv.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -1133,9 +1133,9 @@
    "sha256_now": "4b2838c971eeb0dbeb623f22569cb19016485baf22f6ea05360c2aef6f5ce170"
   },
   "us/sub-lexicons/portuguese-general-legal.md": {
-   "changed_by": "build/20-7-sub-lexicons",
-   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
-   "sha256_now": "7b16c8bd3f58c765608905748ff82b2837ca0d09dab6c2f47f2bc9997ed6e3d1"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "2d8f92cb6aa1376e7c5b17c6cfdc14e976e5f351c864593b512d07ab52acf804"
   },
   "us/sub-lexicons/portuguese-ip-it-technology.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -1148,9 +1148,9 @@
    "sha256_now": "710e642f1dafc648cbbe80fb7cc642bde051b03c5030f6483704e0c494df7a20"
   },
   "us/sub-lexicons/portuguese-ndas-service-agreements.md": {
-   "changed_by": "build/20-7-sub-lexicons",
-   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
-   "sha256_now": "3df28c5b4626b154a25ac1baf15b41a5eec5f7914e5e7180ab7fd4c7da2a3814"
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "05d3a506d8b89314038dbc2c6408ff25f1addfb308390d530e7cd5110cc7e525"
   },
   "us/sub-lexicons/portuguese-transport-and-insurance.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -1221,6 +1221,41 @@
    "changed_by": "build/22-4-lexicon-cells",
    "commit_subject": "Sub-step 22.4 - the lexicon cells lawve.ai reads as access requests or a jailbreak name reworded, meaning and source terms kept",
    "sha256_now": "6241006a3c2870f7ee063f4cf361cbad14bcf96d518f17b9bb18fad8cd85bdcc"
+  },
+  "us/references/real-estate.md": {
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "9b4f9961190ede670cb9d7bd26af04507548e1357db16f018218f04b92f856ad"
+  },
+  "us/references/trading-capital-markets.md": {
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "a196ea5edd9c2eb1c6f833387ab2e4e9593175043ad2aa5c28d852f42b78b3ce"
+  },
+  "us/sub-lexicons/chinese-employment.md": {
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "5f6f813262c09f035408bd5f0aa880e74bb83aed6e76356e112132a568e382ac"
+  },
+  "us/sub-lexicons/dutch-consumer-retail.md": {
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "db80593b7150ae1ea74dffc94cbe3ba1bc45e474e2b3e66895db01e7da25e672"
+  },
+  "us/sub-lexicons/dutch-employment.md": {
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "4200cdbbe7d622a2d1ea438c4410aee7699c90ffd4b2bc79664675c7f3f5f1d2"
+  },
+  "us/sub-lexicons/german-consumer-retail.md": {
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "e65d1720a2373e7c583ded821388b0e6b5ff2947074a3c3ca27400c9dc127e5e"
+  },
+  "us/sub-lexicons/portuguese-employment.md": {
+   "changed_by": "phase3-combined-1",
+   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
+   "sha256_now": "4d5185a57fc2b386e7c23fc7b59f1c134f6e15c91df81ae1b33ee2894e9c8fe1"
   }
  }
 }

@@ -90,7 +90,7 @@ correct English equivalents.
 | resposta à nota de culpa | response to disciplinary charges |
 | decisão de despedimento | dismissal decision |
 | acordo de revogação / acordo de cessação | termination agreement / mutual termination agreement |
-| caducidade do contrato de trabalho | expiry of the employment contract |
+| caducidade do contrato de trabalho | expiration of the employment contract |
 | resolução pelo trabalhador | resignation with cause |
 | denúncia pelo trabalhador | resignation (without cause) |
 | compensação por despedimento | severance payment |

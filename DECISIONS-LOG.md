@@ -4167,3 +4167,43 @@ entry follows.**
 keep the numbers they were written with.
 
 **Where it is written:** `PLAN-3-cowork-test.md` sections 1 and 3; the charter's section 3.2.
+
+## 2026-12-15 (2), Wouter's rulings of the day — the reverse direction, the Friday plan, one merge and one integrator
+
+**Relayed by the conductor session, his words quoted.**
+
+1. **A NEW PHASE: English into any language** (asked about 08:22; by the question tool, the same morning: *"Publish it
+   first"*). It re-opens and reverses 2026-07-27's *no reverse skill*. Into-English is published without waiting for it; it
+   may start once into-English is near-final and follows as an update. It adds no script, step, lexicon or sub-lexicon. It is
+   **phase 5**, private run logging moving to **phase 6**. His rules: a document that is not in English still goes into
+   English by default; for an English one the user names the target language, and is asked if not; the UK/US conversion
+   keeps working. Non-English into non-English is out of scope, and the design must not rule it out. Its plan file comes
+   only after its own explore, with him. Entries above that say *phase 5* of run logging keep their words.
+2. **The script-patching rule stays before publication (rule 5a, sub-step 3.17): *"Keep it"*** — told that a reverse run
+   then stops and reports until phase 5, whose plan must therefore cover the terminology pass and the document's language
+   tag.
+3. **Away 10:35 to 12:15:** *"please continue without me, answering questions yourself and opening sessions yourself"* —
+   the recommended option, filed; publishing, gates, `README.md` and the grader not covered.
+4. **Step 3's numbering:** main's, as merged in #257 and #258, stands; a second list he approved crossed with it and is
+   withdrawn.
+5. **Checks per sub-step really short** (about 11:10): *"Please make the checks per sub-steps / hop really short"* — the
+   piece's own test and the suites of the changed functions, parity, the books, the three confidentiality controls; the
+   rest at the one full run.
+6. **E19 SKIPPED** (about 11:39): *"You can skip 3.25 - I like best efforts better"*. It replaces *"Yes, endeavours"*, item
+   4 of the entry above.
+7. **Step 20 closed, *"Close it"*; highlighting on tracked paragraphs, *"Add the repair"* (3.29); US wording, *"Correct
+   both"* (3.30)** (question tool, about 12:35). The one full run and the close become 3.31.
+8. **A lost link or comment position** (about 12:45): *"Yes, try first"* — the operator names the words and re-runs once,
+   and discloses only if that fails; still no block on delivery. Built into 3.13 and 3.14.
+9. **THE FRIDAY PLAN** (about 13:00): *"Yes, go"*, on *"I need the skill ready by Friday"*. Tuesday and Wednesday the
+   repairs and, beside them, phase 4's tree changes; Thursday morning step 3's full run and new packages; Thursday
+   afternoon his three confirming runs; Friday 2026-12-18 publication, on his explicit OK. Phase 4 is cut to the start
+   check and the two release tools; renumbering the skill's steps and the website's conformity items come later. A fault
+   found on Thursday means publishing later, never with it. Both trees are full at 199 files, and phase 4 may not go over.
+10. **One merge** (about 13:40, *"Yes, one merge"*), then **one merge per hop for every session** (about 13:45), then, on
+    *"It seems a bit of a mess, all runs being restarted etc"* (about 14:55), **ONE INTEGRATOR**: the other sessions build
+    and hand over; one session regenerates the books, runs the one VERIFY and TEST, and merges everything in one pull
+    request. Each sub-step keeps its own red-first test; one that fails is taken out and the rest merge.
+
+**Where it is written:** `PLAN-3-cowork-test.md` sections 1 to 3; the charter's 2.1, 2.5, 3.1 and 3.2. **The charter's 5.2
+still says a pull request per sub-step and *covering suites*: not changed, Wouter's to confirm.**

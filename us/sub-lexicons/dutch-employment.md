@@ -93,7 +93,7 @@ collective-labor-agreements regime (Wet op de CAO), and EU directives.
 | vakbond | trade union | |
 | FNV / CNV / VCP | FNV / CNV / VCP | Major Dutch trade union federations |
 | dispensatie | exemption | From AVV-ed CLA |
-| napraten / nawerking | post-expiry effect | CLA terms may survive into individual contract |
+| napraten / nawerking | post-expiration effect | CLA terms may survive into individual contract |
 | werkingsfeer | scope of application | |
 | lidmaatschap | membership | |
 | incorporatiebeding | incorporation clause | Contract refers to applicable CLA |

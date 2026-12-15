@@ -94,9 +94,9 @@ to their correct English equivalents.
 | 严重违反规章制度 | serious violation of employer's rules |
 | 严重失职 | gross negligence / dereliction of duty |
 | 不能胜任工作 | incompetence / inability to perform the job |
-| 医疗期满后不能从事工作 | inability to work after expiry of medical treatment period |
+| 医疗期满后不能从事工作 | inability to work after expiration of medical treatment period |
 | 客观情况发生重大变化 | material change in objective circumstances |
-| 劳动合同期满终止 | expiry of the fixed-term contract |
+| 劳动合同期满终止 | expiration of the fixed-term contract |
 | 经济补偿金 | statutory severance payment |
 | N (工龄×月工资) | N (years of service × monthly salary) |
 | 违法解除赔偿金 (2N) | compensation for unlawful dismissal (2N) |

@@ -183,7 +183,7 @@ RETITLED_SINCE_BASELINE = {
             "Wouter re-planned it on 2026-10-13 and it took the word PHASE on 2026-10-14; its irreversible line - "
             "never publish without his explicit OK - survives verbatim; the publishing skill's three pointers "
             "to its block were renamed in the same commit"),
-    "3.5": ("Phase 5 — the private run-logging tier, and the monthly analysis",
+    "3.5": ("Phase 6 — the private run-logging tier, and the monthly analysis",
             "the house's word PHASE, 2026-10-14; no file outside the charter cites the old title, by git grep"),
 }
 

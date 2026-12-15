@@ -96,7 +96,7 @@ See also `chinese-corporate-ma-jv.md` and `chinese-ip-it-technology.md`.
 | 有效期 / 期限 | term / duration |
 | 保密期 | confidentiality period |
 | 存续条款 | survival (of obligations) |
-| 届满 / 终止 | expiry / termination |
+| 届满 / 终止 | expiry (UK default) / expiration (US) / termination |
 | 地域范围 | territorial scope |
 | 转让 | assignment / transfer |
 
