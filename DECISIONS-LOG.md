@@ -4143,3 +4143,27 @@ entry follows.**
 **His views of the fifteen runs** (about 18:45) are in `PLAN-3-cowork-test.md` section 4; the failures are the register's.
 
 **Where it is written:** `PLAN-3-cowork-test.md` section 3, sub-steps 3.3 and 3.6.
+
+## 2026-12-15, Wouter's rulings of the morning — F57, the gear, space-only deletions, E19, and the testing rule confirmed
+
+**Relayed by the conductor session, his words quoted.**
+
+1. **Register F57: *"Keep the source's setting"*** (by the question tool) — where the source records track changes the
+   delivery does too; where it does not, nothing is added. The grader is not touched.
+2. **The short-document gear is DROPPED:** *"I don't think it is necessary."* It was step 3's last sub-step, designed
+   from the timing of 2026-10-19 (2).
+3. **Space-only tracked deletions are kept:** *"it is fine to keep"* — confirms the conductor's addition to the ruling
+   of 2026-12-14 (2), item 3.
+4. **Register E19: *"Yes, endeavours"*** — the UK tree defaults to *endeavours* (best, reasonable, all reasonable), with
+   *efforts* the marked alternative; the US tree is unchanged.
+5. **The testing rule, ruled 2026-12-11 at about 12:20 and confirmed today: *"Direct tests only"*** — a sub-step runs the
+   suites that NAME the files it changed, plus the parity check and the three confidentiality controls; the broad
+   suites wait for the STEP's one full run, and what that run finds is fixed before the step closes. The daily full
+   run planned for phase 3 was an error, and is withdrawn.
+
+**Renumbered today, into working order** — step 3 of `PLAN-3-cowork-test.md`, open sub-steps only, old to new: 3.12 to
+3.6, 3.6 to 3.8, 3.13 to 3.9, 3.14 to 3.10, 3.15 to 3.12, 3.16 to 3.15, 3.8 to 3.17, 3.17 to 3.18, 3.18 to 3.19, 3.19 to
+3.20, 3.20 to 3.24, 3.21 to 3.26, 3.22 to 3.27; new: 3.13, 3.14, 3.16, 3.21 to 3.23, 3.25 and 3.28. Entries above
+keep the numbers they were written with.
+
+**Where it is written:** `PLAN-3-cowork-test.md` sections 1 and 3; the charter's section 3.2.

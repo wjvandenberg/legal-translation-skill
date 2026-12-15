@@ -1445,9 +1445,13 @@ G12_ITALIC_FP = (
 G12_ITALIC_TP = (
     ("a run the note calls plain", [{"idx": 0, "text": "x", "en": G12_FULL,
                                      "en_runs": [dict(G12_SPAN, italic=False)]}]),
+    ("no notes at all", None),
+)
+# PHASE 3, SUB-STEP 3.3 (register B1's twin): two of 14.11's true positives - kept firing by that session's own choice
+# (6), never a ruling - are the source's italic, which post_process keeps, so they are quiet now.
+G12_ITALIC_33 = (
     ("a run its note does not cover", [{"idx": 0, "text": "x", "en": G12_FULL}]),
     ("a paragraph its notes do not reach", [{"idx": 0, "text": "x", "en": "The tenant pays the cleaner."}]),
-    ("no notes at all", None),
 )
 G12_LIFT_REF = "c33f001"     # main, #194: lexicon_compliance as 14.4 left it, before the lift
 G12_LIFTED_REF = "5c0c7fb"   # main, #247: the lift in place, before sub-step 3.4 widened the tail
@@ -1572,6 +1576,10 @@ for tree in ("uk", "us"):
         n, o = g12_fmt(new_qc, g12_notes(g12_pp, entries)), g12_fmt(old_qc, None)
         ok(f"G12 {tree} TRUE POSITIVE {label}: still fires", bool(n), f"({n})")
         ok(f"G12 {tree} TRUE POSITIVE {label}: fired before too", bool(o), f"({o})")
+    for label, entries in G12_ITALIC_33:
+        n, o = g12_fmt(new_qc, g12_notes(g12_pp, entries)), g12_fmt(old_qc, None)
+        ok(f"G12 {tree} {label}: silent since sub-step 3.3", not n, f"({n})")
+        ok(f"G12 {tree} {label}: PROVED it fired before", bool(o), f"({o})")
     n = g12_italics(new_qc.check_formatting(doc(g12_italic_para()), False))
     ok(f"G12 {tree} TRUE POSITIVE the rule called with no notes argument: still fires", bool(n), f"({n})")
 
