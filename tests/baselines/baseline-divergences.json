@@ -7,20 +7,20 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.17-rule-5a",
-   "commit_subject": "Sub-step 3.17 - rule 5a covers checks only (Q5)",
-   "sha256_now": "375bada50dcb8650a8a7c775cdcd03b68bd09b001d9b9fcc38a2dde0748b5623"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "5f023ff61847c29ea65db1686affd701d9440fb9ac61e07e261ff57c103de9cc"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.17-rule-5a",
-   "commit_subject": "Sub-step 3.17 - rule 5a covers checks only (Q5)",
-   "sha256_now": "3df8c2a6e2a79626626e27e64323db6d92c463b622d9738293e4fe6c5020f6af"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "0703cc5b06ebbb71509a079bf9a791ab448f3ee72ee0a16969c84807205aa95e"
   },
   "uk/SKILL.md": {
-   "changed_by": "phase3-3.17-rule-5a",
-   "commit_subject": "Sub-step 3.17 - rule 5a covers checks only (Q5)",
-   "sha256_now": "c63e721b4005c144afb08847c31d9e802b9b194d42c1624c25ec052ae0f0d126"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "42819446acd848e2c9bae48ae34549c5f1424090410a5f599a1bc50ed706ad95"
   },
   "uk/scripts/apply_translations_textmatch.py": {
    "changed_by": "phase3-3.6-keep-deletions",
@@ -88,14 +88,14 @@
    "sha256_now": "b65f3f3791fe390c374378f0ac262b3c01229959a470a54a087e7764679c2ba7"
   },
   "uk/skill-docs/01-setup-and-extract.md": {
-   "changed_by": "phase3-3.7-report-first",
-   "commit_subject": "Sub-step 3.7 - the conversion clean-up reports first and changes the file only on --clean (register F12)",
-   "sha256_now": "1b16e0c41ff6327ec7f0d66f9dcb52dd744c9229fe3a2e94c88380c70c6c9ee0"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "cf75af2bd049e71f2549a823c2e945574aedce09b7a5a8a421f9fda80b4909d9"
   },
   "uk/skill-docs/04b-translate-gates.md": {
-   "changed_by": "build/20-7-sub-lexicons",
-   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
-   "sha256_now": "b5fe4b2090368e63c9bb9794c9430e01176535f9ae3dc7c5b575045e1acda4a0"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "62aeb867e1bb4d5bd75ee918d48f0198d6e2c23df905ad5da0a4fc23d99be245"
   },
   "uk/skill-docs/05-apply.md": {
    "changed_by": "feature/step14-9-6-small-loose-ends",
@@ -103,24 +103,24 @@
    "sha256_now": "c0f23d6887670e80f20c900cf20e5e916e14604235a2885ab811b29e606e491f"
   },
   "uk/skill-docs/06-postprocess-and-reorder.md": {
-   "changed_by": "phase3-3.6-keep-deletions",
-   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
-   "sha256_now": "31272c4012366b77e00488df6ad6038d35e233777b68317b683f8b821e6b18a6"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "e876aa7870457e02552fea376dc367740c10c4ed2864444cbfd09ff0dd4878de"
   },
   "uk/skill-docs/08-aux-and-quality.md": {
-   "changed_by": "build/20-5-three-drift-defects",
-   "commit_subject": "Sub-step 20.5 - C21, U1 and F34 closed: the compliance scan spelling-tolerant and one text, the header map variant-aware, the UK verbs the right way round",
-   "sha256_now": "5eb6ce5c86fb37aff2b8a77ccafa438813ad5c6d0fe54c46ca1645462d55b6e7"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "c88e6f5937b58b777e605e1d5200f725f951d7cb5ea7dc28bcb87e569803a8b8"
   },
   "uk/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "feature/step18-7",
-   "commit_subject": "Step 18.7 - the operator told what each layout finding asks, the tab warning widened, the register notes filed, two invented fixtures rendered; both trees",
-   "sha256_now": "55567b07c2d783f04fdaeddd0e3ff893eabf6982b0cc72497fdafabfd4823912"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "471721f88691b083aeb382289e127eba9938be9e789c7e5bbfa5b980c4e9c59e"
   },
   "us/SKILL.md": {
-   "changed_by": "phase3-3.17-rule-5a",
-   "commit_subject": "Sub-step 3.17 - rule 5a covers checks only (Q5)",
-   "sha256_now": "502860476d8fdde280a4c44ed56f98f2a43e3340ee14bd350d80ef3461dfa473"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "7bc291d67d6e3edba5835bf13170f0fba797f8b8cf298f8aaaa20e7f46fec751"
   },
   "us/scripts/apply_translations_textmatch.py": {
    "changed_by": "phase3-3.6-keep-deletions",
@@ -188,14 +188,14 @@
    "sha256_now": "ca21036a388fce7874d935297aa1d01c24a780f83a22339846ed653d4b66cb6b"
   },
   "us/skill-docs/01-setup-and-extract.md": {
-   "changed_by": "phase3-3.7-report-first",
-   "commit_subject": "Sub-step 3.7 - the conversion clean-up reports first and changes the file only on --clean (register F12)",
-   "sha256_now": "1b16e0c41ff6327ec7f0d66f9dcb52dd744c9229fe3a2e94c88380c70c6c9ee0"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "cf75af2bd049e71f2549a823c2e945574aedce09b7a5a8a421f9fda80b4909d9"
   },
   "us/skill-docs/04b-translate-gates.md": {
-   "changed_by": "feature/step19-1",
-   "commit_subject": "Step 19.1 - the false prohibition instructions reworded: eleven passages per tree that sent the translator to sub-lexicon Avoid rows that do not exist; both trees",
-   "sha256_now": "4af7bb7895ad4c6cda5386846f053c0dfc64c750d11ea593455e2cabe306c64f"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "b94196be96319745aa215d4989398f1bd69c356ea194c6b727fc45b3cff49a9c"
   },
   "us/skill-docs/05-apply.md": {
    "changed_by": "feature/step14-9-6-small-loose-ends",
@@ -203,19 +203,19 @@
    "sha256_now": "c0f23d6887670e80f20c900cf20e5e916e14604235a2885ab811b29e606e491f"
   },
   "us/skill-docs/06-postprocess-and-reorder.md": {
-   "changed_by": "phase3-3.6-keep-deletions",
-   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
-   "sha256_now": "64c9be078e864626ef59035c61a365681b2023ad25231abf3fa615a7d73fce3f"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "5ab812362b56905608ae04deb019264f930427f63064a093b3b67d859db5bdda"
   },
   "us/skill-docs/08-aux-and-quality.md": {
-   "changed_by": "build/20-5-three-drift-defects",
-   "commit_subject": "Sub-step 20.5 - C21, U1 and F34 closed: the compliance scan spelling-tolerant and one text, the header map variant-aware, the UK verbs the right way round",
-   "sha256_now": "fbaf6f18fd9ff91cdf0122e34bc433afb8c0027704fb30f27a4973c3387fb3db"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "5296eecc7680d74be7b446931a2d686794999d5c102afe70283663ea75943cc6"
   },
   "us/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "feature/step18-7",
-   "commit_subject": "Step 18.7 - the operator told what each layout finding asks, the tab warning widened, the register notes filed, two invented fixtures rendered; both trees",
-   "sha256_now": "068263dbef93e854ca257312139a925bd19cf11a96009a40fe288069dd715558"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "aaa1e19462e22036f15547720d1199dbf111fa6879b49bbf16025e25ff2e41fb"
   },
   "uk/scripts/validate_en_runs.py": {
    "changed_by": "feature/step17-formatting-part3",
@@ -233,9 +233,9 @@
    "sha256_now": "2ef246c1ffea2d2f30d6ca80d1764d1ca4e7d0adab46e8439c5a986d6296feb2"
   },
   "uk/scripts/validate_translations.py": {
-   "changed_by": "feature/step18-7",
-   "commit_subject": "Step 18.7 - the operator told what each layout finding asks, the tab warning widened, the register notes filed, two invented fixtures rendered; both trees",
-   "sha256_now": "72d9b6afb3ed5ba3288a3bc085f04e813b8b61ecd991c375555b42bdf67f26bf"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "73d95feecd5da4de035d05a6a5ec5c80ce82f66d20eaef317876b6a84783e96d"
   },
   "uk/skill-docs/03-lexicons-and-segments.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -243,9 +243,9 @@
    "sha256_now": "4d9c2a883f53d8fbe48c1ac6acb8027ab01a79544f5bbd5d8013c8b879f204f5"
   },
   "uk/skill-docs/04-translate.md": {
-   "changed_by": "phase3-3.6-keep-deletions",
-   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
-   "sha256_now": "edc6e140fcff8d9b7751fc0ecf5766dcca369ca65f1c7d519cbef93fb8cd5373"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "1cf1ebd62998d2da0038d3f05dca234e39fb0c97419e9111caf7b2168c19e201"
   },
   "us/scripts/coalesce_fragmented_tcs.py": {
    "changed_by": "build/20-4-scripts-one-text",
@@ -253,9 +253,9 @@
    "sha256_now": "6b7e988f0c2c2f63922b1a966e6e862539ef695d5fefdf54115bec47fb9fbf87"
   },
   "us/scripts/validate_translations.py": {
-   "changed_by": "feature/step18-7",
-   "commit_subject": "Step 18.7 - the operator told what each layout finding asks, the tab warning widened, the register notes filed, two invented fixtures rendered; both trees",
-   "sha256_now": "72d9b6afb3ed5ba3288a3bc085f04e813b8b61ecd991c375555b42bdf67f26bf"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "73d95feecd5da4de035d05a6a5ec5c80ce82f66d20eaef317876b6a84783e96d"
   },
   "us/skill-docs/03-lexicons-and-segments.md": {
    "changed_by": "feature/step19-6",
@@ -263,19 +263,19 @@
    "sha256_now": "f2d0c1a48fed1a002194cdbda789ebd6af9da25dd22d9394947aebde71ff6e9d"
   },
   "us/skill-docs/04-translate.md": {
-   "changed_by": "phase3-3.6-keep-deletions",
-   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
-   "sha256_now": "8ad416be9e0e85e999ebfff70cc08fdd52e8bc73994aea78be390b7acbc04dac"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "0046a0e68f17b995ed177caaba58cdf908e5798ae62e171787115853deeb7abf"
   },
   "uk/scripts/translate_comments.py": {
-   "changed_by": "feature/step14-9-1-validator-console-crash",
-   "commit_subject": "Step 14.9.1 - every shipped script prints on any console, and apply tells a crash from a gate (C29)",
-   "sha256_now": "c575fffa63c18d547da616db19ac60b6156486c531ac08a82e5c930d0b58ee4f"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "8c25a0bfb652e491a9940abf7b7acbe72cd7e3cc4eda33384a57f7ee64f4bb4d"
   },
   "us/scripts/translate_comments.py": {
-   "changed_by": "feature/step14-9-1-validator-console-crash",
-   "commit_subject": "Step 14.9.1 - every shipped script prints on any console, and apply tells a crash from a gate (C29)",
-   "sha256_now": "e544a18fd6d3d50bb1b0ccacbb1c671da11220761fa77831faadaa48aae9f4f6"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "973dbc66cae07d512e40f310103e028b9c06db6f33eda88b207004e16679eb5e"
   },
   "uk/sub-lexicons/italian-finance-banking.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -328,9 +328,9 @@
    "sha256_now": "69767c727c806f8dfae1df97be796f7d3d9248cca13a4db0e8583343633caa8e"
   },
   "uk/references/general-legal.md": {
-   "changed_by": "build/20-6-references",
-   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
-   "sha256_now": "aecb95b9c4882e3ef08a23f4918d9a3f32f1ce7c15d9fa51a43d5af324f76420"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "deef6800fd87df9175fa8becd6592ca0c12069c2eef3ca5ab4adfba0f17e82c9"
   },
   "uk/sub-lexicons/dutch-general-legal.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -338,9 +338,9 @@
    "sha256_now": "c7038e45c309354d8077a1ee93069fc11c28f7555fab57b783d3d4c98a61bb29"
   },
   "us/references/general-legal.md": {
-   "changed_by": "build/20-6-references",
-   "commit_subject": "Sub-step 20.6 - the references reconciled: both copies' rows in their own spelling with both forms marked, Wouter's rulings applied, the parity check taught the ruled variant layer",
-   "sha256_now": "9d0fe068c73ecfbb0b870c4394103829263713307bd66695ac9aa70ce596f4fd"
+   "changed_by": "phase3-3.25-instructions",
+   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
+   "sha256_now": "46466831b4d8fde0f37d4c779e7e34b1d0342da4b8fa2e54908902a0a384c834"
   },
   "us/sub-lexicons/dutch-general-legal.md": {
    "changed_by": "build/20-7-sub-lexicons",

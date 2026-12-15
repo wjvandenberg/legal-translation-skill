@@ -226,7 +226,9 @@ The script also automatically:
   `cantsplit-table` and `short-tail`, devices only a rendered page can judge. Repack prints
   them after the write as PAGES TO LOOK AT — copy that block into the delivery notes, item
   3; an entry naming one is stale and refused. Nothing in this skill repairs a layout
-  device: tab stops, page breaks and table properties stay as the source has them.
+  device: tab stops, page breaks and table properties stay as the source has them. **And the
+  English is never re-worded for layout** — not shortened, not left unexpanded: a stretched or
+  overlong line is disclosed in the delivery notes, item 3.
 
 > **Do not append aux files to the .docx after repacking with a hand-rolled `zipfile.writestr`.**
 > Earlier versions of the skill recommended doing that. It works *only* if the source XML was
@@ -251,7 +253,7 @@ python <skill-path>/scripts/verify_diligence.py <workdir> \
     --mode chat   # OR --mode cowork; OMIT if you are unsure
 ```
 
-**Pass `--mode chat`** if you are operating in Chat (see Step 1a detection signals: `<application_details>` block, presence of `mcp__cowork__*` MCP tools, `<env>` workspace-folder flag). If `--mode chat` is passed AND the overall verdict is FAIL or WARN, the diligence report will append a Cowork-mode recommendation pointing the user toward the lower-drift environment for their next translation. Pass `--mode cowork` if you are in Cowork; omit the flag (default `unknown`) only if you genuinely cannot tell. Detection is mechanical, not heuristic — there is almost always a clear answer.
+**Pass `--mode chat`** if you are operating in Chat (see Step 1a detection signals: `<application_details>` block, presence of `mcp__cowork__*` MCP tools, `<env>` workspace-folder flag, a folder the user chose). If `--mode chat` is passed AND the overall verdict is FAIL or WARN, the diligence report will append a Cowork-mode recommendation pointing the user toward the lower-drift environment for their next translation. Pass `--mode cowork` if you are in Cowork; omit the flag (default `unknown`) only if you genuinely cannot tell. Detection is mechanical, not heuristic — there is almost always a clear answer.
 
 The script audits:
 - **Step 1c** — `source_language.json` declares the source language: PASS when it is one this skill supports, WARN when it is not (no script could look for text left in it, so read the output yourself), FAIL when it is missing or unreadable (every language-dependent check then ran on a guess).
@@ -286,7 +288,8 @@ Verify:
 - **No source-language text in page headers or footers** — check signature blocks, draft watermarks, and role labels in footers (these appear on every page and are highly visible)
 - Each Schedule/Annex starts on a new page
 - **Each paragraph under repack's PAGES TO LOOK AT** — look at its page where you can
-  render the document; the block goes into the delivery notes, item 3, either way
+  render the document; the block goes into the delivery notes, item 3, either way. Disclose what you
+  see; never re-word the English to fit the line
 
 ## Internal compliance check — 10-repack-and-validate
 

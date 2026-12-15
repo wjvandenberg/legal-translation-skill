@@ -424,7 +424,9 @@ not interchangeable:
 
 - **The issue is a false positive** — the flagged text is a faithful translation of
   the source. `SKILL.md` rule **5a** governs: fix the check, and never alter the
-  translation to satisfy it. See also the QC-linter pitfall below, which is the
+  translation to satisfy it — as soon as you can show it from the check's own source, with
+  no attempts first: the loop above is for a real issue, and here each attempt would
+  change correct English. See also the QC-linter pitfall below, which is the
   worked example of exactly this.
 - **The issue is real but no compliant repair exists** — every remaining fix is
   forbidden by another rule. `SKILL.md` rule **5b** governs: satisfy its four
@@ -441,8 +443,9 @@ correct response is to inspect the flag against the source, **not** to alter the
 to silence the script. As of rev34 the truncation check has a built-in whitelist that
 suppresses the `; and` / `, and` / `; or` / `, or` false positive automatically. If a future
 QC flag turns out to be a similar false positive (the source supports the translation as
-written), keep the faithful translation, note the false positive in delivery notes, and
-proceed. Reaching 0 issues is desirable but never at the cost of fidelity. See SKILL.md
+written), keep the faithful translation and follow rule 5a: correct the check in a working copy of
+the skill, run Steps 9 and 11a from that copy so that both read the corrected check, and record it in
+the delivery notes. Reaching 0 issues is desirable but never at the cost of fidelity. See SKILL.md
 Common Pitfalls — "Translator alters source-faithful translation to satisfy a QC linter."
 
 ### Step 9 is MANDATORY — never skip it

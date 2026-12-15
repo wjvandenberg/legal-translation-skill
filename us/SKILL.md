@@ -146,7 +146,7 @@ These five rules apply to every step of the pipeline, not just Step 4. Each step
 
 1. **One document at a time.** Complete the entire pipeline (Steps 1 through 11) for one document before starting the next. Never bundle translations across documents into one paragraphs.json, and never run two translation pipelines in parallel "for efficiency". Translation quality is per-paragraph attention; the workflow is structured around it.
 
-2. **≤35 paragraphs per batch (hard cap, enforced by `validate_translations.py`).** Translate at most 35 paragraphs, then run `validate_translations.py paragraphs.json` BEFORE writing the next batch. Skipping batches is exactly the failure mode the skill is designed against — when the task feels laborious, the instinct is to bundle, and the result is output with errors that early validation would have caught. The validator's state file enforces a hard cap of 35 newly-translated paragraphs per invocation; bulk validation of more than 35 paragraphs blocks unless `--accept-large-batch` is passed.
+2. **≤35 paragraphs per batch (hard cap, enforced by `validate_translations.py`).** Translate at most 35 paragraphs, then run `validate_translations.py paragraphs.json` BEFORE writing the next batch. The cap counts paragraphs with text whose `en` you newly fill; an empty entry inside the range does not count. Skipping batches is exactly the failure mode the skill is designed against — when the task feels laborious, the instinct is to bundle, and the result is output with errors that early validation would have caught. The validator's state file enforces a hard cap of 35 newly-translated paragraphs per invocation; bulk validation of more than 35 paragraphs blocks unless `--accept-large-batch` is passed.
 
 3. **Step 5 (apply) verifies complete validation coverage.** Apply blocks if any paragraph with non-empty `en` has not been validated by `validate_translations.py`. There is no way to skip Step 4b's per-batch validation and still get past Step 5.
 
@@ -405,7 +405,7 @@ as English rather than against the source language's dictionary.
 | `post_process.py` | Automated terminology, spelling, spacing fixes. **Auto-invokes `strip_noop_tracked_changes.py` at the end on TC documents.** |
 | `strip_noop_tracked_changes.py` | **MANDATORY if source has TCs** — remove del/ins pairs where both sides collapse to identical English (orthographic-only source edits). Keeps every deletion that holds any text, a bracket or a single space included, so rejecting all changes restores the original. **Auto-runs from `post_process.py` on TC documents.** |
 | `validate_apply.py` | **MANDATORY pre-apply (post-write check inside apply) AND pre-repack** — Compare declared translations in paragraphs.json against the applied document.xml; catches the "dropped date" class of defect where character-fragmented bracket-plus-date ins clusters lose their date tokens. Use `--strict` to block on any miss. Auto-runs from `apply_translations_textmatch.py` (post-write) AND from `repack_docx.py` (pre-bundle — `--paragraphs` is REQUIRED there, and the repack refuses to bundle without it rather than skipping the check). Also supports `--report-clusters` mode that inspects `tc_cluster_hits` flags without requiring document.xml, and `--apply-zwsp` which injects ZWSPs into cluster-flagged en strings as belt-and-suspenders protection behind the apply-time auto-ZWSP. |
-| `quality_check.py` | Comprehensive quality audit (target: zero issues). **Exits 2 when it reports any issue and 0 when clean**, so its verdict reaches `verify_diligence.py` at Step 11a instead of being discarded. If it will not go clean, `skill-docs/08-aux-and-quality.md` routes what happens next: five attempts, then rule 5a for a false positive or rule 5b for a real defect with no compliant repair. With `--with-source` it also prints a numeric-token report, never counted, listing every output figure left in a comma-decimal shape |
+| `quality_check.py` | Comprehensive quality audit (target: zero issues). **Exits 2 when it reports any issue and 0 when clean**, so its verdict reaches `verify_diligence.py` at Step 11a instead of being discarded. If it will not go clean, `skill-docs/08-aux-and-quality.md` routes what happens next: rule 5a at once for a false positive you can show; five attempts, then rule 5b, for a real defect with no compliant repair. With `--with-source` it also prints a numeric-token report, never counted, listing every output figure left in a comma-decimal shape |
 | `reorder_definitions.py` | Sort definitions alphabetically by English term |
 | `verify_diligence.py` | **MANDATORY at Step 11a** — End-of-pipeline diligence audit. Verifies the 11 steps actually ran end-to-end by checking artifact-level evidence: the source language declared at Step 1c, paragraphs.json + .validate-state.json coverage, max batch ≤35, final document.xml exists, every source-side aux file has a translated copy, quality_check re-runs clean, final .docx exists and is a valid ZIP. Reports a single PASS/WARN/FAIL summary. Catches *skipped-step* failures (e.g. Step 8 aux translation skipped) that the per-step validators do not surface as a single end-of-pipeline report. |
 
@@ -573,9 +573,10 @@ input hits a different OOXML quirk, the term-sanity guard still catches the symp
        --notes <workdir>/paragraphs.json --styles <original>.docx \
        --dry-run --expected-defs <N>
    ```
-2. If a single bold-detection variation is the culprit, extend `is_on()` /
-   `_ST_ONOFF_FALSE` in the relevant script.
-3. If the cause is unclear, ship in source order. The reorder is a high-value but
+2. If a single bold-detection variation is the culprit, do not edit the script: it writes the
+   document, so rule 5a does not cover it. Mark every paragraph of the section
+   `"role": "definition"` in `paragraphs.json` and re-run with `--notes`.
+3. If that does not settle it, or the cause is unclear, ship in source order and report it. The reorder is a high-value but
    non-mandatory pass — definitions in source order are still legible. `quality_check.py`
    will emit `definition_order` warnings; document them as known false positives in the
    delivery notes.
@@ -688,7 +689,7 @@ The `quality_check.py` truncation patterns are heuristics. When a heuristic flag
 
 **Symptoms.** A paragraph in `paragraphs.json` was changed between QC fail and QC pass without the source change being reflected. The paragraph now ends with bare `;` (or some other punctuation rewrite) instead of the connective the source had.
 
-**Mitigation.** When QC flags a paragraph, inspect the issue against the source first. If the source connective (`; e`, `; o`, `, e`, `, o`) is present and the translation faithfully reflects it (`; and`, `; or`, `, and`, `, or`), the QC flag is a false positive — keep the faithful translation, document the false positive in delivery notes, and proceed. **Reaching 0 QC issues is desirable but never at the cost of fidelity.** As of rev34 the truncation check has a list-connector whitelist that suppresses this specific false positive automatically; the rule above still applies to any other class of false-positive that crops up in the future.
+**Mitigation.** When QC flags a paragraph, inspect the issue against the source first. If the source connective (`; e`, `; o`, `, e`, `, o`) is present and the translation faithfully reflects it (`; and`, `; or`, `, and`, `, or`), the QC flag is a false positive — keep the faithful translation, follow rule 5a (correct the check in a working copy, record it in the delivery notes), and proceed. **Reaching 0 QC issues is desirable but never at the cost of fidelity.** As of rev34 the truncation check has a list-connector whitelist that suppresses this specific false positive automatically; the rule above still applies to any other class of false-positive that crops up in the future.
 
 ## What the delivery notes must contain
 

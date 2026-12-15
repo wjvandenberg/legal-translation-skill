@@ -13,6 +13,9 @@ Per-batch invocation (still required after every batch in Step 4):
 python <skill-path>/scripts/validate_translations.py <workdir>/paragraphs.json
 ```
 
+Its 35-paragraph cap counts paragraphs with text whose `en` is new since the last run; an empty
+entry inside the range does not count.
+
 The script reports:
 - **PASS**: ratios acceptable — continue.
 - **WARN** (exit 1): its last line says which. `possibly incomplete translations` or
