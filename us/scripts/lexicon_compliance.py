@@ -164,8 +164,11 @@ def _c(pat: str) -> "re.Pattern[str]":
 _ART_ORDINAL = r"(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|\d+(?:st|nd|rd|th))"
 _ART_ITEM = r"(?:\d+[a-z]?|\(?[a-z]\))"
 _ART_SUFFIX = r"(?:\s*-?\s*(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies)\b)?"
-_ART_SUBDIV = (r"(?:\s*,?\s*(?:" + _ART_ORDINAL + r"\s+(?:sub-?)?paragraph|(?:sub-?)?paragraphs?\s+" + _ART_ITEM
-               + r"|letters?\s+" + _ART_ITEM + r")(?:\s*(?:,|and|or)\s*" + _ART_ITEM + r")*)*")
+# Phase 3, sub-step 3.23: a subdivision in brackets straight after the number - 'Article 13(2)(b)' - and 'et seq.'.
+_ART_BRACKETS = r"(?:\s?\((?:\d{1,3}[a-z]?|[a-z]{1,4})\))*"
+_ART_ET_SEQ = r"(?:\s*,?\s*et\s+seqq?\b\.?)?"
+_ART_SUBDIV = (_ART_BRACKETS + r"(?:\s*,?\s*(?:" + _ART_ORDINAL + r"\s+(?:sub-?)?paragraph|(?:sub-?)?paragraphs?\s+" + _ART_ITEM
+               + r"|letters?\s+" + _ART_ITEM + r")(?:\s*(?:,|and|or)\s*" + _ART_ITEM + r")*)*" + _ART_ET_SEQ)
 _ART_NUMBER = r"\d+(?:\.\d+)*" + _ART_SUFFIX + _ART_SUBDIV
 # PHASE 3, SUB-STEP 3.4 (register G12, the 2026-12-09 Cowork run): a RANGE joins its numbers too - 'Articles 15 to 22
 # of the GDPR' - so `to` and `through` join a further number as `and` and `or` do, never a word.

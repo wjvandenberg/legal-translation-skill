@@ -31,7 +31,7 @@ This applies automated quality fixes:
   label you wrote in `paragraphs.json` is the one delivered. Use one label throughout:
   auto-numbered attachment headings follow it at Step 8a
 - Article → Clause for internal cross-references
-- Duplicate word removal
+- Duplicate word removal (letters only: two fill-in blanks stay two)
 - Quote balancing on defined terms
 - Definition line-break removal
 - Spurious italic removal — **only where your notes cover the run and neither your English
@@ -162,6 +162,8 @@ the delivery notes:**
 * `double_punctuation` — compare the doubled mark with the source. If the source has it,
   leave it; if it is yours, correct `paragraphs.json` and re-run from Step 5. Nothing to
   disclose.
+* `duplicates` — a word said twice, kept because the source says it twice or English may
+  (`that that`). If it is a slip, correct `paragraphs.json` and re-run from Step 5.
 * `article_to_clause` — an `Article N` left as written. Decide from the source whether it
   cites a statute or the document itself, and translate it that way. **If you cannot tell,
   say so under item 3 of the delivery notes** — it is an ambiguity the reviewing lawyer

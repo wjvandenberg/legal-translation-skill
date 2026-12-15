@@ -946,7 +946,8 @@ def _completeness_hf_texts(root):
     out, shown, p_tag = [], dict(_completeness_para_texts(root)), f'{{{W}}}p'
     for idx, p in enumerate(root.iter(p_tag)):
         pieces, state, kind = [], '', None       # state: '' | 'begin' | 'separate'
-        for el in p.iter(f'{{{W}}}t', f'{{{W}}}br', f'{{{W}}}fldChar', f'{{{W}}}instrText'):
+        for el in p.iter(f'{{{W}}}t', f'{{{W}}}br', f'{{{W}}}tab', f'{{{W}}}ptab', f'{{{W}}}cr',
+                         f'{{{W}}}fldChar', f'{{{W}}}instrText'):
             up = el.getparent()
             while up is not p and up.tag != p_tag:
                 up = up.getparent()
@@ -960,8 +961,11 @@ def _completeness_hf_texts(root):
             elif state == 'separate':
                 if el.text:
                     pieces.append(f"<<{(kind or 'FIELD').upper()}>>")
-            elif el.tag == f'{{{W}}}t' and not state:
+            elif not state and el.tag == f'{{{W}}}t':
                 pieces.append(el.text or '')
+            elif (not state and el.getparent().tag == f'{{{W}}}r'
+                  and el.get(f'{{{W}}}type', '') not in ('page', 'column')):
+                pieces.append(' ')               # a tab or a line break, by whitespace (A31)
         text = _HfText(''.join(pieces).strip())
         if text:
             text.shown = shown.get(idx, '')
@@ -1471,6 +1475,49 @@ def _deliv_journal_map(journal_path):
     return mapping, f"read, schema {data.get('schema', '?')}, {len(mapping)} record(s)"
 
 
+def _deliv_journal_passes(journal_path):
+    """before -> the Step 6 passes that made that paragraph's edit; strip_noop's own stage, whose
+    edits only take away tracked-change wrappers, as 'strip_noop_tracked_changes'."""
+    out = defaultdict(set)
+    try:
+        with open(journal_path or '', 'r', encoding='utf-8') as fh:
+            stages = json.load(fh).get('stages', [])
+    except (OSError, ValueError):
+        return out
+    for stage in stages:
+        by_para = defaultdict(set)
+        for e in stage.get('edits') or ():
+            by_para[e.get('para')].add(e.get('pass'))
+        for rec in stage.get('paragraphs') or ():
+            if isinstance(rec.get('before'), str):
+                out[rec['before'].replace(_DELIV_ZWSP, '')] |= (
+                    by_para.get(rec.get('para')) or {str(stage.get('stage'))})
+    return out
+
+
+# What an edit may never take from a text that holds it in the source: a fill-in blank, a figure.
+_DELIV_BLANK = re.compile(r'_{2,}|\.{4,}|\u2026{2,}')
+_DELIV_FIGURE = re.compile(r'\d+')
+_DELIV_REPEAT = re.compile(r'\b([^\W\d_]{3,})\s+\1\b', re.IGNORECASE)
+
+
+def _deliv_unsupported(source, before, after):
+    """True when a journalled edit took away something the SOURCE paragraph holds: a blank, a
+    figure, or the second of a word the source says twice (register C33). The journal proves
+    that a pass made an edit, never that it was right, so such an edit is not carried over to
+    the declaration and the paragraph is reported as changed."""
+    if not isinstance(source, str):
+        return False
+    from collections import Counter
+    for what in (lambda x: Counter(len(_DELIV_BLANK.findall(x)) * ['blank']),
+                 lambda x: Counter(_DELIV_FIGURE.findall(x)),
+                 lambda x: Counter(w.lower() for w in _DELIV_REPEAT.findall(x))):
+        held, left = what(source), what(after)
+        if any(held[k] > left[k] for k in what(before) - left):
+            return True
+    return False
+
+
 def _deliv_shape(want, got):
     """What differs, by character class: space, punctuation or word."""
     import difflib
@@ -1704,6 +1751,9 @@ def _deliv_c16_counted(source, mixed, acc, rej, cand, segs, tcs):
 # classes and lengths, never document text.
 
 _SIDE_FIELD = re.compile(r'<<[A-Z][A-Z0-9_]*>>')
+# What divides a header or footer's text: a field, and the tab or line break between two
+# columns or lines, which Step 8b's script writes into the text (register A31).
+_SIDE_DIVIDE = re.compile(r'(<<[A-Z][A-Z0-9_]*>>)|[\t\n]')
 _SIDE_A = 'http://schemas.openxmlformats.org/drawingml/2006/main'
 _SIDE_SEP = ('separator', 'continuationSeparator', 'continuationNotice')
 _SIDE_KINDS = (('header', re.compile(r'word/header\d*\.xml$')),
@@ -1725,6 +1775,14 @@ _SIDE_NAMED = {'amp': '&', 'lt': '<', 'gt': '>', 'quot': '"', 'apos': "'"}
 def _side_z(text):
     """A reading without U+200B -- repack scrubs every one from every side part."""
     return (text or '').replace(_DELIV_ZWSP, '')
+
+
+def _side_cols(text, flat=False):
+    """A header or footer text as its columns, the empty ones left out; with `flat`,
+    as one string without its tabs, for a scaffold written before it showed them."""
+    if flat:
+        return (text or '').replace('\t', '').replace('\n', '')
+    return [x for x in _SIDE_DIVIDE.split(text or '') if x and x.strip()]
 
 
 def _side_unescape(text):
@@ -2033,19 +2091,21 @@ def check_sides(delivered, original, notes_dir):
                     else:
                         tally['undeclared, changed'] += 1
                 else:
-                    if _side_z(e.get('text')) != src:
+                    flat = not re.search('[\t\n]', str(e.get('text') or ''))
+                    en, want = e.get('en'), _side_cols(_side_z(str(e.get('en'))), flat)
+                    gotc, srcc = _side_cols(got, flat), _side_cols(src, flat)
+                    if _side_cols(_side_z(e.get('text')), flat) != srcc:
                         add('side-hf', 'misaligned', name, i, e.get('text'), src)
-                    en = e.get('en')
                     kept = en is None or not str(en).strip() or str(en) == e.get('text')
                     if kept:
                         tally['null kept' if en is None or not str(en).strip() else 'verbatim kept'] += 1
                         if got != src:
                             add('side-hf', 'moved', name, i, src, got)
-                    elif got == _side_z(str(en)):
+                    elif gotc == want and got is not None:
                         tally['filled exact'] += 1
-                    elif _side_z(str(en)) in dtexts:
+                    elif any(_side_cols(x, flat) == want for x in dtexts):
                         add('side-hf', 'elsewhere', name, i, str(en), got)
-                    elif got == src:
+                    elif gotc == srcc:
                         add('side-hf', 'declared-source', name, i, str(en), got)
                     else:
                         add('side-hf', 'other', name, i, str(en), got)
@@ -2641,6 +2701,8 @@ _LAY_SEEN = {
     'empty-run': 'empty paragraphs stand in for a page break: check this paragraph starts where the source\'s does',
     'cantsplit-table': 'a table row that may not split across pages: check where the page breaks around it',
     'short-tail': 'a justified line ended by a manual break: check its last line is not stretched across the page',
+    'comment-range': 'a comment that questioned words now stands on none: name its source run in skill Step 4 and re-run from apply once; disclose it only if that fails',
+    'link': 'a link of the source is gone or stands on no words: name its source run in skill Step 4 and re-run from apply once; disclose it only if that fails',
 }
 
 
@@ -2774,7 +2836,30 @@ def _lay_devices(oroot, opars, styles, texts, claimed):
         segs = _lay_segments(p)
         if segs and _lay_jc(p, styles) in _LAY_JUST:
             out.append(('short-tail', i, segs))
+        # SUB-STEPS 3.13 AND 3.14 (registers A8, A29): no count of marks sees a range that closed behind its words.
+        for shape, held in (('comment-range', _lay_ranges(p)), ('link', _lay_links(p))):
+            if held:
+                out.append((shape, i, held))
     return out
+
+
+def _lay_ranges(p):
+    """How many comment ranges that open and close in this paragraph hold text."""
+    open_, held = {}, 0
+    for el in p.iter():
+        if el.tag == f'{{{W}}}commentRangeStart':
+            open_[el.get(f'{{{W}}}id')] = False
+        elif el.tag == f'{{{W}}}commentRangeEnd':
+            held += bool(open_.pop(el.get(f'{{{W}}}id'), False))
+        elif el.tag in (f'{{{W}}}t', f'{{{W}}}delText') and (el.text or '').strip():
+            open_ = dict.fromkeys(open_, True)
+    return held
+
+
+def _lay_links(p):
+    """How many links of this paragraph hold text."""
+    return sum(1 for h in p.iter(f'{{{W}}}hyperlink')
+               if any((t.text or '').strip() for t in h.iter(f'{{{W}}}t', f'{{{W}}}delText')))
 
 
 def _lay_measure(shape, p, empties):
@@ -2786,6 +2871,10 @@ def _lay_measure(shape, p, empties):
     if shape == 'cantsplit-table':
         tbl = next(p.iterancestors(f'{{{W}}}tbl'), None)
         return len(_lay_cantsplit(tbl)) if tbl is not None else 0
+    if shape == 'comment-range':
+        return _lay_ranges(p)
+    if shape == 'link':
+        return _lay_links(p)
     return _lay_segments(p)
 
 
@@ -2887,11 +2976,11 @@ def check_layout(paired, got, root, oroot, original):
         idx, key = claim[taken[(shape, text)]]
         taken[(shape, text)] += 1
         dm = one(dpars, deliv_at.get(key) or [], lambda p: _lay_measure(shape, p, empties[1]))
-        if shape == 'short-tail':
+        if shape in ('short-tail', 'comment-range', 'link'):
             if dm is Ellipsis:
                 render[(shape, 'ambiguous')] += 1
                 continue
-            if dm == measure:
+            if dm == measure or (shape != 'short-tail' and dm is not None and dm > measure):
                 render[(shape, 'kept')] += 1
                 continue
         render[(shape, 'named')] += 1
@@ -2942,6 +3031,12 @@ def check_delivered(paragraphs_json, delivered, original=None, journal=None,
                               JOURNAL_NAME)
         journal = beside if os.path.isfile(beside) else None
     jmap, jnote = _deliv_journal_map(journal)
+    jpass, journalled = _deliv_journal_passes(journal), defaultdict(set)
+
+    def unsupported(source, b):
+        return (jpass.get(b) != {'strip_noop_tracked_changes'}
+                and _deliv_unsupported(source, b, jmap.get(b, b)))
+
     raw, zw = _deliv_readings(root), _DELIV_ZWSP
     got = [(i, m.replace(zw, ''), a.replace(zw, ''), r.replace(zw, '')) for i, m, a, r in raw]
     got = [g for g in got if g[1].strip()]
@@ -2974,8 +3069,10 @@ def check_delivered(paragraphs_json, delivered, original=None, journal=None,
         mixed, acc, rej = decl
         idx = entry.get('idx', ji)
         seen = set()
-        while mixed in jmap and mixed not in seen:
+        while mixed in jmap and mixed not in seen and not unsupported(entry.get('text'), mixed):
             seen.add(mixed)
+            for name in jpass.get(mixed, ()):
+                journalled[name].add(idx)
             mixed = jmap[mixed]
         if seen:
             acc = rej = None                       # the journal records mixed only
@@ -3018,8 +3115,12 @@ def check_delivered(paragraphs_json, delivered, original=None, journal=None,
                 best_end, ratio = end, r
         if best_end is None:
             continue
+        if any(unsupported(p[4], b) for b, _a in chains[best_end]):
+            continue
         new = segs
         for b, a in chains[best_end]:
+            for name in jpass.get(b, ()):
+                journalled[name].add(p[0])
             new = _deliv_rebase(new, b, a)
             if new is None:
                 break
@@ -3186,6 +3287,10 @@ def check_delivered(paragraphs_json, delivered, original=None, journal=None,
     print(f'  declared paragraphs examined: {examined}  (no declaration: {undeclared})  '
           f'delivered paragraphs with text: {len(got)}  (claimed by nothing: {len(left)})')
     print(f'  journal: {jnote}')
+    if journalled:
+        print('  journalled edits taken as MADE, which is no proof they are RIGHT - look at each (C33): '
+              + '; '.join(f"{n} idx {', '.join(map(str, sorted(ids, key=str)))}"
+                          for n, ids in sorted(journalled.items())))
     print(f'  original: {"anchors counted" if original else "NOT GIVEN - anchors not counted"}')
     print('  ' + '  '.join(f'{c}={counts[c]}' for c in
                            ('exact', 'collapsed', 'edge-space', 'inner-space', 'readings',
@@ -3243,6 +3348,7 @@ def check_delivered(paragraphs_json, delivered, original=None, journal=None,
             fh.write((json.dumps({'examined': examined, 'undeclared': undeclared,
                                   'delivered_paragraphs': len(got),
                                   'unclaimed_delivered': len(left), 'journal': jnote,
+                                  'journalled': {n: sorted(i, key=str) for n, i in sorted(journalled.items())},
                                   'counts': dict(counts), 'anchors': anchors,
                                   'zwsp': {k: ztot[k] for k in ('accept', 'reject', 'paragraphs')},
                                   'brackets': dict({k: bk[k] for k in ('declared', 'paired', 'no_source',

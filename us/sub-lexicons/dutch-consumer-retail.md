@@ -176,7 +176,7 @@ Directive, Sale of Goods Directive (EU 2019/771), GDPR.
 | allergeneninformatie | allergen information | EU 1169/2011 |
 | ingrediëntenlijst | ingredient list | |
 | herkomstaanduiding | origin labeling | |
-| houdbaarheidsdatum / THT-datum / TGT-datum | expiry date / best-before date / use-by date | |
+| houdbaarheidsdatum / THT-datum / TGT-datum | expiration date / best-before date / use-by date | |
 
 ## Sustainability and Green Claims
 

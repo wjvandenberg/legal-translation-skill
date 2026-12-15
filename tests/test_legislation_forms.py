@@ -8,6 +8,8 @@ internal-reference rule (`check_article_refs`). What each arm asserts:
   1  the post-positive form, an abbreviation after the number - `Article 6 GDPR` - silent in both
   2  the range form - `Articles 15 to 22 of the GDPR`, and `through` - silent in both
   3  the forms already silent stay silent: `Article 6 of the GDPR`, `Articles 15 and 22 of the GDPR`
+  5  sub-step 3.23, 'et seq.' and a subdivision in brackets: `Article 13(2)(b) of the GDPR`, `Article 15 et seq. of the
+     GDPR` - silent in both; the same two forms of this Agreement's own articles still fire
   4  the controls: an internal reference still fires in both - a bare `Article 7`, `Article 7 of this Agreement`, a
      range ending on this Agreement, and a range that is not a citation at all (`Articles 7 to the Client`)
 
@@ -88,16 +90,20 @@ SILENT = {
           "The rights in Articles 15 through 22 of the GDPR apply."),
     "3": ("Personal data is processed under Article 6 of the GDPR.",
           "The data subject has the rights in Articles 15 and 22 of the GDPR."),
+    "5": ("The notice holds the points of Article 13(2)(b) of the GDPR.", "The rights in Article 15 et seq. of the GDPR apply.",
+          "Processing rests on Article 6(1)(f) GDPR."),
 }
-NAMES = {"1": "the post-positive form", "2": "the range form", "3": "the forms already silent"}
-for arm in ("1", "2", "3"):
+NAMES = {"1": "the post-positive form", "2": "the range form", "3": "the forms already silent",
+         "5": "a subdivision in brackets, and et seq."}
+for arm in ("1", "2", "3", "5"):
     print(f"\n{arm}  {NAMES[arm]}: silent in both")
     for s in SILENT[arm]:
         if arm != "2":
             ok(f"lexicon_compliance silent: {s}", not lc_fires(s))
         ok(f"quality_check silent: {s}", not qc_fires(s))
 print("\n4  the controls: an internal reference fires in both")
-for s in ("The Contractor acts under Article 7.", "The Contractor acts under Article 7 of this Agreement."):
+for s in ("The Contractor acts under Article 7.", "The Contractor acts under Article 7 of this Agreement.",
+          "Notice follows Article 7(2)(b) of this Agreement.", "The duties in Article 7 et seq. of this Agreement apply."):
     ok(f"lexicon_compliance fires: {s}", lc_fires(s))
     ok(f"quality_check fires: {s}", qc_fires(s))
 for s in ("The duties in Articles 7 to 9 of this Agreement apply.", "Notice under Articles 7 to the Client is due."):

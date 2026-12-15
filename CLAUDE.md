@@ -87,8 +87,8 @@ list *(also in both `SKILL.md` files)*; **`README.md` is Wouter's, never the bui
 - **Two published claims have measured evidence, six do not:** *"others translate very well too"* rests on
   D03 alone *(§5.5)*, *"minutes, not seconds"* on `EVIDENCE-a3-structure.md` section 11. **No claim is build work.**
 - **This is a PUBLIC skill** (GitHub, lawve.ai) — strangers read every file *(§5.6, a hard constraint)*.
-- **A reverse skill (English → each language) is OUT OF SCOPE** — a free lexicon option if direction-neutral
-  at no cost, never a reason to add scope or compromise quality.
+- **The reverse direction (English → each language) is phase 5, after publication** *(Wouter, 2026-12-15)* — no new
+  script, step or lexicon; until then out of scope, and never at quality's cost.
 
 ### 2.2 What this project is — the four goals
 
@@ -146,7 +146,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 
 | decided | what |
 |---|---|
-| 2026-07-27 | **Two variants only**, a client-internal third out of scope; the test corpus **outside the tree, permanently**; distribution **public**, so confidentiality binds from commit one; no reverse skill |
+| 2026-07-27 | **Two variants only**, a client-internal third out of scope; the test corpus **outside the tree, permanently**; distribution **public**, so confidentiality binds from commit one; ~~no reverse skill~~ *(12-15)* |
 | 2026-07-28 | **One private monorepo**, both trees side by side, no build step, a parity check; **no `CHANGELOG.md` going forward**; **Cowork only** for testing, the skill's Chat-mode warning kept for users |
 | 2026-07-29 | Flat layout, repo **`legal-translation-skill`**, `.gitignore` **by path, not by extension**, 0 required approvals; **no credentials in the repo, ever**; **no third-party telemetry**, a **metadata-only** run report |
 | 2026-07-30 | Grader **frozen at v3** until phase 3 ends; **thinking level** is a measurement parameter, held fixed |
@@ -154,7 +154,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | 2026-08-04 | **Quality first** *(§2.2)*; **frozen translated intermediates approved as local-only test fixtures** |
 | 2026-08-05 | **eleven options: ten GO, the rebuild declined**; no shared library, no furniture file, **no cross-language parity check**; the sanctioned way out of a deadlocked gate, **its specification reviewed by Wouter first** |
 | 2026-08-06 | This file rewritten to seven sections, **the build plan never restated in it**; **a test document named by instrument class and language only** — §5.6 — the qualifier list outside the repo |
-| 2026-08-20 | **The private run-logging tier and monthly replay APPROVED as phase 5** *(§3.2)* — a **config overlay, never a third variant**, built only after publication, observable from commit one; its logs hold client text |
+| 2026-08-20 | **The private run-logging tier and monthly replay APPROVED, now phase 6** *(§3.2)* — a **config overlay, never a third variant**, built only after publication, observable from commit one; its logs hold client text |
 | 2026-12-07 | **The claim audit (step 21) REMOVED**, its rows kept as not pursued; **`README.md` is Wouter's** |
 
 ## 3. Plan of action — what is still to be done
@@ -168,22 +168,23 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 > **DEFERRED — the commit messages carrying a forbidden phrase** *(Wouter, 2026-09-09)*: rewritten at the next
 > force-push-class history operation, never before; `DECISIONS-LOG.md`, 2026-09-09 owns why.
 
-### 3.1 The five phases
+### 3.1 The six phases
 
 `NOT STARTED` · `IN PROGRESS` · `BLOCKED ON <what>` · `DONE`
 
 | phase | what | status | blocked on |
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
-| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **DONE, 2026-12-12 — STEPS 3–22 CLOSED:** 13 but for the runtime problem, open until phase 3's timing; 20 at 20.8, but for its graded run, carried to phase 3 · claim audit cut · 21 at 21.4, 12-11 · 22 at 22.5, 12-12; 19.7's review fixes merged — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | — |
-| **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **IN PROGRESS since 2026-12-14** — `PLAN-3-cowork-test.md`, its questions confirmed by Wouter 12-14; step 1 his runs in Cowork, step 3's repairs here (sub-steps in its section 3) | — |
-| **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **NOT STARTED**; phase 3's and 4's intake from the 2026-12-09 Cowork run: build plan 3.23 | phase 3 |
-| **5** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
+| **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **DONE, 2026-12-12 — STEPS 3–22 CLOSED:** 13 but for the runtime problem; 20's graded run compared 12-15 — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | — |
+| **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **IN PROGRESS since 2026-12-14** — `PLAN-3-cowork-test.md`, its steps 1 and 2 closed, step 3's repairs here, then step 4's confirming runs | — |
+| **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **IN PROGRESS since 2026-12-15**, beside phase 3 | phase 3, to publish |
+| **5** | **The reverse direction, English into any language** — no new script, step or lexicon *(Wouter, 2026-12-15)* | **NOT STARTED** — may start once into-English is near-final | — |
+| **6** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
 
 **Re-read this table's status at a session's open, not only §7's** — a row here once stood stale for seven days
 *(2026-09-09)*. Phases 1 and 2 share the build plan's step numbering, phase 1 being steps 0–2.
 
-### 3.2 The phases in detail — phase 2 is the live one
+### 3.2 The phases in detail — phases 3 and 4 are live
 
 **`PLAN-2-step-b.md` is the leading document for phase 2** — its section 2 the order, section 3 the brief per
 option, section 4 the test method. This section does not restate any of it and must never start to. Every
@@ -195,14 +196,15 @@ delivered-document check cannot be built before the tidy-up script journals its 
 work's second sub-step cannot begin before that check exists, and carries the off-flag removal in the same step.
 
 #### Phase 3 — the full Cowork test, and its repairs
-**Opus 5 is DROPPED** *(Wouter, 2026-10-13; `DECISIONS-LOG.md` owns it)*. **After every step of phase 2:** every
-document through Cowork, all recorded, each failure repaired here; **the short-document gear dropped** *(Wouter, 2026-12-15)*; and **the first documents also through the Chat-Cowork integration** — load, run, delivery and the Chat-mode warning recorded, the plan first finding out what it does *(Wouter, 2026-12-02)*. **First: step 20's graded run**, the fixed subset in both variants *(Q18 of 2026-12-11)*.
+**Opus 5 is DROPPED** *(Wouter, 2026-10-13; `DECISIONS-LOG.md` owns it)*, **and the short-document gear** *(2026-12-15)*.
+`PLAN-3-cowork-test.md` owns the rest: every document has run through Cowork, the Chat-Cowork route too, and been graded;
+what is left is the repairs, the one full run, and his three confirming runs.
 
 #### Phase 4 — Polish, then publish
 The skill's steps renumbered, as §6.3 allows, and smaller repairs; step 21 and the publish step are the build
 plan's. **Never make a repo public or publish without Wouter's explicit OK** — the only irreversible act here.
 
-#### Phase 5 — the private run-logging tier, and the monthly analysis
+#### Phase 6 — the private run-logging tier, and the monthly analysis
 `DECISIONS-LOG.md`, 2026-08-20 owns it. **Its verbose logs contain client text**, so the sibling-folder rule and
 the evidence guard apply; field list and scheduling are NOT decided; **track that the automation RAN**
 (metadata, safe), never store what it **FOUND** (client text, ruled non-viable 2026-07-29).
@@ -578,19 +580,20 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-15, STEP 3'S REPAIRS, IN PROGRESS
+### HANDOFF — 2026-12-15, THE FIRST COMBINED MERGE
 
-**PURPOSE: PARTLY MET** — seven repairs merged (3.1 to 3.5, 3.7, 3.11 of `PLAN-3-cowork-test.md`), each red first on an
-invented file, both trees; all fifteen Cowork runs delivered, graded and viewed by Wouter, their failures filed in the
-register (#250, #253, #254, #255) and each placed as a numbered sub-step, HIGH first.
-**NEXT ACTION:** 3.6 (B3, keep tracked deletions), then down that table in its order.
+**PURPOSE: PARTLY MET** — every HIGH repair of step 3 but 3.29 is merged, each red first on an invented file, both trees;
+this merge brought 3.12 to 3.16, 3.18, 3.21, 3.23 and 3.30. The broad suites wait for the one full run.
+**NEXT ACTION:** the second combined merge — phase 4's start check and release tools, 3.20, 3.24, 3.28, 3.29; then 3.31,
+step 3's ONE full run, Thursday 12-17 in the morning.
 
-**LEARNED:** build in a side checkout; the manifest must be rebuilt before any script runs there, or it refuses to start.
+**LEARNED:** sessions that each merge restart one another's checks; one integrator merges for all *(Wouter, 12-15)*. A
+suite that ends with code 3221225794 was cut off, not red: run it alone before looking for a cause.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** starting a full run — ONE comes, when step 3's last repair is merged; editing a
-tree file without `temp/s1211_tree_books.py`; writing "Q6" in the register (read as a row id); running step 4's
-documents on a kit or harness still pinned to the trees of 12-12.
+**WHAT A NEW SESSION WOULD GET WRONG:** starting the full run before the last repair; adding a file to a tree — 199 is the
+most that installs; editing a tree file without rebuilding its manifest, or nothing in it starts; writing "Q6" in the
+register; running step 4's documents on the kit or harness of 12-12.
 
-**Open, none blocking:** step 20's comparison and row (1.4); Q16-Q26 of 12-11; 5.2 still says *covering suites* where
-the ruling is *direct tests only*; #243's three review nits; the three stale house copies; 14 Avoid phrases a tree
-(Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; L2.
+**Open, none blocking:** 5.2 not yet saying one merge and *direct tests only* — Wouter's to confirm; Q1-Q3 of
+`temp/s1215-questions.md`; Q16-Q26 of 12-11; #243's three review nits; the three stale house copies; 14 Avoid phrases a
+tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; L2.

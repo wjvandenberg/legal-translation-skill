@@ -111,11 +111,11 @@ PASS_CONDITIONS = {
         'document.xml: what follows the number in the same sentence',
         'an indeterminate reference keeps "Article" and is reported (B2)'),
     'duplicates': (
-        'NOT YET TESTED',
-        'a word of three or more letters said twice is an error, never the source\'s own '
-        '("had had", "that that")',
-        'document.xml only',
-        'does not test it; no register row records a misfire'),
+        'CONDITIONAL',
+        'a word of three or more LETTERS said twice, nothing but space between, is an error',
+        'document.xml, the words the declared notes\' source text itself says twice, and '
+        'REPEATS_IN_ENGLISH',
+        'a repetition the source makes, or one English allows, is kept and reported (B11)'),
     'quotes': (
         'NOT YET TESTED',
         'an unmatched opening quote before a definition verb is a missing closing quote',
@@ -1831,36 +1831,94 @@ def fix_article_to_clause(root, variant='uk'):
             running += len(txt)
     return fixes
 
-def fix_duplicates(root):
-    """Fix duplicate words both within elements and across element boundaries."""
-    fixes = 0
+# A word said twice: LETTERS only, so two fill-in blanks or two figures are never one (register B11).
+_REPEATED_WORD = re.compile(r'\b([^\W\d_]{3,})\s+\1\b', re.IGNORECASE)
+# Words English may rightly say twice ("that that", "had had"), so a repetition is no proof of an error.
+REPEATS_IN_ENGLISH = ('that', 'had', 'very')
+# B11's detector output: the repetitions left as written, one {'para', 'reason'} each.
+DUPLICATES_KEPT = []
 
-    # Within elements — catch any word duplicated (not just a fixed list)
+
+def source_repeats(entries):
+    """The words the source text itself says twice in a row, from the notes or their path: a
+    quotation kept in French or Dutch repeats a word rightly ("nous nous", "die die")."""
+    if isinstance(entries, str):
+        try:
+            with open(entries, 'r', encoding='utf-8') as f:
+                entries = json.load(f)
+        except (OSError, ValueError):
+            return set()
+    return {w.lower() for e in (entries if isinstance(entries, list) else ())
+            if isinstance(e, dict) for w in _REPEATED_WORD.findall(str(e.get('text') or ''))}
+
+
+def repeat_allowed(word, source_words):
+    """Why this repetition may stand, or '' where it is an error."""
+    if word.lower() in source_words:
+        return 'the source repeats it'
+    return 'English may repeat it' if word.lower() in REPEATS_IN_ENGLISH else ''
+
+
+def repeats_within(root):
+    """(w:t, match) for every word said twice inside one text element."""
     for t in root.iter(f'{{{W}}}t'):
-        if t.text is None:
-            continue
-        orig = t.text
-        # Generic: any word of 3+ chars duplicated with space
-        t.text = re.sub(r'\b(\w{3,})\s+\1\b', r'\1', t.text, flags=re.IGNORECASE)
-        if t.text != orig:
-            fixes += 1
+        for m in _REPEATED_WORD.finditer(t.text or ''):
+            yield t, m
 
-    # Across element boundaries
+
+def repeats_across(root):
+    """(second w:t, its first word as written, the word) where a paragraph's one text element ends
+    with the word the next begins with. A tab or a break between them makes two columns or lines."""
     for p in root.iter(f'{{{W}}}p'):
-        t_elems = [(t, t.text) for t in p.iter(f'{{{W}}}t') if t.text and t.text.strip()]
-        for i in range(1, len(t_elems)):
-            prev_elem, prev = t_elems[i-1]
-            curr_elem, curr = t_elems[i]
-            prev_words = prev.split()
-            curr_words = curr.split()
-            if prev_words and curr_words:
-                pw = re.sub(r'[,;:."\'\)\]]+$', '', prev_words[-1])
-                cw = re.sub(r'^["\'\(\[]+', '', curr_words[0])
-                if pw and cw and pw.lower() == cw.lower() and len(pw) > 2 and pw.isalpha():
-                    # Remove the duplicate from the current element
-                    curr_elem.text = re.sub(r'^\s*' + re.escape(curr_words[0]) + r'\s*', ' ', curr)
-                    fixes += 1
+        prev = None
+        for el in p.iter():
+            if el.tag in (f'{{{W}}}tab', f'{{{W}}}br') and _is_rendered_separator(el):
+                prev = None
+            if el.tag != f'{{{W}}}t' or not (el.text or '').strip():
+                continue
+            if prev is not None:
+                first = el.text.split()[0]
+                pw = re.sub(r'[,;:."\'\)\]]+$', '', prev.text.split()[-1])
+                cw = re.sub(r'^["\'\(\[]+', '', first)
+                if pw.lower() == cw.lower() and len(pw) > 2 and pw.isalpha():
+                    yield el, first, pw
+            if el.text.strip():                  # the pass may just have emptied it
+                prev = el
 
+
+def fix_duplicates(root, source_words=frozenset()):
+    """Remove a word said twice, within one text element or across two.
+
+    B11: two equal fill-in blanks are not a repeated word, and neither is a repetition the
+    source makes; what may be right is kept and reported in DUPLICATES_KEPT.
+    """
+    fixes, kept = 0, []
+    for t in root.iter(f'{{{W}}}t'):
+        if not t.text:
+            continue
+
+        def one(m, t=t):
+            why = repeat_allowed(m.group(1), source_words)
+            if why:
+                kept.append((t, why))
+            return m.group(0) if why else m.group(1)
+        new = _REPEATED_WORD.sub(one, t.text)
+        if new != t.text:
+            t.text = new
+            fixes += 1
+    for el, first, word in repeats_across(root):
+        why = repeat_allowed(word, source_words)
+        if why:
+            kept.append((el, why))
+            continue
+        # Remove the duplicate from the current element
+        el.text = re.sub(r'^\s*' + re.escape(first) + r'\s*', ' ', el.text)
+        fixes += 1
+    paras = list(root.iter(f'{{{W}}}p'))       # kept alive: lxml hands a freed element's id() to another
+    index = {id(p): i for i, p in enumerate(paras)}
+    DUPLICATES_KEPT[:] = [
+        {'para': next((index.get(id(a)) for a in el.iterancestors(f'{{{W}}}p')), None), 'reason': why}
+        for el, why in kept]
     return fixes
 
 def fix_quotes(root):
@@ -2395,6 +2453,9 @@ def collect_detections():
     for a in ARTICLE_UNDECIDED:
         out.append({'pass': 'article_to_clause', 'reason': 'indeterminate',
                     'para': a.get('para'), 'count': 1})
+    for d in DUPLICATES_KEPT:
+        out.append({'pass': 'duplicates', 'reason': d['reason'],
+                    'para': d['para'], 'count': 1})
     for it in DECLARED_ITALIC_UNDECIDED:
         out.append({'pass': 'spurious_italic', 'reason': it['reason'],
                     'para': it.get('para'), 'count': 1})
@@ -2675,7 +2736,8 @@ def post_process(xml_path, fix=True, variant='uk', paragraphs_json=None):
                                                notes=declared_notes)
     results['article_to_clause'] = _journalled(
         'article_to_clause', fix_article_to_clause, variant=variant)
-    results['duplicates'] = _journalled('duplicates', fix_duplicates)
+    results['duplicates'] = _journalled(
+        'duplicates', fix_duplicates, source_words=source_repeats(declared_json or ''))
     results['quotes'] = _journalled('quotes', fix_quotes)
     results['definition_line_breaks'] = _journalled(
         'definition_line_breaks', fix_definition_line_breaks)
@@ -2714,6 +2776,9 @@ def post_process(xml_path, fix=True, variant='uk', paragraphs_json=None):
               f"'Article' — B2: the sentence after the number carries no "
               f"decisive token, and guessing 'internal' once rewrote a "
               f"statutory citation into a clause that does not exist.")
+    if DUPLICATES_KEPT:
+        print(f"  [detector] duplicates left {len(DUPLICATES_KEPT)} repeated word(s) AS WRITTEN — "
+              f"B11: the source repeats the word itself, or English may ('that that').")
     if DECLARED_ITALIC_UNDECIDED:
         # THE REASONS ARE COUNTED SEPARATELY BECAUSE THEY MEAN DIFFERENT THINGS.
         # "no notes" is a whole document the pass declined to touch; the other two are

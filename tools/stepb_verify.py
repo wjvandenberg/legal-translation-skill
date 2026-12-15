@@ -294,7 +294,7 @@ GROUPS = {
    F1 F2 F3 F4 F5 F6 F8 F9 F10 F11 F12 F14 F15 F17 F18 F20 F28 F29 F30 F31 F33 F34 F35 F39 F40
    E7 E8 K1 K2 K3 H3 L5 B2 B4 B5 B6 X3 X5 Y2 Y3 Y4 F41 F42 C29 F43 F44 B9 F45 F46 F47 J2
    E16
-   E17 E18 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 E19
+   E17 E18 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 E19 E20
    """,
 }
 # -------------------------------------------- options (a row may need more than one)
@@ -429,10 +429,10 @@ STEP_22_ONLY = "Z1 Z2 Z3".split()
 # anchors a wrapper took with it) and B11 (a fill-in blank deleted) losses, A26 and A28 (whitespace and a
 # literal tab apply writes) on the page, C32 C33 G17 checks silent or wrong, F51-F55 shipped instructions. The
 # last line, 2026-12-15, from runs 13 to 15 and a reverse-direction run: A29 (a comment range collapsed) a loss,
-# A30 and A31 on the page, C34 a check fooled, E19 the UK lexicon's own default.
+# A30 and A31 on the page, C34 a check fooled, E19 the UK lexicon's own default; E20 the US tree's *expiry*.
 PHASE_3_ONLY = ("C31 D7 E17 E18 F49 F50 G15 G16 "
                 "A26 A27 A28 B11 C32 C33 F51 F52 F53 F54 F55 G17 F56 F57 J3 G18 Y5 F58 "
-                "A29 A30 A31 C34 E19").split()
+                "A29 A30 A31 C34 E19 E20").split()
 
 def parse(m):
     out = {}

@@ -111,7 +111,7 @@ This file grows over time as new translations are performed.
 | GASTOS | COSTS |
 | MANIFESTACIONES | REPRESENTATIONS |
 | MANIFESTACIONES Y GARANTÍAS | REPRESENTATIONS AND WARRANTIES |
-| ESTIPULACIONES | CLAUSES (the body of the operative provisions — do not title this section "Stipulations") |
+| ESTIPULACIONES | CLAUSES (UK default) / SECTIONS (US) (the body of the operative provisions — do not title this section "Stipulations") |
 | EXPONEN | RECITALS |
 | REUNIDOS | APPEARING (or "THE PARTIES" / "IN ATTENDANCE") |
 | INTERVIENEN | ACTING CAPACITY (or "CAPACITY") |

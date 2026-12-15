@@ -5471,8 +5471,8 @@ disagreeing checks of register Q1 were the A1 harness's, not the skill's, which 
 - **The size discipline (item 1)**: `tools/size_budget.py` and `tests/baselines/size-budget.json` record each shipped
   file's size as its **ceiling**; a file past its ceiling fails unless the same commit raises that ceiling by exactly
   its bytes, and the report names every file past the observed cut (Q19).
-- **The run report's format (CLAUDE.md 3.1, phase 5: "its log FORMAT designed at step 21")** — designed here, built in
-  phase 5: one JSON object per run, **metadata only, never document text and never a filename** — the install
+- **The run report's format (CLAUDE.md 3.1, phase 6: "its log FORMAT designed at step 21")** — designed here, built in
+  phase 6: one JSON object per run, **metadata only, never document text and never a filename** — the install
   check's verdict with `version` and `tree_id`, steps run with durations, each gate fired and what satisfied it,
   validator warning counts, iteration counts; the private tier adds its verbose fields as an overlay (Q25).
 
@@ -6123,7 +6123,7 @@ jailbreak name, the seam's zero-width space as a hidden character. Nothing read 
 checker does until sub-step 22.1's local check; step 22 (section 3.22), which is none of the options, closes
 them. **[measured]**
 
-### 5.5 Places where the manual is simply wrong — 65 findings, and it is now the largest
+### 5.5 Places where the manual is simply wrong — 66 findings, and it is now the largest
 
 **Three mandatory requirements cannot be met at all.** One requires a check to report zero issues while two
 other mandatory rules forbid both available ways to get there. One requires the operator to verify that no
@@ -7403,8 +7403,8 @@ rewriting stage at all. By construction that addresses options 1, 2, 3 and 6.
 furniture and dictionary work (content, not architecture), nothing for the instruction substrate (the
 instructions still have to be written, and they are 50 findings), nothing for the two-tree problem, nothing
 for truncation, and nothing for the false claims. **On the measured numbers a rebuild addresses at most 111 of
-the 228 findings and leaves 117 exactly where they are** *(Z1 Z2 Z3, filed 2026-12-09 by sub-step 22.1, are in
-no option, so a rebuild leaves them, and so are C31 D7 E17 E18 F49 F50 G15 G16 and A26 A27 A28 B11 C32 C33 F51 F52 F53 F54 F55 G17 F56 F57 J3 G18 Y5 F58, filed 2026-12-14 from phase 3's first twelve runs, and A29 A30 A31 C34 E19, filed 2026-12-15 from its last three and a reverse-direction run; re-derived 2026-09-30 from the option map in
+the 229 findings and leaves 118 exactly where they are** *(Z1 Z2 Z3, filed 2026-12-09 by sub-step 22.1, are in
+no option, so a rebuild leaves them, and so are C31 D7 E17 E18 F49 F50 G15 G16 and A26 A27 A28 B11 C32 C33 F51 F52 F53 F54 F55 G17 F56 F57 J3 G18 Y5 F58, filed 2026-12-14 from phase 3's first twelve runs, and A29 A30 A31 C34 E19, filed 2026-12-15 from its last three and a reverse-direction run, and E20, filed the same day from run 5's grade; re-derived 2026-09-30 from the option map in
 `tools/stepb_verify.py`, which is what generates §9's appendix: the union of what options 1, 2, 3 and 6
 close is **109** — A23, A24, A25 and F47, filed 2026-09-28, are in option 2, and B10, filed 2026-09-24, is in options 2 and 6; W5, filed 2026-09-28 (4), is in option 8, which a rebuild does not touch; C30, filed 2026-09-29 (3), is in option 2; J2, filed 2026-09-30, is in option 9 alone, so the union holds at 109 and what it leaves moves to 80; E15 and E16, filed 2026-10-09, are in options 8 and 4, which a rebuild does not touch, so the union holds again and what it leaves moves to 82; F48, filed 2026-10-12, is in option 2, so the union moves to 110 and what it leaves holds at 82; R2, filed 2026-10-20, is in option 5 alone, so the union holds at 110 and what it leaves moves to 83; G14, filed 2026-10-30, is in option 2, so the union moves to 111 and what it leaves holds at 83. **It read 98 of 177, and 177 minus 98 is 79, not the 77 beside it**: the union had reached
 100 and the first figure was never re-derived, because `tools/stepb_audit.py`'s check 6 searched for the
@@ -7555,9 +7555,9 @@ plain English above becoming hand-waving.**
 | 2 | looks wrong on the page | A4 A5 A7 A10 A11 A12 A13 A14 A17 A18 A20 A21 A22 A23 A26 A28 A30 A31 B1 B7 C20 D1 D2 D3 D4 D5 D6 D7 E9 E12 F7 F13 F19 F22 J3 O1 R1 R2 | HIGH:18 MED:17 LOW:3 |
 | 3 | says it worked when it did not | C1 C3 C4 C5 C6 C7 C8 C9 C10 C11 C15 C18 C21 C22 C24 C25 C26 C27 C30 C31 C32 C33 C34 G1 G2 G3 G4 G5 G6 G7 G8 G9 G10 G11 G12 G13 G14 G15 G16 G17 G18 H1 H2 H4 L1 L4 L6 S1 S2 W3 W4 W5 X1 X2 X4 X6 | CRITICAL:4 HIGH:24 MED:21 LOW:6 —:1 |
 | 4 | hard to keep correct | E1 E2 E3 E5 E6 E10 E11 E13 E14 E15 F21 F23 F32 F36 F37 F38 L2 L3 Q1 T1 T2 T3 T4 T5 T6 U1 V1 V2 W1 W2 Y1 Y5 Z1 Z2 Z3 | CRITICAL:1 HIGH:8 MED:20 LOW:4 POS:2 |
-| 5 | the manual is wrong | B2 B4 B5 B6 B9 C29 E7 E8 E16 E17 E18 E19 F1 F2 F3 F4 F5 F6 F8 F9 F10 F11 F12 F14 F15 F17 F18 F20 F28 F29 F30 F31 F33 F34 F35 F39 F40 F41 F42 F43 F44 F45 F46 F47 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 H3 J2 K1 K2 K3 L5 X3 X5 Y2 Y3 Y4 | HIGH:19 MED:30 LOW:16 |
+| 5 | the manual is wrong | B2 B4 B5 B6 B9 C29 E7 E8 E16 E17 E18 E19 E20 F1 F2 F3 F4 F5 F6 F8 F9 F10 F11 F12 F14 F15 F17 F18 F20 F28 F29 F30 F31 F33 F34 F35 F39 F40 F41 F42 F43 F44 F45 F46 F47 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 H3 J2 K1 K2 K3 L5 X3 X5 Y2 Y3 Y4 | HIGH:19 MED:30 LOW:17 |
 
-**34 + 38 + 56 + 35 + 65 = 228 ✓**
+**34 + 38 + 56 + 35 + 66 = 229 ✓**
 
 > **THIS LINE WAS STALE BY TWO, AND IT HAD BEEN FOR SOME TIME.** *(Corrected 2026-08-21 on
 > branch 14.)* It read **27 + 27 + 41 + 30 + 43 = 168** while the table directly above it

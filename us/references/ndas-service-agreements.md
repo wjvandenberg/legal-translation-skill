@@ -77,9 +77,9 @@ lexicon and general-legal.
 | Correct English term | Usage / meaning | Avoid |
 |---|---|---|
 | confidentiality period | The period during which confidentiality obligations apply | — |
-| survival | The continuation of obligations after termination/expiry of the NDA | — |
-| return obligation | The obligation to return confidential information upon request or expiry | — |
-| destruction obligation | The obligation to destroy confidential information upon request or expiry | — |
+| survival | The continuation of obligations after termination/expiration of the NDA | — |
+| return obligation | The obligation to return confidential information upon request or expiration | — |
+| destruction obligation | The obligation to destroy confidential information upon request or expiration | — |
 | certification of destruction | Written certification that materials have been destroyed | — |
 | back-up / archival exception | Carve-out allowing retention of automated back-ups subject to ongoing confidentiality | — |
 | injunctive relief | A court order requiring a party to do or refrain from doing something | — |

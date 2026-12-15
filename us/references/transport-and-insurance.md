@@ -410,7 +410,7 @@ Covers carriage contracts, bills of lading, Incoterms, freight forwarding, marit
 | prescription / prescriptive period (civil law) | Time-based limitation on right to enforce claim; used in civil law jurisdictions (distinct from common law "limitation period") | statute of limitations (common law term; less precise in civil law) |
 | policy period / coverage period | Duration during which policy is active and claims are covered (annual, multi-year, or claims-made) | insurance period; term (too vague) |
 | inception / commencement date | Date on which policy becomes effective and coverage begins | effective date; start date (imprecise) |
-| expiration / renewal / cancellation | End of policy period; may be renewed or canceled | termination; policy end (imprecise) |
+| expiration (US default) / expiry (UK) / renewal / cancellation | End of policy period; may be renewed or canceled | termination; policy end (imprecise) |
 | grace period | Limited time after premium due date during which coverage continues if payment not yet made | payment extension; late payment period (imprecise) |
 
 ## Miscellaneous / General Provisions

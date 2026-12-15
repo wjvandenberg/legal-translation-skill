@@ -66,12 +66,21 @@ Translate **every non-empty paragraph** by filling in the `"en"` field in the JS
    - **Author the tab.** Where the source separates text with a tab — a clause number and
      its heading, a bullet and its text, a label and its value — write `\t` in `en` there.
      The per-batch check names by idx each entry whose `en` authors fewer such tabs than its
-     source — a warning, never a block: author them and re-run it.
+     source — a warning, never a block: author them and re-run it. **A tab at either END of a
+     paragraph needs no authoring:** apply keeps the source's own there, and one you write
+     beside it is not doubled. On a tracked-change paragraph write `\t` in the segment where
+     the source's tab stands.
    - **A property that changes within one emphasis state.** Where the source's runs agree on
      bold and italic but differ in underline, highlight, size, color, character style,
      shading or small capitals, name on each span the run whose properties it carries:
      `"source_run": <that run's position in runs, counted from 0>`. Its bold and italic stay
      as you declare them.
+   - **A link, a comment or a footnote mark in mid-paragraph.** Where the source has one on or
+     after particular words, give the English of those words a span of its own naming its
+     `source_run`: apply then puts the link, the comment's range and the mark back there.
+     Unnamed, a link is lost, and a comment or a mark moves to the paragraph's end. Where repack lists one, name its
+     `source_run` here and re-run from Step 5, once; disclose it in the delivery notes, saying what you
+     tried, only if that fails.
 
 4. **Use the domain-appropriate English legal lexicon** from the reference files.
 

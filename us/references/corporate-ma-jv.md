@@ -232,7 +232,7 @@ These are standard English formulations for corporate minutes:
 | escrow agent | The third party holding the escrow funds | — |
 | escrow agreement | The agreement governing the operation of the escrow | — |
 | retention / holdback | Portion of the purchase price withheld by the buyer as security for warranty claims | — |
-| release of retention | Payment of retained funds to the seller after expiry of the warranty period or resolution of claims | — |
+| release of retention | Payment of retained funds to the seller after expiration of the warranty period or resolution of claims | — |
 
 ## Tax-related M&A Terms (interface only — see `taxes.md` for tax terminology)
 
@@ -447,7 +447,7 @@ In civil-law jurisdictions, the same source-language word frequently covers both
 | revocation of the power of attorney | Withdrawal of the POA by the principal | "cancellation of mandate" |
 | notice of revocation | Formal notice that the POA has been revoked | — |
 | renunciation by the attorney | The attorney's act of declining or relinquishing the authority | "resignation of mandate" |
-| lapse / expiry | Automatic termination on a specified date or event | — |
+| lapse / expiration (US default) / expiry (UK) | Automatic termination on a specified date or event | — |
 | termination on death or incapacity | Automatic termination of an ordinary POA on death or incapacity of the principal | — |
 | good-faith protection of third parties | Statutory protection of third parties dealing with an attorney unaware of revocation | — |
 

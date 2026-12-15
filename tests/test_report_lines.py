@@ -13,6 +13,10 @@ what an operator would read:
      still reads the whole view
   8  the two battery rows of the energy lexicon no longer contradict each other (E17)
 
+  9  sub-step 3.30: the US tree prints "expiry" only where it is marked as the UK form, and both trees' variant table
+     holds the pair (E20)
+ 10  sub-step 3.30: the heading over the operative provisions gives both forms, its own tree's default first (U1)
+
 RED FIRST: with --trees <a folder holding main's uk/ and us/>, arms 1 to 8 each fail. Exit 0 all pass, 1 otherwise.
 
     uv run --with lxml python tests/test_report_lines.py
@@ -24,6 +28,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -170,6 +175,19 @@ for tree in ("uk", "us"):
     avoided = any(a.strip().startswith("battery") for r in rows for a in r[2].split(";"))
     ok("8  battery is offered by the one row and avoided by neither", len(rows) == 2 and offered and not avoided,
        f"{len(rows)} rows, offered {offered}, avoided {avoided}")
+
+    files = [p for d in ("references", "sub-lexicons") for p in sorted((TREES / tree / d).glob("*.md"))]
+    text = {p.name: p.read_text(encoding="utf-8") for p in files}
+    pair = {"uk": "| expiry | expiration |", "us": "| expiration | expiry |"}[tree]
+    ok("9  the variant table gives expiration and expiry", pair in text["general-legal.md"])
+    if tree == "us":
+        bare = sorted(n for n, t in text.items() if re.search(r"expiry(?! \(UK\))", t.replace(pair, ""), re.I))
+        ok("9  no US row prints the UK word unmarked", len(files) > 100 and not bare, f"{len(files)} files; {bare}")
+    want = {"uk": "CLAUSES (UK default) / SECTIONS (US)", "us": "SECTIONS (US default) / CLAUSES (UK)"}[tree]
+    got = [ln for ln in text["spanish-general-legal.md"].splitlines() if ln.startswith("| ESTIPULACIONES |")]
+    ok("10 the collective heading gives both forms, own default first", len(got) == 1 and want in got[0], str(got)[:120])
+    ok("10 and the general reference rules it for every language", f"| The heading over them all | {want} |"
+       in text["general-legal.md"])
 
 print(f"\n  {CHECKED} check(s), {len(FAIL)} failure(s)")
 sys.exit(1 if FAIL else 0)

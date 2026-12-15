@@ -167,7 +167,8 @@ step produced a translated file:
 > mentioning it. The way out is always available: pass `--glossary`.
 
 The script also automatically:
-- Removes `<w:trackRevisions>` from `word/settings.xml` (disabling track changes mode)
+- Leaves `word/settings.xml`'s track-changes setting as the source has it: on where the source
+  records changes, so a reviewer's next edit is recorded too; never added where it does not
 - Skips ZIP directory entries (which cause case-sensitivity problems on Windows)
 - Verifies ZIP integrity and checks for case conflicts — **both of these now BLOCK.**
   The archive is built in memory and written to the delivery path once, only if both
@@ -222,8 +223,10 @@ The script also automatically:
   apply cannot rebuild (extraction names it under RUBY ANNOTATION) — rule 5b always, the
   reader told the reading now sits beside its base; a loss no paragraph accounts for is
   named with `"part": "document"`. These three are the only `layout` shapes an entry may
-  name. **Four shapes are COUNTED and never block:** `tab-position`, `empty-run`,
-  `cantsplit-table` and `short-tail`, devices only a rendered page can judge. Repack prints
+  name. **Six shapes are COUNTED and never block:** `tab-position`, `empty-run`,
+  `cantsplit-table` and `short-tail`, devices only a rendered page can judge, and
+  `comment-range` and `link`, a comment or a link that lost its words: name its `source_run` in Step 4 and re-run from Step 5,
+  once; disclose it only if that fails, saying what you tried. Repack prints
   them after the write as PAGES TO LOOK AT — copy that block into the delivery notes, item
   3; an entry naming one is stale and refused. Nothing in this skill repairs a layout
   device: tab stops, page breaks and table properties stay as the source has them. **And the
@@ -275,7 +278,7 @@ Verify:
 - No "unreadable content" error on open
 - **No spurious tracked changes** — the source's own revisions are all there, a redline's
   translated (Step 3b may merge its fragments), and no others: no "Changed to English (UK)"
-  annotations, track changes OFF
+  annotations, track changes on or off as in the source
 - **Title and heading text fits within page margins** — cover-page titles in particular
   must not overflow the right margin (check visually or verify that the translated title
   is not significantly longer in character count than the source)

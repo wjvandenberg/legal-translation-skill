@@ -94,7 +94,7 @@ See also `portuguese-corporate-ma-jv.md` and `portuguese-ip-it-technology.md`.
 | vigência / duração | term / duration |
 | período de confidencialidade | confidentiality period |
 | sobrevivência (das obrigações) | survival (of obligations) |
-| cessação / termo | expiry / termination |
+| cessação / termo | expiry (UK default) / expiration (US) / termination |
 | NDA mútuo / bilateral | mutual NDA / bilateral NDA |
 | NDA unilateral | unilateral NDA / one-way NDA |
 | NDA multilateral | multilateral NDA |

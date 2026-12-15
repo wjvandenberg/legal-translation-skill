@@ -2,7 +2,7 @@
  "skill": "legal-translation",
  "variant": "uk",
  "version": "unreleased",
- "tree_id": "c9970c44b210f763a96324e30e7933e4",
+ "tree_id": "e97d0a28bdb5e655a8583790e0c6444f",
  "files": 198,
  "how": "each file's length and the first 32 hex digits of the SHA-256 of its content, trailing NUL bytes dropped, SKILL.md from the line after its front matter; checked at skill Step 1 by scripts/extract_paragraphs.py",
  "entries": {
@@ -15,8 +15,8 @@
    "sha256_32": "0061f1f60296bd1a732d58482c478353"
   },
   "references/corporate-ma-jv.md": {
-   "bytes": 46539,
-   "sha256_32": "c0e41d0718d91e3dc79ae7a80afa1826"
+   "bytes": 46570,
+   "sha256_32": "98c0024308cbe0cede5c0764ec13c2c9"
   },
   "references/employment.md": {
    "bytes": 25156,
@@ -31,8 +31,8 @@
    "sha256_32": "3043fa80336b6366bf73da55607a7af6"
   },
   "references/general-legal.md": {
-   "bytes": 28227,
-   "sha256_32": "deef6800fd87df9175fa8becd6592ca0"
+   "bytes": 28423,
+   "sha256_32": "43951fc05d3d157c3a2782d7e3ebf8d4"
   },
   "references/ip-it-technology.md": {
    "bytes": 38665,
@@ -67,12 +67,12 @@
    "sha256_32": "cfc6f1c5238722390b8aaed34d2332a5"
   },
   "references/transport-and-insurance.md": {
-   "bytes": 48141,
-   "sha256_32": "fab6b3c5dcfb3e3d484e344518ae2f51"
+   "bytes": 48168,
+   "sha256_32": "fe6b69de061a012c0f3b6c30a30ab485"
   },
   "scripts/apply_translations_textmatch.py": {
-   "bytes": 172792,
-   "sha256_32": "349be0f488cefce4278a12d3bcff3e57"
+   "bytes": 183846,
+   "sha256_32": "6657bbe56aede911d2a321ebee457f6a"
   },
   "scripts/clean_conversion_artifacts.py": {
    "bytes": 7781,
@@ -87,24 +87,24 @@
    "sha256_32": "682a19e6ff8beb91bf464a49298948a4"
   },
   "scripts/lexicon_compliance.py": {
-   "bytes": 50339,
-   "sha256_32": "427df1d7aa14b81689527a95c9223764"
+   "bytes": 50591,
+   "sha256_32": "a7592ee1467d55e3f764c01ce9ca39f6"
   },
   "scripts/post_process.py": {
-   "bytes": 141410,
-   "sha256_32": "46a95665a2f8baf56fdf616553a7dbd3"
+   "bytes": 144420,
+   "sha256_32": "edcfb7b2cddfabbd9b201ec28ebd8b02"
   },
   "scripts/quality_check.py": {
-   "bytes": 84652,
-   "sha256_32": "5ef88f3d5e9172b4aca0f9530bd17b52"
+   "bytes": 84297,
+   "sha256_32": "b2a4a6b3daa246fc1dbd7bf17e8555d3"
   },
   "scripts/reorder_definitions.py": {
    "bytes": 63723,
    "sha256_32": "e29262ef5ac7be88b1013345cfef3772"
   },
   "scripts/repack_docx.py": {
-   "bytes": 77185,
-   "sha256_32": "903255ead99cb75bf9baef02ba7ed8cb"
+   "bytes": 77848,
+   "sha256_32": "cbcb80e9dc122ba586967fff764fc516"
   },
   "scripts/source_language_markers.py": {
    "bytes": 39915,
@@ -119,16 +119,16 @@
    "sha256_32": "8c25a0bfb652e491a9940abf7b7acbe7"
   },
   "scripts/translate_headers_footers.py": {
-   "bytes": 62884,
-   "sha256_32": "0b816b532eabc52be5729f247d6f23af"
+   "bytes": 60293,
+   "sha256_32": "36c4a7e684fa5485f6c2aade60571fd1"
   },
   "scripts/translate_numbering.py": {
    "bytes": 30214,
    "sha256_32": "b195da71815acc353dee655208840f83"
   },
   "scripts/validate_apply.py": {
-   "bytes": 167607,
-   "sha256_32": "96a1ec3b33b3b78d29ace799bc876947"
+   "bytes": 173212,
+   "sha256_32": "671e3a3ea1e385b2676b5cb05033037a"
   },
   "scripts/validate_en_runs.py": {
    "bytes": 16320,
@@ -159,8 +159,8 @@
    "sha256_32": "4d9c2a883f53d8fbe48c1ac6acb8027a"
   },
   "skill-docs/04-translate.md": {
-   "bytes": 46313,
-   "sha256_32": "19e17a19288b51367b21f1e8e7e9618a"
+   "bytes": 47082,
+   "sha256_32": "8caf711765977f36c4ca59d49d512de7"
   },
   "skill-docs/04b-translate-gates.md": {
    "bytes": 9904,
@@ -171,16 +171,16 @@
    "sha256_32": "c0f23d6887670e80f20c900cf20e5e91"
   },
   "skill-docs/06-postprocess-and-reorder.md": {
-   "bytes": 21312,
-   "sha256_32": "ff5683321886d6df49549df5d289ca98"
+   "bytes": 21531,
+   "sha256_32": "277ad9aaca51cd5b9857811d911b0bc7"
   },
   "skill-docs/08-aux-and-quality.md": {
-   "bytes": 27685,
-   "sha256_32": "b95996e90301dd8c2c967c2b23cf9ce1"
+   "bytes": 28054,
+   "sha256_32": "96a8dd0917b2b32d82442687daaba635"
   },
   "skill-docs/10-repack-and-validate.md": {
-   "bytes": 22568,
-   "sha256_32": "d8ca9d37af39a02f9aa56b302729005f"
+   "bytes": 22884,
+   "sha256_32": "00f5ccff346328396e615b6cee0e5fcd"
   },
   "sub-lexicons/chinese-consumer-retail.md": {
    "bytes": 6855,
@@ -215,8 +215,8 @@
    "sha256_32": "864c123223dfa79490a87b9dd1f7b3ac"
   },
   "sub-lexicons/chinese-ndas-service-agreements.md": {
-   "bytes": 13581,
-   "sha256_32": "6e686ee153df049578c5f2f6fdf35c57"
+   "bytes": 13612,
+   "sha256_32": "2fc773acc0276ffc73493d65c657f709"
   },
   "sub-lexicons/chinese-permitting-environmental.md": {
    "bytes": 15514,
@@ -539,8 +539,8 @@
    "sha256_32": "50a49ee13e17ad4e4ba71021d845d2e2"
   },
   "sub-lexicons/italian-general-legal.md": {
-   "bytes": 25051,
-   "sha256_32": "9c5f5c5bfa6177513f77e9a69f2c1fe4"
+   "bytes": 25109,
+   "sha256_32": "a13016472aaa241c41c46193f79afceb"
   },
   "sub-lexicons/italian-ip-it-technology.md": {
    "bytes": 28803,
@@ -707,8 +707,8 @@
    "sha256_32": "3ba164219f7dcb3b3dbc8b6367c98b97"
   },
   "sub-lexicons/portuguese-general-legal.md": {
-   "bytes": 5036,
-   "sha256_32": "bc3e1ce2fa45f286b743cf9b0dd4b40a"
+   "bytes": 5067,
+   "sha256_32": "31ee1baa2fce2f52fab7f7b4977d2d9a"
   },
   "sub-lexicons/portuguese-ip-it-technology.md": {
    "bytes": 11444,
@@ -719,8 +719,8 @@
    "sha256_32": "5f34fe0e71ccfbd900f50f220709bf69"
   },
   "sub-lexicons/portuguese-ndas-service-agreements.md": {
-   "bytes": 14583,
-   "sha256_32": "4a891d2649937632cb5a6ef7c82ae7a4"
+   "bytes": 14614,
+   "sha256_32": "478d059f46470b610e9ba7ceff6a3ef3"
   },
   "sub-lexicons/portuguese-permitting-environmental.md": {
    "bytes": 15854,
@@ -763,8 +763,8 @@
    "sha256_32": "d51e9c674db3fdfbee324c1be4d851d4"
   },
   "sub-lexicons/spanish-general-legal.md": {
-   "bytes": 13298,
-   "sha256_32": "6227d92140f0568481e9f5fe1caa698f"
+   "bytes": 13327,
+   "sha256_32": "4a9320f30c1446c340f9b6fa71dd6159"
   },
   "sub-lexicons/spanish-ip-it-technology.md": {
    "bytes": 10598,

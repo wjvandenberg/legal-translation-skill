@@ -58,7 +58,7 @@ correct English equivalents.
 | tribunal arbitral | arbitral tribunal |
 | mediação | mediation |
 | prescrição | limitation / statute of limitations |
-| caducidade | lapse / expiry |
+| caducidade | lapse / expiry (UK default) / expiration (US) |
 
 ## Cross-Reference Conventions
 

@@ -89,7 +89,8 @@ try:
 except (ImportError, SyntaxError) as _exc:  # deleted, or cut short: a broken install, SKILL.md rule 6
     _sibling_integrity_exit('lexicon_compliance.py', _exc)
 try:
-    from post_process import load_declared_notes, _notes_norm, _declared_italic  # noqa: E402
+    from post_process import (load_declared_notes, _notes_norm, _declared_italic, source_repeats,  # noqa: E402
+                              repeat_allowed, repeats_within, repeats_across)
 except (ImportError, SyntaxError) as _exc:  # deleted, or cut short: a broken install, SKILL.md rule 6
     _sibling_integrity_exit('post_process.py', _exc)
 
@@ -459,27 +460,14 @@ def check_standalone_financing(root, verbose):
                 issues.append(f"Standalone 'Financing' in '{t.text[:60]}'")
     return issues
 
-def check_duplicates(root, verbose):
-    """Check 6: Duplicate words within and across elements."""
-    issues = []
-    # Within elements
-    for t in root.iter(f'{{{W}}}t'):
-        if t.text:
-            for m in re.finditer(r'\b(\w{3,})\s+\1\b', t.text, re.IGNORECASE):
-                if m.group(1).lower() not in ('that', 'had', 'very'):
-                    issues.append(f"'{m.group(1)} {m.group(1)}' in '{t.text[:50]}'")
-    # Across boundaries
-    for p in root.iter(f'{{{W}}}p'):
-        t_elems = [(t, t.text) for t in p.iter(f'{{{W}}}t') if t.text and t.text.strip()]
-        for i in range(1, len(t_elems)):
-            pw = t_elems[i-1][1].split()
-            cw = t_elems[i][1].split()
-            if pw and cw:
-                p_clean = re.sub(r'[,;:."\'\)\]]+$', '', pw[-1])
-                c_clean = re.sub(r'^["\'\(\[]+', '', cw[0])
-                if (p_clean and c_clean and p_clean.lower() == c_clean.lower()
-                        and len(p_clean) > 2 and p_clean.isalpha()):
-                    issues.append(f"'{p_clean}' at boundary")
+def check_duplicates(root, verbose, source_data=None):
+    """Check 6: Duplicate words within and across elements, found and excused exactly as Step 6's
+    duplicates pass does (register B11): letters only, and never a repetition the source makes."""
+    ours = source_repeats(source_data)
+    issues = [f"'{m.group(1)} {m.group(1)}' in '{t.text[:50]}'"
+              for t, m in repeats_within(root) if not repeat_allowed(m.group(1), ours)]
+    issues += [f"'{word}' at boundary" for _el, _first, word in repeats_across(root)
+               if not repeat_allowed(word, ours)]
     return issues
 
 def check_quotes(root, verbose):
@@ -1482,7 +1470,7 @@ def check(xml_path, verbose=False, source_json=None, variant='uk',
         ('double_punctuation', lambda r, v: check_double_punctuation(r, v, source_root, source_data)),
         ('terminology', check_terminology),
         ('standalone_financing', check_standalone_financing),
-        ('duplicates', check_duplicates),
+        ('duplicates', lambda r, v: check_duplicates(r, v, source_data)),
         ('missing_quotes', check_quotes),
         (source_lang_label, lambda r, v: check_source_remnants(r, v, source_language, bare_months)),
         ('titles_headers', check_titles),
