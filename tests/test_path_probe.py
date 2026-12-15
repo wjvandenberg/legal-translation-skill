@@ -7,13 +7,14 @@ shape, that folder read from the environment. Each vector is written to a file i
 repository's gitignored temp/, the check is run on that file alone, and ONLY BOOLEANS are printed - never a vector, never the check's own
 output, which quotes what it found.
 
-  1  an invented user folder of the initial-full-stop-surname shape BLOCKS (I-46: reported 0 before)
+  1  an invented user folder of the initial-full-stop-surname shape BLOCKS (I-46: reported 0 before), and so do
+     the same folder written with a hyphen and with an underscore
   2  this machine's profile folder, where it has that shape, BLOCKS (skipped and SAID when it does not)
   3  the control: a plain absolute path BLOCKS, as before
   4  the controls: the quoted regexes the suppressor exists for stay quiet - a word boundary before a phrase and a
      colon, and a whitespace escape followed by a full stop and a quantifier
 
-RED FIRST: against main before the fix (--check, a copy of main's publication_check.py), arms 1 and 2 fail.
+RED FIRST: against main before the fix (--check, a copy of main's publication_check.py), arms 1 and 2 fail, the two reading checks and the controls passing.
 
     uv run python tests/test_path_probe.py
     uv run python tests/test_path_probe.py --check <path to a publication_check.py>   # e.g. main's, for RED
@@ -74,6 +75,9 @@ invented = "C:" + BS + "Users" + BS + "d" + "." + "examplename" + BS + "Document
 r = blocks("invented", invented)
 ok("the check read the file", r is not None)
 ok("BLOCKS", r is True)
+for label, joint in (("a hyphen", "-"), ("an underscore", "_")):
+    r = blocks("invented", invented.replace("d.", "d" + joint))
+    ok(f"BLOCKS with {label} after the initial", r is True)
 
 print("\n2  this machine's profile folder, where it has the shape")
 home = os.environ.get("USERPROFILE", "")
