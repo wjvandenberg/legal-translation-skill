@@ -34,8 +34,8 @@ Step 5.** `apply_translations_textmatch.py` auto-invokes skill Step 3's read-rec
 at the start, and `validate_apply.py --strict` at the end. The operator runs ONE command (Step 5) and gets all six gates
 for free — there is no separate command for them and no flag to skip them.
 
-For a manual pre-flight check before Step 5 (optional — the gates fire
-automatically):
+For a manual pre-flight check before Step 5 — required on a tracked-change document (Step 4): Step 5
+stops on the first scan's hits but only prints the second's:
 
 ```bash
 python <skill-path>/scripts/validate_segment_shapes.py <workdir>/paragraphs.json

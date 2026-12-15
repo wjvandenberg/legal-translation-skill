@@ -383,7 +383,7 @@ REQUIRED = [
     ("G13", "scripts/apply_translations_textmatch.py",
      'print(f"  Kept names: {kept_name_hits} hit(s) inside a name the lexicon keeps in the source "'),
 
-    # ---- PHASE 3, SUB-STEP 3.25 (2026-12-15) - the instructions fifteen Cowork runs tripped on -----------------
+    # ---- PHASE 3, SUB-STEP 3.26 (2026-12-15) - the instructions fifteen Cowork runs tripped on -----------------
     ("F49", "skill-docs/01-setup-and-extract.md", "the user chose a folder for this work — by whatever route you reach it"),
     ("F49", "skill-docs/01-setup-and-extract.md", "A temporary folder of the chat's own is not a folder the user chose"),
     ("F49", "skill-docs/10-repack-and-validate.md", "workspace-folder flag, a folder the user chose)"),
@@ -527,7 +527,7 @@ FORBIDDEN = [
     ("C26", "scripts/apply_translations_textmatch.py", "Auto-invokes the five"),
     ("C26", "SKILL.md", "proves the lexicons were read"),
     ("C26", "skill-docs/03-lexicons-and-segments.md", "proves the lexicons were read"),
-    # Phase 3, sub-step 3.25: each sentence that sent an operator the wrong way.
+    # Phase 3, sub-step 3.26: each sentence that sent an operator the wrong way.
     ("F52", "skill-docs/08-aux-and-quality.md", "note the false positive in delivery notes, and"),
     ("F52", "SKILL.md", "document the false positive in delivery notes, and proceed"),
     ("F52", "SKILL.md", "five attempts, then rule 5a for a false positive"),
@@ -1008,7 +1008,7 @@ for tree in TREES if PY else []:
               "Do NOT work around this gate" in out)
 
 # --------------------------------------------------------------------------------------
-# 7b. THE GUIDE'S OWN EXAMPLE FOR A RENUMBERED HEADING, PUT THROUGH POST_PROCESS (F55, sub-step 3.25).
+# 7b. THE GUIDE'S OWN EXAMPLE FOR A RENUMBERED HEADING, PUT THROUGH POST_PROCESS (F55, sub-step 3.26).
 # A needle proves the zero-width space is printed; this proves it is the right one. The example's JSON is read
 # out of the guide, decoded as an operator's editor decodes it, and laid into an invented tracked-change
 # paragraph of the same shape. Printed without the separator, the spacing pass moved text in it.

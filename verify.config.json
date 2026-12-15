@@ -77,6 +77,7 @@
       {"name": "report_first", "command": "uv run python tests/test_report_first.py", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
       {"name": "report_first [us]", "command": "uv run python tests/test_report_first.py --variant us", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
       {"name": "path_probe", "command": "uv run python tests/test_path_probe.py", "count": "([0-9]+) check\\(s\\), [0-9]+ failure", "covers": ["tools/publication_check.py"]},
+      {"name": "report_lines", "command": "uv run --with lxml python tests/test_report_lines.py", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
       {"name": "definitions_declared", "command": "uv run --with lxml python tests/test_definitions_declared.py", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
       {"name": "definitions_declared [us]", "command": "uv run --with lxml python tests/test_definitions_declared.py --variant us", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
       {"name": "authored_tabs", "command": "uv run --with lxml python tests/test_authored_tabs.py", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},

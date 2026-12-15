@@ -196,7 +196,7 @@ material error. The hierarchy is: Preliminary Design → Detailed Design → Con
 | biomass plant | Facility generating energy from organic matter; specify fuel type (forestry waste, agricultural residue, etc.) | bioenergy facility; biological fuel plant |
 | hydroelectric plant / hydro facility | Facility generating electricity from water flow; specify type (run-of-river, reservoir, pumped-storage) | water power plant; dam facility (imprecise) |
 | concentrated solar power (CSP) plant | Facility using mirrors/lenses to concentrate sunlight for heat generation; distinct from PV | thermal solar; solar thermal facility |
-| energy storage system | Technology for storing electrical energy (batteries, pumped hydro, compressed air, thermal) | battery; storage facility (too vague) |
+| energy storage system | Technology for storing electrical energy (batteries, pumped hydro, compressed air, thermal); *battery* where the source means a battery | storage facility (too vague) |
 | installed capacity | Total maximum electrical output of facility under ideal conditions; measured in MW | rated power; nameplate capacity (less standard) |
 | rated capacity / nameplate capacity | Manufacturer's specified maximum output under standard conditions | designed capacity; nominal power |
 | capacity factor (%) | Actual energy output vs. theoretical maximum; e.g., 35% capacity factor for wind farm | efficiency ratio; output percentage (imprecise) |
