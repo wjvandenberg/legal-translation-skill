@@ -7,15 +7,15 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.19-completeness-fields",
-   "commit_subject": "Sub-step 3.19 - the completeness check reads a footer's page number as the capture writes it, and joins a note's fragments (register G18, F54)",
-   "sha256_now": "de1fb86d7b4418249024ce445fc0a1acd1396e058671f0b6c02de2e7b8bb09c3"
+   "changed_by": "phase3-3.10-spaces",
+   "commit_subject": "Sub-step 3.10 - apply adds no space the English did not declare, and drops no anchor or formatting with a small change (registers A26, A27, A30)",
+   "sha256_now": "91431fe85fd76e8342bf466b8175361277eb9ec3f416a96d660dd3e46ac765a2"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase3-3.19-completeness-fields",
-   "commit_subject": "Sub-step 3.19 - the completeness check reads a footer's page number as the capture writes it, and joins a note's fragments (register G18, F54)",
-   "sha256_now": "862a5e3f12bd1e94cd1efaf554723bd255e9ea87adfefe67ad45fde0a4ca69a3"
+   "changed_by": "phase3-3.10-spaces",
+   "commit_subject": "Sub-step 3.10 - apply adds no space the English did not declare, and drops no anchor or formatting with a small change (registers A26, A27, A30)",
+   "sha256_now": "37ea229e32d7f27e08e5a1ba7e5af4f558e4a08bb0d060fef65febe4dfa37127"
   },
   "uk/SKILL.md": {
    "changed_by": "phase3-3.8-coverage",
@@ -23,9 +23,9 @@
    "sha256_now": "0c26218c76e6338d5778115aa024103bbc71150580ff8e8045fe51e9e4095e99"
   },
   "uk/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-3.8-coverage",
-   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
-   "sha256_now": "b2a2f432f87f9406d97003bc0d50a0f65915ae4cc446078e9818cf5e4742fe91"
+   "changed_by": "phase3-3.10-spaces",
+   "commit_subject": "Sub-step 3.10 - apply adds no space the English did not declare, and drops no anchor or formatting with a small change (registers A26, A27, A30)",
+   "sha256_now": "349be0f488cefce4278a12d3bcff3e57ac0fc9c82719eeecdc53e02b2c815788"
   },
   "uk/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -58,9 +58,9 @@
    "sha256_now": "bed3e150701aac72df0523dea8c3f09169e9c1c845b5464d33d2c834abf48a61"
   },
   "uk/scripts/strip_noop_tracked_changes.py": {
-   "changed_by": "phase3-3.6-keep-deletions",
-   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
-   "sha256_now": "f5d600f620d6be34ba36a9df79347d005c5c925c855e80811abaa07b735e5387"
+   "changed_by": "phase3-3.10-spaces",
+   "commit_subject": "Sub-step 3.10 - apply adds no space the English did not declare, and drops no anchor or formatting with a small change (registers A26, A27, A30)",
+   "sha256_now": "e14e4d2077f760c79d9e5fe7c8a57d78ccf0f449d9cc7ec1867c770f9046f3c9"
   },
   "uk/scripts/translate_headers_footers.py": {
    "changed_by": "phase3-3.27-noise-and-data",
@@ -103,9 +103,9 @@
    "sha256_now": "c0f23d6887670e80f20c900cf20e5e916e14604235a2885ab811b29e606e491f"
   },
   "uk/skill-docs/06-postprocess-and-reorder.md": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "e876aa7870457e02552fea376dc367740c10c4ed2864444cbfd09ff0dd4878de"
+   "changed_by": "phase3-3.10-spaces",
+   "commit_subject": "Sub-step 3.10 - apply adds no space the English did not declare, and drops no anchor or formatting with a small change (registers A26, A27, A30)",
+   "sha256_now": "ff5683321886d6df49549df5d289ca98ac0ca91c026b5608ded0c0a129282004"
   },
   "uk/skill-docs/08-aux-and-quality.md": {
    "changed_by": "phase3-3.9-source-doubling",
@@ -123,9 +123,9 @@
    "sha256_now": "9cc0a82b9ecb81e0673886a86e4f0be6d24aa0b82200cd6a21e935cc5bc7100a"
   },
   "us/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-3.8-coverage",
-   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
-   "sha256_now": "b0c63aced393d400fc8c813d1a90376d650b20362b1577721ea92872db22f536"
+   "changed_by": "phase3-3.10-spaces",
+   "commit_subject": "Sub-step 3.10 - apply adds no space the English did not declare, and drops no anchor or formatting with a small change (registers A26, A27, A30)",
+   "sha256_now": "2b463f6ba7bc4ff187697616882d21eee4db3207b23157082de0ee79c883fb8e"
   },
   "us/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -158,9 +158,9 @@
    "sha256_now": "99154aea094ab8e6219107726761dba81aea692d19213d4648298c69edc098b1"
   },
   "us/scripts/strip_noop_tracked_changes.py": {
-   "changed_by": "phase3-3.6-keep-deletions",
-   "commit_subject": "Sub-step 3.6 - every tracked deletion that holds text is kept (register B3)",
-   "sha256_now": "d9e224e81ca74f165a2ad0dc8452b806b497333a9bf369abf060bbf09d5671de"
+   "changed_by": "phase3-3.10-spaces",
+   "commit_subject": "Sub-step 3.10 - apply adds no space the English did not declare, and drops no anchor or formatting with a small change (registers A26, A27, A30)",
+   "sha256_now": "a1196c8cc0e2b7400dc3facd1a0daf0fef8f792b983b3c42d72e042689aa264a"
   },
   "us/scripts/translate_headers_footers.py": {
    "changed_by": "phase3-3.27-noise-and-data",
@@ -203,9 +203,9 @@
    "sha256_now": "c0f23d6887670e80f20c900cf20e5e916e14604235a2885ab811b29e606e491f"
   },
   "us/skill-docs/06-postprocess-and-reorder.md": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "5ab812362b56905608ae04deb019264f930427f63064a093b3b67d859db5bdda"
+   "changed_by": "phase3-3.10-spaces",
+   "commit_subject": "Sub-step 3.10 - apply adds no space the English did not declare, and drops no anchor or formatting with a small change (registers A26, A27, A30)",
+   "sha256_now": "2ae6f278d0315babe7b0272334edd56c9ea8255b1eda795ddb6574d738f00450"
   },
   "us/skill-docs/08-aux-and-quality.md": {
    "changed_by": "phase3-3.9-source-doubling",

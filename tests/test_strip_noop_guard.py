@@ -22,7 +22,7 @@ rule. A ref whose script equals the working tree's is a self-comparison and VOID
       anything besides text, not only the anchors the register row names
   REMOVED, as before the guard:
    9  an empty insertion whose run carries run properties with children
-  10  a whitespace-only insertion
+  10  an insertion holding only a zero-width space
   11  a no-op pair holding only text: the deletion removed, the insertion unwrapped
   12  a phantom holding only runs, run properties, text and its nested deletion
   13  a no-op pair whose INSERTION holds the anchor: it collapses, the anchor staying in place
@@ -33,6 +33,7 @@ rule. A ref whose script equals the working tree's is a self-comparison and VOID
   16  B3: a punctuation-only insertion is preserved
   21  B3, phase 3 sub-step 3.6: a space-only and a punctuation-only deletion are preserved, so that
       rejecting all changes restores the original (arm 10's two until then)
+  22  A26, sub-step 3.10: a space-only insertion is preserved, the space being in the delivered text
   THE SCRIPT'S OWN ACCOUNT, over one document holding every arm:
   17  the printed count of wrappers kept whole equals the wrappers kept
   18  every anchor in the input is in the output, by kind and id
@@ -148,7 +149,7 @@ REMOVED = [
     ("9", "an empty insertion whose run carries run properties with children",
      r("Before") + ins('<w:r><w:rPr><w:b/><w:i/><w:color w:val="FF0000"/></w:rPr><w:t></w:t></w:r>', 51),
      r("Before")),
-    ("10", "a whitespace-only insertion", r("A") + ins(r(" "), 52) + r("B"), r("A") + r("B")),
+    ("10", "an insertion holding only a zero-width space", r("A") + ins(r(chr(0x200B)), 52) + r("B"), r("A") + r("B")),
     ("11", "a no-op pair holding only text — the deletion removed, the insertion unwrapped",
      dele(dr("solar energy"), 54) + ins(r("solar energy"), 55), r("solar energy")),
     ("12", "a phantom holding only runs, run properties, text and its nested deletion",
@@ -172,6 +173,7 @@ UNCHANGED = [
      r("A") + ins(r("-"), 64) + r("B"), None),
     ("21", "B3: a space-only and a punctuation-only deletion are preserved",
      r("A") + dele(dr(" "), 65) + r("B") + dele(dr("."), 53), None),
+    ("22", "A26: a space-only insertion is preserved", r("A") + ins(r(" "), 66) + r("B"), None),
 ]
 ALL = KEPT + REMOVED + UNCHANGED
 ANCHORS = ("commentReference", "commentRangeStart", "commentRangeEnd", "bookmarkStart", "bookmarkEnd",

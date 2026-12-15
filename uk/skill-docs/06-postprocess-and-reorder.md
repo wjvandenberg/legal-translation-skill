@@ -63,15 +63,14 @@ The strip pass:
   source edits — Dutch `mn` ↔ `m.n.`, German `daß` ↔ `dass`, etc., where
   both sides translate to the same English — into a single piece of plain
   English text rather than a no-op redline.
-* Removes `<w:del>` / `<w:ins>` wrappers that hold no text, and an `<w:ins>`
-  holding only whitespace.
+* Removes `<w:del>` / `<w:ins>` wrappers that hold no text.
 * **Keeps** any pair where the English differs by even a single letter or
   digit. Date-digit changes (`2` → `6`), attachment-letter changes
   (`Schedule X` → `Schedule G`), defined-term substitutions, and any other
   real content edit all survive as tracked changes in the output.
 * **Keeps every deletion that holds any text** — a bracket, a full stop, a
   dotted line, a single space — so that rejecting all changes always restores
-  the original; and every insertion that holds more than whitespace.
+  the original; and every insertion that holds any, a single space included.
 
 **Companion translation rule**: when drafting `en_segments` for a TC paragraph,
 give both `del` and `ins` segments the **same English text** when the source
