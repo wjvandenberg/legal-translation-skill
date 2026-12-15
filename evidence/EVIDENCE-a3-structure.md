@@ -2086,3 +2086,57 @@ which is why a one-digit error in a public table is now a build failure rather t
    position the only variable) scored 9/9/9 on the translation criteria in both runs; every point the arm
    lost, it lost to out-of-pipeline defects the single run had found and repaired. **The consequence is an
    argument for the fixes, not for a batch rule.**
+
+### 11.1 Step 20's graded run, 2026-12-14 — the three-document subset, criterion by criterion, in both variants
+
+**Derived by script, never typed** *(`temp/s1215g_compare.py`, 2026-12-15)*: scores only, read from the grade reports
+in the logs folder. The section above holds July's overall grades alone; **July's criterion scores come from the three
+July grade reports, which hold all seventeen.** Controls: nine tables of 17 rows each, July's three overall grades equal
+to the table above, December's six equal to the graders' hand-over notes. **D01, D08 and D04 in their original variant
+are compared with July; the other variant, graded for the first time, is kept here as its first baseline.**
+
+| # | criterion | D01 UK, July | Dec | ± | D01 US, Dec | D08 UK, July | Dec | ± | D08 US, Dec | D04 US, July | Dec | ± | D04 UK, Dec |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Translation quality | 9 | 9 | 0 | 9 | 9 | 9 | 0 | 9 | 9 | 9 | 0 | 9 |
+| 2 | Legal terminology | 9 | 9 | 0 | 9 | 9 | 9 | 0 | 9 | 9 | 9 | 0 | 9 |
+| 3 | Document consistency | 9 | 9 | 0 | 10 | 9 | 10 | +1 | 10 | 7 | 9 | +2 | 10 |
+| 4 | Readability | 7 | 9 | +2 | 9 | 8 | 9 | +1 | 9 | 9 | 9 | 0 | 9 |
+| 5 | Translation completeness | 10 | 10 | 0 | 10 | 6 | 9 | +3 | 9 | 10 | 10 | 0 | 10 |
+| 6 | Clause numbering | 10† | 10 | 0 | 10 | 10 | 10 | 0 | 10 | 10 | 10 | 0 | 10 |
+| 7 | Document styles | 10 | 10 | 0 | 10 | 10 | 10 | 0 | 10 | 10 | 10 | 0 | 10 |
+| 8 | Indentation and hierarchy | 9 | 10 | +1 | 10 | 9 | 10 | +1 | 10 | 9 | 10 | +1 | 10 |
+| 9 | Tables preserved | 10† | 10 | 0 | 10 | 10† | 10 | 0 | 10 | 10† | 10 | 0 | 10 |
+| 10 | Bold defined terms | 10 | 10 | 0 | 10 | 10 | 10 | 0 | 10 | 7 | 10 | +3 | 10 |
+| 11 | Font fidelity | 10 | 10 | 0 | 10 | 10 | 10 | 0 | 10 | 10 | 10 | 0 | 10 |
+| 12 | Page layout fidelity | 10 | 10 | 0 | 10 | 7 | 9 | +2 | 9 | 9 | 10 | +1 | 10 |
+| 13 | Track changes fidelity | 10 | 10 | 0 | 10 | 7 | 6 | **−1** | 6 | 9 | 8 | **−1** | 9 |
+| 14 | Incidental run properties | 10† | 10 | 0 | 10 | 10 | 8 | **−2** | 8 | 6 | 10 | +4 | 8 |
+| 15 | English variant conformance | 10 | 10 | 0 | 10 | 10 | 10 | 0 | 10 | 10 | 9 | **−1** | 10 |
+| 16 | Opens without error | 10 | 10 | 0 | 10 | 10 | 10 | 0 | 10 | 10 | 10 | 0 | 10 |
+| 17 | **Overall** | 9.2 | 9.4 | +0.2 | 9.5 | 8.5 | 9.2 | +0.7 | 9.2 | 9.0 | 9.3 | +0.3 | 9.4 |
+
+† July scored it 10 because the document has none of it, not on capability.
+
+**Held the same, and not:** the grader is v3 in both. The harness is v2.2 in July and v2.4 in December, a declared
+difference: re-run, gate and iteration counts are not comparable, the grades are the comparison. D01 was the first of a
+batch of three in July and a run of its own in December, so its pair is not strictly like-for-like. Each side was graded
+once, so a one-point difference has no measured error margin.
+
+**Result: 48 pairs on criteria 1 to 16 — 12 higher, 32 equal, 4 lower; all three overall grades higher.** No drop is on
+D01, and none is on criteria 1 to 5, the translation itself. The four:
+
+| document | criterion | July → Dec | what explains it | its repair in step 3 of `PLAN-3-cowork-test.md`, read 2026-12-15 |
+|---|---|---|---|---|
+| D08 UK | 13, track changes | 7 → 6 | **B3**: the tidy-up removes three punctuation-only deletions. July's delivery also holds 9 of the source's 12 | ordered, for B3 |
+| D08 UK | 14, run properties | 10 → 8 | **A14**, with **A10**: one highlighted date is delivered with its year unhighlighted. New in December: July's delivery has every year inside the highlight | **none ordered** |
+| D04 US | 13, track changes | 9 → 8 | **F57**, the track-changes setting turned off, and **A26**, one doubled space. July's delivery has both | ordered, for F57 *(Wouter, 2026-12-15: keep the source's setting)* and for A26 |
+| D04 US | 15, English variant | 10 → 9 | two British choices in a US text. **U1** holds one, a collective heading word. **No row holds the other**, a British word for the end of a period. July's delivery has both, once each, and scored 10 | **none ordered** |
+
+**The first baselines show the same two weak places:** D08 US scores 6 and 8 on criteria 13 and 14, D04 UK scores 9 and 8.
+
+**Step 20's own edits are not the cause, measured on its pull requests #230 to #234:** in the tidy-up script they
+renamed variables and reworded one help text; in apply they reworded one message; repack they did not touch; the
+heading's lexicon row is byte-identical to the August baseline; and of the 48 lines in the two trees that hold the other
+word or its American form, one changed, in another term's spelling. **So no drop traces to the reconciliation — and acceptance *(iii)* of step 20, *no criterion
+regressed against v3*, is still NOT MET as written:** four criteria are lower, one of them not fully explained by a
+register row. What to do about that is Wouter's decision *(the question is filed, 2026-12-15)*.
