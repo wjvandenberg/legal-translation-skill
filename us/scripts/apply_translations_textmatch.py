@@ -536,16 +536,21 @@ _LOOK_TAGS = ('rStyle', 'rFonts', 'b', 'i', 'caps', 'smallCaps', 'strike', 'dstr
               'bdr', 'shd', 'vertAlign')
 _MONTHS_EN = ('January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr'
               '|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec')
-# A whole date, day and year named: day-month-year in any language, month-day-year in English, year-month-day.
+# A whole date, day and year named: day-month-year in any language, month-day-year in English, year-month-day; and
+# in figures, since a source's 3.5.2031 is the English's 3 May 2031 (phase 3, step 4).
 _DATE_RES = tuple(re.compile(x) for x in (
     r"(?<!\d)(?P<d>\d{1,2})(?:\.|º|ª|er|st|nd|rd|th)?\s+(?:(?:de|di|of|day of)\s+|d['’])?[^\W\d_]{3,}\.?,?\s+"
     r"(?:(?:de|del|of)\s+)?(?P<y>\d{4})(?!\d)",
     r"\b(?:" + _MONTHS_EN + r")\.?\s+(?P<d>\d{1,2})(?:st|nd|rd|th)?,?\s+(?P<y>\d{4})(?!\d)",
     r"(?<!\d)(?P<y>\d{4})\s*(?:年|\.\s+[^\W\d_]{3,}|\s[^\W\d_]{3,})\s*(?:\d{1,2}\s*月\s*)?(?P<d>\d{1,2})(?!\d)"
     r"(?:\.|\s*日)?",
+    r"(?<![\d.,/-])(?P<d>\d{1,2})\s?[./-]\s?\d{1,2}\s?[./-]\s?(?P<y>\d{4})(?!\d)",
+    r"(?<!\d)(?P<y>\d{4})[./-]\d{1,2}[./-](?P<d>\d{1,2})(?!\d)",
 ))
-# Numbers; words that open on a capital or hold five letters; marks - never a comma, which each language places its way.
-_SHARED_RE = re.compile(r"(?P<n>\d+(?:[.,:/]\d+)*)|(?P<w>[^\W\d_]{2,})|(?P<m>[^\w\s,]+)")
+# A blank to fill in, whatever its length; numbers; words that open on a capital or hold five letters; marks - never a
+# comma, which each language places its way. Then, for what found no partner whole, the figures and marks inside it.
+_SHARED_RE = re.compile(r"(?P<b>_{2,}|\.{4,}|…+)|(?P<n>\d+(?:[.,:/]\d+)*)|(?P<w>[^\W\d_]{2,})|(?P<m>[^\w\s,]+)")
+_PART_RE = re.compile(r"(?P<n>\d+)|(?P<m>[^\w\s,])")
 
 
 def _piece_looks(elements, parent_map):
@@ -559,39 +564,46 @@ def _piece_looks(elements, parent_map):
     return looks
 
 
-def _shared_tokens(s):
-    """[(key, start, end)] of what a translation can carry over unchanged, in order; a whole date is one token."""
-    out, taken = [], []
-    for rx in _DATE_RES:
+def _shared_tokens(s, res, taken):
+    """{key: [(start, end), ...]} of what a translation can carry over unchanged, `res` read in order outside the
+    spans `taken`; a whole date is one token, keyed by its day and year."""
+    out, mine = [], list(taken)
+    for rx in res:
         for m in rx.finditer(s):
-            if all(m.end() <= a or m.start() >= b for a, b in taken):
-                taken.append((m.start(), m.end()))
-                out.append((('date', int(m.group('d')), int(m.group('y'))), m.start(), m.end()))
-    for m in _SHARED_RE.finditer(s):
-        if any(m.start() < b and m.end() > a for a, b in taken):
-            continue
-        tok = m.group(0)
-        if m.group('w') and not (tok[0].isupper() or len(tok) >= 5):
-            continue
-        out.append(((m.lastgroup, unicodedata.normalize('NFKC', tok)), m.start(), m.end()))
-    return sorted(out, key=lambda x: x[1])
+            if any(m.start() < b and m.end() > a for a, b in mine):
+                continue
+            tok = m.group(0)
+            if rx in _DATE_RES:
+                key = ('date', int(m.group('d')), int(m.group('y')))
+            elif m.lastgroup == 'w' and not (tok[0].isupper() or len(tok) >= 5):
+                continue
+            else:
+                key = (m.lastgroup, '' if m.lastgroup == 'b' else unicodedata.normalize('NFKC', tok))
+            mine.append((m.start(), m.end()))
+            out.append((m.start(), m.end(), key))
+    by = {}
+    for a, b, key in sorted(out, key=lambda x: x[0]):
+        by.setdefault(key, []).append((a, b))
+    return by
 
 
 def _shared_anchors(source, text):
     """[(source start, source end, English start, English end, is a mark)]: the tokens both texts hold equally often,
-    paired in order, and of those the longest row that runs forward in both."""
-    sides = []
-    for s in (source, text):
-        by = {}
-        for key, a, b in _shared_tokens(s):
-            by.setdefault(key, []).append((a, b))
-        sides.append(by)
-    pairs = sorted((a, b, c, d, key[0] == 'm') for key, at in sides[0].items()
-                   if len(at) == len(sides[1].get(key, ())) for (a, b), (c, d) in zip(at, sides[1][key]))
+    paired in order - whole dates first, then whole tokens, then the figures and marks of those that found no
+    partner - and of those the row that runs forward in both and holds most characters."""
+    pairs, taken = [], ([], [])
+    for res in (_DATE_RES, (_SHARED_RE,), (_PART_RE,)):
+        here, there = (_shared_tokens(s, res, spans) for s, spans in zip((source, text), taken))
+        for key, at in here.items():
+            if len(at) == len(there.get(key, ())):
+                pairs += [(a, b, c, d, key[0] == 'm') for (a, b), (c, d) in zip(at, there[key])]
+                taken[0].extend(at)
+                taken[1].extend(there[key])
+    pairs.sort()
     best = []
     for i, p in enumerate(pairs):
         n, k = max(((best[j][0], j) for j in range(i) if pairs[j][3] <= p[2]), default=(0, None))
-        best.append((n + 1, k))
+        best.append((n + p[1] - p[0], k))
     row, k = [], max(range(len(best)), key=lambda i: best[i][0], default=None)
     while k is not None:
         row.append(pairs[k])
@@ -638,7 +650,8 @@ def _seams_on_shared_tokens(boundaries, pieces, looks, text):
         return boundaries
     anchors, fixed = _shared_anchors(source, text), {}
     # WHAT IS LEFT OF A DATE OR A NUMBER WHOSE ENGLISH STANDS IN THE CHANGE BESIDE IT: figures and marks, or half of a
-    # word, at the head of a segment whose English opens on a mark or a space. It takes the marks, never a word.
+    # word, at the head of a segment whose English opens on a mark or a space. It takes the marks, never a word -
+    # but where its year stands near the head of the English, the rest of that date is here, and it takes it whole.
     opening = next((k for k, c in enumerate(text) if c.isalnum()), 0)
     leading = bool(text[:opening].strip()) or (opening > 0 and not source[0].isspace())
     for (first, left), (right, _last) in zip(groups, groups[1:]):
@@ -650,6 +663,10 @@ def _seams_on_shared_tokens(boundaries, pieces, looks, text):
             lo <= a < hi and not mark for a, _b, _c, _d, mark in anchors)
         if leading:
             at = opening if rest[-1:].isspace() else len(text[:opening].rstrip())
+            year = re.search(r'(?<!\d)(\d{4})(?!\d)(\D*)$', rest)
+            held = year and re.search(r'(?<!\d)' + year.group(1) + r'(?!\d)', text[:40])
+            if held:
+                at = held.end() + len(os.path.commonprefix([year.group(2), text[held.end():]]))
         else:
             at = _shared_cut(hi, source, text, anchors)
         if at is not None:
@@ -1326,7 +1343,8 @@ def apply_trackchanges_inplace(orig_p, en_text, it_text,
                             for part, group in zip(parts, groups):
                                 if part:
                                     distribute_text_across_elements(group, part,
-                                                                    preserve_source_boundary_whitespace=False)
+                                                                    preserve_source_boundary_whitespace=False,
+                                                                    looks=_piece_looks(group, parent_map))
                                 else:
                                     for el in group:
                                         el.text = ''

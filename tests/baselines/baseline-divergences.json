@@ -7,15 +7,15 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase4-additions",
-   "commit_subject": "Phase 4, Wouter's additions - one line at the start, the zips' names, the release step after his yes",
-   "sha256_now": "79bab0ade84492acce04217841b00a6ed280ec345ac8a837d0f0df0df42640af"
+   "changed_by": "phase3-4-highlight",
+   "commit_subject": "The highlight on a provisional date - a date in figures is paired with the same date in words",
+   "sha256_now": "b026cb6cd7df988554dbd5cc74caa18c74502de084691c51fa6b35fb08598a4e"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase4-additions",
-   "commit_subject": "Phase 4, Wouter's additions - one line at the start, the zips' names, the release step after his yes",
-   "sha256_now": "9b1ed4c13efc1cd6434d2acd3d75b1b170da425b6a825f6c560da2c2262c0069"
+   "changed_by": "phase3-4-highlight",
+   "commit_subject": "The highlight on a provisional date - a date in figures is paired with the same date in words",
+   "sha256_now": "8d32de959ecc8c3072d72090c138d195f84842fc65c741906c76f4413060c5e7"
   },
   "uk/SKILL.md": {
    "changed_by": "phase4-additions",
@@ -23,9 +23,9 @@
    "sha256_now": "5c9865cae4ff30a1a96940512e7831a59929facb99d0ec65b456962c9293ebcb"
   },
   "uk/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "ec65a6fe0a6ef32fe72911efee9656c2c502d78dab7a15b545b10900437ee4de"
+   "changed_by": "phase3-4-highlight",
+   "commit_subject": "The highlight on a provisional date - a date in figures is paired with the same date in words",
+   "sha256_now": "f01ca25a9303148be181af7f0c44711c7df8fd71cfcccf51745dfb0dc76861a7"
   },
   "uk/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -123,9 +123,9 @@
    "sha256_now": "c59b6cea95190f8a2a07d7f6ee1177d131473bef60d77dae1ac7830d14056507"
   },
   "us/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "5f8e4b17674575bdd13df836a7ddb72b1ff45b961778be722ede72ae72371b31"
+   "changed_by": "phase3-4-highlight",
+   "commit_subject": "The highlight on a provisional date - a date in figures is paired with the same date in words",
+   "sha256_now": "4d633d358160bfea974e6f46dd9c5de191c8639f326cf9aacf17effffd7e54c5"
   },
   "us/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",

@@ -582,16 +582,16 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-16, STEP 3 CLOSED, PHASE 4'S ADDITIONS IN
+### HANDOFF — 2026-12-16, STEP 4: THE CONFIRMING RUNS, ONE REPAIR IN
 
-**PURPOSE: MET FOR STEP 3** — every failure the fifteen Cowork runs filed is repaired, or closed on Wouter's word (E19,
-D5), and the step's one full run is green on the tree of #269. Not yet shown: the repaired skill on real documents.
-**NEXT ACTION:** the two packages from `main` (`tools/package.py`); then his three confirming runs, D01, D08 and D04, one
-with no computer folder connected, graded with v3. *(Three instruction documents a tree changed after the full run: one
-line to the user, the audit's report kept from them — tested directly.)*
+**PURPOSE: PARTLY MET** — step 3 is closed and its full run green; of the three confirming runs D01 (run 16) held, and D08
+(run 17) lost the highlight on one provisional date, repaired the same day (register A14). Not yet shown: D08 again, and
+D04's grade (run 18, done, waiting for Wouter's view first).
+**NEXT ACTION:** D08's new package from this merge and its run; run 18's grade; then, on the final content with version
+2.0 in, one full run before publication.
 
-**LEARNED:** direct tests alone let a stale test stand for a day (`guide_escapes`); a full run needs the charger in and
-the screen set to stay on.
+**LEARNED:** a repair's own measure can count the fault as a success — 3.29's highlighted characters did; compare the
+passage, not the count. A full run needs the charger in and the screen set to stay on.
 
 **WHAT A NEW SESSION WOULD GET WRONG:** publishing on a yes of another day, or one passed on by another session; adding
 a file to a tree — 199 is the most that installs; writing "Q6" in the register; running step 4's documents on the kit or
