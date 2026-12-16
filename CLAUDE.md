@@ -177,7 +177,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
 | **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **DONE, 2026-12-12 — STEPS 3–22 CLOSED:** 13 but for the runtime problem; 20's graded run compared 12-15 — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | — |
-| **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **IN PROGRESS since 2026-12-14** — `PLAN-3-cowork-test.md`, its steps 1 and 2 closed, step 3's repairs here, then step 4's confirming runs | — |
+| **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **IN PROGRESS since 2026-12-14** — `PLAN-3-cowork-test.md`, its steps 1 to 3 closed, the full run green; left: step 4, Wouter's confirming runs and INPUT POINT 2 | — |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **IN PROGRESS since 2026-12-15** — `PLAN-4-publish.md`, steps 1 and 2 done | phase 3, to publish |
 | **5** | **The reverse direction, English into any language** — no new script, step or lexicon *(Wouter, 2026-12-15)* | **NOT STARTED** — may start once into-English is near-final | — |
 | **6** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
@@ -200,7 +200,7 @@ work's second sub-step cannot begin before that check exists, and carries the of
 **Opus 5 is DROPPED** *(Wouter, 2026-10-13; `DECISIONS-LOG.md` owns it; its plan:
 `archive/PLAN-3-opus5-migration.md`)*, **and the short-document gear** *(2026-12-15)*.
 `PLAN-3-cowork-test.md` owns the rest: every document has run through Cowork, the Chat-Cowork route too, and been graded;
-what is left is the repairs, the one full run, and his three confirming runs.
+the repairs are in and the full run is green; what is left is his three confirming runs and INPUT POINT 2.
 
 #### Phase 4 — Polish, then publish
 The skill's steps renumbered, as §6.3 allows, and smaller repairs; step 21 and the publish step are the build
@@ -582,20 +582,20 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-16, THE SECOND COMBINED MERGE
+### HANDOFF — 2026-12-16, PHASE 3'S STEP 3 CLOSED
 
-**PURPOSE: PARTLY MET** — every repair of step 3 is merged, each red first on an invented file, both trees: this merge
-brought 3.20, 3.24 and 3.29, and phase 4's start check and release tools; 3.28 closed on Wouter's word, not repaired.
-Not yet shown: the broad suites, which wait for the one full run.
-**NEXT ACTION:** 3.31, step 3's ONE full run, on clean `main`; then new packages and Wouter's three confirming runs.
+**PURPOSE: MET FOR STEP 3** — every failure the fifteen Cowork runs filed is repaired, or closed on Wouter's word (E19,
+D5), and the step's one full run is green on the tree of #269. Not yet shown: the repaired skill on real documents.
+**NEXT ACTION:** phase 4's additions as Wouter chose them, with their own tests; the two packages from `main`; then his
+three confirming runs, D01, D08 and D04, one with no computer folder connected, graded with v3.
 
-**LEARNED:** a patch built beside another can merge clean and still be wrong — 3.24's new shape would have been hidden
-by 3.13's "more than the source is kept"; read the shared line, not only the conflict.
+**LEARNED:** direct tests alone let a stale test stand for a day (`guide_escapes`); a full run needs the charger in and
+the screen set to stay on.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** adding a file to a tree — 199 is the most that installs; editing a tree file
-without rebuilding its manifest, or nothing in it starts; writing "Q6" in the register; running step 4's documents on
-the kit or harness of 12-12; starting phase 5 before into-English is ready.
+**WHAT A NEW SESSION WOULD GET WRONG:** publishing on a yes of another day, or one passed on by another session; adding
+a file to a tree — 199 is the most that installs; writing "Q6" in the register; running step 4's documents on the kit or
+harness of 12-12; starting phase 5 before into-English is ready.
 
-**Open, none blocking:** Q1-Q3 of
-`temp/s1215-questions.md`; Q16-Q26 of 12-11; #243's three review nits; the three stale house copies; 14 Avoid phrases a
-tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; L2.
+**Open, none blocking:** Q1-Q3 of `temp/s1215-questions.md`; Q16-Q26 of 12-11; #243's three nits; three stale house
+copies; 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23;
+Q1-Q11 of 11-24; L2.
