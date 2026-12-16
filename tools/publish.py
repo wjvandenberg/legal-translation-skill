@@ -14,6 +14,8 @@ it. What the script does check, refusing otherwise:
   - the source commit is on this repository's origin/main
   - --push names the repository and the version, owner/name@version, and both are the clone's and the manifest's
 A plain copy and commit, never a subtree: the difference is to be read before it goes out.
+AN UPLOAD THAT FAILED is run again with the very same command, the same day and under the same yes: where the release is
+already committed in the clone and has not arrived, it is sent, with no second commit. Every refusal above still holds.
 
 WHAT IT COPIES is what tools/package.py would package, after the same refusals, plus a README.md or LICENSE where the
 tree holds one. A README.md or LICENSE the clone already has is left exactly as it is when the tree has none - they are
@@ -132,6 +134,14 @@ def repository(url):
     return "/".join(parts[-2:]).removesuffix(".git")
 
 
+def unsent(clone, manifest):
+    """True when the clone's last commit is this release's own, made by an upload that failed and not known to have
+    arrived: the same version and the same tree. Any other commit on top of it, and the answer is no."""
+    said = git(clone, "log", "-1", "--format=%B").decode("utf-8").strip()
+    return (said.startswith(f"Release {manifest['version']}\n") and said.endswith(f"tree {manifest['tree_id']}.")
+            and bool(git(clone, "rev-list", "@{upstream}..HEAD").strip()))
+
+
 def push(root, clone, tree, files, gone, manifest, named):
     if not holds(clone, files, gone):
         raise Refused("the clone does not hold this tree yet: run without --push first, and read the difference")
@@ -144,15 +154,19 @@ def push(root, clone, tree, files, gone, manifest, named):
         raise Refused("the source commit is not on origin/main: what is published must be what is merged") from None
     branch = git(clone, "rev-parse", "--abbrev-ref", "HEAD").decode("utf-8").strip()
     url = git(clone, "remote", "get-url", "--push", "origin").decode("utf-8").strip()
-    if branch == "HEAD" or not changed(clone):
+    waiting = branch != "HEAD" and not changed(clone) and unsent(clone, manifest)
+    if branch == "HEAD" or not (changed(clone) or waiting):
         raise Refused("the clone is on no branch" if branch == "HEAD" else "there is nothing to publish")
     print(f"  to {url}, branch {branch}, version {manifest['version']}, tree {manifest['tree_id']}")
     if named != f"{repository(url)}@{manifest['version']}":
         raise Refused(f"--push names '{named}', and this clone and tree are {repository(url)} at {manifest['version']}. "
                       "Ask Wouter again if that is not what he said yes to")
-    git(clone, "commit", "-q", "-F", "-", data=(
-        f"Release {manifest['version']}\n\nThe {tree.upper()} variant at commit {head[:12]} of legal-translation-skill, "
-        f"tree {manifest['tree_id']}.\n").encode("utf-8"))
+    if waiting:
+        print("  the release is already committed here and did not arrive: sending it again, no second commit")
+    else:
+        git(clone, "commit", "-q", "-F", "-", data=(
+            f"Release {manifest['version']}\n\nThe {tree.upper()} variant at commit {head[:12]} of "
+            f"legal-translation-skill, tree {manifest['tree_id']}.\n").encode("utf-8"))
     git(clone, "push", "origin", f"HEAD:refs/heads/{branch}")
     print(f"PUBLISHED {tree} {manifest['version']} to {branch}")
 

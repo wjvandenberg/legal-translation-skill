@@ -4250,3 +4250,11 @@ own test was lost to the load and passed alone.
    They are his: nothing in this repository's build touches them.
 4. **The user reads one line at the start of a run**, `SKILL.md`'s own, once the three tests have passed, and never the
    final audit's report *(his additions of 2026-12-15, relayed)*.
+
+## 2026-12-16 (4), the release script can try again after a failed upload
+
+Asked whether to repair it before Friday, Wouter answered *"Yes, repair it"* (in the conductor's chat, about 13:50, relayed).
+`tools/publish.py` commits in the clone and then uploads; where the upload failed, the same command was refused as *nothing
+to publish*, and the release would have had to be sent by hand, past every check. It now sends the waiting release, with no
+second commit, where the clone's last commit is that release's own: the same version, the same tree. Every refusal stays,
+and so does the rule that it runs only after his explicit yes in chat that same day. Nothing in `uk/` or `us/` changed.
