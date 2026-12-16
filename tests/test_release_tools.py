@@ -13,7 +13,8 @@ they are committed clean, and lets the packaged skill run its own install check.
      the clone untouched; a file gone from the tree removed, another kept; a second run the same; every refusal - the
      wrong variant, a clone with changes of its own, this repository itself, a clone that rewrites line endings
   R  publish.py --push: refused for another repository or version, unreleased, unmerged or not yet copied; and with all
-     of it in order, the stand-in server holds the tree's exact bytes
+     of it in order, the stand-in server holds the tree's exact bytes; and after an upload that failed, the same
+     command sends what is left, once, and nothing else
   S  this repository's own two trees, packaged, pass their own install check; one byte changed, they stop
 
     uv run --with lxml python tests/test_release_tools.py
@@ -281,6 +282,39 @@ try:
     ok("the server holds the tree's exact bytes, the manifest, his README and the file of its own - nothing else",
        shown == {**skill("uk"), bm.NAME: (S / "uk" / bm.NAME).read_bytes(), "README.md": b"his new words\n",
                  "NOTES.txt": b"kept\n"}, sorted(shown))
+
+    # AN UPLOAD THAT FAILED (Wouter, 2026-12-16: "Yes, repair it"): the release was committed in the clone and never
+    # arrived. The second server takes no data until its limit is lifted, which fails the upload itself.
+    SERVER = TMP / "server2.git"
+    git(TMP, "init", "-q", "--bare", "-b", "main", str(SERVER))
+    git(seed, "push", "-q", str(SERVER), "HEAD:main")
+    C = new_clone("clone6")
+    call(pb.main, "--root", S, "--variant", "uk", "--clone", C)
+    git(SERVER, "config", "receive.maxInputSize", "1")
+    ARGS, yes2 = ("--root", S, "--variant", "uk", "--clone", C, "--push"), f"{TMP.name}/server2@v0.1-demo"
+    was, bm.VERSION = bm.VERSION, "v0.1-demo"
+    rc, said = call(pb.main, *ARGS, yes2)
+    ok("an upload that fails says so, and the server has nothing of it", rc == 2 and "VOID" in said and "PUBLISHED" not in
+       said and git(SERVER, "rev-parse", "main") == before != git(C, "rev-parse", "HEAD"), said)
+    release = git(C, "rev-parse", "HEAD")
+    stops("the retry, named for another version", "Ask Wouter", *ARGS, f"{TMP.name}/server2@v0.2")
+    stops("the retry, named for another repository", "Ask Wouter", *ARGS, said_yes)
+    put(C, {"README.md": b"a change nobody read\n"})
+    stops("the retry, with a change made since", "did not make", *ARGS, yes2)
+    git(C, "checkout", "-q", "--", "README.md")
+    git(C, "commit", "-q", "--allow-empty", "-m", "a commit nobody read")
+    stops("the retry, with a commit made since", "nothing to publish", *ARGS, yes2)
+    git(C, "reset", "-q", "--soft", "HEAD~1")
+    git(SERVER, "config", "--unset", "receive.maxInputSize")
+    rc, said = call(pb.main, *ARGS, yes2)
+    ok("the same command again sends the release that was waiting, and makes no second one", rc == 0 and "PUBLISHED" in
+       said and git(SERVER, "rev-parse", "main") == release and git(SERVER, "rev-parse", "main~1") == before, said)
+    stops("once it has arrived there is nothing left", "nothing to publish", *ARGS, yes2)
+    git(C, "update-ref", "refs/remotes/origin/main", before.decode().strip())      # the answer never came back
+    rc, said = call(pb.main, *ARGS, yes2)
+    ok("an upload that arrived, its answer lost: run again it ends well and changes nothing",
+       rc == 0 and git(SERVER, "rev-parse", "main") == release == git(C, "rev-parse", "HEAD"), said)
+    bm.VERSION = was
 
     print("\nS - this repository's own trees")
     if subprocess.run(["git", "status", "--porcelain", "--", "uk", "us"], cwd=ROOT, capture_output=True).stdout:
