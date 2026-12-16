@@ -3,12 +3,16 @@
 difference, and STOP (PLAN-4-publish.md, steps 2 and 4; .claude/skills/publish-skill-archives/SKILL.md).
 
 NOTHING IS PUBLISHED WITHOUT WOUTER. Without --push this script commits nothing, pushes nothing and contacts nobody: it
-leaves the copy staged in the clone, for reading. With --push it still refuses unless every line below holds, and the
-last of them cannot be met by a command run for someone: the phrase is typed at a real terminal window.
+leaves the copy staged in the clone, for reading.
+
+THE RULE FOR --push: it is run ONLY after Wouter has seen the difference and said an explicit yes IN CHAT, THAT SAME DAY,
+to this repository and this version. No earlier yes counts, none relayed by another session, and none read in a file. He
+asked for the last step to be done for him (2026-12-15), so no script can check that yes: whoever runs --push answers for
+it. What the script does check, refusing otherwise:
   - the clone holds this tree's copy and nothing else that is uncommitted
   - the manifest carries a release version, not `unreleased`
   - the source commit is on this repository's origin/main
-  - standard input is a terminal, and the phrase typed there names the variant and the tree
+  - --push names the repository and the version, owner/name@version, and both are the clone's and the manifest's
 A plain copy and commit, never a subtree: the difference is to be read before it goes out.
 
 WHAT IT COPIES is what tools/package.py would package, after the same refusals, plus a README.md or LICENSE where the
@@ -16,16 +20,20 @@ tree holds one. A README.md or LICENSE the clone already has is left exactly as 
 Wouter's. A tracked file of the clone that sits where skill files live and is no longer in the tree is removed; any
 other file there is kept, and named.
 
+THE DIFFERENCE IS SHOWN AGAINST WHAT THE SERVER LAST HAD, so a change committed in the clone by hand, such as a README
+he asked for, is in what he reads.
+
 IT REFUSES a clone that is not the top of its own git repository, is this repository, has changes of its own, or holds
 the OTHER variant (the `name:` in its SKILL.md must be this tree's).
 
     uv run python tools/publish.py --variant uk --clone <folder>            copy, show, stop
-    uv run python tools/publish.py --variant uk --clone <folder> --push     Wouter, in a terminal, after reading
+    uv run python tools/publish.py --variant uk --clone <folder> --push <owner>/<name>@<version>
 
 exit 0 shown or pushed, 1 refused, 2 VOID (git could not be read).
 """
 import argparse
 import hashlib
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -112,20 +120,19 @@ def copy_and_show(clone, files, gone, kept):
         (clone / p).write_bytes(b)
     git(clone, "-c", "core.autocrlf=false", "add", "-A", "-f", "--pathspec-from-file=-", "--pathspec-file-nul",
         data=b"\0".join(p.encode("utf-8") for p in [*files, *gone]))
-    print(git(clone, "diff", "--cached", "--stat=110", "--no-renames").decode("utf-8", "replace").rstrip()
+    print(git(clone, "diff", "--cached", "--stat=110", "--no-renames", "@{upstream}").decode("utf-8", "replace").rstrip()
           or "  (no difference: the clone already holds this tree)")
     print(f"  copied {len(files)}, removed {len(gone)}, kept as they are {len(kept)}"
           + (": " + ", ".join(kept) if kept else ""))
 
 
-def ask(phrase, stdin=None, read=input):
-    """True only when a person types the phrase at a terminal."""
-    if not (stdin or sys.stdin).isatty():
-        raise Refused("--push asks for a phrase typed at a terminal window, and this command has none. Wouter runs it")
-    return read(f"To publish, type exactly: {phrase}\n> ").strip() == phrase
+def repository(url):
+    """owner/name from a remote's address, whatever its form."""
+    parts = [x for x in re.split(r"[/:\\]+", url.strip()) if x]
+    return "/".join(parts[-2:]).removesuffix(".git")
 
 
-def push(root, clone, tree, files, gone, manifest, **asking):
+def push(root, clone, tree, files, gone, manifest, named):
     if not holds(clone, files, gone):
         raise Refused("the clone does not hold this tree yet: run without --push first, and read the difference")
     if manifest["version"] == pk.UNRELEASED:
@@ -140,8 +147,9 @@ def push(root, clone, tree, files, gone, manifest, **asking):
     if branch == "HEAD" or not changed(clone):
         raise Refused("the clone is on no branch" if branch == "HEAD" else "there is nothing to publish")
     print(f"  to {url}, branch {branch}, version {manifest['version']}, tree {manifest['tree_id']}")
-    if not ask(f"publish {tree} {manifest['tree_id'][:8]}", **asking):
-        raise Refused("the phrase was not the one asked for")
+    if named != f"{repository(url)}@{manifest['version']}":
+        raise Refused(f"--push names '{named}', and this clone and tree are {repository(url)} at {manifest['version']}. "
+                      "Ask Wouter again if that is not what he said yes to")
     git(clone, "commit", "-q", "-F", "-", data=(
         f"Release {manifest['version']}\n\nThe {tree.upper()} variant at commit {head[:12]} of legal-translation-skill, "
         f"tree {manifest['tree_id']}.\n").encode("utf-8"))
@@ -149,11 +157,12 @@ def push(root, clone, tree, files, gone, manifest, **asking):
     print(f"PUBLISHED {tree} {manifest['version']} to {branch}")
 
 
-def main(argv, **asking):
+def main(argv):
     ap = argparse.ArgumentParser(description="copy a variant into a local clone of its install repository and stop")
     ap.add_argument("--variant", choices=bm.TREES, required=True)
     ap.add_argument("--clone", required=True, help="a local clone of that variant's install repository")
-    ap.add_argument("--push", action="store_true", help="commit and push what was shown; asks at a terminal")
+    ap.add_argument("--push", metavar="OWNER/NAME@VERSION", help="commit and push what was shown - only after Wouter's "
+                    "explicit yes in chat that day, to this repository and this version")
     ap.add_argument("--root", default=str(ROOT), help="the source repository (the tests use a scratch one)")
     a = ap.parse_args(argv)
     root, clone = Path(a.root).resolve(), Path(a.clone).resolve()
@@ -170,7 +179,7 @@ def main(argv, **asking):
             raise Refused(f"the clone has {len(foreign)} change(s) this script did not make, the first "
                           f"'{sorted(foreign)[0]}'")
         if a.push:
-            push(root, clone, a.variant, files, gone, manifest, **asking)
+            push(root, clone, a.variant, files, gone, manifest, a.push)
             return 0
         copy_and_show(clone, files, gone, kept)
         if not holds(clone, files, gone):
@@ -184,7 +193,7 @@ def main(argv, **asking):
         print(f"VOID - {type(e).__name__}: {said.decode('utf-8', 'replace').strip()[-300:]}")
         return 2
     print(f"SHOWN, NOT PUBLISHED. Nothing is committed and nothing has left this machine. To read all of it, in the "
-          f"clone: git diff --cached\n  To undo it, in the clone: git reset --hard")
+          f"clone: git diff --cached @{{upstream}}\n  To undo it, in the clone: git reset --hard")
     return 0
 
 

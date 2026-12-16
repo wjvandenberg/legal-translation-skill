@@ -104,8 +104,8 @@ NEEDLES = [
     ("capability 3, a way to hand over", "**3. A way to hand over the finished `.docx`.**"),
     ("a send or download tool counts as fully as a folder",
      "a session with no computer folder attached passes on that tool alone"),
-    ("the one confirming line", "**\"Session check passed: the scripts run, the working folder keeps its files, and I "
-                                "can hand you the finished Word document.\"**"),
+    ("the one line the user reads, SKILL.md's own, after the tests", "posted now and not before: **\"Understanding of skill discipline is confirmed, now initiating translation process.\"**"),
+    ("and nothing about the tests themselves", "**All three pass: go on, and tell the user nothing about the tests.**"),
     ("the stop", "**One missing: STOP.**"),
     ("the message to the user", "> I cannot translate this document in this session: it has no"),
     ("never in the chat instead", "**Never translate in the chat instead: not a part, not a sample, not \"for now\".**"),
@@ -124,7 +124,13 @@ for tree in TREES:
        and "where one is missing you STOP with that step's message" in sk)
     ok(f"{tree}: and SKILL.md alone stops a session that cannot even open the step document",
        "has failed the first test: say so to the user, and stop.**" in sk)
+    ok(f"{tree}: one wording of the line: the step's is SKILL.md's, posted once the tests have passed",
+       "once Step 1a's three tests have passed, and never where one failed — post a single short confirmation line in "
+       "chat: **\"Understanding of skill discipline is confirmed, now initiating translation process.\"**" in sk)
+    ok(f"{tree}: the second line of 2026-12-15 is gone from both files", "Session check passed" not in t + sk)
     v = flat(text(f"{tree}/skill-docs/10-repack-and-validate.md"))
+    ok(f"{tree}: the audit's report is never shown to the user",
+       "**The report is for you, not for the user: never paste it or summari" in v)
     ok(f"{tree}: skill Step 11a's command passes --mode workspace", "--mode workspace" in v)
 
 # ---- B, no mode left -----------------------------------------------------------------------------------------------

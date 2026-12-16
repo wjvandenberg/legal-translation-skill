@@ -7,20 +7,20 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "116a625d84faefab42076cbde2ab128727c09bd55b408d00c8827f9ba43d03ca"
+   "changed_by": "phase4-additions",
+   "commit_subject": "Phase 4, Wouter's additions - one line at the start, the zips' names, the release step after his yes",
+   "sha256_now": "79bab0ade84492acce04217841b00a6ed280ec345ac8a837d0f0df0df42640af"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "f9d26bc65a68bcab59bb31d4f95823d080ebeb1ff8710d57f8e2a8c892c99c89"
+   "changed_by": "phase4-additions",
+   "commit_subject": "Phase 4, Wouter's additions - one line at the start, the zips' names, the release step after his yes",
+   "sha256_now": "9b1ed4c13efc1cd6434d2acd3d75b1b170da425b6a825f6c560da2c2262c0069"
   },
   "uk/SKILL.md": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "41b95ce6fc28df8a1fb28e7b0b1309bdd9d7e8d7ef09c47c6c1ab3421ad9618b"
+   "changed_by": "phase4-additions",
+   "commit_subject": "Phase 4, Wouter's additions - one line at the start, the zips' names, the release step after his yes",
+   "sha256_now": "5c9865cae4ff30a1a96940512e7831a59929facb99d0ec65b456962c9293ebcb"
   },
   "uk/scripts/apply_translations_textmatch.py": {
    "changed_by": "phase3-combined-2",
@@ -88,9 +88,9 @@
    "sha256_now": "b86de67700f0a4468d3f0b1f219b3c5c1a81203dc894008d3698d6a24b508e9a"
   },
   "uk/skill-docs/01-setup-and-extract.md": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "d151a65a2cc6b52358422381bc200ce4c15a878ca9123827fc04f6b0efd22362"
+   "changed_by": "phase4-additions",
+   "commit_subject": "Phase 4, Wouter's additions - one line at the start, the zips' names, the release step after his yes",
+   "sha256_now": "0502cd27946c1350b9a20ce96a4584dc8d45ee90e3d1da8fc496197ba5045781"
   },
   "uk/skill-docs/04b-translate-gates.md": {
    "changed_by": "phase3-combined-2",
@@ -113,14 +113,14 @@
    "sha256_now": "4eacf5cfcd944ceffd8fbe7bd929a68418c226e98d381cd81321fc7304fb36f8"
   },
   "uk/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "6051ab57c3a17b0adfbf9ac1a842f7b336ac19cc4a5884ed14c36a33ce87a696"
+   "changed_by": "phase4-additions",
+   "commit_subject": "Phase 4, Wouter's additions - one line at the start, the zips' names, the release step after his yes",
+   "sha256_now": "3cbbbce9af730d367ef1d1234a2e0f5d1a57b8a47c21aacc13cbcb5921efcc75"
   },
   "us/SKILL.md": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "db7d19d2fafa0ed334e273bf04a130bedbd621f64f2f5270171da18d10d7b253"
+   "changed_by": "phase4-additions",
+   "commit_subject": "Phase 4, Wouter's additions - one line at the start, the zips' names, the release step after his yes",
+   "sha256_now": "c59b6cea95190f8a2a07d7f6ee1177d131473bef60d77dae1ac7830d14056507"
   },
   "us/scripts/apply_translations_textmatch.py": {
    "changed_by": "phase3-combined-2",
@@ -188,9 +188,9 @@
    "sha256_now": "b44cd2d8322927315ce76bd1f53c2aa047e7294256f60ffe4993890c46579907"
   },
   "us/skill-docs/01-setup-and-extract.md": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "d151a65a2cc6b52358422381bc200ce4c15a878ca9123827fc04f6b0efd22362"
+   "changed_by": "phase4-additions",
+   "commit_subject": "Phase 4, Wouter's additions - one line at the start, the zips' names, the release step after his yes",
+   "sha256_now": "0502cd27946c1350b9a20ce96a4584dc8d45ee90e3d1da8fc496197ba5045781"
   },
   "us/skill-docs/04b-translate-gates.md": {
    "changed_by": "phase3-combined-2",
@@ -213,9 +213,9 @@
    "sha256_now": "7138243ed3c85278b8d77ce009d224cf62c0ae79901b5b829ba91e1de8280a6e"
   },
   "us/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "a2de85c06742b44af9942de6ca2f236e30ba2d555872717ca55b342e50b8d40f"
+   "changed_by": "phase4-additions",
+   "commit_subject": "Phase 4, Wouter's additions - one line at the start, the zips' names, the release step after his yes",
+   "sha256_now": "5e2783ffe941473ce3847eb17e3f4ead8f898a1b5d5ef29cf115c8e7ebc4475a"
   },
   "uk/scripts/validate_en_runs.py": {
    "changed_by": "feature/step17-formatting-part3",

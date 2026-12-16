@@ -2,13 +2,13 @@
  "skill": "legal-translation",
  "variant": "uk",
  "version": "unreleased",
- "tree_id": "dec8bbee4b58323512d2784010dc59d2",
+ "tree_id": "69307264cf5bcc8fca5a1abbc3208100",
  "files": 198,
  "how": "each file's length and the first 32 hex digits of the SHA-256 of its content, trailing NUL bytes dropped, SKILL.md from the line after its front matter; checked at skill Step 1 by scripts/extract_paragraphs.py",
  "entries": {
   "SKILL.md": {
-   "bytes": 73345,
-   "sha256_32": "1eb807c4050324823440b3564d6bce37"
+   "bytes": 73419,
+   "sha256_32": "d344618806cb681cd809143e842fcf1a"
   },
   "references/consumer-retail.md": {
    "bytes": 19790,
@@ -151,8 +151,8 @@
    "sha256_32": "b86de67700f0a4468d3f0b1f219b3c5c"
   },
   "skill-docs/01-setup-and-extract.md": {
-   "bytes": 20111,
-   "sha256_32": "d151a65a2cc6b52358422381bc200ce4"
+   "bytes": 20160,
+   "sha256_32": "0502cd27946c1350b9a20ce96a4584dc"
   },
   "skill-docs/03-lexicons-and-segments.md": {
    "bytes": 18152,
@@ -179,8 +179,8 @@
    "sha256_32": "4eacf5cfcd944ceffd8fbe7bd929a684"
   },
   "skill-docs/10-repack-and-validate.md": {
-   "bytes": 22913,
-   "sha256_32": "6051ab57c3a17b0adfbf9ac1a842f7b3"
+   "bytes": 23094,
+   "sha256_32": "3cbbbce9af730d367ef1d1234a2e0f5d"
   },
   "sub-lexicons/chinese-consumer-retail.md": {
    "bytes": 6855,
