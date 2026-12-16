@@ -156,7 +156,7 @@ what the stage FOUND and deliberately did not change, and each is also recorded 
 journal's `detections` list, by paragraph number and with no document text. A detection is
 not a fix and is never added to the total, so that "this stage changed nothing" and "this
 stage found nothing" stay different statements. **What to do with each, and which belong in
-the delivery notes:**
+the delivery notes, item 3, and so in the note to the user:**
 
 * `double_punctuation` — compare the doubled mark with the source. If the source has it,
   leave it; if it is yours, correct `paragraphs.json` and re-run from Step 5. Nothing to
@@ -165,13 +165,13 @@ the delivery notes:**
   (`that that`). If it is a slip, correct `paragraphs.json` and re-run from Step 5.
 * `article_to_clause` — an `Article N` left as written. Decide from the source whether it
   cites a statute or the document itself, and translate it that way. **If you cannot tell,
-  say so under item 3 of the delivery notes** — it is an ambiguity the reviewing lawyer
+  say so there** — it is an ambiguity the reviewing lawyer
   should resolve.
 * `spurious_italic` — an italic kept because your notes do not settle it. Nothing to
   disclose: the source's italics are what is kept.
 * `terminology` and `annex_to_schedule` — a rendering a lexicon presents as correct, kept
   as you wrote it. **Where it is one of two defensible renderings, such as Annex or
-  Schedule, name your choice under item 3 of the delivery notes.**
+  Schedule, name your choice there.**
 * `schedule_page_breaks` — how each schedule heading starts its page. Nothing to disclose:
   the pagination follows the source.
 

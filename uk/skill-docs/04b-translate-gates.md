@@ -130,8 +130,8 @@ lexicon may offer no rendering that is both correct and permitted, in which case
 patching `en` again cannot succeed however many times you try. **An attempt is one
 change followed by one re-run; re-running without changing anything is the same
 attempt.** If the scan still exits 1 after the fifth attempt, do not make a sixth —
-go to `SKILL.md` rule **5b**, satisfy its four conditions, and disclose the
-consequence in the delivery notes. **Check rule 5a first:** if the finding is a
+go to `SKILL.md` rule **5b**, satisfy its four conditions, record the
+consequence in the delivery notes and tell the user in plain words. **Check rule 5a first:** if the finding is a
 false positive, the remedy is to fix the check, not to use 5b.
 
 Warnings are printed but do not block — review them for context-dependent

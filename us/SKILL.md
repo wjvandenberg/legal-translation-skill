@@ -227,7 +227,7 @@ The defenses are layered and they are non-optional:
    **5a. A check can be wrong IN SCOPE, and saying so is not permission to bypass it.** Everything in rule 5 stands: **never patch the installed skill**, never skip the validator, never pass an override "just this once". But a check can be correctly written and **wrongly scoped** — firing on input that is in fact a faithful translation of the source. A heuristic pattern is the usual case. When that happens:
    - **Fix the check, never work around it.** Narrow the pattern so it stops firing on the faithful case and still catches the case it was written for. A check you have corrected is worth more than a check you have satisfied.
    - **Never alter a source-faithful translation to satisfy a check.** If a finding conflicts with fidelity, **fidelity wins and the check gets fixed.** Trimming, rewording or truncating correct English so a pattern stops matching is the one repair that is always wrong: it silently removes content the source author put there.
-   - **Record it in the delivery notes** — what fired, why it was a false positive, and what you did. See "What the delivery notes must contain" below.
+   - **Record it in the delivery notes** — what fired, why it was a false positive, and what you did. See "The note to the user, and the delivery notes" below.
 
    **This is a rule about SCOPE, not about severity.** It is never a reason to proceed past a check that is right. If you cannot show the check is wrongly scoped, it is not wrongly scoped, and rule 5 governs: fix the input and re-run.
 
@@ -238,7 +238,7 @@ The defenses are layered and they are non-optional:
    - **(b) You can show the wrong scope from the check's OWN source or stated contract** — a docstring, a documented exit contract, a comment describing the interaction. **That the finding is inconvenient, slow or awkward to satisfy is evidence of nothing.** If your only argument is that the translation is fine, you have not shown the check is wrong; you have asserted it.
    - **(c) You correct it in a WORKING COPY, never in the installed skill** — and you show the corrected check still catches the case it was written for. **A pattern narrowed until it fires on nothing is not a fix, it is a bypass with extra steps.**
    - **(d) You did not alter the translation to get here.** Absolute, exactly as in 5b.
-   - **(e) You record it in the delivery notes** — the check, why it is wrongly scoped, what you changed, and **that the INSTALLED skill still carries the defect**, so the reader knows the next run blocks the same way.
+   - **(e) You record it in the delivery notes** — the check, why it is wrongly scoped, what you changed, and **that the INSTALLED skill still carries the defect**, so whoever reads the record knows the next run blocks the same way.
 
    **You are correcting this run, not the skill.** The shipped artefact is unchanged and will fail identically next time. Saying so in the notes is what turns a local repair into a maintenance report instead of a private workaround.
 
@@ -251,7 +251,7 @@ The defenses are layered and they are non-optional:
    **All four conditions must hold. If any one of them fails this rule does not apply, and rule 5 governs.**
    - **(a) The check has actually fired.** Never pre-emptively, never on the expectation that it would fire, never for a check you did not run.
    - **(b) You attempted repair, and you can say what you tried.** A conclusion that no repair exists is worth nothing until you have looked for one.
-   - **(c) You name the specific consequence in the delivery notes**, under "Anything you know to be WRONG in the deliverable", **in the fixed ACCEPTED CONSEQUENCE block set out there** — check, attempts, consequence, where, and what the reader must do. Free prose does not discharge this condition. **Where the check is repack's delivered-document check, you declare the finding in `accepted_consequences.json` beside the notes** (`skill-docs/10-repack-and-validate.md` sets out its entries); repack then delivers and prints the block to copy, and refuses a stale entry. **A known defect that is disclosed is a repair instruction; the same defect undisclosed is a trap.**
+   - **(c) You name the specific consequence in the delivery notes**, under "Anything you know to be WRONG in the deliverable", **in the fixed ACCEPTED CONSEQUENCE block set out there** — check, attempts, consequence, where, and what the reader must do. Free prose does not discharge this condition. **And you tell the user, in plain words: what is wrong, where, what to do.** **Where the check is repack's delivered-document check, you declare the finding in `accepted_consequences.json` beside the notes** (`skill-docs/10-repack-and-validate.md` sets out its entries); repack then delivers and prints the block to copy, and refuses a stale entry. **A known defect that is disclosed is a repair instruction; the same defect undisclosed is a trap.**
    - **(d) You did not alter the translation to get here.** Changing correct English so a check stops firing is prohibited by rule 5a and that prohibition is absolute. If you have done it, you have not earned this channel — you have broken a different rule.
 
    **THE BOUND — five attempts, then stop.** An attempt is one change followed by one re-run of the check; re-running without changing anything is the same attempt, not a new one. **If the check is still firing after the fifth attempt, do not make a sixth.** Stop, and satisfy (a) to (d) above. **Five is measured, not chosen:** across the twelve forensic runs behind this skill, every repair that ever succeeded did so within five attempts, and the deepest loop that never succeeded ran to eighteen. **The bound is what makes this channel mandatory rather than optional** — without it, "re-run until it passes" has no end, and an unwinnable loop is indistinguishable from a slow one.
@@ -341,9 +341,7 @@ a decision from earlier in the session:
 **How the user switches to UK English:** the user must include a direct instruction in their
 request — phrases like "translate into UK English", "use British English", "British
 spelling". When they do, apply UK English for that translation, and pass `--variant uk` to
-both post-processing and quality-check scripts. If they didn't say it explicitly, US wins —
-and you can mention in the delivery message that UK English is available on request rather
-than interrupting the translation to ask.
+both post-processing and quality-check scripts. If they didn't say it explicitly, US wins.
 
 **What the variant governs:**
 
@@ -691,17 +689,23 @@ The `quality_check.py` truncation patterns are heuristics. When a heuristic flag
 
 **Mitigation.** When QC flags a paragraph, inspect the issue against the source first. If the source connective (`; e`, `; o`, `, e`, `, o`) is present and the translation faithfully reflects it (`; and`, `; or`, `, and`, `, or`), the QC flag is a false positive — keep the faithful translation, follow rule 5a (correct the check in a working copy, record it in the delivery notes), and proceed. **Reaching 0 QC issues is desirable but never at the cost of fidelity.** As of rev34 the truncation check has a list-connector whitelist that suppresses this specific false positive automatically; the rule above still applies to any other class of false-positive that crops up in the future.
 
-## What the delivery notes must contain
+## The note to the user, and the delivery notes
 
-Every banner in this skill speaks to **you**, the operator: re-author paragraphs.json, re-install the skill, fix and re-run. **The delivery notes are the only thing that speaks to the person who receives the document** — the lawyer who will read it, mark it up, negotiate it and possibly sign it. They are part of the deliverable, not a courtesy, and they were previously required without ever being specified.
+**The note to the user is the only thing that speaks to the person who receives the document** — the lawyer who will read it, mark it up, negotiate it and possibly sign it.
 
-**Post them with the file every time, including when there is nothing to disclose.** "Nothing to disclose" is itself information; silence is not, because the reader cannot tell it apart from an omission.
+**THE NOTE TO THE USER: in the chat, with the Word file, every time, half a page at most, in plain words.** It says three things:
 
-Include these six items, in this order:
+1. **What the file is.** A complete translation into US English of the named source document; **the source-language document remains the operative text**. Say whether tracked changes are preserved and whether definitions were re-sorted.
+2. **What a reviewing lawyer should look at.** Every choice in item 3 below and every place repack's PAGES TO LOOK AT names, each as a clause or page and what to look for there; group like places.
+3. **Anything known to be wrong.** Every entry in item 4 below: what is wrong, where, and what the reader must do. **A consequence accepted under rule 5b always reaches the user here; length never drops one.**
 
-1. **What the file is.** That it is a translation into US English of the named source document, produced by this skill, and that **the source-language document remains the operative text** — the translation is for reading and negotiating, not a substitute instrument. Say whether tracked changes are preserved.
-2. **What the run actually did to the document beyond translating it** — definitions reordered, tidy-up passes applied, auxiliary parts translated. The reader is receiving a document that differs structurally from the source in ways nobody announced otherwise.
-3. **Anything a reviewing lawyer should look at.** Interpretive choices you made and could reasonably have made otherwise: a term with two defensible renderings, a source drafting error translated faithfully rather than silently repaired, an ambiguity you resolved one way. Say what you chose and why. **A choice disclosed where it was made costs the reviewer a paragraph; the same choice buried costs a re-translation.**
+**Nothing to report under 2 and 3: one sentence says so.** Silence reads as an omission. **No script or gate names, no rule numbers, no counts, no list of what you verified, and no notes file beside the translation.**
+
+**THE DELIVERY NOTES: the technical record, `delivery_notes.md` in the run's working folder, written every time, never sent, pasted or retold to the user.** Scripts and step documents mean this by "the delivery notes". Six items, in this order:
+
+1. **What the file is**, as the user was told.
+2. **What the run did to the document beyond translating it** — definitions reordered, tidy-up passes applied, auxiliary parts translated.
+3. **Anything a reviewing lawyer should look at.** Choices you could reasonably have made otherwise: a term with two defensible renderings, a source drafting error translated faithfully rather than silently repaired, an ambiguity you resolved one way. Say what you chose and why.
 4. **Anything you know to be WRONG in the deliverable**, where it is, and what the reader must do about it. **A known defect that is disclosed is a repair instruction; the same defect undisclosed is a trap.** This item is a disclosure duty, not permission to ship a defect — if you can fix it, fix it. **Where you got here under rule 5b** — a check that was right, with no compliant repair — this item is where its condition (c) is discharged, **and it must take the fixed shape below, not free prose.**
 
    ```
@@ -715,13 +719,13 @@ Include these six items, in this order:
 
    **One block per accepted consequence, verbatim keys, all five lines present.** An empty line is not a filled one: if you cannot say what the reader must do, you have not finished thinking about the consequence and you may not accept it yet.
 
-   **Why a fixed shape rather than a sentence.** Nothing in this skill can check that you really made five attempts — you write the number and no gate verifies it. What the shape *does* make impossible is **silence**: a check that fired, a run that finished, and no block, is a discrepancy anyone can see. In free prose an undisclosed exception and a well-handled one look identical from outside. **This does not make you more honest; it makes a lapse visible.**
+   **Why a fixed shape.** No gate can verify that you made five attempts; what the shape makes impossible is **silence**, because in free prose an undisclosed exception and a well-handled one look identical. **This does not make you more honest; it makes a lapse visible.**
 5. **Any check that fired and was resolved as a false positive** — which check, what it flagged, and why the flagged text is faithful to the source. This is the record rule 5a requires.
 6. **What you verified, and the completion statement** — see the invariant below.
 
-**Never put source text, party names or commercial terms in the notes beyond what the document itself already says.** Describe what a passage *does* ("an operative condition"), not what it says.
+**Never put source text, party names or commercial terms in either text beyond what the document itself already says.** Describe what a passage *does* ("an operative condition"), not what it says.
 
-**THE COMPLETION INVARIANT.** A delivered `.docx` from this skill exists **only** if all 11 steps completed. **There is no partial deliverable.** If a run stops at any step, there is nothing to send: do not send the intermediate file with a caveat, do not describe it as a draft, and do not let the user infer completeness from the fact that a file exists. Say that the run did not complete and what stopped it. **A reader cannot tell a finished document from an unfinished one by looking at it** — the notes are the only place that distinction can be made, which is why the completion statement is mandatory rather than optional.
+**THE COMPLETION INVARIANT.** A delivered `.docx` from this skill exists **only** if all 11 steps completed. **There is no partial deliverable.** If a run stops at any step, there is nothing to send: do not send the intermediate file with a caveat, do not describe it as a draft, and do not let the user infer completeness from the fact that a file exists. Tell the user, in plain words, that the run did not complete and what stopped it. **A reader cannot tell a finished document from an unfinished one by looking at it** — so the note to the user must say "complete".
 
 ## Maintainer discipline
 

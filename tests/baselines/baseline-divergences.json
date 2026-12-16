@@ -7,20 +7,20 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase3-4-highlight",
-   "commit_subject": "The highlight on a provisional date - a date in figures is paired with the same date in words",
-   "sha256_now": "b026cb6cd7df988554dbd5cc74caa18c74502de084691c51fa6b35fb08598a4e"
+   "changed_by": "phase4-notes-merge",
+   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
+   "sha256_now": "dcfb31b9a32e2b452bfda2217ab0617f364419e286a8928e7eac50913f69b8e6"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase3-4-highlight",
-   "commit_subject": "The highlight on a provisional date - a date in figures is paired with the same date in words",
-   "sha256_now": "8d32de959ecc8c3072d72090c138d195f84842fc65c741906c76f4413060c5e7"
+   "changed_by": "phase4-notes-merge",
+   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
+   "sha256_now": "cfee28663df7dab60bbc213f38617f3e0df079ffb64d8855c1a37790839dfb62"
   },
   "uk/SKILL.md": {
-   "changed_by": "phase4-additions",
-   "commit_subject": "Phase 4, Wouter's additions - one line at the start, the zips' names, the release step after his yes",
-   "sha256_now": "5c9865cae4ff30a1a96940512e7831a59929facb99d0ec65b456962c9293ebcb"
+   "changed_by": "phase4-notes-merge",
+   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
+   "sha256_now": "6751165018b794c64435698fbe7904a36f75cfa6aa31dd7899be35dccf4f1754"
   },
   "uk/scripts/apply_translations_textmatch.py": {
    "changed_by": "phase3-4-highlight",
@@ -93,9 +93,9 @@
    "sha256_now": "0502cd27946c1350b9a20ce96a4584dc8d45ee90e3d1da8fc496197ba5045781"
   },
   "uk/skill-docs/04b-translate-gates.md": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "0292ce58fdfdf67c801cd05f758909c5e9179c7585622ace2cbc20c5e16e0fe0"
+   "changed_by": "phase4-notes-merge",
+   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
+   "sha256_now": "229bcefee769fe45238932d2705d7453cbb61b02457b4449e078c53788cbbb5c"
   },
   "uk/skill-docs/05-apply.md": {
    "changed_by": "phase3-combined-2",
@@ -103,24 +103,24 @@
    "sha256_now": "b24756ccfbff0b1fee769892fe6272766a1c7b759f467ae119e32b0fc19ef54c"
   },
   "uk/skill-docs/06-postprocess-and-reorder.md": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "8f2f20215910204fb0e4d54751c19b3efbaa80e437026943a7a790c48502b7d2"
+   "changed_by": "phase4-notes-merge",
+   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
+   "sha256_now": "dc000a481e855e85396dad2209f5e3cad5ece893948402400f0b12b323273f9c"
   },
   "uk/skill-docs/08-aux-and-quality.md": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "4eacf5cfcd944ceffd8fbe7bd929a68418c226e98d381cd81321fc7304fb36f8"
+   "changed_by": "phase4-notes-merge",
+   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
+   "sha256_now": "ff026f5c5cc40dd5e6574ef2e8f8361d15b13f327e89c7d7b61999105cf7dfa7"
   },
   "uk/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "phase4-additions",
-   "commit_subject": "Phase 4, Wouter's additions - one line at the start, the zips' names, the release step after his yes",
-   "sha256_now": "3cbbbce9af730d367ef1d1234a2e0f5d1a57b8a47c21aacc13cbcb5921efcc75"
+   "changed_by": "phase4-notes-merge",
+   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
+   "sha256_now": "9ae0866c1690af8eebbdb3e04a586902b0d36b7aa75bcae49e0e55051ea68302"
   },
   "us/SKILL.md": {
-   "changed_by": "phase4-additions",
-   "commit_subject": "Phase 4, Wouter's additions - one line at the start, the zips' names, the release step after his yes",
-   "sha256_now": "c59b6cea95190f8a2a07d7f6ee1177d131473bef60d77dae1ac7830d14056507"
+   "changed_by": "phase4-notes-merge",
+   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
+   "sha256_now": "aa8166ac9a2c919f37bb885083b3c835af0811bfa360d0a53aa224b86b79867d"
   },
   "us/scripts/apply_translations_textmatch.py": {
    "changed_by": "phase3-4-highlight",
@@ -193,9 +193,9 @@
    "sha256_now": "0502cd27946c1350b9a20ce96a4584dc8d45ee90e3d1da8fc496197ba5045781"
   },
   "us/skill-docs/04b-translate-gates.md": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "62618f81bd6ead4bec9356c8e8bfa6c1cf5530092e948e305de5b842f60e9757"
+   "changed_by": "phase4-notes-merge",
+   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
+   "sha256_now": "a66d4c8170969d3097319db629e52ad4db28316e8924413e120fcff02c2c7ef7"
   },
   "us/skill-docs/05-apply.md": {
    "changed_by": "phase3-combined-2",
@@ -203,19 +203,19 @@
    "sha256_now": "b24756ccfbff0b1fee769892fe6272766a1c7b759f467ae119e32b0fc19ef54c"
   },
   "us/skill-docs/06-postprocess-and-reorder.md": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "1e8a6794abcf47bd2b44d7660783a9d852c6ff00596398cb29d491b5db979610"
+   "changed_by": "phase4-notes-merge",
+   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
+   "sha256_now": "1faadc504867dd643a028226f585c05a7dabcf30b8f6b0170c51c4a8c1f059ce"
   },
   "us/skill-docs/08-aux-and-quality.md": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "7138243ed3c85278b8d77ce009d224cf62c0ae79901b5b829ba91e1de8280a6e"
+   "changed_by": "phase4-notes-merge",
+   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
+   "sha256_now": "96e20f8f5488cdb892371254b7e0afb251fbef82ab3cc24e39b0b99f6903c27a"
   },
   "us/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "phase4-additions",
-   "commit_subject": "Phase 4, Wouter's additions - one line at the start, the zips' names, the release step after his yes",
-   "sha256_now": "5e2783ffe941473ce3847eb17e3f4ead8f898a1b5d5ef29cf115c8e7ebc4475a"
+   "changed_by": "phase4-notes-merge",
+   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
+   "sha256_now": "311d76fdce44cd3b651bf3ec3c4598f0711956f5dababe64c4b2bf210519061e"
   },
   "uk/scripts/validate_en_runs.py": {
    "changed_by": "feature/step17-formatting-part3",
@@ -243,9 +243,9 @@
    "sha256_now": "25df8f19623699daedbccb52c496c027d2c6912048b1e528674383cad98af504"
   },
   "uk/skill-docs/04-translate.md": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "c1aab1dc28c78400ef204cd5bb353c2971d1a8a7f19e7547d0e86ad3126b38e5"
+   "changed_by": "phase4-notes-merge",
+   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
+   "sha256_now": "f441c6c18a704f5a0481e576348d036054fa10b51feccdf444b7111546c248bb"
   },
   "us/scripts/coalesce_fragmented_tcs.py": {
    "changed_by": "build/20-4-scripts-one-text",
@@ -263,9 +263,9 @@
    "sha256_now": "aa4b8fcf20380e8fb0ac983b165338eb6911c8ef026df723679bc2642d02cefb"
   },
   "us/skill-docs/04-translate.md": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "fb6e3388d55cf0be0632a6178d312fcf1bfaf6f2bf5e9d96687664c75e4c277a"
+   "changed_by": "phase4-notes-merge",
+   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
+   "sha256_now": "cde6f6b9263b0ad19de6b044035cff82bb0f5ea035c6bea69f25bd8c5d5254cd"
   },
   "uk/scripts/translate_comments.py": {
    "changed_by": "phase3-3.25-instructions",

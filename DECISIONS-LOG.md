@@ -4258,3 +4258,31 @@ Asked whether to repair it before Friday, Wouter answered *"Yes, repair it"* (in
 to publish*, and the release would have had to be sent by hand, past every check. It now sends the waiting release, with no
 second commit, where the clone's last commit is that release's own: the same version, the same tree. Every refusal stays,
 and so does the rule that it runs only after his explicit yes in chat that same day. Nothing in `uk/` or `us/` changed.
+
+## 2026-12-16 (5), what the user reads: a short plain note in the chat; his view of the three confirming runs; version 2.0 set
+
+**Relayed by the conductor session, his words quoted.**
+
+1. **THE DELIVERY NOTES NO LONGER GO TO THE USER.** He had taken them for part of the testing; told that they ship, and
+   offered a shorter form, he answered (about 15:15): *"Remove the notes, just mention some more lay-man's notes in the chat only
+   as before, without any technical notes. As per your suggestion."* So: a note in the chat, half a page at most, in plain
+   words — what the file is, what to look at, what is known to be wrong and what to do about it — and no file beside the
+   translation. The six-item record is written as before, into the run's working folder, and is sent to nobody. **No duty to
+   disclose was softened:** a fault accepted under rule 5b always reaches the user, and length never drops one.
+   **Two choices the building session took:** (a) the record keeps the name *delivery notes* and its item numbers, because
+   the scripts print them; (b) the note also says whether the definitions were re-sorted, since a lawyer comparing the two
+   texts would otherwise think clauses had moved.
+2. **HIS VIEW OF THE CONFIRMING RUNS**, given before he saw a grade: runs 16 and 17 (about 14:43) *"Perfect"*, run 18 (about
+   15:03) *"looks good, it did not stop"*. All three Word files opened in Word without an error or a repair message. That
+   settles criterion 16 of runs 16 and 17, scored 9 only because the grading sessions could not open Word.
+3. **RUN 18'S THREE LOWER SCORES: *"Accept, improve later"*** (question tool, in the conductor's chat). D04, US, is graded 9.0,
+   as in July, with criteria 2, 4 and 15 each one point below July, on wording. Accepted for version 2.0: the conductor
+   measured that July's delivery carried the same generic words, and that the run followed the skill, whose Spanish list
+   prescribes two of them and has no row for the third. The wording goes into the first update after publication
+   (`PLAN-4-publish.md`, section 3); nothing in `uk/` or `us/` changes for it now.
+4. **THE READMES, the sentence on a fault that cannot be repaired: *"Yes, change it"*** (the same question round). *In the delivery
+   notes* becomes *in the short note that comes with the Word file*, on both install repositories' pages. They are his: the
+   prepared texts are kept outside the repository, and nothing here touches a README.
+5. **VERSION 2.0 IS SET WITH THIS ENTRY**, on the conductor's instruction: `tools/build_manifest.py` holds it and both
+   manifests name it, so that D08's new run is made on the bytes that will be published. **It publishes nothing:** the two
+   install repositories are touched only on Wouter's explicit yes in chat on the day itself.

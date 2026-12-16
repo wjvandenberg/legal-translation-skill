@@ -438,7 +438,7 @@ not interchangeable:
   worked example of exactly this.
 - **The issue is real but no compliant repair exists** — every remaining fix is
   forbidden by another rule. `SKILL.md` rule **5b** governs: satisfy its four
-  conditions and disclose the consequence in the delivery notes.
+  conditions, record the consequence in the delivery notes and tell the user in plain words.
 
 **Reaching 0 issues remains the objective.** The bound exists because a requirement
 that cannot be met is indistinguishable from one that has not been met yet, and

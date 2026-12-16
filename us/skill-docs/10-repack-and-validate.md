@@ -211,7 +211,8 @@ The script also automatically:
   `shape` exactly as the check prints them, `attempts` from 1 to 5, and the block's other
   four lines as the keys `check`, `consequence`, `where` and `reader must`. Repack then
   delivers and prints its ACCEPTED CONSEQUENCE block for each entry — copy every block
-  into the delivery notes, item 4. **Accepted is never satisfied.** An entry naming no
+  into the delivery notes, item 4, and tell the user in plain words what is wrong, where, and what
+  to do. **Accepted is never satisfied.** An entry naming no
   blocking finding is stale and refused, on a clean delivery too; a finding no entry
   names still blocks; a malformed entry, or a check that examined nothing, refuses; and
   no flag switches the check off.
@@ -228,12 +229,12 @@ The script also automatically:
   (a label wider or narrower past a tab stop, so its value can stand in another column)
   and `short-tail`, devices only a rendered page can judge, and
   `comment-range` and `link`, a comment or a link that lost its words: name its `source_run` in Step 4 and re-run from Step 5,
-  once; disclose it only if that fails, saying what you tried. Repack prints
+  once; only if that fails, record what you tried and tell the user. Repack prints
   them after the write as PAGES TO LOOK AT — copy that block into the delivery notes, item
-  3; an entry naming one is stale and refused. Nothing in this skill repairs a layout
+  3, and give the user each as a clause or page to look at; an entry naming one is stale and refused. Nothing in this skill repairs a layout
   device: tab stops, page breaks and table properties stay as the source has them. **And the
   English is never re-worded for layout** — not shortened, not left unexpanded: a stretched or
-  overlong line is disclosed in the delivery notes, item 3.
+  overlong line is one of those places to look at.
 
 > **Do not append aux files to the .docx after repacking with a hand-rolled `zipfile.writestr`.**
 > Earlier versions of the skill recommended doing that. It works *only* if the source XML was
@@ -260,7 +261,7 @@ python <skill-path>/scripts/verify_diligence.py <workdir> \
 
 **Pass `--mode workspace`: it declares that Step 1a's three tests passed.** Leave it out and the audit warns that nobody said so — go back and run them. `--mode chat` declares a session that lacks one of the three, and it is a FAIL: the skill stops there at Step 1a, so do not deliver what such a run made. The script cannot test this for you; pass what Step 1a found, never a guess.
 
-**The report is for you, not for the user: never paste it or summarize it to them.** Fix what it names; what the reader must know goes into the delivery notes, in their six items.
+**The report is for you, not for the user: never paste it or summarize it to them.** Fix what it names; what the reader must know goes into the short note in the chat (`SKILL.md`, "The note to the user, and the delivery notes").
 
 The script audits:
 - **Step 1a** — the session was declared able to do the work: PASS on `--mode workspace`, WARN when nothing was declared, FAIL on `--mode chat`.
@@ -296,8 +297,8 @@ Verify:
 - **No source-language text in page headers or footers** — check signature blocks, draft watermarks, and role labels in footers (these appear on every page and are highly visible)
 - Each Schedule/Annex starts on a new page
 - **Each paragraph under repack's PAGES TO LOOK AT** — look at its page where you can
-  render the document; the block goes into the delivery notes, item 3, either way. Disclose what you
-  see; never re-word the English to fit the line
+  render the document; the block goes into the delivery notes, item 3, and the place to the user, either way.
+  Say what you see; never re-word the English to fit the line
 
 ## Internal compliance check — 10-repack-and-validate
 
@@ -308,6 +309,8 @@ Confirm each item once the step it names has run, one naming no step at the firs
 - [ ] You ran `verify_diligence.py` at Step 11a and it reported OVERALL: PASS (or WARN with all warnings reviewed and intentional)
 - [ ] You ran Step 11b visual validation and reviewed any token-mismatch findings
 - [ ] You copied repack's PAGES TO LOOK AT block, where it printed one, into the delivery notes, item 3
+- [ ] After Step 11b: `delivery_notes.md` is in the working folder and went to nobody; the user has the Word file and the short note in
+      the chat: what the file is, what to look at, what is wrong and what to do, or that there is nothing to report
 - [ ] No remnant scan, no validate_apply drift, was suppressed by overriding flags
 
 If any check is uncertain, STOP. Re-read this file. Do not proceed.
