@@ -79,8 +79,8 @@ Translate **every non-empty paragraph** by filling in the `"en"` field in the JS
      after particular words, give the English of those words a span of its own naming its
      `source_run`: apply then puts the link, the comment's range and the mark back there.
      Unnamed, a link is lost, and a comment or a mark moves to the paragraph's end. Where repack lists one, name its
-     `source_run` here and re-run from Step 5, once; disclose it in the delivery notes, saying what you
-     tried, only if that fails.
+     `source_run` here and re-run from Step 5, once; only if that fails, record what you tried in the
+     delivery notes, item 3, and tell the user which words lost it.
 
 4. **Use the domain-appropriate English legal lexicon** from the reference files.
 

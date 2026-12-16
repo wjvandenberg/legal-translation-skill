@@ -22,7 +22,7 @@ script; tests/test_manifest.py proves the two agree on every file):
 
 THE SOURCE IS THE GIT INDEX, never the folder on disk (section 3.6's packaging rule: an ignored uk/temp/ sits inside
 the tree on this machine). The output is byte-stable: the same index gives the same bytes. `version` is
-`unreleased` until phase 4's publication sets it (Q23 of 2026-12-11); `tree_id` changes with any content.
+the release's name, `unreleased` before one is made (Q23 of 2026-12-11); `tree_id` changes with any content.
 
     uv run python tools/build_manifest.py            CHECK: each tree's committed (index) manifest is current - exit 1 if not
     uv run python tools/build_manifest.py --write    WRITES uk/manifest.json and us/manifest.json from the index
@@ -43,7 +43,7 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
 TREES = ("uk", "us")
 NAME = "manifest.json"
-VERSION = "unreleased"
+VERSION = "2.0"
 END = "MANIFEST COMPLETE"
 FRONT = re.compile(rb"\A---\r?\n.*?\r?\n---\r?\n", re.S)
 

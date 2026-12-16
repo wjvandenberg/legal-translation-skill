@@ -68,7 +68,7 @@ REQUIRED = [
     ("F35", "skill-docs/05-apply.md", "runs six checks through one runner"),
 
     # K3 — what delivery notes must contain, and the completion invariant.
-    ("K3", "SKILL.md", "## What the delivery notes must contain"),
+    ("K3", "SKILL.md", "## The note to the user, and the delivery notes"),
     ("K3", "SKILL.md", "the only thing that speaks to the person who receives the document"),
     ("K3", "SKILL.md", "THE COMPLETION INVARIANT"),
     ("K3", "SKILL.md", "There is no partial deliverable"),
@@ -408,6 +408,26 @@ REQUIRED = [
     ("F54", "scripts/translate_comments.py", "--translations comments_translations.json"),
     ("F58", "skill-docs/06-postprocess-and-reorder.md", "Run `post_process.py --fix` once; never again just to confirm."),
     ("E18", "references/general-legal.md", "and `Signature:` for the line that is signed"),
+
+    # ---- PHASE 4, 2026-12-16 (Wouter: "just mention some more lay-man's notes in the chat only") --------------
+    # The user reads a short plain note in the chat; the six-item record stays in the working folder. The duty to
+    # disclose is asserted on BOTH sides: what rule 5b accepts must be recorded AND reach the user.
+    ("NOTE", "SKILL.md", "in the chat, with the Word file, every time, half a page at most, in plain words."),
+    ("NOTE", "SKILL.md", "**Nothing to report under 2 and 3: one sentence says so.**"),
+    ("NOTE", "SKILL.md", "No script or gate names, no rule numbers, no counts, no list of what you verified, and no notes file beside the translation."),
+    ("NOTE", "SKILL.md", "`delivery_notes.md` in the run's working folder, written every time, never sent, pasted or"),
+    ("NOTE", "SKILL.md", "A consequence accepted under rule 5b always reaches the user here; length never drops one."),
+    ("NOTE", "SKILL.md", "And you tell the user, in plain words: what is wrong, where, what to do."),
+    ("NOTE", "SKILL.md", "every place repack's PAGES TO LOOK AT names, each as a clause or page"),
+    ("NOTE", "SKILL.md", "Tell the user, in plain words, that the run did not complete and what stopped it."),
+    ("NOTE", "skill-docs/04-translate.md", "delivery notes, item 3, and tell the user which words lost it."),
+    ("NOTE", "skill-docs/04b-translate-gates.md", "consequence in the delivery notes and tell the user in plain words."),
+    ("NOTE", "skill-docs/06-postprocess-and-reorder.md", "the delivery notes, item 3, and so in the note to the user:**"),
+    ("NOTE", "skill-docs/08-aux-and-quality.md", "record the consequence in the delivery notes and tell the user in plain words."),
+    ("NOTE", "skill-docs/10-repack-and-validate.md", "item 4, and tell the user in plain words what is wrong, where, and what"),
+    ("NOTE", "skill-docs/10-repack-and-validate.md", "3, and give the user each as a clause or page to look at;"),
+    ("NOTE", "skill-docs/10-repack-and-validate.md", "what the reader must know goes into the short note in the chat"),
+    ("NOTE", "skill-docs/10-repack-and-validate.md", "- [ ] After Step 11b: `delivery_notes.md` is in the working folder and went to nobody;"),
 ]
 
 # One-tree rules: (row, tree, file, phrase, must be present). US rule 7a and the US Japanese examples,
@@ -537,6 +557,10 @@ FORBIDDEN = [
     ("F54", "skill-docs/01-setup-and-extract.md", "`comments.json`) with the same structure as `paragraphs.json`"),
     ("F54", "skill-docs/01-setup-and-extract.md", "they count toward your batch totals"),
     ("F58", "skill-docs/06-postprocess-and-reorder.md", "twice has no effect on the second pass"),
+    # Phase 4, 2026-12-16: the sentences that put the technical record in front of the user.
+    ("NOTE", "SKILL.md", "Post them with the file every time"),
+    ("NOTE", "SKILL.md", "They are part of the deliverable"),
+    ("NOTE", "skill-docs/10-repack-and-validate.md", "goes into the delivery notes, in their six items"),
 ]
 
 # --------------------------------------------------------------------------------------
@@ -634,7 +658,7 @@ for label, rel, start, end in [
     ("rules 5a + 5b (scope rule and exception channel)", "SKILL.md",
      "   **5a. A check can be wrong IN SCOPE", "\n6. **Script-integrity errors."),
     ("the delivery-notes section", "SKILL.md",
-     "## What the delivery notes must contain", "## Maintainer discipline"),
+     "## The note to the user, and the delivery notes", "## Maintainer discipline"),
     # The bound is authored in step docs too, and those are NOT SKILL.md. The first version
     # of this list left the file hardcoded, so both new entries would have searched SKILL.md,
     # failed to locate, and reported "section not found" -- a check that fails for the wrong

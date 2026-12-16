@@ -178,8 +178,8 @@ ok("7  the check names the unnamed link and the two unnamed ranges, never blocki
 TREE = SCRIPTS.parent
 for name, where, needle in (
         ("the finding's own words", "scripts/validate_apply.py", "disclose it only if that fails"),
-        ("skill step document 4", "skill-docs/04-translate.md", "saying what you tried, only if that fails"),
-        ("skill step document 10", "skill-docs/10-repack-and-validate.md", "disclose it only if that fails")):
+        ("skill step document 4", "skill-docs/04-translate.md", "once; only if that fails, record what you tried in the delivery notes, item 3, and tell the user"),
+        ("skill step document 10", "skill-docs/10-repack-and-validate.md", "once; only if that fails, record what you tried and tell the user")):
     said = " ".join((TREE / where).read_text(encoding="utf-8").split())
     ok(f"8  {name}: the operator repairs first and discloses only if that fails", needle in said)
 

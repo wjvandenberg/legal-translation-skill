@@ -177,7 +177,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
 | **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **DONE, 2026-12-12 — STEPS 3–22 CLOSED:** 13 but for the runtime problem; 20's graded run compared 12-15 — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | — |
-| **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **IN PROGRESS since 2026-12-14** — `PLAN-3-cowork-test.md`, its steps 1 to 3 closed, the full run green; left: step 4, Wouter's confirming runs and INPUT POINT 2 | — |
+| **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **IN PROGRESS since 2026-12-14** — `PLAN-3-cowork-test.md`, its steps 1 to 3 closed, the full run green; left: step 4, D08's new run and INPUT POINT 2 | — |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **IN PROGRESS since 2026-12-15** — `PLAN-4-publish.md`, steps 1 and 2 done | phase 3, to publish |
 | **5** | **The reverse direction, English into any language** — no new script, step or lexicon *(Wouter, 2026-12-15)* | **NOT STARTED** — may start once into-English is near-final | — |
 | **6** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
@@ -200,7 +200,7 @@ work's second sub-step cannot begin before that check exists, and carries the of
 **Opus 5 is DROPPED** *(Wouter, 2026-10-13; `DECISIONS-LOG.md` owns it; its plan:
 `archive/PLAN-3-opus5-migration.md`)*, **and the short-document gear** *(2026-12-15)*.
 `PLAN-3-cowork-test.md` owns the rest: every document has run through Cowork, the Chat-Cowork route too, and been graded;
-the repairs are in and the full run is green; what is left is his three confirming runs and INPUT POINT 2.
+the repairs are in and the full run is green; what is left is D08's new run and INPUT POINT 2.
 
 #### Phase 4 — Polish, then publish
 The skill's steps renumbered, as §6.3 allows, and smaller repairs; step 21 and the publish step are the build
@@ -582,20 +582,21 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-16, STEP 4: THE CONFIRMING RUNS, ONE REPAIR IN
+### HANDOFF — 2026-12-16, STEP 4: THE SHORT NOTE TO THE USER AND VERSION 2.0 ARE IN
 
-**PURPOSE: PARTLY MET** — step 3 is closed and its full run green; of the three confirming runs D01 (run 16) held, and D08
-(run 17) lost the highlight on one provisional date, repaired the same day (register A14). Not yet shown: D08 again, and
-D04's grade (run 18, done, waiting for Wouter's view first).
-**NEXT ACTION:** D08's new package from this merge and its run; run 18's grade; then, on the final content with version
-2.0 in, one full run before publication.
+**PURPOSE: MET IN THE TEXT, NOT YET SHOWN LIVE** — the user now reads a short plain note in the chat; the technical
+record stays in the working folder. The three confirming runs are viewed by Wouter and graded: D01 9.5, D08 9.3, D04
+9.0.
+**NEXT ACTION:** D08's new package from this merge, and its run, 19: criterion 14 back at 10, the short note written.
+Then one full run on the final content, the confidentiality gate, and publication on Wouter's yes that day. Version 2.0
+is set, which publishes nothing.
 
-**LEARNED:** a repair's own measure can count the fault as a success — 3.29's highlighted characters did; compare the
-passage, not the count. A full run needs the charger in and the screen set to stay on.
+**LEARNED:** what the user reads and what the project records are two texts, each with its own rule. A repair's own
+measure can count the fault as a success: compare the passage, not the count.
 
 **WHAT A NEW SESSION WOULD GET WRONG:** publishing on a yes of another day, or one passed on by another session; adding
-a file to a tree — 199 is the most that installs; writing "Q6" in the register; running step 4's documents on the kit or
-harness of 12-12; starting phase 5 before into-English is ready.
+a file to a tree — 199 is the most that installs; writing "Q6" in the register; running D08 on the packages of 12-16
+midday, which have neither repair; starting phase 5 before into-English is ready.
 
 **Open, none blocking:** Q1-Q3 of `temp/s1215-questions.md`; Q16-Q26 of 12-11; #243's three nits; three stale house
 copies; 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23;
