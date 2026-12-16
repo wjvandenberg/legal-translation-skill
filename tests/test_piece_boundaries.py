@@ -11,10 +11,13 @@ ON AN INVENTED DOCUMENT ONLY, through the tree's own extraction and apply, the l
   5  the same for struck-through text
   8  what is left of a date or a number whose English stands in the change beside it - figures, marks, half a word -
      takes no word of the English after it
+  9  phase 3, step 4 (A14 again, run 17): a date in figures whose English names the month - whole, or its day in the
+     change before it - with its year named twice, underlined, beside a tab, or its day still a blank; a blank to
+     fill in of another length
   6  nothing shared: the seams stay where the lengths put them
   7  in every paragraph both readings are the declared ones, character for character
 
-RED FIRST: against main's scripts (--scripts <folder>) arms 1 to 5 and 8 fail.
+RED FIRST: against main's scripts (--scripts <folder>) arms 1 to 5 and 8 fail; against those of 2026-12-16, arm 9.
 
     uv run --with lxml python tests/test_piece_boundaries.py
     uv run --with lxml python tests/test_piece_boundaries.py --variant us
@@ -64,7 +67,8 @@ def q(tag):
 
 
 def runs(tag, pieces):
-    return "".join(f'<w:r>{f"<w:rPr>{look}</w:rPr>" if look else ""}<w:{tag} xml:space="preserve">{s}</w:{tag}></w:r>'
+    return "".join("<w:r><w:tab/></w:r>" if s == "\t" else
+                   f'<w:r>{f"<w:rPr>{look}</w:rPr>" if look else ""}<w:{tag} xml:space="preserve">{s}</w:{tag}></w:r>'
                    for s, look in pieces)
 
 
@@ -113,6 +117,31 @@ PARAS = [
     ("8  ...half a number word, then a separator and an underlined title", "u", "Personal data of both parties", [
         seg("ins", "Clause 13.", ("der", "")), seg("regular", " Personal data of both parties", ("tiende", BD),
         (".- ", ""), ("Gegevens van beide partijen", UL)), END]),
+    ("9  the rest of a date in figures, the struck day and the new one before it", "highlight", "34 May 2031", [
+        seg("regular", "The tenant moves in on ", ("De huurder komt op ", "")), seg("del", "3", ("3", HL)),
+        seg("ins", "4", ("4", HL)), seg("regular", " May 2031, the day on which the building is handed over.",
+        (".5.2031", HL), (" in het gebouw, de dag van de oplevering.", "")), END]),
+    ("9  ...its year named a second time in the English", "highlight", "4 May 2031", [
+        seg("ins", "4", ("4", HL)), seg("regular", " May 2031, and no later than the last day of 2031 in any case.",
+        (".5.2031", HL), (", en in ieder geval niet later dan de laatste dag van dat jaar.", "")), END]),
+    ("9  a date in figures, whole", "highlight", "3 May 2031", [seg("regular",
+        "The lease of this building begins on 3 May 2031" + TAIL_EN, ("De huur begint op ", ""), ("3.5.2031", HL),
+        (TAIL, "")), END]),
+    ("9  ...as US English writes it", "highlight", "May 3, 2031", [seg("regular",
+        "The lease of this building begins on May 3, 2031" + TAIL_EN, ("De huur begint op ", ""), ("03/05/2031", HL),
+        (TAIL, "")), END]),
+    ("9  ...underlined", "u", "3 May 2031", [seg("regular",
+        "The lease of this building begins on 3 May 2031" + TAIL_EN, ("De huur begint op ", ""), ("3-5-2031", UL),
+        (TAIL, "")), END]),
+    ("9  ...beside a tab", "highlight", "3 May 2031", [seg("regular",
+        "Date of signature\t3 May 2031 in the presence of both parties and of their advisers", ("Datum", ""), ("\t", ""),
+        ("3.5.2031", HL), (" te Delft", "")), END]),
+    ("9  ...its day still a blank in brackets", "highlight", "[●] May 2031", [seg("regular",
+        "The lease of this building begins on [●] May 2031" + TAIL_EN, ("De huur begint op ", ""),
+        ("[●].5.2031", HL), (TAIL, "")), END]),
+    ("9  a blank to fill in, of another length", "highlight", "__________", [seg("regular",
+        "The rent amounts to __________ for each month in which the tenant uses the building.",
+        ("De huur is ", ""), ("____", HL), (" voor iedere maand van gebruik door de huurder.", "")), END]),
     ("6  nothing shared", "highlight", None, [seg("regular", "The tenant waters the garden when the sun is low.",
         ("De huurder ", ""), ("besproeit de tuin", HL), (" zodra de zon laag staat.", "")), END]),
 ]
@@ -172,6 +201,7 @@ for par, (label, look, want, segs) in zip(got, PARAS):
            f"{look} on {carried!r}")
     acc = "".join(t for t, k, _s in ts if k != "del")
     rej = "".join(t for t, k, _s in ts if k != "ins")
+    segs = [(k, x, e.replace("\t", "")) for k, x, e in segs]
     ok("7  ...both readings as declared", acc == "".join(e for k, _x, e in segs if k != "del")
        and rej == "".join(e for k, _x, e in segs if k != "ins"), f"{acc!r} / {rej!r}")
 
