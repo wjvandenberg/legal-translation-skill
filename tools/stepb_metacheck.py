@@ -214,12 +214,12 @@ MUTATIONS = [
  #
  # THE ANCHOR CARRIES A LIVE COUNT, SO IT GOES INERT EVERY TIME THAT COUNT MOVES, and this
  # probe has now been re-anchored three times: 41 -> 42 on branch 5 (G10), 43 -> 44 on branch 14
- # (G12), 44 -> 45 on branch 11 slice 2b (G13), 46 -> 47 on branch 11 slice 4b (C30), 47 -> 48 at sub-step 14.4 (G14), 48 -> 51 on 2026-12-14 (C31, G15, G16, phase 3's first run), 51 -> 54 the same day (C32, C33, G17, runs 2-6), 54 -> 55 (G18, run 9), 55 -> 56 on 2026-12-15 (C34). It reports INERT rather than passing, which is the only reason the drift is visible
+ # (G12), 44 -> 45 on branch 11 slice 2b (G13), 46 -> 47 on branch 11 slice 4b (C30), 47 -> 48 at sub-step 14.4 (G14), 48 -> 51 on 2026-12-14 (C31, G15, G16, phase 3's first run), 51 -> 54 the same day (C32, C33, G17, runs 2-6), 54 -> 55 (G18, run 9), 55 -> 56 on 2026-12-15 (C34), 56 -> 57 on 2026-12-16 (G19). It reports INERT rather than passing, which is the only reason the drift is visible
  # at all -- a probe whose mutation silently stops applying is a test that has become a
  # decoration. Re-anchor it in the same commit that moves the count.
- ("state a group heading count the map contradicts (group 3: 56 -> 55)",
-  lambda t: t.replace("### 5.3 Things that say it worked when it did not — 56 findings",
-                      "### 5.3 Things that say it worked when it did not — 55 findings", 1),
+ ("state a group heading count the map contradicts (group 3: 57 -> 56)",
+  lambda t: t.replace("### 5.3 Things that say it worked when it did not — 57 findings",
+                      "### 5.3 Things that say it worked when it did not — 56 findings", 1),
   "stepb_audit.py",
   "NEW GUARD: check 5d compares EACH group heading to the map, not only their sum"),
 

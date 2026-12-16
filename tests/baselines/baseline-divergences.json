@@ -7,25 +7,25 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase4-notes-merge",
-   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
-   "sha256_now": "dcfb31b9a32e2b452bfda2217ab0617f364419e286a8928e7eac50913f69b8e6"
+   "changed_by": "phase4-note-and-deletion",
+   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
+   "sha256_now": "4f407b4959a5983c5ebfe92cd0c754e33dcdf96a42ffbc04aa17ba9b7865798b"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase4-notes-merge",
-   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
-   "sha256_now": "cfee28663df7dab60bbc213f38617f3e0df079ffb64d8855c1a37790839dfb62"
+   "changed_by": "phase4-note-and-deletion",
+   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
+   "sha256_now": "9bdee5210902afe287ffa631adb73616d3db226614c4e6424af943df4c3e721c"
   },
   "uk/SKILL.md": {
-   "changed_by": "phase4-notes-merge",
-   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
-   "sha256_now": "6751165018b794c64435698fbe7904a36f75cfa6aa31dd7899be35dccf4f1754"
+   "changed_by": "phase4-note-and-deletion",
+   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
+   "sha256_now": "c5d379b7c88cf53ec328d5bcdb9d73b65a802cbf0dd0ab30edb6f6ce4a2a3c07"
   },
   "uk/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-4-highlight",
-   "commit_subject": "The highlight on a provisional date - a date in figures is paired with the same date in words",
-   "sha256_now": "f01ca25a9303148be181af7f0c44711c7df8fd71cfcccf51745dfb0dc76861a7"
+   "changed_by": "phase4-note-and-deletion",
+   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
+   "sha256_now": "8b26dc5877b8c8058ea98cd5f1b73425694b0deb7a50a132f6068cf7f6f3a9fe"
   },
   "uk/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -48,9 +48,9 @@
    "sha256_now": "b2a4a6b3daa246fc1dbd7bf17e8555d372bcfb20ae50e99c29c5a3fbb27c146f"
   },
   "uk/scripts/repack_docx.py": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "cbcb80e9dc122ba586967fff764fc5161d67827a9aac94a4542ebd46b7c28f8f"
+   "changed_by": "phase4-note-and-deletion",
+   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
+   "sha256_now": "0ad34dc544916e29b9e1e8d7a789e2307dd4a0b655421d3582a7692e1e79bb1e"
   },
   "uk/scripts/source_language_markers.py": {
    "changed_by": "feature/step14-9-7-language-widenings",
@@ -103,9 +103,9 @@
    "sha256_now": "b24756ccfbff0b1fee769892fe6272766a1c7b759f467ae119e32b0fc19ef54c"
   },
   "uk/skill-docs/06-postprocess-and-reorder.md": {
-   "changed_by": "phase4-notes-merge",
-   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
-   "sha256_now": "dc000a481e855e85396dad2209f5e3cad5ece893948402400f0b12b323273f9c"
+   "changed_by": "phase4-note-and-deletion",
+   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
+   "sha256_now": "2cfd9a5f475434c492ebc1ae1c17e2e5c4ec57603b0f18b72cfe76564931e067"
   },
   "uk/skill-docs/08-aux-and-quality.md": {
    "changed_by": "phase4-notes-merge",
@@ -113,19 +113,19 @@
    "sha256_now": "ff026f5c5cc40dd5e6574ef2e8f8361d15b13f327e89c7d7b61999105cf7dfa7"
   },
   "uk/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "phase4-notes-merge",
-   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
-   "sha256_now": "9ae0866c1690af8eebbdb3e04a586902b0d36b7aa75bcae49e0e55051ea68302"
+   "changed_by": "phase4-note-and-deletion",
+   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
+   "sha256_now": "53d6fb872b99d6136a8ca4fe0f178246753e9ad6c023c5c4dadf6c151f1bd75e"
   },
   "us/SKILL.md": {
-   "changed_by": "phase4-notes-merge",
-   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
-   "sha256_now": "aa8166ac9a2c919f37bb885083b3c835af0811bfa360d0a53aa224b86b79867d"
+   "changed_by": "phase4-note-and-deletion",
+   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
+   "sha256_now": "ca28cd61a9a223b4eaafa60ccfaa5903d7bf4ecd269f0381dc30e31fb66f0eb2"
   },
   "us/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-4-highlight",
-   "commit_subject": "The highlight on a provisional date - a date in figures is paired with the same date in words",
-   "sha256_now": "4d633d358160bfea974e6f46dd9c5de191c8639f326cf9aacf17effffd7e54c5"
+   "changed_by": "phase4-note-and-deletion",
+   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
+   "sha256_now": "5c3f2052148953717f31c3a12d0b1d72cb93cc61796e631d3acd5611bab0ef19"
   },
   "us/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -148,9 +148,9 @@
    "sha256_now": "ce0dd03652e58506ee61ffbcb879df252682c03bacfe8c4c87567ce3d6fe4a46"
   },
   "us/scripts/repack_docx.py": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "9ab8eb235b9275c123ded2fcac4bf12432e68341d685b5f21566a4fe8443af26"
+   "changed_by": "phase4-note-and-deletion",
+   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
+   "sha256_now": "c97ffc02f085f221adf60ef96e8e37ad6b3f124ff2c45648415ac0a90970b04a"
   },
   "us/scripts/source_language_markers.py": {
    "changed_by": "feature/step14-9-7-language-widenings",
@@ -203,9 +203,9 @@
    "sha256_now": "b24756ccfbff0b1fee769892fe6272766a1c7b759f467ae119e32b0fc19ef54c"
   },
   "us/skill-docs/06-postprocess-and-reorder.md": {
-   "changed_by": "phase4-notes-merge",
-   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
-   "sha256_now": "1faadc504867dd643a028226f585c05a7dabcf30b8f6b0170c51c4a8c1f059ce"
+   "changed_by": "phase4-note-and-deletion",
+   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
+   "sha256_now": "c748495a7283c1ba87881a0e0bbcd3f189b41ef1098c897350c87ce92e6e50df"
   },
   "us/skill-docs/08-aux-and-quality.md": {
    "changed_by": "phase4-notes-merge",
@@ -213,9 +213,9 @@
    "sha256_now": "96e20f8f5488cdb892371254b7e0afb251fbef82ab3cc24e39b0b99f6903c27a"
   },
   "us/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "phase4-notes-merge",
-   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
-   "sha256_now": "311d76fdce44cd3b651bf3ec3c4598f0711956f5dababe64c4b2bf210519061e"
+   "changed_by": "phase4-note-and-deletion",
+   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
+   "sha256_now": "8faac4dc62344be0aecd3c0e9b2e0c832cc8d9321adca3d9d17d5ecc6d0e78a4"
   },
   "uk/scripts/validate_en_runs.py": {
    "changed_by": "feature/step17-formatting-part3",
@@ -328,9 +328,9 @@
    "sha256_now": "69767c727c806f8dfae1df97be796f7d3d9248cca13a4db0e8583343633caa8e"
   },
   "uk/references/general-legal.md": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "43951fc05d3d157c3a2782d7e3ebf8d4e502b9e2d265f8a34672686c26286d3b"
+   "changed_by": "phase4-note-and-deletion",
+   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
+   "sha256_now": "9f0d1338755c7bb93df9c6922173ed5a4af855a3c9530dd32a66ba96e17d5b85"
   },
   "uk/sub-lexicons/dutch-general-legal.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -338,9 +338,9 @@
    "sha256_now": "c7038e45c309354d8077a1ee93069fc11c28f7555fab57b783d3d4c98a61bb29"
   },
   "us/references/general-legal.md": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "1d3b19403c4ad55c2b3b77667461caf7322bc0078a764a899059097d40513b0b"
+   "changed_by": "phase4-note-and-deletion",
+   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
+   "sha256_now": "275a2501d4a32a0b5ac7ebcd95e489dab34e63b028b0fafa7976484e4080cd1d"
   },
   "us/sub-lexicons/dutch-general-legal.md": {
    "changed_by": "build/20-7-sub-lexicons",

@@ -624,7 +624,7 @@ def _look_at(rep):
         return []
     return ([f"\n[repack] PAGES TO LOOK AT - {len(rows)} layout device(s) only a render can judge, counted "
              "and never blocking (sub-step 18.4). Copy this block into the delivery notes, item 3 "
-             "(Anything a reviewing lawyer should look at):"]
+             "(Anything a reader should look at):"]
             + [f"  idx={f.get('idx')}  {f.get('shape')}: {f.get('note')}" for f in rows]
             + [f'[repack] pages to look at: {len(rows)}'])
 

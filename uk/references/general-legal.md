@@ -66,7 +66,7 @@ Civil law systems typically have a single, undifferentiated standard of care (e.
 standard of a reasonable person, or the "diligent businessman" standard). When translating
 such concepts, determine which English standard is closest based on the context and the
 weight of the obligation. If in doubt, use "reasonable efforts" (the least onerous standard)
-and flag it for the reviewing lawyer.
+and flag it for the reader.
 
 In UK English output (the default), still default to "efforts" but note that "endeavours" is
 the traditional UK alternative. In US English output (on request), use "efforts" throughout.

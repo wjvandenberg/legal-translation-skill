@@ -2,13 +2,13 @@
  "skill": "legal-translation",
  "variant": "uk",
  "version": "2.0",
- "tree_id": "0ee78fafc2a8fdf6fd78b5bbcfb77703",
+ "tree_id": "a2feeb735d7f27be45125da466b13106",
  "files": 198,
  "how": "each file's length and the first 32 hex digits of the SHA-256 of its content, trailing NUL bytes dropped, SKILL.md from the line after its front matter; checked at skill Step 1 by scripts/extract_paragraphs.py",
  "entries": {
   "SKILL.md": {
    "bytes": 73368,
-   "sha256_32": "5e099854f5d91d581f432c156f270baf"
+   "sha256_32": "fbf5f4b3a14563940dc317126525255b"
   },
   "references/consumer-retail.md": {
    "bytes": 19790,
@@ -31,8 +31,8 @@
    "sha256_32": "3043fa80336b6366bf73da55607a7af6"
   },
   "references/general-legal.md": {
-   "bytes": 28423,
-   "sha256_32": "43951fc05d3d157c3a2782d7e3ebf8d4"
+   "bytes": 28413,
+   "sha256_32": "9f0d1338755c7bb93df9c6922173ed5a"
   },
   "references/ip-it-technology.md": {
    "bytes": 38665,
@@ -71,8 +71,8 @@
    "sha256_32": "fe6b69de061a012c0f3b6c30a30ab485"
   },
   "scripts/apply_translations_textmatch.py": {
-   "bytes": 192921,
-   "sha256_32": "f01ca25a9303148be181af7f0c44711c"
+   "bytes": 196103,
+   "sha256_32": "8b26dc5877b8c8058ea98cd5f1b73425"
   },
   "scripts/clean_conversion_artifacts.py": {
    "bytes": 7781,
@@ -103,8 +103,8 @@
    "sha256_32": "e29262ef5ac7be88b1013345cfef3772"
   },
   "scripts/repack_docx.py": {
-   "bytes": 77848,
-   "sha256_32": "cbcb80e9dc122ba586967fff764fc516"
+   "bytes": 77838,
+   "sha256_32": "0ad34dc544916e29b9e1e8d7a789e230"
   },
   "scripts/source_language_markers.py": {
    "bytes": 39915,
@@ -171,16 +171,16 @@
    "sha256_32": "b24756ccfbff0b1fee769892fe627276"
   },
   "skill-docs/06-postprocess-and-reorder.md": {
-   "bytes": 21501,
-   "sha256_32": "dc000a481e855e85396dad2209f5e3ca"
+   "bytes": 21476,
+   "sha256_32": "2cfd9a5f475434c492ebc1ae1c17e2e5"
   },
   "skill-docs/08-aux-and-quality.md": {
    "bytes": 28070,
    "sha256_32": "ff026f5c5cc40dd5e6574ef2e8f8361d"
   },
   "skill-docs/10-repack-and-validate.md": {
-   "bytes": 23542,
-   "sha256_32": "9ae0866c1690af8eebbdb3e04a586902"
+   "bytes": 23547,
+   "sha256_32": "53d6fb872b99d6136a8ca4fe0f178246"
   },
   "sub-lexicons/chinese-consumer-retail.md": {
    "bytes": 6855,
