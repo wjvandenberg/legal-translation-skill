@@ -4286,3 +4286,26 @@ and so does the rule that it runs only after his explicit yes in chat that same 
 5. **VERSION 2.0 IS SET WITH THIS ENTRY**, on the conductor's instruction: `tools/build_manifest.py` holds it and both
    manifests name it, so that D08's new run is made on the bytes that will be published. **It publishes nothing:** the two
    install repositories are touched only on Wouter's explicit yes in chat on the day itself.
+
+## 2026-12-16 (6), the note is for anyone; a wholly deleted paragraph repaired before publication; run 19 seen
+
+**Relayed by the conductor session, his words quoted; the three answers by the question tool, about 18:40.**
+
+1. **THE NOTE TO THE USER, MADE SHORTER AND FOR ANYONE.** After run 19, which wrote the note of entry (5): *"Happy about the
+   result, not about the delivery notes. First of all, this translation skill will also be used by non-lawyers and should
+   never be aimed at lawyers. Also, still too long [...]. It is too legal. The 'about the run' part I assume is only for testing
+   purposes, it should never be shown to a user"*. Shown an invented example, *"Yes, like this"*: an opening of two or three
+   short sentences; at most three points, only where the reader may want to do something; nothing about the run. `SKILL.md`
+   carries that example. **No duty to disclose was softened:** a known fault comes first and is never dropped for length, more
+   than three are all named, and a fault accepted under rule 5b always reaches the user. The technical record stays whole. It
+   replaces choice (b) of entry (5): whether the definitions were re-sorted now stands in the record alone. The two places
+   where `SKILL.md` let the operator mention the other English variant in that message are gone, being no part of it.
+2. **THE WHOLLY DELETED PARAGRAPH: *"Yes, repair first"*** — before version 2.0, not after it. Register A32, repaired with this
+   entry, both trees; A33, a double space at the edge of a change, went with it, being small. G19, a warning on spaces the
+   source itself has, waits for the first update.
+3. **RUN 19 (D08, UK), ON VERSION 2.0:** *"Happy about the result"*; the file opened in Word: *"Yes, no message"*. Graded with v3
+   at 9.2, July 8.5: criterion 14, the fault of run 17, is back at 10. Criterion 2, legal terminology, is at 8, one
+   point below July: a few terms of the source rendered word for word, most of them in none of the lists; run 17, on the same
+   lists, had 9. Asked (question tool, about 18:45): *"Accept, improve later"*. The missing terms go to the first update.
+4. **THE CONFIDENTIALITY GATE, phase 4's step 3**, was run by the conductor on `e5d11fd` and found nothing that has to come out;
+   what this entry's merge changes was read again by the three controls. **None of this is the OK to publish.**

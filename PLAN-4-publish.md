@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS since 2026-12-15** — started beside phase 3's last repairs on Wouter's word of that day; steps 1 and 2 done, the note to the user shortened and version 2.0 set 12-16; **next: phase 3's run 19 and the full run on the final content, then step 3, the confidentiality gate** |
+| **status** | **IN PROGRESS since 2026-12-15** — started beside phase 3's last repairs on Wouter's word of that day; steps 1 to 3 done, the note to the user shortened twice and version 2.0 set 12-16; **next: the full run on the final content, then step 4, on Wouter's yes that day** |
 | **purpose** | so that the skill people install is the one this project repaired, in both variants, checked once more for anything confidential, and refusing to start where it cannot work |
 | **serves** | section 3 of `CLAUDE.md`, phase 4 — **quality first** *(its section 2.2)*: what was built and proved here reaches the people who use it, whole and safe to publish |
 | **produces** | the start check in both trees; `tools/package.py` and `tools/publish.py`; two checked zips to share, UK and US; on Wouter's explicit OK, the two install repositories updated |
@@ -23,8 +23,8 @@
 | when | what |
 | --- | --- |
 | **Tue 12-15 – Wed 12-16** | phase 3's repairs, and beside them steps 1 and 2 here; **everything that changes `uk/` or `us/` merged by Wednesday evening** |
-| **Wed 12-16, done** | phase 3's full run, green; Wouter's three confirming runs (D01, D08, D04), viewed and graded |
-| **Thu 12-17** | D08 again on a new package, graded; one full run on the final content |
+| **Wed 12-16, done** | phase 3's full run, green; Wouter's three confirming runs (D01, D08, D04) and D08 again, viewed and graded; step 3 |
+| **Thu 12-17** | one full run on the final content |
 | **Fri 12-18** | last fixes; step 3, the confidentiality gate; step 4, publication on his explicit OK |
 
 **A fault found now moves publication later; it is never published with it.**
@@ -35,14 +35,15 @@
 | --- | --- | --- | --- | --- | --- |
 | 1 | **The start check asks what a session can do, not where it runs** | so that the skill works wherever it can work, a cloud session included, and says so loudly where it cannot | skill Step 1a tests three capabilities — a shell that runs the scripts, a working folder that persists, a way to hand over the `.docx`; Chat mode gone from `SKILL.md` and the step documents, its discipline kept whole for every session; `verify_diligence.py --mode workspace`, or `chat`, a FAIL; register F59; 22.1's known list re-baselined | `tests/test_start_check.py` red on main and green on both trees; the commands of Step 1a run as written on this host; a declared `chat` fails the audit; **what only a run in the Claude app can show is named, and looked at in Thursday's runs** | DONE 2026-12-16 — built 12-15; its three tests let all three confirming runs through; the one start line and a session with no computer folder are not seen yet (section 4) |
 | 2 | **The two archives, and the publish script** | so that a release is one command that cannot ship the wrong bytes, and a push that waits for Wouter's yes | `tools/package.py`, one zip a variant from the committed tree; `tools/publish.py`, a plain copy into local clones of the two install repositories that shows the difference and stops | the archive's file list and bytes equal the manifest's; the same commit gives the same archive; a dirty tree, a missing or stale manifest and a 200th file are each refused; `publish.py` pushes nothing without a flag that names the repository and the version, proved on scratch repositories; `tools/size_budget.py` fails a 200th file on every push, whether or not it has a ceiling | DONE 2026-12-16 — built 12-15; no real install repository contacted |
-| 3 | **The confidentiality gate** | so that nothing is published that cannot be taken back | the three controls of `CLAUDE.md` 5.6 over the two archives' unpacked contents, over the difference each install repository would receive, and over this repository's commit history, each saying what it read | every control read every file it was given, its planted control fired, and every hit is settled — removed, or judged published wording by name | NOT STARTED |
+| 3 | **The confidentiality gate** | so that nothing is published that cannot be taken back | the three controls of `CLAUDE.md` 5.6 over the two archives' unpacked contents, over the difference each install repository would receive, and over this repository's commit history, each saying what it read | every control read every file it was given, its planted control fired, and every hit is settled — removed, or judged published wording by name | DONE 2026-12-16 on `e5d11fd`, by the conductor: nothing has to come out. Read: 199 and 199 files of the two zips; 14,417 (UK) and 14,202 (US) lines each install page would gain; 3,631 file versions, 750 commit messages, 467 refs and 274 pull requests of the history; not readable, the 6 deliberately broken invented fixtures. Both private lists loaded (93 and 13 patterns), a planted needle fired for each. Every hit was public already, Wouter's own author line, or a code shape; the commit messages of 2026-09-09's ruling stay as ruled. **What the next merge changed, the note and registers A32 and A33, was read again by the three controls**; so is anything later |
 | 4 | **Publication** — Wouter's OK, asked for and given that day | so that users get it | version 2.0 set in both manifests *(done 2026-12-16; it publishes nothing)*; the two zips made for Wouter to share; the advice to work in Cowork and not in Chat taken out of both install repositories' READMEs *(Wouter, 2026-12-15)*; both differences shown to him, then, on his explicit yes in chat that day, both repositories pushed for him; the listing site's upload, his, and its security page read; the archives kept with the earlier revisions | each install repository's tree equals `uk/` or `us/` at the published commit, by the manifest; a fresh install of each package passes its own install check | NOT STARTED |
 
 **Added beside the steps:**
 
 | what | purpose | on whose word | status |
 | --- | --- | --- | --- |
-| **The note to the user**: a short plain note in the chat; the technical record kept in the working folder, sent to nobody | so that the user reads what a lawyer needs to know, and nothing technical | Wouter, 2026-12-16 | DONE 2026-12-16 — text only, both trees; that a live run writes such a note is for run 19 to show |
+| **The note to the user**: a short plain note in the chat; the technical record kept in the working folder, sent to nobody | so that the user reads what a lawyer needs to know, and nothing technical | Wouter, 2026-12-16 | DONE 2026-12-16 — run 19 wrote it, too long and too legal for him; made shorter and for anyone the same evening, on his *"Yes, like this"*; the shorter one is not seen in a live run yet |
+| **A wholly deleted paragraph gets its English** (registers A32, A33) | so that correct notes never stop a run | Wouter, 2026-12-16: *"Yes, repair first"* | DONE 2026-12-16 — red first, both trees |
 
 ## 3 — What is left for later, and by whose word
 
@@ -53,7 +54,8 @@ and the two with a new file need a slot the 199-file limit does not have.
 
 Wouter, 2026-12-16, of run 18's three lower scores: *"Accept, improve later"*. **For the first update after publication**, both
 trees' `spanish-general-legal.md`: REUNIDOS with "THE PARTIES" and INTERVIENEN with "CAPACITY" as first choice; and a Spanish
-row for a bank account, in the US tree "bank account / checking account".
+row for a bank account, in the US tree "bank account / checking account". And the terms of run 19's source that no list
+holds, rendered word for word there (its criterion 2, accepted by him the same day). And register G19: no warning for a double space at a paragraph's end that the source has too.
 
 ## 4 — What step 1 can and cannot prove here
 

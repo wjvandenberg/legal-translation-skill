@@ -45,7 +45,7 @@ This is **not** "re-reading what you already read"; it is reading what you have 
 
 The following are **non-negotiable defaults**. Do NOT pause to ask the user about them. Proceed silently with the default; only switch if the user has already given an explicit instruction in their original request. If you find yourself drafting a clarifying question about any of these, stop — the question is the wrong move:
 
-1. **US English is the standard.** Always translate into US English. The only switch to UK English is if the user already said so explicitly in their request (phrases like "translate into UK English", "use British English"). Do not ask whether to use UK or US. Do not pre-emptively confirm. Just translate into US English and, if you want, mention in the delivery message that UK English is available on request.
+1. **US English is the standard.** Always translate into US English. The only switch to UK English is if the user already said so explicitly in their request (phrases like "translate into UK English", "use British English"). Do not ask whether to use UK or US. Do not pre-emptively confirm. Just translate into US English.
 2. **Sequential, single-context translation is the only mode.** When translating one document, or multiple documents in one session, just proceed sequentially in the main context window. Do NOT ask "shall I proceed sequentially?" or "the skill mandates sequential — how would you like me to proceed?" — sequential is the only mode. Only ask the user if THEY explicitly request sub-agents / parallelism, in which case warn them about quality risk and recommend sequential.
 3. **All 11 steps for one document, then start the next.** When translating multiple documents, complete the full pipeline (Steps 1 through 11, including final repack and validation) for Document 1 before beginning Step 1 of Document 2. Do NOT translate two documents in parallel batches, do NOT defer Document 1's repack to "do them together." Each document is its own sequential run.
 4. **35-paragraph batch cap is mandatory** (enforced by `validate_translations.py`). Do not ask whether to use a larger batch.
@@ -313,7 +313,7 @@ in the source language without recursive search.
 
 ## Target English variant: US English (do NOT ask the user)
 
-This skill translates into **US English**. US is the hardcoded standard. **Do NOT ask the user "UK or US English?"** — US is the answer. The only situation in which UK English applies is when the user has *already* given an explicit instruction in their original prompt (phrases like "translate into UK English", "use British English"). If they haven't, proceed silently in US; you can mention "UK English available on request" in the delivery message rather than interrupting the translation to ask.
+This skill translates into **US English**. US is the hardcoded standard. **Do NOT ask the user "UK or US English?"** — US is the answer. The only situation in which UK English applies is when the user has *already* given an explicit instruction in their original prompt (phrases like "translate into UK English", "use British English"). If they haven't, proceed silently in US.
 
 **Anti-drift rule — read this before every variant choice.** Before you make any decision
 that depends on the English variant (what to put on the page, what flag to pass to
@@ -691,22 +691,25 @@ The `quality_check.py` truncation patterns are heuristics. When a heuristic flag
 
 ## The note to the user, and the delivery notes
 
-**The note to the user is the only thing that speaks to the person who receives the document** — the lawyer who will read it, mark it up, negotiate it and possibly sign it.
+**THE NOTE TO THE USER: in the chat, with the Word file, every time, in short everyday sentences.** It is the only thing that speaks to the person who receives the document: anyone, not only a lawyer. Like this:
 
-**THE NOTE TO THE USER: in the chat, with the Word file, every time, half a page at most, in plain words.** It says three things:
+> Your translation is ready: the whole document in US English, with your tracked changes and comments kept. The Dutch original remains the valid version.
+>
+> Worth a quick look:
+> - Page 2: the original gives two different end dates. I kept both, so please check which one is right.
+> - Page 4: a heading now stands alone at the bottom of the page.
 
-1. **What the file is.** A complete translation into US English of the named source document; **the source-language document remains the operative text**. Say whether tracked changes are preserved and whether definitions were re-sorted.
-2. **What a reviewing lawyer should look at.** Every choice in item 3 below and every place repack's PAGES TO LOOK AT names, each as a clause or page and what to look for there; group like places.
-3. **Anything known to be wrong.** Every entry in item 4 below: what is wrong, where, and what the reader must do. **A consequence accepted under rule 5b always reaches the user here; length never drops one.**
-
-**Nothing to report under 2 and 3: one sentence says so.** Silence reads as an omission. **No script or gate names, no rule numbers, no counts, no list of what you verified, and no notes file beside the translation.**
+- **The opening:** at most three short sentences. With nothing to look at, then only "Nothing needs your attention."
+- **At most three points, as short as those above, and only where the reader may want to DO something** — by page, or by clause where you have no page. Leave out characters, spacing, viewers, names kept, a slip put right, anything that looks as in the source. Item 3 below and repack's PAGES TO LOOK AT pass the same test.
+- **A known fault comes first and is never dropped for length:** every entry in item 4 below — what is wrong, where, what to do. More than three are all named, like ones together; the other points give way. **A consequence accepted under rule 5b always reaches the user here.**
+- **Nothing about the run:** no steps, checks, batches, attempts, scripts, rules or counts, and no notes file beside the translation. A log or a report the session's instructions ask for goes to a file, never to the user.
 
 **THE DELIVERY NOTES: the technical record, `delivery_notes.md` in the run's working folder, written every time, never sent, pasted or retold to the user.** Scripts and step documents mean this by "the delivery notes". Six items, in this order:
 
-1. **What the file is**, as the user was told.
+1. **What the file is:** a translation, tracked changes kept or not; **the source-language document remains the operative text**.
 2. **What the run did to the document beyond translating it** — definitions reordered, tidy-up passes applied, auxiliary parts translated.
-3. **Anything a reviewing lawyer should look at.** Choices you could reasonably have made otherwise: a term with two defensible renderings, a source drafting error translated faithfully rather than silently repaired, an ambiguity you resolved one way. Say what you chose and why.
-4. **Anything you know to be WRONG in the deliverable**, where it is, and what the reader must do about it. **A known defect that is disclosed is a repair instruction; the same defect undisclosed is a trap.** This item is a disclosure duty, not permission to ship a defect — if you can fix it, fix it. **Where you got here under rule 5b** — a check that was right, with no compliant repair — this item is where its condition (c) is discharged, **and it must take the fixed shape below, not free prose.**
+3. **Anything a reader should look at.** Choices you could reasonably have made otherwise: a term with two defensible renderings, a source drafting error translated faithfully rather than silently repaired, an ambiguity you resolved one way. Say what you chose and why.
+4. **Anything you know to be WRONG in the deliverable**, where it is, and what the reader must do about it. This item is a disclosure duty, not permission to ship a defect — if you can fix it, fix it. **Where you got here under rule 5b** — a check that was right, with no compliant repair — this item is where its condition (c) is discharged, **and it must take the fixed shape below, not free prose.**
 
    ```
    ACCEPTED CONSEQUENCE (SKILL.md rule 5b)
@@ -717,15 +720,15 @@ The `quality_check.py` truncation patterns are heuristics. When a heuristic flag
      reader must:  <what the reader has to do about it>
    ```
 
-   **One block per accepted consequence, verbatim keys, all five lines present.** An empty line is not a filled one: if you cannot say what the reader must do, you have not finished thinking about the consequence and you may not accept it yet.
+   **One block per accepted consequence, verbatim keys, all five lines present.** If you cannot say what the reader must do, you have not finished thinking about the consequence and you may not accept it yet.
 
-   **Why a fixed shape.** No gate can verify that you made five attempts; what the shape makes impossible is **silence**, because in free prose an undisclosed exception and a well-handled one look identical. **This does not make you more honest; it makes a lapse visible.**
+   No gate can verify your five attempts; in free prose an undisclosed exception and a well-handled one look identical. **This does not make you more honest; it makes a lapse visible.**
 5. **Any check that fired and was resolved as a false positive** — which check, what it flagged, and why the flagged text is faithful to the source. This is the record rule 5a requires.
 6. **What you verified, and the completion statement** — see the invariant below.
 
 **Never put source text, party names or commercial terms in either text beyond what the document itself already says.** Describe what a passage *does* ("an operative condition"), not what it says.
 
-**THE COMPLETION INVARIANT.** A delivered `.docx` from this skill exists **only** if all 11 steps completed. **There is no partial deliverable.** If a run stops at any step, there is nothing to send: do not send the intermediate file with a caveat, do not describe it as a draft, and do not let the user infer completeness from the fact that a file exists. Tell the user, in plain words, that the run did not complete and what stopped it. **A reader cannot tell a finished document from an unfinished one by looking at it** — so the note to the user must say "complete".
+**THE COMPLETION INVARIANT.** A delivered `.docx` from this skill exists **only** if all 11 steps completed. **There is no partial deliverable.** If a run stops at any step, there is nothing to send: do not send the intermediate file with a caveat, do not describe it as a draft, and do not let the user infer completeness from the fact that a file exists. Tell the user, in plain words, that the run did not complete and what stopped it. **A reader cannot tell a finished document from an unfinished one by looking at it** — so the note to the user must say that the whole document is translated.
 
 ## Maintainer discipline
 

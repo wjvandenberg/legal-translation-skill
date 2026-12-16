@@ -396,7 +396,7 @@ REQUIRED = [
     ("F52", "SKILL.md", "follow rule 5a (correct the check in a working copy, record it in the delivery notes), and proceed"),
     ("F55", "skill-docs/04-translate.md", "insertion touches a deletion, each carries one on the edge facing the other"),
     ("F56", "skill-docs/10-repack-and-validate.md", "English is never re-worded for layout** — not shortened, not left unexpanded"),
-    ("F56", "skill-docs/10-repack-and-validate.md", "see; never re-word the English to fit the line"),
+    ("F56", "skill-docs/10-repack-and-validate.md", "would want to act; never re-word the English to fit the line"),
     ("F51", "SKILL.md", "The cap counts paragraphs with text whose `en` you newly fill; an empty entry inside the range does not count."),
     ("F51", "skill-docs/04-translate.md", "with text whose `en` you newly fill; an empty entry inside the range does not count."),
     ("F51", "skill-docs/04b-translate-gates.md", "Its 35-paragraph cap counts paragraphs with text whose `en` is new since the last run"),
@@ -412,21 +412,29 @@ REQUIRED = [
     # ---- PHASE 4, 2026-12-16 (Wouter: "just mention some more lay-man's notes in the chat only") --------------
     # The user reads a short plain note in the chat; the six-item record stays in the working folder. The duty to
     # disclose is asserted on BOTH sides: what rule 5b accepts must be recorded AND reach the user.
-    ("NOTE", "SKILL.md", "in the chat, with the Word file, every time, half a page at most, in plain words."),
-    ("NOTE", "SKILL.md", "**Nothing to report under 2 and 3: one sentence says so.**"),
-    ("NOTE", "SKILL.md", "No script or gate names, no rule numbers, no counts, no list of what you verified, and no notes file beside the translation."),
+    ("NOTE", "SKILL.md", "in the chat, with the Word file, every time, in short everyday sentences."),
+    ("NOTE", "SKILL.md", "With nothing to look at, then only \"Nothing needs your attention.\""),
+    ("NOTE", "SKILL.md", "no steps, checks, batches, attempts, scripts, rules or counts, and no notes file beside the translation."),
     ("NOTE", "SKILL.md", "`delivery_notes.md` in the run's working folder, written every time, never sent, pasted or"),
-    ("NOTE", "SKILL.md", "A consequence accepted under rule 5b always reaches the user here; length never drops one."),
+    ("NOTE", "SKILL.md", "**A consequence accepted under rule 5b always reaches the user here.**"),
     ("NOTE", "SKILL.md", "And you tell the user, in plain words: what is wrong, where, what to do."),
-    ("NOTE", "SKILL.md", "every place repack's PAGES TO LOOK AT names, each as a clause or page"),
+    # Wouter, 2026-12-16, after run 19: "this translation skill will also be used by non-lawyers and should never be
+    # aimed at lawyers"; "still too long"; nothing about the run "should ever be shown to a user".
+    ("NOTE", "SKILL.md", "the person who receives the document: anyone, not only a lawyer."),
+    ("NOTE", "SKILL.md", "**At most three points, as short as those above, and only where the reader may want to DO something**"),
+    ("NOTE", "SKILL.md", "**A known fault comes first and is never dropped for length:** every entry in item 4 below"),
+    ("NOTE", "SKILL.md", "More than three are all named, like ones together; the other points give way."),
+    ("NOTE", "SKILL.md", "A log or a report the session's instructions ask for goes to a file, never to the user."),
+    ("NOTE", "SKILL.md", "Item 3 below and repack's PAGES TO LOOK AT pass the same test."),
+    ("NOTE", "SKILL.md", "must say that the whole document is translated."),
     ("NOTE", "SKILL.md", "Tell the user, in plain words, that the run did not complete and what stopped it."),
     ("NOTE", "skill-docs/04-translate.md", "delivery notes, item 3, and tell the user which words lost it."),
     ("NOTE", "skill-docs/04b-translate-gates.md", "consequence in the delivery notes and tell the user in plain words."),
-    ("NOTE", "skill-docs/06-postprocess-and-reorder.md", "the delivery notes, item 3, and so in the note to the user:**"),
+    ("NOTE", "skill-docs/06-postprocess-and-reorder.md", "say so there, and to the user** — it is an ambiguity the reader"),
     ("NOTE", "skill-docs/08-aux-and-quality.md", "record the consequence in the delivery notes and tell the user in plain words."),
     ("NOTE", "skill-docs/10-repack-and-validate.md", "item 4, and tell the user in plain words what is wrong, where, and what"),
-    ("NOTE", "skill-docs/10-repack-and-validate.md", "3, and give the user each as a clause or page to look at;"),
-    ("NOTE", "skill-docs/10-repack-and-validate.md", "what the reader must know goes into the short note in the chat"),
+    ("NOTE", "skill-docs/10-repack-and-validate.md", "3, and tell the user of those where a reader would want to act;"),
+    ("NOTE", "skill-docs/10-repack-and-validate.md", "what the user must know goes into the short note in the chat"),
     ("NOTE", "skill-docs/10-repack-and-validate.md", "- [ ] After Step 11b: `delivery_notes.md` is in the working folder and went to nobody;"),
 ]
 
@@ -560,6 +568,11 @@ FORBIDDEN = [
     # Phase 4, 2026-12-16: the sentences that put the technical record in front of the user.
     ("NOTE", "SKILL.md", "Post them with the file every time"),
     ("NOTE", "SKILL.md", "They are part of the deliverable"),
+    ("NOTE", "SKILL.md", "reviewing lawyer"),
+    ("NOTE", "SKILL.md", "half a page at most"),
+    ("NOTE", "skill-docs/06-postprocess-and-reorder.md", "reviewing lawyer"),
+    ("NOTE", "references/general-legal.md", "reviewing lawyer"),
+    ("NOTE", "scripts/repack_docx.py", "reviewing lawyer"),
     ("NOTE", "skill-docs/10-repack-and-validate.md", "goes into the delivery notes, in their six items"),
 ]
 

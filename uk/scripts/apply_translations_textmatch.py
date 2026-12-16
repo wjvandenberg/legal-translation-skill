@@ -200,6 +200,7 @@ def normalize_text(t):
     """Normalize text for matching: collapse whitespace, strip."""
     return re.sub(r'\s+', ' ', t).strip()
 
+_ZWSP = chr(0x200B)
 # The two characters that are whitespace to Python and STRUCTURE to Word: this script turns
 # them into <w:tab/> and <w:br/> further down.
 _BOUNDARY_SEPARATORS = ('\t', '\n')
@@ -764,6 +765,9 @@ def distribute_text_across_elements(elements, text, preserve_source_boundary_whi
     if looks:
         boundaries = _seams_on_shared_tokens(boundaries, [e.text or '' for e in elements], looks, text)
 
+    # REGISTER A33: the edge questions below are asked past a zero-width space. Repack removes every one, so a space
+    # authored inside it and one restored outside it were delivered as two.
+    edge = text.strip(_ZWSP) or text
     for i, elem in enumerate(elements):
         slice_text = text[boundaries[i]:boundaries[i + 1]]
         # Restore source boundary whitespace if upstream .strip() removed it.
@@ -772,11 +776,11 @@ def distribute_text_across_elements(elements, text, preserve_source_boundary_whi
             # EMPTY last slice ends in nothing, so a space the element before it already carries was
             # doubled; and no space goes before English that opens with a closing mark, or after
             # English that ends with an opening one - `a date .` reached the accepted text that way.
-            if i == 0 and src_leading_ws and not text.startswith((' ', '\t')) \
-                    and text[0] not in _CLOSING_MARKS:
+            if i == 0 and src_leading_ws and not edge.startswith((' ', '\t')) \
+                    and edge[0] not in _CLOSING_MARKS:
                 slice_text = src_leading_ws + slice_text
-            if i == len(elements) - 1 and src_trailing_ws and not text.endswith((' ', '\t')) \
-                    and text[-1] not in _OPENING_MARKS:
+            if i == len(elements) - 1 and src_trailing_ws and not edge.endswith((' ', '\t')) \
+                    and edge[-1] not in _OPENING_MARKS:
                 slice_text = slice_text + src_trailing_ws
         elem.text = slice_text
         if slice_text and (slice_text[0] == ' ' or slice_text[-1] == ' '):
@@ -812,9 +816,10 @@ def nearest_supplies_ws(effective, i, back):
     """
     rng = range(i - 1, -1, -1) if back else range(i + 1, len(effective))
     for j in rng:
-        if effective[j]:
-            return effective[j].endswith((' ', '\t')) if back \
-                else effective[j].startswith((' ', '\t'))
+        beside = effective[j].strip(_ZWSP)      # register A33: scaffolding, gone from the delivery, so looked past
+        if beside:
+            return beside.endswith((' ', '\t')) if back \
+                else beside.startswith((' ', '\t'))
     return False
 
 def closing_mark_follows(effective, types, i):
@@ -1167,7 +1172,9 @@ def apply_trackchanges_inplace(orig_p, en_text, it_text,
     # If neither pStyle-based heading detection fires AND the paragraph is
     # genuinely bold (operator-authored or uniformly source-bold), skip the
     # bold-off. See docstring above + rev38 post-mortem / Defect 4.
-    skip_bold_override = False
+    # Nor where the paragraph is all deletion (register A32): it has no body text for a bold to leak into, and its
+    # struck words keep their own look.
+    skip_bold_override = not en_text and not full_text.strip()
     placed = []
     if en_runs_spec:
         # Operator authored at least one run with bold=True → respect intent.
@@ -2622,6 +2629,22 @@ def find_match(entry_text, text_to_indices, used_indices, entry_idx):
 
     return None
 
+def find_deleted_match(entry, orig_paras, used_indices):
+    """The source paragraph of an entry whose whole text is a tracked deletion (register A32). It has no visible text
+    to match on, so it is found by its DELETED text, the one nearest its own place first; a paragraph with visible
+    text, or with no deletion, is never a candidate. None where nothing fits."""
+    want = normalize_text(_entry_deleted_text(entry))
+    if not want:
+        return None
+    fits = [i for i, p in enumerate(orig_paras) if i not in used_indices and not get_paragraph_text(p)
+            and normalize_text(''.join(dt.text or '' for dt in p.iter(f'{W}delText'))) == want]
+    return min(fits, key=lambda i: abs(i - entry.get('idx', 0))) if fits else None
+
+
+def _entry_deleted_text(entry):
+    return entry.get('deleted_text') or ''.join(s.get('text') or '' for s in entry.get('tc_segments') or [])
+
+
 def _doc_has_tracked_changes(paragraphs_json_path):
     """Return True if any paragraph entry in paragraphs.json carries
     tracked-change metadata (has_track_changes, tc_segments, or
@@ -2948,6 +2971,35 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
                     "work around this by\n"
                     "  deleting `en_runs` - on a definitions paragraph that loses the defined "
                     "term's emphasis.")
+
+        if not it_text and not en_text:
+            # REGISTER A32: A PARAGRAPH THAT IS ALL DELETION. Its visible text is empty in both languages, so it was
+            # skipped here as empty and its struck words stayed in the source language. With no English given for them
+            # it is still skipped; validate_translations.py, run before this, names it as missing.
+            in_segments = ''.join(s.get('en') or '' for s in entry.get('en_segments') or [] if isinstance(s, dict)).strip()
+            en_struck = en_deleted or in_segments
+            if en_struck and en_struck == _entry_deleted_text(entry).strip():
+                skipped_same += 1
+                continue
+            if en_struck and _entry_deleted_text(entry).strip():
+                match_idx = find_deleted_match(entry, orig_paras, used_indices)
+                if match_idx is None:
+                    not_found += 1
+                    print(f"  NOT FOUND idx={idx}: a paragraph that is all deletion")
+                    continue
+                used_indices.add(match_idx)
+                if match_idx == idx:
+                    matched_exact += 1
+                else:
+                    matched_offset += 1
+                # segments that carry no English would be a route that writes nothing: `en_deleted` is used then
+                if apply_trackchanges_inplace(orig_paras[match_idx], '', '', en_deleted=en_deleted,
+                                              en_segments=entry.get('en_segments') if in_segments else None,
+                                              original_runs=original_runs, cascade=cascade, idx=entry.get('idx')):
+                    changes += 1
+                else:
+                    skipped_empty += 1
+                continue
 
         if not it_text or not en_text:
             skipped_empty += 1

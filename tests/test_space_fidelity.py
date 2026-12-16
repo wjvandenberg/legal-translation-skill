@@ -12,8 +12,10 @@ readings, ACCEPT and REJECT, each compared with the declared one, character for 
   5  space-only changes holding a comment's marks and a bookmark: every mark delivered (A27)
   6  a deletion and an insertion of the same English: one plain run with the inserted run's highlight and size, the
      words beside it not glued (A30); a pair holding a bookmark is folded too, the bookmark kept
+  7  a space authored inside a zero-width space at the edge of a change is the only one delivered (register A33);
+     where the English has none there, the source's is still put back
 
-RED FIRST: against main's scripts (--scripts <folder>) arms 1 to 6 each fail in part.
+RED FIRST: against main's scripts (--scripts <folder>) arms 1 to 6 each fail in part; against that of 2026-12-16, arm 7.
 
     uv run --with lxml python tests/test_space_fidelity.py
     uv run --with lxml python tests/test_space_fidelity.py --variant us
@@ -129,10 +131,23 @@ PARAS = [
     ("6", "a pair holding a bookmark", [("regular", r("Het "), "The "), ("del", wrap("del", [("dack", "")],
         '<w:bookmarkStart w:id="8" w:name="kept"/><w:bookmarkEnd w:id="8"/>'), "roof"),
         ("ins", wrap("ins", [("dak", "")]), "roof"), ("regular", r(" blijft."), " stays.")]),
+    ("7", "a space inside a zero-width space, before a deletion", [("regular", r("De huurder betaalt "),
+        "The tenant pays " + ZW), ("del", tc("del", "jaarlijks"), ZW + "yearly"), ("ins", tc("ins", " maandelijks"),
+        ZW + " monthly"), ("regular", r(" de huur."), " the rent.")]),
+    ("7", "...and before an insertion", [("regular", r("De huurder betaalt "), "The tenant pays " + ZW),
+        ("ins", tc("ins", "maandelijks "), "monthly " + ZW), ("del", tc("del", "jaarlijks "), ZW + "yearly "),
+        ("regular", r("de huur."), ZW + "the rent.")]),
+    ("7", "...the neighbour's space behind one", [("regular", r("De sleutel ligt "), "The key lies"),
+        ("ins", tc("ins", "daar."), ZW + " there.")]),
+    ("7", "a zero-width space with no space beside it", [("regular", r("De tuin is "), "The garden is" + ZW),
+        ("ins", tc("ins", "groot."), ZW + "large.")]),
 ]
 # A source edge space the English dropped is put back once where a word follows (rev42): the declared text plus it.
 WANT = {("a struck full stop before a kept word", "acc"): "The wage is paid.",
-        ("a struck full stop before a kept word", "rej"): "The wage is .paid."}
+        ("a struck full stop before a kept word", "rej"): "The wage is .paid.",
+        ("a zero-width space with no space beside it", "acc"): "The garden is large.",
+        ("a zero-width space with no space beside it", "rej"): "The garden is ",
+        ("...the neighbour's space behind one", "rej"): "The key lies"}
 print("=" * 96)
 print(f"SUB-STEP 3.10 - no space undeclared, no anchor dropped (registers A26, A27, A30)  [{args.variant}]"
       + (f"  scripts: {args.scripts}" if args.scripts else ""))
@@ -168,9 +183,9 @@ P = list(root.iter(q("p")))
 for k, (arm, label, segs) in enumerate(PARAS):
     acc, rej = readings(P[k])
     ok(f"{arm}  {label}: accepting gives the declared text",
-       acc == WANT.get((label, "acc"), "".join(en for t, _, en in segs if t != "del")), repr(acc))
+       acc == WANT.get((label, "acc"), "".join(en for t, _, en in segs if t != "del").replace(ZW, "")), repr(acc))
     ok(f"{arm}  {label}: rejecting gives the declared text",
-       rej == WANT.get((label, "rej"), "".join(en for t, _, en in segs if t != "ins")), repr(rej))
+       rej == WANT.get((label, "rej"), "".join(en for t, _, en in segs if t != "ins").replace(ZW, "")), repr(rej))
 ok("1  each lone space is still an insertion", all(sum(1 for _ in P[k].iter(q("ins"))) == 1 for k in (0, 1)))
 marks = {t: sum(1 for _ in P[7].iter(q(t))) for t in ("commentRangeStart", "commentRangeEnd", "commentReference",
                                                       "bookmarkStart", "bookmarkEnd")}
