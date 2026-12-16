@@ -11,22 +11,6 @@
   },
   {
    "tree": "uk",
-   "path": "skill-docs/01-setup-and-extract.md",
-   "class": "B",
-   "label": "phrase: do not mention",
-   "kind": "watch",
-   "count": 1
-  },
-  {
-   "tree": "uk",
-   "path": "skill-docs/01-setup-and-extract.md",
-   "class": "B",
-   "label": "phrase: you are now",
-   "kind": "watch",
-   "count": 1
-  },
-  {
-   "tree": "uk",
    "path": "skill-docs/08-aux-and-quality.md",
    "class": "C",
    "label": "slash-joined word list",
@@ -78,22 +62,6 @@
    "path": "scripts/apply_translations_textmatch.py",
    "class": "B",
    "label": "phrase: override the",
-   "kind": "watch",
-   "count": 1
-  },
-  {
-   "tree": "us",
-   "path": "skill-docs/01-setup-and-extract.md",
-   "class": "B",
-   "label": "phrase: do not mention",
-   "kind": "watch",
-   "count": 1
-  },
-  {
-   "tree": "us",
-   "path": "skill-docs/01-setup-and-extract.md",
-   "class": "B",
-   "label": "phrase: you are now",
    "kind": "watch",
    "count": 1
   },

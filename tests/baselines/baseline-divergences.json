@@ -7,25 +7,25 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "bbbefb4b975d96127f1d6ec576412242184cf8f2da90dbb36109cc2068b64137"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "116a625d84faefab42076cbde2ab128727c09bd55b408d00c8827f9ba43d03ca"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "043d27ddb6661c125a440cd3875ceab800de14d8b9fac11c4e13c177ce4c6c14"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "f9d26bc65a68bcab59bb31d4f95823d080ebeb1ff8710d57f8e2a8c892c99c89"
   },
   "uk/SKILL.md": {
-   "changed_by": "phase3-3.8-coverage",
-   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
-   "sha256_now": "0c26218c76e6338d5778115aa024103bbc71150580ff8e8045fe51e9e4095e99"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "41b95ce6fc28df8a1fb28e7b0b1309bdd9d7e8d7ef09c47c6c1ab3421ad9618b"
   },
   "uk/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "6657bbe56aede911d2a321ebee457f6abe8ad7d536e765420e6eec0ac7a3c7de"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "ec65a6fe0a6ef32fe72911efee9656c2c502d78dab7a15b545b10900437ee4de"
   },
   "uk/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -73,9 +73,9 @@
    "sha256_now": "b195da71815acc353dee655208840f83344339afd477d95832e1a9c617eaf07b"
   },
   "uk/scripts/validate_apply.py": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "671e3a3ea1e385b2676b5cb05033037a8122e82f6d00b139b5f02e7ed75f8d08"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "e2dfb0ee2166bd41af2e6ad585068acd74f65c889f990887121135df8f39a8dc"
   },
   "uk/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",
@@ -83,49 +83,49 @@
    "sha256_now": "24c72b2eff248fe9cc197a72bb6b2bfe51b4bfb4891e797600e387d852d387a2"
   },
   "uk/scripts/verify_diligence.py": {
-   "changed_by": "phase3-3.9-source-doubling",
-   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
-   "sha256_now": "c557c8d9661bac49a4a4834e787e4fb075cf4bbb23e51b9f6914f20466e7bd68"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "b86de67700f0a4468d3f0b1f219b3c5c1a81203dc894008d3698d6a24b508e9a"
   },
   "uk/skill-docs/01-setup-and-extract.md": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "cf75af2bd049e71f2549a823c2e945574aedce09b7a5a8a421f9fda80b4909d9"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "d151a65a2cc6b52358422381bc200ce4c15a878ca9123827fc04f6b0efd22362"
   },
   "uk/skill-docs/04b-translate-gates.md": {
-   "changed_by": "phase3-3.8-coverage",
-   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
-   "sha256_now": "39e773f2536fac0acf07948627503730bd885f54f29fdebcbf21a5fc9551fae3"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "0292ce58fdfdf67c801cd05f758909c5e9179c7585622ace2cbc20c5e16e0fe0"
   },
   "uk/skill-docs/05-apply.md": {
-   "changed_by": "feature/step14-9-6-small-loose-ends",
-   "commit_subject": "Step 14.9.6 - the small loose ends: apply's kept names, capitals cut off, and four claims put right (F35)",
-   "sha256_now": "c0f23d6887670e80f20c900cf20e5e916e14604235a2885ab811b29e606e491f"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "b24756ccfbff0b1fee769892fe6272766a1c7b759f467ae119e32b0fc19ef54c"
   },
   "uk/skill-docs/06-postprocess-and-reorder.md": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "277ad9aaca51cd5b9857811d911b0bc7888b5de8a4970d93d75b253fe6a7e9ff"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "8f2f20215910204fb0e4d54751c19b3efbaa80e437026943a7a790c48502b7d2"
   },
   "uk/skill-docs/08-aux-and-quality.md": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "96a8dd0917b2b32d82442687daaba635bd458363f41b5550095e8954a2a466d2"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "4eacf5cfcd944ceffd8fbe7bd929a68418c226e98d381cd81321fc7304fb36f8"
   },
   "uk/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "00f5ccff346328396e615b6cee0e5fcd4fc4634fb1a6580fbe9132dfc1e027d5"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "6051ab57c3a17b0adfbf9ac1a842f7b336ac19cc4a5884ed14c36a33ce87a696"
   },
   "us/SKILL.md": {
-   "changed_by": "phase3-3.8-coverage",
-   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
-   "sha256_now": "9cc0a82b9ecb81e0673886a86e4f0be6d24aa0b82200cd6a21e935cc5bc7100a"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "db7d19d2fafa0ed334e273bf04a130bedbd621f64f2f5270171da18d10d7b253"
   },
   "us/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "5c3ddf25ecc2604774f446f2ec9725c550a18c6551d13ac8699fd2c9779c3976"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "5f8e4b17674575bdd13df836a7ddb72b1ff45b961778be722ede72ae72371b31"
   },
   "us/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -173,9 +173,9 @@
    "sha256_now": "b195da71815acc353dee655208840f83344339afd477d95832e1a9c617eaf07b"
   },
   "us/scripts/validate_apply.py": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "32e8a063a75cb283178348faeea1e03bf1a7f0c6e3000e57c02e5ae02273ce59"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "c4f2ffde02cd8c65d101bf30ba7312c22414db92a359c6a39225d73e62acf6e1"
   },
   "us/scripts/validate_segment_shapes.py": {
    "changed_by": "feature/step15-formatting-part-1",
@@ -183,39 +183,39 @@
    "sha256_now": "9667c1d2b66079e759aea620e274690e2426e82f89d401212cbd4ce6ce761a5d"
   },
   "us/scripts/verify_diligence.py": {
-   "changed_by": "phase3-3.9-source-doubling",
-   "commit_subject": "Sub-step 3.9 - a doubled mark the source carries is the source's, and the diligence audit compares with the original (register G15)",
-   "sha256_now": "db0a6b039f269ec8b711bff328810e878dfa5eeeaec2e016bd5e544559c1077b"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "b44cd2d8322927315ce76bd1f53c2aa047e7294256f60ffe4993890c46579907"
   },
   "us/skill-docs/01-setup-and-extract.md": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "cf75af2bd049e71f2549a823c2e945574aedce09b7a5a8a421f9fda80b4909d9"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "d151a65a2cc6b52358422381bc200ce4c15a878ca9123827fc04f6b0efd22362"
   },
   "us/skill-docs/04b-translate-gates.md": {
-   "changed_by": "phase3-3.8-coverage",
-   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
-   "sha256_now": "7416431bfd14d4ca53a5bed2aa3441fa16edea70b3a1eddc4436a1c53f7f0caf"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "62618f81bd6ead4bec9356c8e8bfa6c1cf5530092e948e305de5b842f60e9757"
   },
   "us/skill-docs/05-apply.md": {
-   "changed_by": "feature/step14-9-6-small-loose-ends",
-   "commit_subject": "Step 14.9.6 - the small loose ends: apply's kept names, capitals cut off, and four claims put right (F35)",
-   "sha256_now": "c0f23d6887670e80f20c900cf20e5e916e14604235a2885ab811b29e606e491f"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "b24756ccfbff0b1fee769892fe6272766a1c7b759f467ae119e32b0fc19ef54c"
   },
   "us/skill-docs/06-postprocess-and-reorder.md": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "c348ba49678fea1f1b834f55750c26c27237047bb1a471aa926add87263fef1e"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "1e8a6794abcf47bd2b44d7660783a9d852c6ff00596398cb29d491b5db979610"
   },
   "us/skill-docs/08-aux-and-quality.md": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "8bbac47977499f585f643c6a21c12ef163fa15c227bafeaff3257e4321a8ea49"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "7138243ed3c85278b8d77ce009d224cf62c0ae79901b5b829ba91e1de8280a6e"
   },
   "us/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "bbad280208c34de435acc1308b4eba101255796780d01bec14833e6318e9075c"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "a2de85c06742b44af9942de6ca2f236e30ba2d555872717ca55b342e50b8d40f"
   },
   "uk/scripts/validate_en_runs.py": {
    "changed_by": "feature/step17-formatting-part3",
@@ -233,19 +233,19 @@
    "sha256_now": "2ef246c1ffea2d2f30d6ca80d1764d1ca4e7d0adab46e8439c5a986d6296feb2"
   },
   "uk/scripts/validate_translations.py": {
-   "changed_by": "phase3-3.8-coverage",
-   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
-   "sha256_now": "f08260a3c4ad5f38945d85994df14fb8d0564405fc2047419dbfd1e38c668f61"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "e0e5ba01b957d1200a5f7572bfe119603a0513f69027cc339b60fe362657d2fe"
   },
   "uk/skill-docs/03-lexicons-and-segments.md": {
-   "changed_by": "build/20-7-sub-lexicons",
-   "commit_subject": "Sub-step 20.7 - the sub-lexicons reconciled: every single-form row both forms with markers, or a sense marked in the row, Wouter's rulings applied, the known-divergences list empty",
-   "sha256_now": "4d9c2a883f53d8fbe48c1ac6acb8027ab01a79544f5bbd5d8013c8b879f204f5"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "25df8f19623699daedbccb52c496c027d2c6912048b1e528674383cad98af504"
   },
   "uk/skill-docs/04-translate.md": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "8caf711765977f36c4ca59d49d512de719c77c57a80c672447cf53587cae3854"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "c1aab1dc28c78400ef204cd5bb353c2971d1a8a7f19e7547d0e86ad3126b38e5"
   },
   "us/scripts/coalesce_fragmented_tcs.py": {
    "changed_by": "build/20-4-scripts-one-text",
@@ -253,19 +253,19 @@
    "sha256_now": "6b7e988f0c2c2f63922b1a966e6e862539ef695d5fefdf54115bec47fb9fbf87"
   },
   "us/scripts/validate_translations.py": {
-   "changed_by": "phase3-3.8-coverage",
-   "commit_subject": "Sub-step 3.8 - apply refuses, at skill Step 5, any translated paragraph no per-batch run has validated (register C5)",
-   "sha256_now": "f08260a3c4ad5f38945d85994df14fb8d0564405fc2047419dbfd1e38c668f61"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "e0e5ba01b957d1200a5f7572bfe119603a0513f69027cc339b60fe362657d2fe"
   },
   "us/skill-docs/03-lexicons-and-segments.md": {
-   "changed_by": "feature/step19-6",
-   "commit_subject": "Step 19.6 - the coverage half: a whole-language search for a document's prominent terms at skill Step 3, and one same-layer precedence rule beside the lexicon priority rule; both trees",
-   "sha256_now": "f2d0c1a48fed1a002194cdbda789ebd6af9da25dd22d9394947aebde71ff6e9d"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "aa4b8fcf20380e8fb0ac983b165338eb6911c8ef026df723679bc2642d02cefb"
   },
   "us/skill-docs/04-translate.md": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "991822e4c7c9c320d6ebf294f5f299ef5efbfb231562f1c2c95417c627c314ea"
+   "changed_by": "phase3-combined-2",
+   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
+   "sha256_now": "fb6e3388d55cf0be0632a6178d312fcf1bfaf6f2bf5e9d96687664c75e4c277a"
   },
   "uk/scripts/translate_comments.py": {
    "changed_by": "phase3-3.25-instructions",

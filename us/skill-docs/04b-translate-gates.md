@@ -1,12 +1,13 @@
-> **Pre-flight.** You should be entering this step having completed the previous step. **SKILL.md governs every step's discipline; if you have not read SKILL.md in full this session, STOP and `Read('SKILL.md')` before continuing.** Hard Rules from SKILL.md apply to this step too. **In Chat mode (no workspace folder, no auto-managed todo list) the same discipline applies — do not skim this step doc, do not bundle batches, do not skip the per-step Internal compliance check at the bottom.** **If this turn began from a compacted transcript, the compaction summary does NOT count as having read this step doc — `Read()` it now in full before any tool call.**
+> **Pre-flight.** You should be entering this step having completed the previous step. **SKILL.md governs every step's discipline; if you have not read SKILL.md in full this session, STOP and `Read('SKILL.md')` before continuing.** Hard Rules from SKILL.md apply to this step too. **The same discipline applies in every session, with a task list or without one — do not skim this step doc, do not bundle batches, do not skip the per-step Internal compliance check at the bottom.** **If this turn began from a compacted transcript, the compaction summary does NOT count as having read this step doc — `Read()` it now in full before any tool call.**
 
 ### Step 4b: Validate translations between batches
 
 `validate_translations.py` runs after **every batch** in Step 4 to catch truncated
 translations before the operator moves on. **The last batch is no exception:** Step 5
 (`apply_translations_textmatch.py`) re-runs it as a final pass and REFUSES any translated
-paragraph no run of yours has validated, naming each by idx. Run it after the last batch,
-read its report, then apply.
+paragraph no run of yours has validated, or whose English changed after one did, naming each by
+idx. Run it after the last batch and again after any later change to `en`, `en_deleted` or
+`en_segments`, read its report, then apply.
 
 Per-batch invocation (still required after every batch in Step 4):
 
@@ -15,7 +16,8 @@ python <skill-path>/scripts/validate_translations.py <workdir>/paragraphs.json
 ```
 
 Its 35-paragraph cap counts paragraphs with text whose `en` is new since the last run; an empty
-entry inside the range does not count.
+entry inside the range does not count. A validated paragraph you rewrite counts again; a
+paragraph whose whole text is a tracked deletion counts by its `en_deleted`.
 
 The script reports:
 - **PASS**: ratios acceptable — continue.
@@ -139,14 +141,12 @@ false positives (e.g. an intentional reference to a statute using "Article N").
 `validate_translations.py` writes a state file in the workdir to enforce
 the per-batch cap and to audit batch coverage. Two operational notes:
 
-1. **Do NOT `rm` the state file** to "reset" the validator. The sandbox
-   may refuse the deletion with `Operation not permitted` because the file
-   was created by the validator with restricted permissions. If you need
-   to start a fresh validation pass, it's enough to leave the state file
-   in place — the validator updates it. If you genuinely need to reset,
-   use `python -c "import os; os.remove('.validate-state.json')"` from
-   inside the workdir, which works in the sandbox where shell `rm` does
-   not.
+1. **NEVER delete or edit the state file.** To re-validate, leave it in
+   place and run the validator: it sees every paragraph whose English
+   changed. If you genuinely need to start the count again, or the validator
+   says the file cannot be read, run it once with `--reset`: the record is
+   emptied, the reset stays in its history, and Step 11a names it as a WARN
+   for you to confirm. Then validate every paragraph again, 35 at a time.
 2. **The state file is document-scoped.** Each document gets its own
    workdir; the state file lives there. When you start a new document,
    the new workdir gets a new state file. Do not copy the state file

@@ -260,7 +260,7 @@ def _cft(tmp):
 #     indistinguishable from a pass. That is the finding, and here it is also the method.
 # ---------------------------------------------------------------------------
 @case("verify_diligence.py", "a workdir where the pipeline plainly did not run",
-      args="{in} --strict")
+      args="{in} --strict --mode workspace")
 def _vd(tmp):
     bad = Path(tmp) / "wd_bad"
     (bad / "word").mkdir(parents=True, exist_ok=True)

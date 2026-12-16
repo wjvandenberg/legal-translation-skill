@@ -2580,12 +2580,16 @@ def _lay_styles(original):
     """{'by': {style id: element}, 'default': default paragraph style id,
     'rule': the document defaults' line rule, 'sz': their run size} from the
     ORIGINAL's styles part, and 'ppr' the document defaults' paragraph
-    properties -- empty where it has none or is not a .docx."""
+    properties, and 'tab' the settings' default tab interval -- empty where it
+    has none or is not a .docx."""
     import zipfile
-    out = {'by': {}, 'default': None, 'rule': None, 'sz': None, 'ppr': None}
+    out = {'by': {}, 'default': None, 'rule': None, 'sz': None, 'ppr': None, 'tab': 720}
     if not original or original.lower().endswith('.xml'):
         return out
     with zipfile.ZipFile(original) as zf:
+        if 'word/settings.xml' in zf.namelist():
+            grid = etree.fromstring(zf.read('word/settings.xml')).find(f'{{{W}}}defaultTabStop')
+            out['tab'] = _lay_int(_fmt_val(grid, 'val')) or 720
         if 'word/styles.xml' not in zf.namelist():
             return out
         sroot = etree.fromstring(zf.read('word/styles.xml'))
@@ -2694,8 +2698,17 @@ def _lay_max_sz(p, styles):
 #     whose text names it alone.
 #   short-tail (D2) -- a justified paragraph holding a manual line break whose
 #     break-ended segments changed in number or in length; no threshold.
+#   tab-column (D7, phase 3's sub-step 3.24) -- text, then a tab, then text:
+#     the English before the tab is wider or narrower by enough to land the
+#     text after it on another stop than the source's. The widths are
+#     ESTIMATED from the characters, no font being read; a paragraph whose
+#     columns land where the source's do is counted as kept.
+#   keep-chain (D3, same sub-step) -- _LAY_CHAIN or more body paragraphs in a
+#     row each kept with the next: one block Word moves whole. Named at the
+#     first of them whose text names it alone; a page or section break ends it.
 
 _LAY_JUST = ('both', 'distribute', 'thaiDistribute', 'lowKashida', 'mediumKashida', 'highKashida')
+_LAY_CHAIN = 3
 _LAY_SEEN = {
     'tab-position': 'text placed by leading tabs with no tab stop: check it still lines up',
     'empty-run': 'empty paragraphs stand in for a page break: check this paragraph starts where the source\'s does',
@@ -2703,6 +2716,8 @@ _LAY_SEEN = {
     'short-tail': 'a justified line ended by a manual break: check its last line is not stretched across the page',
     'comment-range': 'a comment that questioned words now stands on none: name its source run in skill Step 4 and re-run from apply once; disclose it only if that fails',
     'link': 'a link of the source is gone or stands on no words: name its source run in skill Step 4 and re-run from apply once; disclose it only if that fails',
+    'tab-column': 'the text before a tab changed width past a tab stop: check the text after it still stands in its column',
+    'keep-chain': 'paragraphs kept together as one block: check it did not move whole to a new page and leave a gap',
 }
 
 
@@ -2722,15 +2737,16 @@ def _lay_jc(p, styles):
 
 
 def _lay_stops(p, styles):
-    """The tab stops in force: the style chain's, farthest first, then the
-    paragraph's own -- a `clear` stop removing the one at its position."""
-    stops = set()
+    """The tab stops in force, {position: kind}: the style chain's, farthest
+    first, then the paragraph's own -- a `clear` stop removing the one at its
+    position."""
+    stops = {}
     for ppr in [s.find(f'{{{W}}}pPr') for s in reversed(_lay_chain(p, styles))] + [p.find(f'{{{W}}}pPr')]:
         for t in (ppr.findall(f'{{{W}}}tabs/{{{W}}}tab') if ppr is not None else ()):
             if _fmt_val(t, 'val') == 'clear':
-                stops.discard(t.get(f'{{{W}}}pos'))
+                stops.pop(t.get(f'{{{W}}}pos'), None)
             else:
-                stops.add(t.get(f'{{{W}}}pos'))
+                stops[t.get(f'{{{W}}}pos')] = _fmt_val(t, 'val')
     return stops
 
 
@@ -2757,6 +2773,74 @@ def _lay_lead_tabs(p):
         elif kind == 't' and s.strip():
             break
     return n
+
+
+def _lay_width(s):
+    """The estimated width of s in ems: a character's class, no font read."""
+    return sum(1.0 if ord(c) >= 0x2E80 else .28 if c in " .,;:'!|()[]/-iIjlft" else .85 if c in 'mwMW'
+               else .67 if c.isupper() else .5 for c in s)
+
+
+def _lay_indent(p, styles):
+    """(left indent, first line's offset from it), in twips: each attribute from the nearest pPr that has it."""
+    found = {}
+    for ppr in [p.find(f'{{{W}}}pPr')] + [s.find(f'{{{W}}}pPr') for s in _lay_chain(p, styles)] + [styles.get('ppr')]:
+        ind = ppr.find(f'{{{W}}}ind') if ppr is not None else None
+        for k, v in (ind.attrib.items() if ind is not None else ()):
+            if v.lstrip('-').isdigit():
+                found.setdefault(k.split('}')[1], int(v))
+    return found.get('left', found.get('start', 0)), found.get('firstLine', 0) - found.get('hanging', 0)
+
+
+def _lay_columns(p, styles):
+    """Where each text that follows other text and a tab lands, in twips: the stop its last tab reaches. () where
+    no such text stands in p."""
+    left, first = _lay_indent(p, styles)
+    stops = {int(k): v for k, v in _lay_stops(p, styles).items() if (k or '').lstrip('-').isdigit() and v != 'bar'}
+    if first < 0:
+        stops.setdefault(left, 'left')
+    em, grid = (_lay_max_sz(p, styles) or 20) * 10, styles.get('tab') or 720
+    pos, label, tabbed, held, out = left + first, False, False, 1, []
+    for kind, s in _lay_atoms(p):
+        if kind == 'br':
+            pos, label, tabbed, held = left, False, False, 1
+        elif kind == 'tab':
+            at = min((k for k in stops if k > pos), default=None)
+            # At a right or decimal stop the text ends at the stop, at a centred one half of it passes.
+            held = {'right': 0, 'end': 0, 'decimal': 0, 'center': .5}.get(stops.get(at), 1)
+            pos, tabbed = at if at is not None else (pos // grid + 1) * grid, label
+        else:
+            if s.strip():
+                if tabbed:
+                    out.append(int(pos))
+                label, tabbed = True, False
+            pos += _lay_width(s) * em * held
+    return tuple(out)
+
+
+def _lay_kept(p, styles):
+    """Whether p is kept with the next: its own pPr/keepNext, else its style chain's, else the defaults'."""
+    for ppr in [p.find(f'{{{W}}}pPr')] + [s.find(f'{{{W}}}pPr') for s in _lay_chain(p, styles)] + [styles.get('ppr')]:
+        kn = ppr.find(f'{{{W}}}keepNext') if ppr is not None else None
+        if kn is not None:
+            return _lay_on(kn)
+    return False
+
+
+def _lay_chains(root, styles):
+    """The body's chains of _LAY_CHAIN or more consecutive paragraphs each kept with the next."""
+    body, out, cur = root.find(f'{{{W}}}body'), [], []
+    for k in list(body if body is not None else ()) + [None]:
+        if k is not None and not isinstance(k.tag, str):
+            continue
+        kept = k is not None and k.tag == f'{{{W}}}p' and _lay_kept(k, styles)
+        if not kept or _lay_break(k):
+            if len(cur) >= _LAY_CHAIN:
+                out.append(cur)
+            cur = []
+        if kept:
+            cur.append(k)
+    return out
 
 
 def _lay_segments(p):
@@ -2840,6 +2924,13 @@ def _lay_devices(oroot, opars, styles, texts, claimed):
         for shape, held in (('comment-range', _lay_ranges(p)), ('link', _lay_links(p))):
             if held:
                 out.append((shape, i, held))
+    for i, p in enumerate(opars):
+        columns = _lay_columns(p, styles)
+        if columns:
+            out.append(('tab-column', i, columns))
+    for chain in _lay_chains(oroot, styles):
+        first = next((at[p] for p in chain if texts.get(at[p]) in claimed), None)
+        out.append(('keep-chain', first, len(chain)))
     return out
 
 
@@ -2862,7 +2953,7 @@ def _lay_links(p):
                if any((t.text or '').strip() for t in h.iter(f'{{{W}}}t', f'{{{W}}}delText')))
 
 
-def _lay_measure(shape, p, empties):
+def _lay_measure(shape, p, empties, chains, styles):
     """The device's measure on any paragraph, source or delivered."""
     if shape == 'tab-position':
         return _lay_lead_tabs(p)
@@ -2875,6 +2966,10 @@ def _lay_measure(shape, p, empties):
         return _lay_ranges(p)
     if shape == 'link':
         return _lay_links(p)
+    if shape == 'tab-column':
+        return _lay_columns(p, styles)
+    if shape == 'keep-chain':
+        return chains.get(p, 0)
     return _lay_segments(p)
 
 
@@ -2955,7 +3050,8 @@ def check_layout(paired, got, root, oroot, original):
     claims = {}
     for idx, _decl, source, key, _cmp in paired:
         claims.setdefault((source or '').strip(), []).append((idx, tuple(key)))
-    empties = (_lay_empty_runs(oroot), _lay_empty_runs(root))
+    empties = _lay_empty_runs(root)
+    chains = {p: len(chain) for chain in _lay_chains(root, styles) for p in chain}
     devices = _lay_devices(oroot, opars, styles, texts,
                            {t for t in claims if len(src_at.get(t) or ()) == 1})
     dev_at = {}
@@ -2975,12 +3071,12 @@ def check_layout(paired, got, root, oroot, original):
             continue
         idx, key = claim[taken[(shape, text)]]
         taken[(shape, text)] += 1
-        dm = one(dpars, deliv_at.get(key) or [], lambda p: _lay_measure(shape, p, empties[1]))
-        if shape in ('short-tail', 'comment-range', 'link'):
+        dm = one(dpars, deliv_at.get(key) or [], lambda p: _lay_measure(shape, p, empties, chains, styles))
+        if shape in ('short-tail', 'comment-range', 'link', 'tab-column'):
             if dm is Ellipsis:
                 render[(shape, 'ambiguous')] += 1
                 continue
-            if dm == measure or (shape != 'short-tail' and dm is not None and dm > measure):
+            if dm == measure or (shape in ('comment-range', 'link') and dm is not None and dm > measure):
                 render[(shape, 'kept')] += 1
                 continue
         render[(shape, 'named')] += 1

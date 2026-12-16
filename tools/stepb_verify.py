@@ -294,7 +294,7 @@ GROUPS = {
    F1 F2 F3 F4 F5 F6 F8 F9 F10 F11 F12 F14 F15 F17 F18 F20 F28 F29 F30 F31 F33 F34 F35 F39 F40
    E7 E8 K1 K2 K3 H3 L5 B2 B4 B5 B6 X3 X5 Y2 Y3 Y4 F41 F42 C29 F43 F44 B9 F45 F46 F47 J2
    E16
-   E17 E18 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 E19 E20
+   E17 E18 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 E19 E20 F59
    """,
 }
 # -------------------------------------------- options (a row may need more than one)
@@ -433,6 +433,8 @@ STEP_22_ONLY = "Z1 Z2 Z3".split()
 PHASE_3_ONLY = ("C31 D7 E17 E18 F49 F50 G15 G16 "
                 "A26 A27 A28 B11 C32 C33 F51 F52 F53 F54 F55 G17 F56 F57 J3 G18 Y5 F58 "
                 "A29 A30 A31 C34 E19 E20").split()
+# Filed and closed in PHASE 4 (PLAN-4-publish.md), which is no option either: F59, its step 1, the start check.
+PHASE_4_ONLY = "F59".split()
 
 def parse(m):
     out = {}
@@ -457,13 +459,14 @@ def audit(name, mapping, exclusive):
         print(f"  {k:<52} {len(mapping[k]):>3}")
     print(f"  {'assignments':<52} {sum(len(v) for v in mapping.values()):>3}")
     if not exclusive:
-        for i in EVIDENCE_ONLY + STEP_22_ONLY + PHASE_3_ONLY:
+        for i in EVIDENCE_ONLY + STEP_22_ONLY + PHASE_3_ONLY + PHASE_4_ONLY:
             seen.setdefault(i, 0)
     missing = [f for f in SKILL if f not in seen]
     tail = "" if exclusive else (f"  (of which {len(EVIDENCE_ONLY)} are EVIDENCE-ONLY, closed by no option: "
                                  f"{' '.join(EVIDENCE_ONLY)}; {len(STEP_22_ONLY)} closed by step 22, which is no "
                                  f"option: {' '.join(STEP_22_ONLY)}; {len(PHASE_3_ONLY)} filed in phase 3, "
-                                 f"repaired by its step 3, which is no option: {' '.join(PHASE_3_ONLY)})")
+                                 f"repaired by its step 3, which is no option: {' '.join(PHASE_3_ONLY)}; "
+                                 f"{len(PHASE_4_ONLY)} in phase 4: {' '.join(PHASE_4_ONLY)})")
     print(f"  [{'FAIL' if missing else 'OK '}] every one of the {len(SKILL)} skill findings accounted for: "
           f"{len(missing)} missing{tail}")
     if missing:

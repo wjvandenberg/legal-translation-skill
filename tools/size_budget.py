@@ -11,6 +11,8 @@ the same commit raises that ceiling to the new size - growth becomes a deliberat
 The protection against a cut itself is detection (the manifest and the install check, sub-steps 21.3 and 21.4).
 
 THE RULES, each able to fail:
+  - a tree of more than 199 files                                  FAIL  (a skill of 200 is not installed; no ceiling
+                                                                         buys the 200th in - free a file instead)
   - a tracked file of uk/ or us/ larger than its ceiling            FAIL  (grew unseen)
   - a tracked file of uk/ or us/ with no ceiling                    FAIL  (a new file must be budgeted)
   - a ceiling whose file is not tracked                             FAIL  (a stale ceiling hides a return)
@@ -39,6 +41,7 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
 BUDGET = ROOT / "tests" / "baselines" / "size-budget.json"
 TREES = ("uk", "us")
+LIMIT = 199                     # files a tree may hold: an install takes fewer than 200 (CLAUDE.md 6.3)
 
 
 def git(args, root=ROOT):
@@ -77,6 +80,11 @@ def judge(sizes, budget):
     """Return (fails, notes, past_cut) for sizes {path: n} against a budget {"observed_cut": n, "ceilings": {...}}."""
     ceilings, cut = budget["ceilings"], budget["observed_cut"]
     fails, notes = [], []
+    for tree in TREES:
+        n = sum(1 for p in sizes if p.startswith(tree + "/"))
+        if n > LIMIT:
+            fails.append(f"{tree}/: {n} files, and the limit is {LIMIT} - a skill of 200 files or more is not installed; "
+                         f"put the content in an existing file, or free one")
     for path in sorted(sizes):
         n = sizes[path]
         if path not in ceilings:
@@ -109,7 +117,7 @@ def main(argv):
         return 2
     for t in TREES:
         n = sum(1 for p in sizes if p.startswith(t + "/"))
-        print(f"  {t}/: {n} of {n} tracked files sized ({'index' if not a.ref else a.ref})")
+        print(f"  {t}/: {n} of {n} tracked files sized ({'index' if not a.ref else a.ref}); the limit is {LIMIT}")
         if n == 0:
             print(f"VOID - {t}/ lists no tracked file")
             return 2

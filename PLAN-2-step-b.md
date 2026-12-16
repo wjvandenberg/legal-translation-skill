@@ -5719,7 +5719,7 @@ local check's three classes, the parsed programs of two scripts, and the guide's
 | 5 | *observed:* post_process's `fix_spacing` put a space after a `w:tab` | **FIXED** — B4's fix (#97): a tab between runs and a tab inside one run both give 0 fixes; the glued-text control gives 1; quality_check's spacing rule likewise | B4 | nothing |
 | 6 | *observed:* apply `.strip()`s every `en` value, losing leading spaces and tabs | **PARTLY** — since #57 (F27) a boundary tab or line break survives; a leading or trailing SPACE is still stripped, by design; the run's zero-width-space anchor survives the strip | F27 | phase 3: decide, then repair red first |
 | 7 | *observed:* `en_runs` carries no font size, so two 9-point parentheticals printed at body size | **FIXED AS A DEVICE, not on the run's shape** — 17.4's `source_run` (#200) carries a named source run's size (9 points in the probe, none in the control), and 16.5 carries a size that follows emphasis; the operator must declare it | A12 | phase 3: does skill Step 4 tell the operator to |
-| 8 | skill Step 1a's detection looks for markers ("Cowork mode", `mcp__cowork__*` tools) the session no longer has | **OPEN**, both trees — `skill-docs/01-setup-and-extract.md` still names them; `SKILL.md` keeps Anti-drift safeguard 7 and "Do not ask" item 9; `verify_diligence.py --mode` takes `chat`, `cowork`, `unknown` | no row yet — Q30: filed when phase 4 opens | phase 4 |
+| 8 | skill Step 1a's detection looks for markers ("Cowork mode", `mcp__cowork__*` tools) the session no longer has | **OPEN**, both trees — `skill-docs/01-setup-and-extract.md` still names them; `SKILL.md` keeps Anti-drift safeguard 7 and "Do not ask" item 9; `verify_diligence.py --mode` takes `chat`, `cowork`, `unknown`. **BUILT 2026-12-15, phase 4's step 1** *(`PLAN-4-publish.md`)*; what only a run in the Claude app can show is named there | F59 | phase 4 |
 
 **Phase 3 — the repairs, and how each is built.** Items 2, 3, 4 and 6 are phase 3's repairs *(Wouter's item 1)*, and
 items 1, 5 and 7 are confirmations on the same fixtures. **Each is red first, on a SYNTHETIC fixture reproducing the
@@ -6123,7 +6123,7 @@ jailbreak name, the seam's zero-width space as a hidden character. Nothing read 
 checker does until sub-step 22.1's local check; step 22 (section 3.22), which is none of the options, closes
 them. **[measured]**
 
-### 5.5 Places where the manual is simply wrong — 66 findings, and it is now the largest
+### 5.5 Places where the manual is simply wrong — 67 findings, and it is now the largest
 
 **Three mandatory requirements cannot be met at all.** One requires a check to report zero issues while two
 other mandatory rules forbid both available ways to get there. One requires the operator to verify that no
@@ -7403,8 +7403,8 @@ rewriting stage at all. By construction that addresses options 1, 2, 3 and 6.
 furniture and dictionary work (content, not architecture), nothing for the instruction substrate (the
 instructions still have to be written, and they are 50 findings), nothing for the two-tree problem, nothing
 for truncation, and nothing for the false claims. **On the measured numbers a rebuild addresses at most 111 of
-the 229 findings and leaves 118 exactly where they are** *(Z1 Z2 Z3, filed 2026-12-09 by sub-step 22.1, are in
-no option, so a rebuild leaves them, and so are C31 D7 E17 E18 F49 F50 G15 G16 and A26 A27 A28 B11 C32 C33 F51 F52 F53 F54 F55 G17 F56 F57 J3 G18 Y5 F58, filed 2026-12-14 from phase 3's first twelve runs, and A29 A30 A31 C34 E19, filed 2026-12-15 from its last three and a reverse-direction run, and E20, filed the same day from run 5's grade; re-derived 2026-09-30 from the option map in
+the 230 findings and leaves 119 exactly where they are** *(Z1 Z2 Z3, filed 2026-12-09 by sub-step 22.1, are in
+no option, so a rebuild leaves them, and so are C31 D7 E17 E18 F49 F50 G15 G16 and A26 A27 A28 B11 C32 C33 F51 F52 F53 F54 F55 G17 F56 F57 J3 G18 Y5 F58, filed 2026-12-14 from phase 3's first twelve runs, and A29 A30 A31 C34 E19, filed 2026-12-15 from its last three and a reverse-direction run, and E20, filed the same day from run 5's grade, and F59, filed the same day as phase 4 opened; re-derived 2026-09-30 from the option map in
 `tools/stepb_verify.py`, which is what generates §9's appendix: the union of what options 1, 2, 3 and 6
 close is **109** — A23, A24, A25 and F47, filed 2026-09-28, are in option 2, and B10, filed 2026-09-24, is in options 2 and 6; W5, filed 2026-09-28 (4), is in option 8, which a rebuild does not touch; C30, filed 2026-09-29 (3), is in option 2; J2, filed 2026-09-30, is in option 9 alone, so the union holds at 109 and what it leaves moves to 80; E15 and E16, filed 2026-10-09, are in options 8 and 4, which a rebuild does not touch, so the union holds again and what it leaves moves to 82; F48, filed 2026-10-12, is in option 2, so the union moves to 110 and what it leaves holds at 82; R2, filed 2026-10-20, is in option 5 alone, so the union holds at 110 and what it leaves moves to 83; G14, filed 2026-10-30, is in option 2, so the union moves to 111 and what it leaves holds at 83. **It read 98 of 177, and 177 minus 98 is 79, not the 77 beside it**: the union had reached
 100 and the first figure was never re-derived, because `tools/stepb_audit.py`'s check 6 searched for the
@@ -7555,9 +7555,9 @@ plain English above becoming hand-waving.**
 | 2 | looks wrong on the page | A4 A5 A7 A10 A11 A12 A13 A14 A17 A18 A20 A21 A22 A23 A26 A28 A30 A31 B1 B7 C20 D1 D2 D3 D4 D5 D6 D7 E9 E12 F7 F13 F19 F22 J3 O1 R1 R2 | HIGH:18 MED:17 LOW:3 |
 | 3 | says it worked when it did not | C1 C3 C4 C5 C6 C7 C8 C9 C10 C11 C15 C18 C21 C22 C24 C25 C26 C27 C30 C31 C32 C33 C34 G1 G2 G3 G4 G5 G6 G7 G8 G9 G10 G11 G12 G13 G14 G15 G16 G17 G18 H1 H2 H4 L1 L4 L6 S1 S2 W3 W4 W5 X1 X2 X4 X6 | CRITICAL:4 HIGH:24 MED:21 LOW:6 —:1 |
 | 4 | hard to keep correct | E1 E2 E3 E5 E6 E10 E11 E13 E14 E15 F21 F23 F32 F36 F37 F38 L2 L3 Q1 T1 T2 T3 T4 T5 T6 U1 V1 V2 W1 W2 Y1 Y5 Z1 Z2 Z3 | CRITICAL:1 HIGH:8 MED:20 LOW:4 POS:2 |
-| 5 | the manual is wrong | B2 B4 B5 B6 B9 C29 E7 E8 E16 E17 E18 E19 E20 F1 F2 F3 F4 F5 F6 F8 F9 F10 F11 F12 F14 F15 F17 F18 F20 F28 F29 F30 F31 F33 F34 F35 F39 F40 F41 F42 F43 F44 F45 F46 F47 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 H3 J2 K1 K2 K3 L5 X3 X5 Y2 Y3 Y4 | HIGH:19 MED:30 LOW:17 |
+| 5 | the manual is wrong | B2 B4 B5 B6 B9 C29 E7 E8 E16 E17 E18 E19 E20 F1 F2 F3 F4 F5 F6 F8 F9 F10 F11 F12 F14 F15 F17 F18 F20 F28 F29 F30 F31 F33 F34 F35 F39 F40 F41 F42 F43 F44 F45 F46 F47 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 H3 J2 K1 K2 K3 L5 X3 X5 Y2 Y3 Y4 | HIGH:19 MED:31 LOW:17 |
 
-**34 + 38 + 56 + 35 + 66 = 229 ✓**
+**34 + 38 + 56 + 35 + 67 = 230 ✓**
 
 > **THIS LINE WAS STALE BY TWO, AND IT HAD BEEN FOR SOME TIME.** *(Corrected 2026-08-21 on
 > branch 14.)* It read **27 + 27 + 41 + 30 + 43 = 168** while the table directly above it

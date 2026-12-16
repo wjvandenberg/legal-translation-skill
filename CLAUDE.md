@@ -31,7 +31,8 @@ from a summary of the evidence and reached a wrong conclusion.
 | **`PLAN-2-step-b.md`** | **the build plan, phase 2's PLAN FILE** — only Part One is needed to build; its header declares its size | every build step | its section 2 the order · 3 the brief · 4 the test method · 9 the step → findings map |
 | **`evidence/REGISTER-findings.md`** | the evidence base — every finding with its proof, **the fastest way to understand what the project has learned** | for the proof behind any claim | every finding, clustered by root cause |
 | **`evidence/EVIDENCE-a3-structure.md`** | the structural analysis | a structural judgement, **or any run compared against baseline** | context, runtime, redundancy, divergence; **the A2 grade baselines**, section 11 |
-| **`PLAN-3-cowork-test.md`** | **phase 3's plan file** — the superseded Opus 5 plan, `archive/PLAN-3-opus5-migration.md` since 2026-12-14, read for its reasoning only | every phase-3 session | the calendar, the four steps, each gate |
+| **`PLAN-3-cowork-test.md`** | **phase 3's plan file** *(Opus 5's: `archive/`)* | every phase-3 session | its steps |
+| **`PLAN-4-publish.md`** | **phase 4's plan file** | every phase-4 session | the calendar, the four steps |
 | **`DECISIONS-LOG.md`** | the dated reasons for what was decided; beside it `evidence/EVIDENCE-phase2-history.md`, moved word for word out of §3.1 | before re-opening anything settled | closed questions · phase 2's history |
 | **`evidence/EVIDENCE-confidentiality.md`** | the dated evidence behind §5.6 — **no rule**: each stayed in the charter, route 1 | **before touching a confidentiality control** | measurements, incidents, the controls' history, the census |
 | **`evidence/EVIDENCE-measurement.md`** | the twelve-row test-corpus listing *(from §5.5)* and the cost stories *(from §5.1, §5.3 and §5.5)* | corpus facts, defect costs | the corpus, grader gaps, every cost story, the gate's measures |
@@ -147,7 +148,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | decided | what |
 |---|---|
 | 2026-07-27 | **Two variants only**, a client-internal third out of scope; the test corpus **outside the tree, permanently**; distribution **public**, so confidentiality binds from commit one; ~~no reverse skill~~ *(12-15)* |
-| 2026-07-28 | **One private monorepo**, both trees side by side, no build step, a parity check; **no `CHANGELOG.md` going forward**; **Cowork only** for testing, the skill's Chat-mode warning kept for users |
+| 2026-07-28 | **One private monorepo**, both trees side by side, no build step, a parity check; **no `CHANGELOG.md` going forward**; **Cowork only** for testing, the Chat-mode warning a start check since 12-15 |
 | 2026-07-29 | Flat layout, repo **`legal-translation-skill`**, `.gitignore` **by path, not by extension**, 0 required approvals; **no credentials in the repo, ever**; **no third-party telemetry**, a **metadata-only** run report |
 | 2026-07-30 | Grader **frozen at v3** until phase 3 ends; **thinking level** is a measurement parameter, held fixed |
 | 2026-07-31 | **A name-based scan is not sufficient on its own**; **the register validator** runs around every edit |
@@ -177,7 +178,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
 | **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **DONE, 2026-12-12 — STEPS 3–22 CLOSED:** 13 but for the runtime problem; 20's graded run compared 12-15 — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | — |
 | **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **IN PROGRESS since 2026-12-14** — `PLAN-3-cowork-test.md`, its steps 1 and 2 closed, step 3's repairs here, then step 4's confirming runs | — |
-| **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **IN PROGRESS since 2026-12-15**, beside phase 3 | phase 3, to publish |
+| **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **IN PROGRESS since 2026-12-15** — `PLAN-4-publish.md`, steps 1 and 2 done | phase 3, to publish |
 | **5** | **The reverse direction, English into any language** — no new script, step or lexicon *(Wouter, 2026-12-15)* | **NOT STARTED** — may start once into-English is near-final | — |
 | **6** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
 
@@ -196,7 +197,8 @@ delivered-document check cannot be built before the tidy-up script journals its 
 work's second sub-step cannot begin before that check exists, and carries the off-flag removal in the same step.
 
 #### Phase 3 — the full Cowork test, and its repairs
-**Opus 5 is DROPPED** *(Wouter, 2026-10-13; `DECISIONS-LOG.md` owns it)*, **and the short-document gear** *(2026-12-15)*.
+**Opus 5 is DROPPED** *(Wouter, 2026-10-13; `DECISIONS-LOG.md` owns it; its plan:
+`archive/PLAN-3-opus5-migration.md`)*, **and the short-document gear** *(2026-12-15)*.
 `PLAN-3-cowork-test.md` owns the rest: every document has run through Cowork, the Chat-Cowork route too, and been graded;
 what is left is the repairs, the one full run, and his three confirming runs.
 
@@ -271,10 +273,10 @@ safeguards are not on the table.
 
 #### Branches, pull requests and commits
 
-- **Branch protection (`GH006`) overrides the house commit flow: a PR per SUB-STEP, its diff and `/code-review` findings
-  shown, its checks green** — VERIFY, covering suites, the three confidentiality controls, parity, `tests.fast.always`
-  — **pushed on its fast check, or if it widens with a reasoned `HOUSE_PUSH_WITHOUT_FULL_RUN`, never `--no-verify`;
-  squash-merged; ONE full run per step, a suite lost to load re-run alone** *(Wouter, 2026-10-14 (2), 12-02, 12-04)*.
+- **Branch protection (`GH006`) overrides the house commit flow: sessions build, ONE combines, tests and merges, in one
+  PR, its diff and `/code-review` findings shown** — short tests per sub-step; then VERIFY, parity and the three
+  confidentiality controls on every changed file, green — **pushed with a reasoned `HOUSE_PUSH_WITHOUT_FULL_RUN`, never
+  `--no-verify`; squash-merged; ONE full run per step, a suite lost to load re-run alone** *(Wouter, 2026-12-16)*.
 - **Stacked branches: merge bottom-up, and never delete a base branch while anything sits on it**
   *(2026-08-07, cost a PR)* — deleting base A CLOSES branch B, and a closed PR cannot be retargeted. Prefer
   branching from `main`; a rebuilt branch carries no old evidence, so re-run the full check set.
@@ -501,9 +503,9 @@ had drifted); `EVIDENCE-a3-structure.md` holds the byte figures; the 55,466-byte
 
 **Standing constraints on anyone tempted to reorganise:** the tree keeps its shape — no new directory, no
 reorganisation, **NO RENUMBERING of the eleven steps** before phase 4 (a renumber breaks every skill-step id in
-the forensic logs). **The tree may hold 199 files, is at 198, and the one remaining slot is spoken for**
-*(Wouter, 2026-09-10)* — a Cowork skill over 200 files will not install, and step 21's manifest is the committed
-+1, so another step wanting a file must free one (§6.1 forbids the easy trims).
+the forensic logs). **Both trees hold 199 files, the most allowed**
+*(Wouter, 2026-09-10)* — a Cowork skill over 200 files will not install, and `tools/size_budget.py` fails a 200th,
+so another step wanting a file must free one (§6.1 forbids the easy trims).
 
 ### 6.4 The repository — what it holds, what never enters it, and what ships from it
 
@@ -551,12 +553,12 @@ evidence folder must be explicit about which files it expects.
 
 #### Publishing from the monorepo
 
-**MOVED TO `.claude/skills/publish-skill-archives/SKILL.md` ON 2026-08-24** (route 3). **It is a
-SPECIFICATION, not a runbook: `tools/package.py` and `tools/publish.py` DO NOT EXIST** — checked by listing,
-and **building them is §3.2's phase-4 block's**, not phase 2's.
+**MOVED TO `.claude/skills/publish-skill-archives/SKILL.md` ON 2026-08-24** (route 3). **The two
+release tools exist since 2026-12-16**: `tools/package.py` makes the archives from the commit, and `tools/publish.py`
+pushes nothing until a person types its phrase at a terminal.
 
 **What stays, because it binds outside a release:** the deliverable is **two independent `.skill` archives of
-198-odd files each, no build step**, uploaded and installed separately; and **three public repos will exist**
+199 files each, no build step**, uploaded and installed separately; and **three public repos will exist**
 — `legal-translation-skill` is the **source**, the two variant repos the **install channels**, and **every
 README must say which is which.** *(§3.2's phase-4 block owns the one irreversible act: never publish without
 Wouter's explicit OK.)*
@@ -580,20 +582,20 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-15, THE FIRST COMBINED MERGE
+### HANDOFF — 2026-12-16, THE SECOND COMBINED MERGE
 
-**PURPOSE: PARTLY MET** — every HIGH repair of step 3 but 3.29 is merged, each red first on an invented file, both trees;
-this merge brought 3.12 to 3.16, 3.18, 3.21, 3.23 and 3.30. The broad suites wait for the one full run.
-**NEXT ACTION:** the second combined merge — phase 4's start check and release tools, 3.20, 3.24, 3.28, 3.29; then 3.31,
-step 3's ONE full run, Thursday 12-17 in the morning.
+**PURPOSE: PARTLY MET** — every repair of step 3 is merged, each red first on an invented file, both trees: this merge
+brought 3.20, 3.24 and 3.29, and phase 4's start check and release tools; 3.28 closed on Wouter's word, not repaired.
+Not yet shown: the broad suites, which wait for the one full run.
+**NEXT ACTION:** 3.31, step 3's ONE full run, on clean `main`; then new packages and Wouter's three confirming runs.
 
-**LEARNED:** sessions that each merge restart one another's checks; one integrator merges for all *(Wouter, 12-15)*. A
-suite that ends with code 3221225794 was cut off, not red: run it alone before looking for a cause.
+**LEARNED:** a patch built beside another can merge clean and still be wrong — 3.24's new shape would have been hidden
+by 3.13's "more than the source is kept"; read the shared line, not only the conflict.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** starting the full run before the last repair; adding a file to a tree — 199 is the
-most that installs; editing a tree file without rebuilding its manifest, or nothing in it starts; writing "Q6" in the
-register; running step 4's documents on the kit or harness of 12-12.
+**WHAT A NEW SESSION WOULD GET WRONG:** adding a file to a tree — 199 is the most that installs; editing a tree file
+without rebuilding its manifest, or nothing in it starts; writing "Q6" in the register; running step 4's documents on
+the kit or harness of 12-12; starting phase 5 before into-English is ready.
 
-**Open, none blocking:** 5.2 not yet saying one merge and *direct tests only* — Wouter's to confirm; Q1-Q3 of
+**Open, none blocking:** Q1-Q3 of
 `temp/s1215-questions.md`; Q16-Q26 of 12-11; #243's three review nits; the three stale house copies; 14 Avoid phrases a
 tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; L2.

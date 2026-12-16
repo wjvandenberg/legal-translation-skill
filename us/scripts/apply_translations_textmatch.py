@@ -14,6 +14,7 @@ import io
 import json
 import zipfile
 import copy
+import unicodedata
 import xml.etree.ElementTree as ET
 
 # Import the shared per-language marker module. It lives in the same scripts/
@@ -525,8 +526,149 @@ def snap_to_whitespace(pos, text, window=20):
 _CLOSING_MARKS = frozenset('.,;:!?)]}')
 _OPENING_MARKS = frozenset('([{')
 
+# PHASE 3, SUB-STEP 3.29 - REGISTERS A14 AND A10: WHERE A LOOK CHANGES INSIDE ONE TEXT. The English of a
+# tracked-change segment is spread over the source's pieces by their lengths, so a highlight or an underline stopped
+# before the year of its date, or ran on to the next word. Where two pieces LOOK different, the seam between them now
+# falls on what both texts share - a date, a number, a name spelled alike, a mark - and between two of those by length,
+# as before. Nothing shared, or nothing looking different: the seam stays where the lengths put it. Only where one
+# text is cut moves, never a character of it.
+_LOOK_TAGS = ('rStyle', 'rFonts', 'b', 'i', 'caps', 'smallCaps', 'strike', 'dstrike', 'color', 'sz', 'highlight', 'u',
+              'bdr', 'shd', 'vertAlign')
+_MONTHS_EN = ('January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr'
+              '|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec')
+# A whole date, day and year named: day-month-year in any language, month-day-year in English, year-month-day.
+_DATE_RES = tuple(re.compile(x) for x in (
+    r"(?<!\d)(?P<d>\d{1,2})(?:\.|º|ª|er|st|nd|rd|th)?\s+(?:(?:de|di|of|day of)\s+|d['’])?[^\W\d_]{3,}\.?,?\s+"
+    r"(?:(?:de|del|of)\s+)?(?P<y>\d{4})(?!\d)",
+    r"\b(?:" + _MONTHS_EN + r")\.?\s+(?P<d>\d{1,2})(?:st|nd|rd|th)?,?\s+(?P<y>\d{4})(?!\d)",
+    r"(?<!\d)(?P<y>\d{4})\s*(?:年|\.\s+[^\W\d_]{3,}|\s[^\W\d_]{3,})\s*(?:\d{1,2}\s*月\s*)?(?P<d>\d{1,2})(?!\d)"
+    r"(?:\.|\s*日)?",
+))
+# Numbers; words that open on a capital or hold five letters; marks - never a comma, which each language places its way.
+_SHARED_RE = re.compile(r"(?P<n>\d+(?:[.,:/]\d+)*)|(?P<w>[^\W\d_]{2,})|(?P<m>[^\w\s,]+)")
+
+
+def _piece_looks(elements, parent_map):
+    """The look of each text element: its run's `_LOOK_TAGS`, a font's script hint left out."""
+    looks = []
+    for el in elements:
+        host = parent_map.get(el)
+        rpr = host.find(f'{W}rPr') if host is not None else None
+        looks.append(tuple((tag, tuple(sorted((k, v) for k, v in x.attrib.items() if not k.endswith('}hint'))))
+                           for tag in _LOOK_TAGS for x in (rpr.findall(f'{W}{tag}') if rpr is not None else ())))
+    return looks
+
+
+def _shared_tokens(s):
+    """[(key, start, end)] of what a translation can carry over unchanged, in order; a whole date is one token."""
+    out, taken = [], []
+    for rx in _DATE_RES:
+        for m in rx.finditer(s):
+            if all(m.end() <= a or m.start() >= b for a, b in taken):
+                taken.append((m.start(), m.end()))
+                out.append((('date', int(m.group('d')), int(m.group('y'))), m.start(), m.end()))
+    for m in _SHARED_RE.finditer(s):
+        if any(m.start() < b and m.end() > a for a, b in taken):
+            continue
+        tok = m.group(0)
+        if m.group('w') and not (tok[0].isupper() or len(tok) >= 5):
+            continue
+        out.append(((m.lastgroup, unicodedata.normalize('NFKC', tok)), m.start(), m.end()))
+    return sorted(out, key=lambda x: x[1])
+
+
+def _shared_anchors(source, text):
+    """[(source start, source end, English start, English end, is a mark)]: the tokens both texts hold equally often,
+    paired in order, and of those the longest row that runs forward in both."""
+    sides = []
+    for s in (source, text):
+        by = {}
+        for key, a, b in _shared_tokens(s):
+            by.setdefault(key, []).append((a, b))
+        sides.append(by)
+    pairs = sorted((a, b, c, d, key[0] == 'm') for key, at in sides[0].items()
+                   if len(at) == len(sides[1].get(key, ())) for (a, b), (c, d) in zip(at, sides[1][key]))
+    best = []
+    for i, p in enumerate(pairs):
+        n, k = max(((best[j][0], j) for j in range(i) if pairs[j][3] <= p[2]), default=(0, None))
+        best.append((n + 1, k))
+    row, k = [], max(range(len(best)), key=lambda i: best[i][0], default=None)
+    while k is not None:
+        row.append(pairs[k])
+        k = best[k][1]
+    return row[::-1]
+
+
+def _shared_cut(cut, source, text, anchors):
+    """Where the source's seam at `cut` falls in the English: on the edge of the shared token it touches, a space
+    between them kept on its side; inside or between tokens, by length from the nearest. None with nothing shared."""
+    if not anchors:
+        return None
+    touching = []
+    for a, b, c, d, mark in anchors:
+        if b <= cut and not source[b:cut].strip():
+            gap = len(text[d:]) - len(text[d:].lstrip())
+            touching.append((mark, 0, d + min(cut - b, gap)))
+        elif cut <= a and not source[cut:a].strip():
+            gap = len(text[:c]) - len(text[:c].rstrip())
+            touching.append((mark, 1, c - min(a - cut, gap)))
+    if touching:
+        return min(touching)[2]
+    lo, hi = (0, 0), (len(source), len(text))
+    for a, b, c, d, _mark in anchors:
+        for s, e in ((a, c), (b, d)):
+            if s <= cut:
+                lo = max(lo, (s, e))
+            else:
+                hi = min(hi, (s, e))
+    ideal = lo[1] + round((cut - lo[0]) / max(hi[0] - lo[0], 1) * (hi[1] - lo[1]))
+    return min(max(snap_to_whitespace(ideal, text), lo[1]), hi[1])
+
+
+def _seams_on_shared_tokens(boundaries, pieces, looks, text):
+    """`boundaries` with every seam between two pieces of different look moved to `_shared_cut`'s place, the others
+    kept between them. An empty piece has no look: the seams on either side of it are one."""
+    source, groups = ''.join(pieces), []
+    for i, s in enumerate(pieces):
+        if s and groups and looks[groups[-1][1]] == looks[i]:
+            groups[-1][1] = i
+        elif s:
+            groups.append([i, i])
+    if len(groups) < 2:
+        return boundaries
+    anchors, fixed = _shared_anchors(source, text), {}
+    # WHAT IS LEFT OF A DATE OR A NUMBER WHOSE ENGLISH STANDS IN THE CHANGE BESIDE IT: figures and marks, or half of a
+    # word, at the head of a segment whose English opens on a mark or a space. It takes the marks, never a word.
+    opening = next((k for k, c in enumerate(text) if c.isalnum()), 0)
+    leading = bool(text[:opening].strip()) or (opening > 0 and not source[0].isspace())
+    for (first, left), (right, _last) in zip(groups, groups[1:]):
+        lo, hi = (sum(len(s) for s in pieces[:k]) for k in (first, right))
+        rest = source[lo:hi]
+        if lo == 0 and rest[0].isalpha():
+            rest = rest[next((k for k, c in enumerate(rest) if not c.isalpha()), len(rest)):]
+        leading = leading and not any(c.isalpha() for c in rest) and not any(
+            lo <= a < hi and not mark for a, _b, _c, _d, mark in anchors)
+        if leading:
+            at = opening if rest[-1:].isspace() else len(text[:opening].rstrip())
+        else:
+            at = _shared_cut(hi, source, text, anchors)
+        if at is not None:
+            fixed.update((i, at) for i in range(left + 1, right + 1))
+    if not fixed:
+        return boundaries
+    out, low = list(boundaries), 0
+    for i in range(1, len(out)):
+        high = min((v for k, v in fixed.items() if k >= i), default=len(text))
+        low = out[i] = max(low, fixed.get(i, min(out[i], high)))
+    # A look is never emptied of its English by this: then every seam stays where the lengths put it.
+    for k, (a, b) in enumerate(groups):
+        if out[a] >= opening and not text[out[a]:out[b + 1]].strip() and text[boundaries[a]:boundaries[b + 1]].strip():
+            return boundaries
+    return out
+
+
 def distribute_text_across_elements(elements, text, preserve_source_boundary_whitespace=True,
-                                    prev_boundary_has_ws=False, next_boundary_has_ws=False):
+                                    prev_boundary_has_ws=False, next_boundary_has_ws=False, looks=None):
     """Distribute text proportionally across w:t/w:delText elements,
     snapping boundaries to whitespace. Restores source-side leading/
     trailing whitespace on first/last elements if upstream .strip()
@@ -602,6 +744,8 @@ def distribute_text_across_elements(elements, text, preserve_source_boundary_whi
     for i in range(1, len(boundaries)):
         if boundaries[i] < boundaries[i - 1]:
             boundaries[i] = boundaries[i - 1]
+    if looks:
+        boundaries = _seams_on_shared_tokens(boundaries, [e.text or '' for e in elements], looks, text)
 
     for i, elem in enumerate(elements):
         slice_text = text[boundaries[i]:boundaries[i + 1]]
@@ -1195,7 +1339,8 @@ def apply_trackchanges_inplace(orig_p, en_text, it_text,
                         xml_seg['elements'], en_seg_text,
                         prev_boundary_has_ws=_boundary_ws(seg_i, True),
                         next_boundary_has_ws=(_boundary_ws(seg_i, False)
-                                              or closing_mark_follows(effective, en_types, seg_i)))
+                                              or closing_mark_follows(effective, en_types, seg_i)),
+                        looks=_piece_looks(xml_seg['elements'], parent_map))
                     # Inject ZWSP at wrapper boundaries inside cluster-
                     # merged xml_segs to defeat fix_spacing's alpha+alpha
                     # rule. Skip if edges already have non-alpha chars.
@@ -1253,9 +1398,9 @@ def apply_trackchanges_inplace(orig_p, en_text, it_text,
             return False
 
         if active_ts and en_text:
-            distribute_text_across_elements(active_ts, en_text)
+            distribute_text_across_elements(active_ts, en_text, looks=_piece_looks(active_ts, parent_map))
         if deleted_dts and en_deleted:
-            distribute_text_across_elements(deleted_dts, en_deleted)
+            distribute_text_across_elements(deleted_dts, en_deleted, looks=_piece_looks(deleted_dts, parent_map))
         elif deleted_dts and not en_deleted:
             del_src = ''.join(dt.text or '' for dt in deleted_dts)
             if del_src.strip():

@@ -92,8 +92,11 @@ FAIL, VOID = [], []
 
 
 def run(*args):
-    r = subprocess.run([sys.executable, *[str(a) for a in args]], capture_output=True,
-                       text=True, encoding="utf-8", errors="replace", cwd=ROOT)
+    # LT_REPO_DIR: the two scanners in the private folder look for the repository beside themselves, which from a git
+    # worktree is the MAIN checkout - so they read its documents, not the ones being committed. A new document was
+    # missing there (VOID, 0 of 11 read, 2026-12-15); a changed one would have been judged in its old version, silently.
+    r = subprocess.run([sys.executable, *[str(a) for a in args]], capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", cwd=ROOT, env=dict(os.environ, LT_REPO_DIR=str(ROOT)))
     return (r.stdout or "") + (r.stderr or ""), r.returncode
 
 

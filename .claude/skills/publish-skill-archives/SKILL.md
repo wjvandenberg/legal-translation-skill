@@ -8,30 +8,39 @@ description: The release procedure for this repository - how the two variant tre
 **This is a release procedure — it runs at one moment, not every session, which is why it is a skill
 rather than charter text.** `CLAUDE.md` 6.4 keeps the standing facts and points here.
 
-> **READ THIS FIRST: NEITHER SCRIPT EXISTS YET.** `tools/package.py` and `tools/publish.py` are named
-> below and in the charter's 6.4, and **both are absent from `tools/` — checked by listing, 2026-08-24,
-> and named nowhere else in the repository.** So this document is a **specification**, not a runbook.
-> **Building them is phase 4's work** *(section 3.2 of `CLAUDE.md`, its phase-4 block)*.
-> Do not write a release script from memory of this page
-> without re-reading that block first, and do not describe either script as existing.
+> **BOTH SCRIPTS EXIST SINCE 2026-12-15** *(phase 4, step 2; `PLAN-4-publish.md` at the root owns the order and what
+> is still open)*. Until then this page was a specification. `tests/test_release_tools.py` tests both on scratch
+> repositories; **no release has been made with them yet**, so read the output of the first one line by line.
 
 ## What the deliverable is, and what it is not
 
-**Two independent `.skill` archives of 198-odd files each, uploaded and installed separately.** The
+**Two independent `.skill` archives of at most 199 files each, uploaded and installed separately.** The
 monorepo changes how the content is *edited*, not what ships: there is **no build step**, no assembly and
 no generator. **`uk/` IS the publishable tree** — what you see in the repository is what ships.
 
-## The two scripts, once they exist
+## The two scripts, in the order they run
 
-1. **`tools/package.py`** → one `.skill` per variant. Each is a zip of the corresponding variant tree
-   **excluding `README.md` and `LICENSE`** — verified against the published archives, which contain 198
-   files and carry neither.
-2. **`tools/publish.py`** → copies the contents of `uk/` (this time *including* `README.md` and
-   `LICENSE`) into a local clone of the public UK repo, commits and pushes; same for `us/`.
+1. **`uv run python tools/package.py`** makes one `.skill` per variant in `dist/`, which git ignores. It reads the
+   **commit**, never the folder. It refuses an uncommitted change in `uk/` or `us/`, a missing or stale
+   `manifest.json`, a file list that is not the manifest's, and a 200th file; then it reads the archive back. The
+   same commit gives the same bytes. **`README.md` and `LICENSE` never go into an archive.**
+2. **`uv run python tools/publish.py --variant uk --clone <folder>`** copies the same files into a local clone of the
+   UK install repository, shows the difference and **stops**: nothing committed, nothing sent. Same for `us`. The two
+   trees hold no `README.md` or `LICENSE`, so **the install repository's own stay exactly as they are**,
+   never copied over and never deleted. **Do not put either file into `uk/` or `us/`: each holds 199 files, the most an
+   install takes.** Whatever else
+   stands there outside the skill's folders is kept, and named. It refuses the other variant's clone, a clone with
+   changes of its own, and one whose `.gitattributes` would rewrite line endings.
    **Deliberately a plain copy-and-commit rather than a git subtree**, so Wouter can read the diff before
-   it pushes. That is the whole reason for the choice — do not "improve" it into a subtree.
+   it pushes. That is the whole reason for the choice - do not "improve" it into a subtree.
+3. **Wouter, in a terminal window, after reading that difference:** the same command with `--push`. It asks for a
+   phrase typed there, and refuses a command that has no terminal, a tree still marked `unreleased`, and a commit that
+   is not on `origin/main`. **Claude never runs this one and never looks for a way round the phrase.**
 
-## Three public repos will exist, and users need that disambiguated
+**Before the release run, in one commit, merged:** the release's name in `VERSION` of `tools/build_manifest.py`, and both
+manifests regenerated with `--write`. Nothing else names the version.
+
+## Three public repos exist, and users need that disambiguated
 
 `legal-translation-skill` is the **source**. The two variant repos remain the **install channels**, and
 they keep their existing URLs, descriptions and install instructions. **Every README must say which is

@@ -31,6 +31,11 @@ a reader must look at - each found and its twins silent, and every count conserv
  14  repack: the look-at block for the delivery notes' item 3, printed after the write; nothing with none or on a
      refusal; a rule 5b entry naming a counted finding is stale
 
+PHASE 3, SUB-STEP 3.24 adds two more render-only shapes, counted and never blocking like the rest:
+ 15  tab-column (register D7): the English before a tab is wider or narrower by enough to send the text after it to
+     another stop; a label that still fits, one held by a far stop, and one the operator re-tabbed are silent
+ 16  keep-chain (register D3): a block of paragraphs each kept with the next, which moves whole to a new page
+
 Each check runs with this suite's own interpreter, which the commands below start with lxml.
 
     uv run --with lxml python tests/test_delivered_layout.py
@@ -515,6 +520,61 @@ ok("one delivered text on two paragraphs whose pieces measure differently: ambig
    ro(rep, "short-tail") == [] and tally(rep, "short-tail").get("ambiguous") == 2,
    f"{ro(rep)} {tally(rep, 'short-tail')}")
 
+print("\n15 tab-column (register D7): a label that outgrew its tab stop, or fell short of it")
+LONG, SHORT = "Kosten voor het onderhoud van het dak in", "Cost of repairing the roof in"
+blocks = [
+    (tp(r("Naam"), TAB, r("123")), tp(r("Full name of the witness"), TAB, r("123"))),             # 0 grew past
+    (tp(r("Datum"), TAB, r("1 mei")), tp(r("Date"), TAB, r("1 May"))),                              # 1 still fits
+    (tp(r(LONG), TAB, r("500")), tp(r(SHORT), TAB, r("500"))),                                      # 2 fell short
+    (tp(r("Plaats"), TAB, r("Delft"), tabs=[("left", 4320)]),
+     tp(r("Place where it was signed"), TAB, r("Delft"), tabs=[("left", 4320)])),                   # 3 a far stop
+    (tp(r("Post " + LONG), TAB, r("700")), tp(r("Item " + SHORT), TAB, TAB, TAB, r("700"))),             # 4 re-tabbed
+    (tp(r("Geen kolom")), tp(r("No column anywhere in this one"))),                                 # 5 no tab
+    (tp(r("Handtekening"), TAB), tp(r("Signature of the authorised person"), TAB)),                 # 6 nothing after
+    (tp(r("Adres"), TAB, r("Kade 1"), style="TabbedStyle"),
+     tp(r("Address of the person"), TAB, r("Kade 1"), style="TabbedStyle")),                        # 7 a style's stop
+    (tp(r("Totaal"), TAB, r("900"), tabs=[("right", 1000)]),
+     tp(r("Total amount to be paid"), TAB, r("900"), tabs=[("right", 1000)])),                      # 8 past a right stop
+]
+_d, res, rep = blocks_case("tabcol", blocks, notes_for(blocks), sty_extra=TAB_STYLES)
+ok("named where the English is wider or narrower across a stop - default, or its own - counted, render-only",
+   [f[0] for f in ro(rep, "tab-column")] == [0, 2, 8] and all(f[4] is False for f in ro(rep, "tab-column")),
+   f"{ro(rep)} {(res.stderr or '')[-300:]}")
+ok("silent: a label that fits, a far stop of its own or a style's, one re-tabbed to its column, no text after",
+   not [f for f in ro(rep, "tab-column") if f[0] in (1, 3, 4, 5, 6, 7)], str(ro(rep)))
+ok("conserved: 7 devices, 3 named, 4 kept", tally(rep, "tab-column") ==
+   {"devices": 7, "named": 3, "not found": 0, "ambiguous": 0, "kept": 4}, str(tally(rep, "tab-column")))
+_d, res, rep = blocks_case("tabcol-strict", blocks, notes_for(blocks), sty_extra=TAB_STYLES, strict=True)
+ok("--strict exits 0 on them", res.returncode == 0 and "PASSED" in res.stdout, f"rc {res.returncode}")
+
+print("\n16 keep-chain (register D3): paragraphs each kept with the next, one unsplittable block")
+KN, OFF = "<w:keepNext/>", '<w:keepNext w:val="0"/>'
+KEEP_STYLE = ('<w:style w:type="paragraph" w:styleId="KeptStyle"><w:basedOn w:val="Normal"/><w:pPr>' + KN
+              + '</w:pPr></w:style>')
+
+
+def same_on_both(*words, **kw):
+    return [(tp(r(w), **kw), tp(r("En " + w), **kw)) for w in words]
+
+
+blocks = (same_on_both("Aap", "Beer", "Cavia", "Das", extra=KN) + same_on_both("Eend")
+          + same_on_both("Fret", "Geit", "Haas", "Ibis", style="KeptStyle") + same_on_both("Kat", style="KeptStyle",
+                                                                                              extra=OFF)
+          + same_on_both("Kop", extra=KN) + same_on_both("Lam")
+          + same_on_both("Mus", "Nerts", extra=KN) + same_on_both("Otter", extra="<w:pageBreakBefore/>" + KN)
+          + same_on_both("Pad", extra=KN) + same_on_both("Raaf"))
+notes = notes_for(blocks)
+_d, res, rep = blocks_case("keepchain", blocks, notes, sty_extra=KEEP_STYLE)
+ix = {n["text"]: n["idx"] for n in notes}
+ok("named at its first paragraph, kept by its own setting or by its style, its length counted, render-only",
+   ro(rep, "keep-chain") == [(ix["Aap"], "keep-chain", 4, 4, False, "render-only"),
+                             (ix["Fret"], "keep-chain", 4, 4, False, "render-only")],
+   f"{ro(rep)} {(res.stderr or '')[-300:]}")
+ok("silent: a heading kept with its text, and a chain a page break cuts short",
+   not [f for f in ro(rep, "keep-chain") if f[0] in (ix["Kop"], ix["Mus"], ix["Otter"])], str(ro(rep)))
+ok("conserved: 2 devices, 2 named", tally(rep, "keep-chain") ==
+   {"devices": 2, "named": 2, "not found": 0, "ambiguous": 0, "kept": 0}, str(tally(rep, "keep-chain")))
+
 print("\n14 repack: the look-at block for the delivery notes' item 3 (V5)")
 import contextlib  # noqa: E402
 import importlib.util  # noqa: E402
@@ -581,7 +641,8 @@ for tree in ("uk", "us"):
     a = t.find("_DELIVERED_REPAIRS = (")
     blk = t[a:t.find("\n)\n", a)]
     ok(f"{tree}: _DELIVERED_REPAIRS names no render-only shape - a counted finding asks no repair",
-       not any(s in blk for s in ("tab-position", "empty-run", "cantsplit-table", "short-tail")))
+       not any(s in blk for s in ("tab-position", "empty-run", "cantsplit-table", "short-tail",
+                                        "tab-column", "keep-chain")))
 
 shutil.rmtree(TMP, ignore_errors=True)
 print("\n" + "=" * 88)

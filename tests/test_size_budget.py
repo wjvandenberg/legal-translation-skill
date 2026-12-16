@@ -6,7 +6,7 @@ shipped file that grows without its ceiling being raised fails this suite, which
 and its denominator must equal an independent listing of the index. RED FIRST ON REAL DATA: the same index judged
 against the budget with uk/SKILL.md's ceiling put back to its size on main e8392d8 (before Q15's four lines) fails
 by exactly those lines' bytes. Then every rule is proved able to fail on planted sizes: a growth, a new file with no
-ceiling, a stale ceiling; a growth with its ceiling raised passes; slack is a note, never a failure; and an
+ceiling, a stale ceiling, a 200th file; a growth with its ceiling raised passes; slack is a note, never a failure; and an
 unreadable budget is VOID.
 
     uv run python tests/test_size_budget.py
@@ -71,6 +71,15 @@ ok("planted: a stale ceiling (file gone) fails", len(f) == 1 and "not tracked" i
 f, n, _ = sb.judge(dict(S, **{"uk/a.md": 40}), B)
 ok("planted: slack is a note, never a failure", f == [] and len(n) == 1 and "slack" in n[0])
 ok("planted: a file past the observed cut is named", sb.judge(S, B)[2] == ["uk/b.py"])
+
+# the file limit (phase 4, Wouter 2026-12-15): a 200th file fails even where the same commit budgets it
+full = {f"{t}/f{i:03}.md": 10 for t in sb.TREES for i in range(199)}
+ok("planted: 199 files a tree is green - the limit is the limit",
+   sb.judge(full, {"observed_cut": 100, "ceilings": dict(full)})[0] == [])
+more = dict(full, **{"us/f199.md": 10})
+f, _, _ = sb.judge(more, {"observed_cut": 100, "ceilings": dict(more)})
+ok("planted: a 200th file in one tree fails although it has its ceiling, naming the tree and the limit",
+   len(f) == 1 and f[0].startswith("us/: 200 files") and "199" in f[0])
 
 # an unreadable budget is VOID
 real = sb.BUDGET
