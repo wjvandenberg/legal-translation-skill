@@ -1,4 +1,4 @@
-> **Pre-flight.** You should be entering this step having completed the previous step. **SKILL.md governs every step's discipline; if you have not read SKILL.md in full this session, STOP and `Read('SKILL.md')` before continuing.** Hard Rules from SKILL.md apply to this step too. **In Chat mode (no workspace folder, no auto-managed todo list) the same discipline applies — do not skim this step doc, do not bundle batches, do not skip the per-step Internal compliance check at the bottom.** **If this turn began from a compacted transcript, the compaction summary does NOT count as having read this step doc — `Read()` it now in full before any tool call.**
+> **Pre-flight.** You should be entering this step having completed the previous step. **SKILL.md governs every step's discipline; if you have not read SKILL.md in full this session, STOP and `Read('SKILL.md')` before continuing.** Hard Rules from SKILL.md apply to this step too. **The same discipline applies in every session, with a task list or without one — do not skim this step doc, do not bundle batches, do not skip the per-step Internal compliance check at the bottom.** **If this turn began from a compacted transcript, the compaction summary does NOT count as having read this step doc — `Read()` it now in full before any tool call.**
 
 ### Step 4: Translate ALL paragraphs
 
@@ -275,7 +275,9 @@ touches a run that one of your declared spans set. On a TC paragraph your spans 
 whole `en`, and apply places their bold and italic only where `en` equals the `regular` and
 `ins` segments' `en` joined in order; anywhere else it prints one line naming the
 paragraph's idx and leaves the formatting as the source shows it. `source_run` is not read
-on a TC paragraph, whose runs keep their own properties.
+on a TC paragraph, whose runs keep their own properties. Where a highlight, an underline or
+another look changes inside one segment, apply puts the change on the date, number, name or mark
+both texts share, and by length where they share none: check those words on the page in Step 11b.
 
 #### Segment-aware TC translation — MANDATORY for TC paragraphs
 

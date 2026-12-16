@@ -50,7 +50,7 @@ def words(s):
 
 
 # A target is not always a `#` heading. The package also labels numbered anti-drift items
-# and pitfalls with a leading bold run -- `7. **Chat-mode discipline.**` -- and cites them
+# and pitfalls with a leading bold run -- `7. **The same discipline in every session.**` -- and cites them
 # the same way it cites headings. The first version of this check collected `#` lines only
 # and reported that citation as dangling; it resolves perfectly well for a human, who finds
 # the bold label by searching. That was a false positive in the CHECK, found by running it,

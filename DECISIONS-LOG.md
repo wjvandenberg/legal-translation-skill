@@ -4207,3 +4207,23 @@ keep the numbers they were written with.
 
 **Where it is written:** `PLAN-3-cowork-test.md` sections 1 to 3; the charter's 2.1, 2.5, 3.1 and 3.2. **The charter's 5.2
 still says a pull request per sub-step and *covering suites*: not changed, Wouter's to confirm.**
+
+## 2026-12-16, Wouter's rulings of the afternoon of 2026-12-15 — 3.28, the order of the two directions, the charter's 5.2
+
+**Relayed by the conductor session, his words quoted.**
+
+1. **Sub-step 3.28 (register D5) IS NOT BUILT, NOW OR LATER** (about 16:45): *"Leave it for good"*. No repair of a run of
+   empty paragraphs that stood in for a page break: every one needs a guess about a source paragraph. The look-at list
+   and the delivery note stay. D5 closes on his word, not as repaired; the session that measured it had taken the other
+   option, a proved repair afterwards, and that is withdrawn.
+2. **INTO ENGLISH FIRST** (about 16:10 and 16:15): *"Let's focus on getting the English version ready first (maybe tomorrow
+   or Thursday), then we can see how much time (and usage space) we have left. We can then use whole of Friday perhaps as
+   well."* Nothing of phase 5, the reverse direction, starts until into-English is ready; then he is shown the time and
+   the usage left, with a short plan. The full run moves to Wednesday where the second merge is in early enough.
+3. **THE CHARTER'S 5.2 CHANGED** (asked in the conductor's chat on 12-15, about 15:50: *"yes"*; said again in the integrator's
+   own chat on 12-16: *"yes, change 5.2"*). Sessions build, and one session combines, tests and merges in one pull request;
+   a sub-step gets only its own short tests; a step gets one full run. It replaces a pull request per sub-step with its
+   covering suites and the push on the fast check *(2026-10-14 (2), 12-02, 12-04)*. Unchanged: VERIFY, parity, the three
+   confidentiality controls on every changed file, `/code-review`, the reasoned override, never `--no-verify`.
+4. **`PLAN-4-publish.md` opens phase 4** beside phase 3's last repairs; its steps 1 and 2, the start check (register F59,
+   which discharges Q30 of 2026-12-09) and the release tools, are merged with this entry.

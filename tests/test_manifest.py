@@ -65,7 +65,7 @@ for tree in bm.TREES:
         continue
     ok(f"{tree}: the end key is last and closes it", list(doc)[-1] == "end" and doc["end"] == bm.END)
     ok(f"{tree}: variant {doc.get('variant')!r}, version {doc.get('version')!r}",
-       doc["variant"] == tree and doc["version"] == "unreleased")
+       doc["variant"] == tree and doc["version"] == bm.VERSION)
     listed = subprocess.run(["git", "-c", "core.quotePath=false", "ls-files", "-z", "--", tree], cwd=ROOT,
                             capture_output=True, check=True).stdout.split(b"\0")
     listed = sorted(p.decode("utf-8")[len(tree) + 1:] for p in listed if p)

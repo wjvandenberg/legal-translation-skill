@@ -370,9 +370,9 @@ REQUIRED = [
     ("A21", "skill-docs/10-repack-and-validate.md",
      "apply cannot rebuild (extraction names it under RUBY ANNOTATION) — rule 5b always, the"),
     ("D1", "skill-docs/10-repack-and-validate.md",
-     "name. **Six shapes are COUNTED and never block:** `tab-position`, `empty-run`,"),
+     "name. **Eight shapes are COUNTED and never block:** `tab-position`, `empty-run`,"),
     ("D3", "skill-docs/10-repack-and-validate.md",
-     "`cantsplit-table` and `short-tail`, devices only a rendered page can judge, and"),
+     "`cantsplit-table`, `keep-chain` (paragraphs kept together, which move whole), `tab-column`"),
     ("D5", "skill-docs/10-repack-and-validate.md",
      "them after the write as PAGES TO LOOK AT — copy that block into the delivery notes, item"),
     ("D2", "skill-docs/10-repack-and-validate.md",
@@ -384,9 +384,10 @@ REQUIRED = [
      'print(f"  Kept names: {kept_name_hits} hit(s) inside a name the lexicon keeps in the source "'),
 
     # ---- PHASE 3, SUB-STEP 3.26 (2026-12-15) - the instructions fifteen Cowork runs tripped on -----------------
-    ("F49", "skill-docs/01-setup-and-extract.md", "the user chose a folder for this work — by whatever route you reach it"),
-    ("F49", "skill-docs/01-setup-and-extract.md", "A temporary folder of the chat's own is not a folder the user chose"),
-    ("F49", "skill-docs/10-repack-and-validate.md", "workspace-folder flag, a folder the user chose)"),
+    # F49's three needles stood here until phase 4's step 1 replaced the sentences they held: the step now tests what
+    # the session can do (F59), tests/test_start_check.py owns it, and these two keep the route F49 was found on.
+    ("F59", "skill-docs/01-setup-and-extract.md", "**Test each one; never infer it** from the app's name"),
+    ("F59", "skill-docs/01-setup-and-extract.md", "or a\nfolder the user chose, in which you have just written a small file"),
     ("Y5", "skill-docs/01-setup-and-extract.md", "Work in the session's own workspace; deliver to the user's folder."),
     ("Y5", "skill-docs/01-setup-and-extract.md", "that is a step not run, never a step to skip"),
     ("F52", "skill-docs/08-aux-and-quality.md", "no attempts first: the loop above is for a real issue, and here each attempt would"),

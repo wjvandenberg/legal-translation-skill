@@ -1,24 +1,54 @@
-> **Pre-flight.** You should be entering this step having completed the previous step. **SKILL.md governs every step's discipline; if you have not read SKILL.md in full this session, STOP and `Read('SKILL.md')` before continuing.** Hard Rules from SKILL.md apply to this step too. **In Chat mode (no workspace folder, no auto-managed todo list) the same discipline applies — do not skim this step doc, do not bundle batches, do not skip the per-step Internal compliance check at the bottom.** **If this turn began from a compacted transcript, the compaction summary does NOT count as having read this step doc — `Read()` it now in full before any tool call.**
+> **Pre-flight.** You should be entering this step having completed the previous step. **SKILL.md governs every step's discipline; if you have not read SKILL.md in full this session, STOP and `Read('SKILL.md')` before continuing.** Hard Rules from SKILL.md apply to this step too. **The same discipline applies in every session, with a task list or without one — do not skim this step doc, do not bundle batches, do not skip the per-step Internal compliance check at the bottom.** **If this turn began from a compacted transcript, the compaction summary does NOT count as having read this step doc — `Read()` it now in full before any tool call.**
 
 ### Step 1: Set up and unpack
 
 *[Internal compliance check — do not echo or paraphrase to the user. Re-read every rule in this step before executing. Do not deviate from any line of the skill. Do not bundle work, skip checks, or "interpret for efficiency" — every prior deviation has produced output below the quality the skill is designed to deliver. The skill's hard gates block deviations anyway; complying upfront is always faster than running into a gate and re-authoring paragraphs.json.]*
 
-#### Step 1a — Chat-mode user warning (rev41) — MANDATORY
+#### Step 1a — Test what this session can do — MANDATORY
 
-**Detect your host environment** before doing anything else:
-- **Cowork mode** if any of these hold: your `<application_details>` system block names "Cowork mode"; an `mcp__cowork__*` MCP tool is available (e.g. `mcp__cowork__create_artifact`, `mcp__cowork__request_cowork_directory`); `<env>` reports a selected workspace folder; or the user chose a folder for this work — by whatever route you reach it, a bridge tool and a cloud folder included — and your files persist between steps.
-- **Chat mode** if none of the above hold. A temporary folder of the chat's own is not a folder the user chose.
+The skill needs three things of a session, wherever it runs — on the user's computer, in the cloud, started from a
+phone. **Test each one; never infer it** from the app's name, from a list of tools or from an earlier session. Do it
+before anything else in this step, in the workspace where Step 1b will run the scripts.
 
-**If you are in Chat mode, post the following warning to the user verbatim before any tool call.** Adjust `this document` / `these N documents` based on how many documents the user has presented for translation in this session (1 → "this document"; ≥2 → "these N documents", e.g. "these 3 documents"):
+**1. A shell that runs the scripts.**
 
-> Please be aware that you are now using Claude Chat to translate this document. The risk of me deviating and drifting from the skill is higher in Chat and might impact the quality of the translation. I recommend to always use Cowork when translating documents using the legal-translation skill.
+```bash
+mkdir -p <workdir>
+python <skill-path>/scripts/extract_paragraphs.py --help
+echo "<a word you choose now>" > <workdir>/session_check.txt
+```
 
-(Plural form when ≥2 documents in scope: replace `to translate this document` with `to translate these N documents`. Keep everything else verbatim.)
+It passes when the script prints its `install verified` line and its usage. A `FILE INTEGRITY CHECK FAILED` banner is
+a cut install, not a missing shell: re-install, as Step 1b says. If it stops on a missing Python package, install the
+package and run it again.
 
-Post the warning **once per session**, not once per document. After posting, proceed with Step 1. At Step 11a (diligence audit) pass `--mode chat` so the audit can append a Cowork recommendation to its report if drift is detected.
+**2. A working folder that persists.** In a SEPARATE command, once the first has returned, read the word back:
 
-**If you are in Cowork mode** (or `mcp__cowork__*` tools are present), **do NOT post any message about Step 1a, the warning, or the Chat/Cowork detection.** Do not announce that you are skipping the warning. Do not mention that you detected Cowork. Do not say "I'm in Cowork mode, so I'll skip the Chat-mode warning." Simply proceed silently to Step 1b — the user does not need to know this check happened. Step 1a is a no-op in Cowork; treat the entire subsection as if it doesn't exist when narrating progress to the user.
+```bash
+cat <workdir>/session_check.txt && rm <workdir>/session_check.txt
+```
+
+It passes when your word comes back. If it does not, try once more in another folder the session offers.
+
+**3. A way to hand over the finished `.docx`.** Either one counts fully: a tool that sends the user a file or offers it
+for download, loaded and ready to call — a session with no computer folder attached passes on that tool alone — or a
+folder the user chose, in which you have just written a small file, read it back and deleted it.
+
+**All three pass: tell the user so in this one line, and go on:** **"Session check passed: the scripts run, the working
+folder keeps its files, and I can hand you the finished Word document."** At Step 11a pass `--mode workspace`.
+
+**One missing: STOP.** Make no other tool call for the translation. Post this to the user, keeping in the brackets only
+what is missing, and end there:
+
+> I cannot translate this document in this session: it has no [way to run the skill's scripts / working folder that keeps files between steps / way to hand you the finished Word document]. The skill's checks run on real files, so a translation typed into the conversation would skip every one of them. Please start a session in which Claude can run code and create files, with a folder connected if you have one, and ask me again there.
+
+**Never translate in the chat instead: not a part, not a sample, not "for now".** **And never decide this silently,
+either way:** the user reads the one line or the stop, every time. Test once per session, not once per document — and
+again if the workspace restarts, because its files may be gone.
+
+**Where the session has a task-list tool, make the list now, the eleven steps, one entry each,** and close an entry
+only when that step's Internal compliance check is confirmed. Where it has none, every step and every check binds just
+the same.
 
 #### Step 1b — Set up workdir and convert source
 
@@ -231,6 +261,8 @@ source text to its English. Write those at Step 8, and keep both.
 
 Confirm each item once the step it names has run, one naming no step at the first step's close:
 
+- [ ] **Step 1a:** you tested all three — shell, persisting folder, hand-over — and told the user in the one
+      line; or one was missing, and you stopped with its message and translated nothing
 - [ ] **Step 1b — N/A for a `.docx` source:** you converted the `.doc` with soffice, NOT pandoc, and ran
       `clean_conversion_artifacts.py` first with no flag, read its verdict, and ran it with `--clean` only
       on conversion noise — on a redline you skipped it

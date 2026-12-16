@@ -4,6 +4,10 @@ Runs at the end of the pipeline and produces a single PASS/WARN/FAIL summary
 across the 11 skill steps. Catches *skipped-step* failure modes that the
 earlier auto-invoked gates do not surface as a single end-of-pipeline report:
 
+  - Step 1a       the session was declared able to do the work (--mode
+                  workspace) PASS; nothing declared WARN; --mode chat, a
+                  session lacking a shell, a folder that persists or a way
+                  to hand over the file, FAIL
   - Step 1c       the source language was declared (source_language.json
                   beside paragraphs.json): supported PASS, and English with
                   the variant-conversion mode recorded PASS; declared but not
@@ -52,16 +56,13 @@ Options:
                      is skipped (reported as N/A).
   --variant {uk,us}  Target English variant for the internal quality_check
                      re-run. Default us.
-  --mode {chat,cowork,unknown}
-                     Host-environment hint. When --mode chat AND the overall
-                     verdict is FAIL or WARN, the report appends a
-                     "consider Cowork next time" recommendation. Default
-                     unknown — the recommendation is only ever appended when
-                     the operator explicitly declares Chat mode. Detect Chat
-                     by inspecting the host environment: in Cowork the
-                     `<application_details>` system block names "Cowork mode"
-                     and `mcp__cowork__*` MCP tools are present; in Chat
-                     neither is present.
+  --mode {workspace,chat}
+                     What Step 1a's three tests found. workspace: the scripts
+                     run, the working folder persists, the file can be handed
+                     over. chat: one of the three is missing, which FAILS, as
+                     the skill does not translate in such a session. Left out,
+                     the audit WARNS that Step 1a was never declared. This
+                     script cannot test a session; it records the finding.
   --strict           Treat WARN as FAIL (no recoverable warnings allowed).
   --report-only      Produce the report but always exit 0 (for end-of-run
                      summary even if some categories warn).
@@ -157,10 +158,8 @@ class Report:
                 max_sev = sev
         return max_sev
 
-    def render(self, mode='unknown'):
-        """Render the report. When `mode='chat'` AND overall verdict is
-        FAIL or WARN, a Cowork recommendation block is appended.
-        """
+    def render(self):
+        """Render the report."""
         lines = []
         lines.append('=' * 70)
         lines.append('STEP 11 — DILIGENCE CHECK')
@@ -193,34 +192,27 @@ class Report:
         else:
             lines.append('  ACTION:  All checks passed. Deliver with confidence.')
         lines.append('=' * 70)
-        # Rev41: Cowork recommendation when Chat mode drifted.
-        if mode == 'chat' and ov in (FAIL, WARN):
-            lines.append('')
-            lines.append('=' * 70)
-            lines.append('  RECOMMENDATION FOR NEXT TRANSLATION')
-            lines.append('=' * 70)
-            lines.append(
-                '  This Chat-mode translation drifted from the skill — at')
-            lines.append(
-                '  least one diligence check did not pass. For your next')
-            lines.append(
-                '  translation we recommend using **Cowork mode**: the')
-            lines.append(
-                '  workspace folder, persistent paragraphs.json, auto-')
-            lines.append(
-                '  managed todo list, and per-step checkpointing materially')
-            lines.append(
-                '  reduce drift risk. The same legal-translation skill')
-            lines.append(
-                '  bundle works in both modes; only the host environment')
-            lines.append(
-                '  differs.')
-            lines.append('=' * 70)
         return '\n'.join(lines)
 
 
 # ---------------------------------------------------------------------------
 # Step-specific check functions
+
+def check_step_1a(report, mode):
+    """Step 1a: the session was tested and can do the work. Phase 4: the step tests three capabilities and the
+    finding is declared here, so that a run whose operator decided it silently does not end on a clean report."""
+    label = 'Step 1a: the session can do the work'
+    if mode == 'workspace':
+        report.add(label, PASS, 'declared: the scripts run, the working folder persists, the file can be handed over')
+    elif mode == 'chat':
+        report.add(label, FAIL, 'declared --mode chat: a shell, a persisting folder or a way to hand over the file is '
+                                'missing',
+                   'This skill does not translate in such a session: do not deliver.\nStop with the message of '
+                   'Step 1a and start again where all three are there.')
+    else:
+        report.add(label, WARN, 'not declared: nobody said whether the three tests of Step 1a passed',
+                   'Run them (skill-docs/01-setup-and-extract.md), then re-run this audit with --mode workspace.')
+
 
 def check_step_1c(report, workdir):
     """Step 1c: the source language was declared. Branch 12 slice 12b (Wouter, 2026-10-09 and
@@ -271,14 +263,20 @@ def check_step_4_4b(report, workdir):
     # idx - which is the population validate_translations records in
     # `validated_indices`. Counting only paragraphs whose string changed left
     # every paragraph correctly kept as the source unaudited: D07 read "all 11
-    # validated" where 52 were declared.
-    declared = [p for p in paras
-                if isinstance(p, dict)
-                and (p.get('text') or '').strip()
-                and (p.get('en') or '').strip()
-                and p.get('idx') is not None]
-    kept = [p for p in declared
-            if (p.get('en') or '').strip() == (p.get('text') or '').strip()]
+    # validated" where 52 were declared. C32: a paragraph whose whole text is a
+    # tracked deletion is declared by the English of its deleted text.
+    def said(p):
+        """(source, English) of one paragraph, as validate_translations reads them."""
+        text, deleted = (p.get('text') or '').strip(), (p.get('deleted_text') or '').strip()
+        if text or not deleted:
+            return text, (p.get('en') or '').strip()
+        segs = [s for s in p.get('en_segments') or [] if isinstance(s, dict)]
+        kind = 'del' if any(s.get('type') == 'del' for s in segs) else 'ins_then_del'
+        return deleted, ((p.get('en_deleted') or '').strip()
+                         or ''.join(s.get('en') or '' for s in segs if s.get('type') == kind).strip())
+
+    declared = [p for p in paras if isinstance(p, dict) and all(said(p)) and p.get('idx') is not None]
+    kept = [p for p in declared if said(p)[0] == said(p)[1]]
     translated_idx = sorted(p['idx'] for p in declared)
     n_translated = len(translated_idx)
     n_kept = len(kept)
@@ -300,7 +298,13 @@ def check_step_4_4b(report, workdir):
         return
 
     validated = set(state.get('validated_indices', []))
-    history = state.get('history', [])
+    # A RESET IS RECORDED, NOT A BATCH (register C31): named below, and no part of the batch count.
+    resets = [h for h in state.get('history', []) if h.get('reset')]
+    history = [h for h in state.get('history', []) if not h.get('reset')]
+    if resets:
+        report.add(label, WARN, f'{len(resets)} reset(s) of the validation record',
+                   f"last at {resets[-1].get('timestamp', '?')}: every paragraph validated before it was "
+                   'to be validated again; confirm the reset was intended')
 
     missing_idx = [i for i in translated_idx if i not in validated]
     if missing_idx:
@@ -586,11 +590,10 @@ def main(argv=None):
     ap.add_argument('--variant', choices=('uk', 'us'), default='us',
                     help='target English variant for the quality_check re-run '
                          '(default: us; pass uk only if Step 6 used --variant uk)')
-    ap.add_argument('--mode', choices=('chat', 'cowork', 'unknown'),
-                    default='unknown',
-                    help='host-environment hint; when "chat" AND verdict is '
-                         'FAIL/WARN, append a "consider Cowork next time" '
-                         'recommendation to the report (default: unknown)')
+    ap.add_argument('--mode', choices=('workspace', 'chat'), default=None,
+                    help='what the three tests of Step 1a found: workspace '
+                         '(all passed) or chat (one is missing, a FAIL); '
+                         'left out, the audit warns')
     ap.add_argument('--strict', action='store_true',
                     help='treat WARN as FAIL')
     ap.add_argument('--report-only', action='store_true',
@@ -603,6 +606,7 @@ def main(argv=None):
         return 2
 
     report = Report()
+    check_step_1a(report, args.mode)
     check_step_1c(report, workdir)
     check_step_4_4b(report, workdir)
     check_step_5(report, workdir)
@@ -610,7 +614,7 @@ def main(argv=None):
     check_step_9(report, workdir, args.variant, args.orig_docx)
     check_step_10_11(report, workdir, args.docx)
 
-    print(report.render(mode=args.mode))
+    print(report.render())
 
     if args.report_only:
         return 0

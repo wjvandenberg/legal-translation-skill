@@ -154,11 +154,28 @@ print(f"  {'PASS' if caught else 'FAIL'}  a missing pattern list is CANNOT CERTI
 # ---------------------------------------------------------------------------
 empty = ROOT / "temp" / "_gate_empty_repo"
 empty.mkdir(parents=True, exist_ok=True)
-out, rc = gate({"LT_REPO_DIR": str(empty)})
+# SINCE 2026-12-16 THE GATE NAMES THE CHECKOUT ITSELF, so LT_REPO_DIR from outside no longer reaches its scanners - a hole
+# closed, and this plant with it. So each private scanner is run through a stand-in that points the REAL one at the
+# empty folder; the lists are named outright and nothing private is copied.
+stand_in = ROOT / "temp" / "_gate_stand_in" / "tools"
+stand_in.mkdir(parents=True, exist_ok=True)
+for real in (PRIV / "tools" / n for n in ("corpus_descriptor_scan.py", "confidentiality_review.py")):
+    (stand_in / real.name).write_text(
+        "import os, runpy, sys\n"
+        f"os.environ['LT_REPO_DIR'] = {str(empty)!r}\n"
+        f"sys.path.insert(0, {str(real.parent)!r})\n"
+        f"runpy.run_path({str(real)!r}, run_name='__main__')\n", encoding="utf-8")
+out, rc = gate({"LT_PRIVATE_DIR": str(stand_in.parent),
+                "LEAKAGE_LIST_PATH": os.environ.get("LEAKAGE_LIST_PATH") or str(PRIV / "leakage-names.txt"),
+                "CORPUS_DESCRIPTORS_FILE": os.environ.get("CORPUS_DESCRIPTORS_FILE")
+                or str(PRIV / "corpus-descriptors.txt")})
 caught = rc == 2 and "nothing opened" in out.lower()
+if not caught:
+    said(out)
 results.append(("a control that reads no files is VOID, not clean", caught, rc, 2))
 print(f"  {'PASS' if caught else 'FAIL'}  a control that reads no files is VOID, not clean")
 shutil.rmtree(empty, ignore_errors=True)
+shutil.rmtree(stand_in.parent, ignore_errors=True)
 
 # ---------------------------------------------------------------------------
 # 5. A committed script holds a real string — the rule that decides `tools/`.

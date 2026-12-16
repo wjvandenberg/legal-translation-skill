@@ -109,6 +109,7 @@ SWEPT = {
          "its 'branch 2' names the register's July order, which no step number now means: a record whole"),
     ],
     "PLAN-3-cowork-test.md": [],
+    "PLAN-4-publish.md": [],
     "archive/PLAN-3-opus5-migration.md": [
         ("range", ("# PLAN-3-opus5-migration.md ", None), "SUPERSEDED 2026-10-13 by its own header: a record whole"),
     ],

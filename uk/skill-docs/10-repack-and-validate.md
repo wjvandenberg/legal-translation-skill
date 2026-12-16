@@ -1,4 +1,4 @@
-> **Pre-flight.** You should be entering this step having completed the previous step. **SKILL.md governs every step's discipline; if you have not read SKILL.md in full this session, STOP and `Read('SKILL.md')` before continuing.** Hard Rules from SKILL.md apply to this step too. **In Chat mode (no workspace folder, no auto-managed todo list) the same discipline applies — do not skim this step doc, do not bundle batches, do not skip the per-step Internal compliance check at the bottom.** **If this turn began from a compacted transcript, the compaction summary does NOT count as having read this step doc — `Read()` it now in full before any tool call.**
+> **Pre-flight.** You should be entering this step having completed the previous step. **SKILL.md governs every step's discipline; if you have not read SKILL.md in full this session, STOP and `Read('SKILL.md')` before continuing.** Hard Rules from SKILL.md apply to this step too. **The same discipline applies in every session, with a task list or without one — do not skim this step doc, do not bundle batches, do not skip the per-step Internal compliance check at the bottom.** **If this turn began from a compacted transcript, the compaction summary does NOT count as having read this step doc — `Read()` it now in full before any tool call.**
 
 ### Pre-repack lexicon compliance + lost-content validation — auto-runs in Step 10
 
@@ -223,8 +223,10 @@ The script also automatically:
   apply cannot rebuild (extraction names it under RUBY ANNOTATION) — rule 5b always, the
   reader told the reading now sits beside its base; a loss no paragraph accounts for is
   named with `"part": "document"`. These three are the only `layout` shapes an entry may
-  name. **Six shapes are COUNTED and never block:** `tab-position`, `empty-run`,
-  `cantsplit-table` and `short-tail`, devices only a rendered page can judge, and
+  name. **Eight shapes are COUNTED and never block:** `tab-position`, `empty-run`,
+  `cantsplit-table`, `keep-chain` (paragraphs kept together, which move whole), `tab-column`
+  (a label wider or narrower past a tab stop, so its value can stand in another column)
+  and `short-tail`, devices only a rendered page can judge, and
   `comment-range` and `link`, a comment or a link that lost its words: name its `source_run` in Step 4 and re-run from Step 5,
   once; disclose it only if that fails, saying what you tried. Repack prints
   them after the write as PAGES TO LOOK AT — copy that block into the delivery notes, item
@@ -253,12 +255,13 @@ python <skill-path>/scripts/verify_diligence.py <workdir> \
     --orig-docx <original_source>.docx \
     --docx <workdir>/final.docx \
     --variant uk \
-    --mode chat   # OR --mode cowork; OMIT if you are unsure
+    --mode workspace
 ```
 
-**Pass `--mode chat`** if you are operating in Chat (see Step 1a detection signals: `<application_details>` block, presence of `mcp__cowork__*` MCP tools, `<env>` workspace-folder flag, a folder the user chose). If `--mode chat` is passed AND the overall verdict is FAIL or WARN, the diligence report will append a Cowork-mode recommendation pointing the user toward the lower-drift environment for their next translation. Pass `--mode cowork` if you are in Cowork; omit the flag (default `unknown`) only if you genuinely cannot tell. Detection is mechanical, not heuristic — there is almost always a clear answer.
+**Pass `--mode workspace`: it declares that Step 1a's three tests passed.** Leave it out and the audit warns that nobody said so — go back and run them. `--mode chat` declares a session that lacks one of the three, and it is a FAIL: the skill stops there at Step 1a, so do not deliver what such a run made. The script cannot test this for you; pass what Step 1a found, never a guess.
 
 The script audits:
+- **Step 1a** — the session was declared able to do the work: PASS on `--mode workspace`, WARN when nothing was declared, FAIL on `--mode chat`.
 - **Step 1c** — `source_language.json` declares the source language: PASS when it is one this skill supports, WARN when it is not (no script could look for text left in it, so read the output yourself), FAIL when it is missing or unreadable (every language-dependent check then ran on a guess).
 - **Step 4 + 4b** — `paragraphs.json` exists, `.validate-state.json` shows every translated paragraph was validated, no batch exceeded the 35-paragraph cap (or set `accept_large_batch`).
 - **Step 5** — `final/word/document.xml` exists and is non-trivially sized (apply ran).

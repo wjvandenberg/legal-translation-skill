@@ -13,11 +13,14 @@ mandates ≤35 paragraphs per batch with this script run between
 batches; bulk translation of more than 35 paragraphs in one go has
 been the recurring "operator deviates from skill when task feels
 laborious" failure mode. The state file ``<workdir>/.validate-state.json``
-tracks which paragraphs have already been validated; on each
-invocation, only paragraphs newly translated since the last
-validation are checked against the per-batch cap. To override (e.g.,
-bulk re-validation after a regex fix that touches all paragraphs),
-pass ``--accept-large-batch``.
+tracks which paragraphs have already been validated, and a hash of the
+English each was validated with; on each invocation, the paragraphs newly
+translated, or rewritten, since the last validation are checked against the
+per-batch cap. To override (e.g., bulk re-validation after a regex fix that
+touches all paragraphs), pass ``--accept-large-batch``. A notes file other
+than paragraphs.json (a footnotes capture) keeps its own count in the same
+state file. ``--reset`` empties the count and records that it did. A
+tracked deletion's English is checked against ``deleted_text``.
 
 And it refuses a Step 3b scaffold placeholder (``<<TRANSLATE: …>>``) still
 in any paragraph's ``en``, or in an ``en_segments`` entry of a paragraph that
@@ -36,18 +39,20 @@ carries none and is never warned.
 
 Usage:
     python validate_translations.py <paragraphs.json> [--accept-large-batch]
+    python validate_translations.py <paragraphs.json> --reset
 
 Exit codes:
     0 — PASS (all ratios acceptable)
     1 — WARN (some paragraphs flagged but none critical)
-    2 — BLOCK (critically short translations, per-batch cap exceeded, OR a
-        scaffold placeholder left in place)
+    2 — BLOCK (critically short translations, per-batch cap exceeded, a
+        scaffold placeholder left in place, OR an unreadable state file)
 """
 import os
 import re
 import sys
 import json
 import datetime
+import hashlib
 import unicodedata
 
 def _check_self_integrity():
@@ -532,21 +537,88 @@ def _state_path(json_path):
     return os.path.join(os.path.dirname(os.path.abspath(json_path)),
                         '.validate-state.json')
 
+BODY = 'paragraphs.json'
+
+
 def _load_state(json_path):
-    """Load the per-workdir validation state. Returns the default
-    structure if absent."""
+    """(whole state, this notes file's part of it). paragraphs.json's part is the top level, which
+    skill Step 11a audits; any other notes file's is its own entry under "other_files" - every one
+    of them numbers from 0, so one shared list let a footnotes run mark body paragraphs as validated
+    (register C34). A state that cannot be read raises ValueError: read as empty, it forgave every
+    batch already validated, in silence (register C24)."""
     sp = _state_path(json_path)
-    if not os.path.isfile(sp):
-        return {'validated_indices': [], 'history': []}
+    state = {}
+    if os.path.isfile(sp):
+        try:
+            with open(sp, 'r', encoding='utf-8') as f:
+                state = json.load(f)
+        except OSError as e:
+            raise ValueError(str(e))
+        if not isinstance(state, dict):
+            raise ValueError('not a JSON object')
+    name = os.path.basename(json_path)
+    part = state if name.lower() == BODY else state.setdefault('other_files', {}).setdefault(name, {})
+    for s in (state, part):
+        s.setdefault('validated_indices', [])
+        s.setdefault('history', [])
+    part.setdefault('en_hashes', {})
+    return state, part
+
+
+def _struck(p):
+    """(source, English) of a paragraph's struck-through text. The source is `deleted_text`, or its `del`
+    segments where it has any: `deleted_text` also holds text inserted and then deleted, whose English
+    stands in a segment of its own. The English is `en_deleted`, or else the same segments' `en`."""
+    segs, parts = ([s for s in (x if isinstance(x, list) else []) if isinstance(s, dict)]
+                   for x in (p.get('en_segments'), p.get('tc_segments')))
+    kind = 'del' if any(s.get('type') == 'del' for s in segs + parts) else 'ins_then_del'
+    source = ''.join(s.get('text') or '' for s in parts if s.get('type') == 'del').strip()
+    english = ''.join(s.get('en') or '' for s in segs if s.get('type') == kind).strip()
+    return source or (p.get('deleted_text') or '').strip(), (p.get('en_deleted') or '').strip() or english
+
+
+def _has_english(p):
+    """Whether a paragraph with source text is translated: `en`, or, where its whole text is a tracked
+    deletion, the English of the deleted text (register C32)."""
+    if (p.get('text') or '').strip():
+        return bool((p.get('en') or '').strip())
+    return all(_struck(p))
+
+
+def _english_hash(p):
+    """A hash of every English text apply can deliver for this paragraph: validated, then rewritten, it
+    no longer matches (register C31)."""
+    segs = p.get('en_segments')
+    texts = [p.get('en') or '', p.get('en_deleted') or ''] + [
+        s.get('en') or '' for s in (segs if isinstance(segs, list) else []) if isinstance(s, dict)]
+    return hashlib.sha256(json.dumps(texts, ensure_ascii=False).encode('utf-8', 'surrogatepass')).hexdigest()[:16]
+
+
+def _now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def reset(json_path):
+    """Empty this notes file's count and keep its history, the reset recorded in it: skill Step 11a names it."""
+    entry = {'timestamp': _now(), 'reset': True}
     try:
-        with open(sp, 'r', encoding='utf-8') as f:
-            state = json.load(f)
-        # Migrate legacy / partial states.
-        state.setdefault('validated_indices', [])
-        state.setdefault('history', [])
-        return state
-    except (OSError, ValueError):
-        return {'validated_indices': [], 'history': []}
+        state, part = _load_state(json_path)
+        entry['cleared'] = len(part['validated_indices'])
+    except ValueError as e:
+        # The damaged file holds every notes file's part, so all of them start again.
+        state = {'validated_indices': [], 'history': []}
+        entry['cleared'] = f'the state file could not be read: {e}'
+        part = state
+        if os.path.basename(json_path).lower() != BODY:
+            state['history'].append(dict(entry))
+            part = state['other_files'] = {os.path.basename(json_path): {'history': []}}
+            part = part[os.path.basename(json_path)]
+    part['validated_indices'], part['en_hashes'] = [], {}
+    part['history'].append(entry)
+    _save_state(json_path, state)
+    print(f"[validate_translations] RESET recorded in .validate-state.json ({entry['cleared']} cleared). Every\n"
+          f"translated paragraph now counts as new: validate them again, {BATCH_CAP} at a time.")
+    return 0
 
 def _save_state(json_path, state):
     sp = _state_path(json_path)
@@ -561,20 +633,39 @@ def validate(json_path, accept_large_batch=False, final_pass=False):
 
     # Per-batch cap enforcement. Compare the current set of translated
     # paragraphs against the state file's record of paragraphs already
-    # validated. Anything new in this invocation is "this batch".
-    state = _load_state(json_path)
-    already_validated = set(state.get('validated_indices', []))
-    newly_translated = []
+    # validated. Anything new, or rewritten since, is "this batch".
+    try:
+        state, part = _load_state(json_path)
+    except ValueError as e:
+        print(
+            "\n" + "=" * 60 + "\n"
+            f"[validate_translations] SKILL GATE FIRED — INTENTIONAL BLOCK,\n"
+            f"NOT A SCRIPT ERROR. The script is working as designed.\n"
+            + "=" * 60 + "\n"
+            f"[validate_translations] BLOCK — .validate-state.json cannot be read:\n"
+            f"{e}\n"
+            f"\n"
+            f"It is the record of which paragraphs were validated. Run this script\n"
+            f"once with --reset, which starts the record again and says so in it,\n"
+            f"then validate every translated paragraph, at most {BATCH_CAP} at a time.\n"
+            + "=" * 60 + "\n",
+            file=sys.stderr,
+        )
+        return 2
+    already_validated = set(part['validated_indices'])
+    hashes = part['en_hashes']
+    never_validated, rewritten, current = [], [], {}
     for p in paras:
-        if not (p.get('text') or '').strip():
-            continue
-        if not (p.get('en') or '').strip():
-            continue
         idx = p.get('idx')
-        if idx is None:
+        if idx is None or not _has_english(p):
             continue
+        current[idx] = _english_hash(p)
         if idx not in already_validated:
-            newly_translated.append(idx)
+            never_validated.append(idx)
+        # An index a state from before the hashes holds has none: it is taken as it stands.
+        elif hashes.get(str(idx), current[idx]) != current[idx]:
+            rewritten.append(idx)
+    newly_translated = never_validated + rewritten
 
     if len(newly_translated) > BATCH_CAP and not accept_large_batch:
         print(
@@ -585,7 +676,8 @@ def validate(json_path, accept_large_batch=False, final_pass=False):
             f"[validate_translations] BLOCK — per-batch cap exceeded.\n"
             f"\n"
             f"{len(newly_translated)} paragraphs translated since the\n"
-            f"last validation; the skill's hard cap is {BATCH_CAP} per\n"
+            f"last validation ({len(rewritten)} of them rewritten after it);\n"
+            f"the skill's hard cap is {BATCH_CAP} per\n"
             f"batch. It counts paragraphs with text whose `en` is new; an\n"
             f"empty entry does not count.\n"
             f"\n"
@@ -669,11 +761,36 @@ def validate(json_path, accept_large_batch=False, final_pass=False):
     total = 0
     translated = 0
 
+    def check_ratio(p, source, english, what=''):
+        """The length ratio of one English text against its source, filed as a block, a warning or neither."""
+        if len(source) < MIN_IT_LENGTH or not ratio_applies:
+            return
+        ratio = len(english) / len(source)
+        if ratio < warn_at:
+            (blocks if ratio < block_at else warnings).append({
+                'idx': f"{p.get('idx', '?')}{what}",
+                'ratio': ratio,
+                'it_len': len(source),
+                'en_len': len(english),
+                'it_preview': source[:100],
+                'en_preview': english[:100],
+            })
+
     for p in paras:
         it_text = (p.get('text') or '').strip()
         en_text = (p.get('en') or '').strip()
 
+        # C32: struck-through text has an English of its own, and a paragraph that is all deletion has no other.
+        it_deleted, en_deleted = _struck(p)
+        if it_deleted and en_deleted and en_deleted != it_deleted:
+            check_ratio(p, it_deleted, en_deleted, ' (deleted text)')
         if not it_text:
+            if it_deleted:
+                total += 1
+                if en_deleted:
+                    translated += 1
+                else:
+                    missing.append(p.get('idx', '?'))
             continue
 
         total += 1
@@ -713,32 +830,7 @@ def validate(json_path, accept_large_batch=False, final_pass=False):
                 'en_preview': en_text[:120],
             })
 
-        it_len = len(it_text)
-        en_len = len(en_text)
-
-        if it_len < MIN_IT_LENGTH or not ratio_applies:
-            continue
-
-        ratio = en_len / it_len
-
-        if ratio < block_at:
-            blocks.append({
-                'idx': p.get('idx', '?'),
-                'ratio': ratio,
-                'it_len': it_len,
-                'en_len': en_len,
-                'it_preview': it_text[:100],
-                'en_preview': en_text[:100],
-            })
-        elif ratio < warn_at:
-            warnings.append({
-                'idx': p.get('idx', '?'),
-                'ratio': ratio,
-                'it_len': it_len,
-                'en_len': en_len,
-                'it_preview': it_text[:100],
-                'en_preview': en_text[:100],
-            })
+        check_ratio(p, it_text, en_text)
 
     # Report
     print(f"\nTranslation Validation: {json_path}")
@@ -832,15 +924,22 @@ def validate(json_path, accept_large_batch=False, final_pass=False):
     # only the Step 11a audit counted coverage, after the document was called ready. The state
     # is left unwritten: the repair is the per-batch run itself, not a second try at this one.
     if final_pass and newly_translated:
-        shown = ', '.join(str(i) for i in newly_translated[:20])
-        more = f' (+{len(newly_translated) - 20} more)' if len(newly_translated) > 20 else ''
+        def named(indices):
+            more = f' (+{len(indices) - 20} more)' if len(indices) > 20 else ''
+            return ', '.join(str(i) for i in indices[:20]) + more
+        why = ''
+        if never_validated:
+            why += (f"{len(never_validated)} translated paragraph(s)\n"
+                    f"were never validated at skill Step 4b: idx {named(never_validated)}\n")
+        if rewritten:
+            why += (f"the English of {len(rewritten)} paragraph(s)\n"
+                    f"has changed since it was validated: idx {named(rewritten)}\n")
         print(
             "\n" + "=" * 60 + "\n"
             f"[validate_translations] SKILL GATE FIRED — INTENTIONAL BLOCK,\n"
             f"NOT A SCRIPT ERROR. The script is working as designed.\n"
             + "=" * 60 + "\n"
-            f"[validate_translations] BLOCK — {len(newly_translated)} translated paragraph(s)\n"
-            f"were never validated at skill Step 4b: idx {shown}{more}\n"
+            f"[validate_translations] BLOCK — {why}"
             f"\n"
             f"Hard Rule 3: apply accepts only paragraphs a per-batch run has\n"
             f"validated. Run validate_translations.py on paragraphs.json as after\n"
@@ -854,17 +953,18 @@ def validate(json_path, accept_large_batch=False, final_pass=False):
     # validated. Append a history entry for audit (also lets the
     # ``apply`` step gate later check that no single batch exceeded
     # the cap, even if ``--accept-large-batch`` was used).
-    state['validated_indices'] = sorted(
-        set(state.get('validated_indices', [])) | set(newly_translated))
+    part['validated_indices'] = sorted(already_validated | set(newly_translated))
+    hashes.update((str(i), h) for i, h in current.items())
     history_entry = {
-        'timestamp': datetime.datetime.now(
-            datetime.timezone.utc).isoformat(),
+        'timestamp': _now(),
         'count': len(newly_translated),
         'indices': newly_translated,
     }
+    if rewritten:
+        history_entry['rewritten'] = rewritten
     if accept_large_batch and len(newly_translated) > BATCH_CAP:
         history_entry['accept_large_batch'] = True
-    state.setdefault('history', []).append(history_entry)
+    part['history'].append(history_entry)
     _save_state(json_path, state)
 
     if warnings:
@@ -889,7 +989,7 @@ def validate(json_path, accept_large_batch=False, final_pass=False):
         print(f"  PASS{unscaled}: All {translated} translations have acceptable character ratios.")
         if newly_translated:
             print(f"  Batch state updated: {len(newly_translated)} new indices "
-                  f"validated this call ({len(state['validated_indices'])} total).")
+                  f"validated this call ({len(part['validated_indices'])} total).")
         return 0
 
 if __name__ == '__main__':
@@ -913,7 +1013,12 @@ if __name__ == '__main__':
     parser.add_argument('--final-pass', action='store_true',
                         help=('How apply calls this at skill Step 5: refuse any translated '
                               'paragraph no per-batch run has validated.'))
+    parser.add_argument('--reset', action='store_true',
+                        help=('Empty the record of validated paragraphs for this notes file, keep its '
+                              'history and record the reset there. Validates nothing.'))
     args = parser.parse_args()
+    if args.reset:
+        sys.exit(reset(args.paragraphs_json))
     sys.exit(validate(args.paragraphs_json,
                       accept_large_batch=args.accept_large_batch,
                       final_pass=args.final_pass))

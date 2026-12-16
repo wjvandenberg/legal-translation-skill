@@ -190,6 +190,8 @@ ok("no file finds a sibling folder except through tools/sibling_dirs.py", not hi
 for name, found in hits.items():
     for line, shape in found:
         print(f"         {name}:{line}  {shape}")
+ok("the gate tells the private scanners WHICH checkout to read: from a worktree they would read the main one's files",
+   "env=dict(os.environ, LT_REPO_DIR=str(ROOT))" in (ROOT / "tools" / "precommit_gate.py").read_text(encoding="utf-8"))
 ok("the corpus folder is found by ONE function, sibling_dirs.corpus_dirs - no copy elsewhere",
    not copies, f"{len(copies)} cop(ies): {', '.join(copies)}")
 
