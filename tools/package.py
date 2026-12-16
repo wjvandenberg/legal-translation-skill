@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""THE PACKAGE - one .skill archive per variant, from the COMMITTED tree (PLAN-4-publish.md, step 2; the release
+"""THE PACKAGE - one zip per variant, to share and to install, from the COMMITTED tree (PLAN-4-publish.md, step 2; the release
 procedure is .claude/skills/publish-skill-archives/SKILL.md).
 
-A .skill file is a zip. What goes in is exactly what the tree's own manifest.json lists, plus the manifest - never the
+What goes in is exactly what the tree's own manifest.json lists, plus the manifest - never the
 folder on disk, where an ignored or a half-edited file can sit. README.md and LICENSE are not part of a skill: a tree
 that holds one, at its root, is packaged without it, and a manifest that lists one is refused, since the installed copy
 would then fail its own install check.
@@ -18,9 +18,12 @@ THE SAME COMMIT GIVES THE SAME BYTES: names sorted, one fixed date, one fixed sy
 thing outside its control is the zlib library that compresses; on another machine compare the contents, which the
 manifest fixes, and not the archive's own fingerprint.
 
-The top folder in the archive is the skill's `name` in SKILL.md, as the published archives have it.
+The top folder in the archive is the skill's `name` in SKILL.md, as the published archives have it. The file is named
+for the variant and the version, legal-translation-UK-2.0.zip for a release 2.0; the version is read from the manifest,
+which has it from VERSION in tools/build_manifest.py, the one place it is set. An `unreleased` package carries eight
+characters of its tree id as well, so that two test packages cannot be mistaken for each other.
 
-    uv run python tools/package.py                          both variants, into dist/ (git ignores *.skill)
+    uv run python tools/package.py                          both variants, into dist/ (ignored by git)
     uv run python tools/package.py --variant uk --out DIR
 
 exit 0 written, 1 refused, 2 VOID (git could not be read).
@@ -115,6 +118,12 @@ def skill_name(files):
     return m.group(1).decode("ascii")
 
 
+def file_name(tree, manifest):
+    """legal-translation-UK-2.0.zip; an unreleased package also carries its tree id."""
+    test = f"-{manifest['tree_id'][:8]}" if manifest["version"] == UNRELEASED else ""
+    return f"{manifest['skill']}-{tree.upper()}-{manifest['version']}{test}.zip"
+
+
 def archive(files, top):
     """The zip's bytes: the same files give the same bytes."""
     buf = io.BytesIO()
@@ -143,7 +152,7 @@ def check_archive(data, files, top):
 
 
 def main(argv):
-    ap = argparse.ArgumentParser(description="make one .skill archive per variant from the committed tree")
+    ap = argparse.ArgumentParser(description="make one zip per variant from the committed tree")
     ap.add_argument("--variant", choices=("uk", "us", "both"), default="both")
     ap.add_argument("--out", default=None, help="the folder to write into (default: dist/ in the repository)")
     ap.add_argument("--root", default=str(ROOT), help="the repository to read (the tests use a scratch one)")
@@ -157,7 +166,7 @@ def main(argv):
             top = skill_name(files)
             data = archive(files, top)
             n = check_archive(data, files, top)
-            ready.append((out / f"{top}-{manifest['version']}-{manifest['tree_id'][:8]}.skill", data, tree, n, manifest))
+            ready.append((out / file_name(tree, manifest), data, tree, n, manifest))
     except Refused as e:
         print(f"REFUSED - nothing written: {e}")
         return 1

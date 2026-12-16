@@ -554,8 +554,8 @@ evidence folder must be explicit about which files it expects.
 #### Publishing from the monorepo
 
 **MOVED TO `.claude/skills/publish-skill-archives/SKILL.md` ON 2026-08-24** (route 3). **The two
-release tools exist since 2026-12-16**: `tools/package.py` makes the archives from the commit, and `tools/publish.py`
-pushes nothing until a person types its phrase at a terminal.
+release tools exist since 2026-12-16**: `tools/package.py` makes the two zips from the commit, and `tools/publish.py`
+pushes only what a flag names — **run only after Wouter's explicit yes in chat that same day**, both pages named.
 
 **What stays, because it binds outside a release:** the deliverable is **two independent `.skill` archives of
 199 files each, no build step**, uploaded and installed separately; and **three public repos will exist**
@@ -582,12 +582,13 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-16, PHASE 3'S STEP 3 CLOSED
+### HANDOFF — 2026-12-16, STEP 3 CLOSED, PHASE 4'S ADDITIONS IN
 
 **PURPOSE: MET FOR STEP 3** — every failure the fifteen Cowork runs filed is repaired, or closed on Wouter's word (E19,
 D5), and the step's one full run is green on the tree of #269. Not yet shown: the repaired skill on real documents.
-**NEXT ACTION:** phase 4's additions as Wouter chose them, with their own tests; the two packages from `main`; then his
-three confirming runs, D01, D08 and D04, one with no computer folder connected, graded with v3.
+**NEXT ACTION:** the two packages from `main` (`tools/package.py`); then his three confirming runs, D01, D08 and D04, one
+with no computer folder connected, graded with v3. *(Three instruction documents a tree changed after the full run: one
+line to the user, the audit's report kept from them — tested directly.)*
 
 **LEARNED:** direct tests alone let a stale test stand for a day (`guide_escapes`); a full run needs the charger in and
 the screen set to stay on.

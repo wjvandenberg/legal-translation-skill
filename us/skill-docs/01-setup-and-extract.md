@@ -34,8 +34,9 @@ It passes when your word comes back. If it does not, try once more in another fo
 for download, loaded and ready to call — a session with no computer folder attached passes on that tool alone — or a
 folder the user chose, in which you have just written a small file, read it back and deleted it.
 
-**All three pass: tell the user so in this one line, and go on:** **"Session check passed: the scripts run, the working
-folder keeps its files, and I can hand you the finished Word document."** At Step 11a pass `--mode workspace`.
+**All three pass: go on, and tell the user nothing about the tests.** The user reads one line, `SKILL.md`'s own, posted
+now and not before: **"Understanding of skill discipline is confirmed, now initiating translation process."**
+At Step 11a pass `--mode workspace`.
 
 **One missing: STOP.** Make no other tool call for the translation. Post this to the user, keeping in the brackets only
 what is missing, and end there:
@@ -261,8 +262,8 @@ source text to its English. Write those at Step 8, and keep both.
 
 Confirm each item once the step it names has run, one naming no step at the first step's close:
 
-- [ ] **Step 1a:** you tested all three — shell, persisting folder, hand-over — and told the user in the one
-      line; or one was missing, and you stopped with its message and translated nothing
+- [ ] **Step 1a:** you tested all three — shell, persisting folder, hand-over — and only then posted the one
+      confirmation line; or one was missing, and you stopped with its message and translated nothing
 - [ ] **Step 1b — N/A for a `.docx` source:** you converted the `.doc` with soffice, NOT pandoc, and ran
       `clean_conversion_artifacts.py` first with no flag, read its verdict, and ran it with `--clean` only
       on conversion noise — on a redline you skipped it

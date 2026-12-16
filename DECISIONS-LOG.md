@@ -4234,3 +4234,19 @@ still says a pull request per sub-step and *covering suites*: not changed, Woute
 whole of skill Step 4's guide with its text of 2026-12-12 and had been red since sub-step 3.6 rewrote another part of it;
 it now judges the 13 worked examples, byte for byte, and lists the three lines sub-step 3.26 added. The house library's
 own test was lost to the load and passed alone.
+
+## 2026-12-16 (3), publishing: who pushes, what people install, the READMEs, what the user reads
+
+1. **THE LAST STEP OF A RELEASE IS DONE FOR HIM.** Asked by the question tool, about 10:55, with one typed command as the
+   recommended option, he chose *"Claude does it after my yes"*, and confirmed it in the integrator's own chat: *"yes, drop
+   the typed phrase"*. `tools/publish.py` no longer asks for a phrase at a terminal. **What stands in its place is a rule no
+   script can check:** it is run only after he has seen the difference and said an explicit yes in chat, that same day, to
+   that repository and that version; no earlier yes counts, and none passed on by another session. Every other refusal
+   stays. **This is not the OK to publish.**
+2. **What people install** *(relayed by the conductor, his words quoted)*: *"From two finished zips"*, under Releases on each
+   install repository's page. `tools/package.py` names them for the variant and the version.
+3. **The READMEs of the install repositories** *(relayed)*: *"Update only 1 and 2. any word file is accepted should stay
+   in."* — the sentences on Annex and on failed checks change; the one on accepted Word files stays; no extra sentences.
+   They are his: nothing in this repository's build touches them.
+4. **The user reads one line at the start of a run**, `SKILL.md`'s own, once the three tests have passed, and never the
+   final audit's report *(his additions of 2026-12-15, relayed)*.

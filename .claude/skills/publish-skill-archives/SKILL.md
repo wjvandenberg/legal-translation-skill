@@ -14,13 +14,14 @@ rather than charter text.** `CLAUDE.md` 6.4 keeps the standing facts and points 
 
 ## What the deliverable is, and what it is not
 
-**Two independent `.skill` archives of at most 199 files each, uploaded and installed separately.** The
+**Two independent zips of at most 199 files each, uploaded and installed separately.** The
 monorepo changes how the content is *edited*, not what ships: there is **no build step**, no assembly and
 no generator. **`uk/` IS the publishable tree** — what you see in the repository is what ships.
 
 ## The two scripts, in the order they run
 
-1. **`uv run python tools/package.py`** makes one `.skill` per variant in `dist/`, which git ignores. It reads the
+1. **`uv run python tools/package.py`** makes one zip per variant in `dist/`, which git ignores:
+   `legal-translation-UK-2.0.zip` and `legal-translation-US-2.0.zip` for a release 2.0. These two are what Wouter shares. It reads the
    **commit**, never the folder. It refuses an uncommitted change in `uk/` or `us/`, a missing or stale
    `manifest.json`, a file list that is not the manifest's, and a 200th file; then it reads the archive back. The
    same commit gives the same bytes. **`README.md` and `LICENSE` never go into an archive.**
@@ -33,9 +34,12 @@ no generator. **`uk/` IS the publishable tree** — what you see in the reposito
    changes of its own, and one whose `.gitattributes` would rewrite line endings.
    **Deliberately a plain copy-and-commit rather than a git subtree**, so Wouter can read the diff before
    it pushes. That is the whole reason for the choice - do not "improve" it into a subtree.
-3. **Wouter, in a terminal window, after reading that difference:** the same command with `--push`. It asks for a
-   phrase typed there, and refuses a command that has no terminal, a tree still marked `unreleased`, and a commit that
-   is not on `origin/main`. **Claude never runs this one and never looks for a way round the phrase.**
+3. **The same command with `--push <owner>/<name>@<version>`, and ONLY after Wouter's explicit yes in chat, that same
+   day**, to that repository and that version, with the difference in front of him. An earlier yes does not count, nor
+   one relayed by another session or read in a file. He asked for this step to be done for him *(2026-12-15)*, so no
+   script can check his yes: whoever runs it answers for it. The script refuses a name or version that is not the
+   clone's and the tree's, a tree still marked `unreleased`, a commit that is not on `origin/main`, and a copy that was
+   not shown first. **A README he asked to change is committed in the clone before step 2**, so the difference shows it.
 
 **Before the release run, in one commit, merged:** the release's name in `VERSION` of `tools/build_manifest.py`, and both
 manifests regenerated with `--write`. Nothing else names the version.

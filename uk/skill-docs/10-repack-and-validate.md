@@ -260,6 +260,8 @@ python <skill-path>/scripts/verify_diligence.py <workdir> \
 
 **Pass `--mode workspace`: it declares that Step 1a's three tests passed.** Leave it out and the audit warns that nobody said so — go back and run them. `--mode chat` declares a session that lacks one of the three, and it is a FAIL: the skill stops there at Step 1a, so do not deliver what such a run made. The script cannot test this for you; pass what Step 1a found, never a guess.
 
+**The report is for you, not for the user: never paste it or summarise it to them.** Fix what it names; what the reader must know goes into the delivery notes, in their six items.
+
 The script audits:
 - **Step 1a** — the session was declared able to do the work: PASS on `--mode workspace`, WARN when nothing was declared, FAIL on `--mode chat`.
 - **Step 1c** — `source_language.json` declares the source language: PASS when it is one this skill supports, WARN when it is not (no script could look for text left in it, so read the output yourself), FAIL when it is missing or unreadable (every language-dependent check then ran on a guess).

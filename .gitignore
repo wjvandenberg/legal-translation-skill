@@ -62,6 +62,7 @@ AUTO-MODE-RUN.md
 # Packaged skills are BUILD OUTPUT — `tools/package.py` regenerates them at release time.
 # What you see in `uk/` and `us/` is what ships; the archive is derived from it.
 *.skill
+/dist/
 
 # Renders and conversions produced while checking a document. The rendered visual diff is
 # this project's highest-yield instrument and it runs against real client documents.

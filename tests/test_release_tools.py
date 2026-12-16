@@ -12,8 +12,8 @@ they are committed clean, and lets the packaged skill run its own install check.
   Q  publish.py without --push: the copy is staged, the difference shown, nothing committed, nothing sent; a README of
      the clone untouched; a file gone from the tree removed, another kept; a second run the same; every refusal - the
      wrong variant, a clone with changes of its own, this repository itself, a clone that rewrites line endings
-  R  publish.py --push: refused without a terminal, with the wrong phrase, unreleased, unmerged or not yet copied; and
-     with all of it in order, the stand-in server holds the tree's exact bytes
+  R  publish.py --push: refused for another repository or version, unreleased, unmerged or not yet copied; and with all
+     of it in order, the stand-in server holds the tree's exact bytes
   S  this repository's own two trees, packaged, pass their own install check; one byte changed, they stop
 
     uv run --with lxml python tests/test_release_tools.py
@@ -63,10 +63,10 @@ def put(root, files):
         (root / rel).write_bytes(data)
 
 
-def call(main, *args, **asking):
+def call(main, *args):
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        rc = main([str(a) for a in args], **asking)
+        rc = main([str(a) for a in args])
     return rc, buf.getvalue()
 
 
@@ -100,7 +100,7 @@ def new_source(name, version="unreleased"):
     root = TMP / name
     root.mkdir()
     git(root, "init", "-q", "-b", "main")
-    (root / ".gitignore").write_bytes(b"*.skill\n")
+    (root / ".gitignore").write_bytes(b"dist/\n")
     for tree in bm.TREES:
         put(root / tree, skill(tree))
     write_manifests(root, version)
@@ -114,10 +114,10 @@ try:
     S = new_source("src")
     out = TMP / "out"
     rc, said = call(pk.main, "--root", S, "--out", out)
-    made = sorted(out.glob("*.skill")) if out.is_dir() else []
+    made = sorted(out.glob("*.zip")) if out.is_dir() else []
     ok("a clean commit: two archives, exit 0", rc == 0 and len(made) == 2, said)
     for tree in bm.TREES:
-        path = next(p for p in made if p.name.startswith("demo-skill-US-") == (tree == "us"))
+        path = next(p for p in made if f"-{tree.upper()}-" in p.name)
         with zipfile.ZipFile(path) as z:
             got = {n: z.read(n) for n in z.namelist()}
         top = "demo-skill" + ("" if tree == "uk" else "-US")
@@ -130,7 +130,18 @@ try:
     out2 = TMP / "out2"
     call(pk.main, "--root", S, "--out", out2)
     ok("the same commit packaged again gives the same bytes",
-       first and first == {p.name: p.read_bytes() for p in out2.glob("*.skill")})
+       first and first == {p.name: p.read_bytes() for p in out2.glob("*.zip")})
+    ok("a test package says so in its name, with eight characters of its tree",
+       all(p.name.startswith(f"legal-translation-{v}-unreleased-") and len(p.name) == len(
+           f"legal-translation-{v}-unreleased-.zip") + 8 for v, p in zip(("UK", "US"), made)), [p.name for p in made])
+    REL = new_source("rel", version="2.0")
+    rc, said = call(pk.main, "--root", REL)
+    ok("release 2.0: two zips named for sharing, in dist/, which git does not see",
+       rc == 0 and sorted(p.name for p in (REL / "dist").iterdir()) == ["legal-translation-UK-2.0.zip",
+                                                                       "legal-translation-US-2.0.zip"]
+       and git(REL, "status", "--porcelain") == b"", said)
+    ok("this repository ignores dist/ too", subprocess.run(["git", "check-ignore", "-q", "dist/x.zip"], cwd=ROOT)
+       .returncode == 0)
     ok("the repository is as clean as before", git(S, "status", "--porcelain") == b"")
 
     def refused(label, root, word, *extra):
@@ -167,7 +178,7 @@ try:
     put(L / "uk", {"README.md": b"hello\n", "LICENSE": b"terms\n"})
     commit(L)
     rc, said = call(pk.main, "--root", L, "--out", TMP / "out4", "--variant", "uk")
-    names = [n for p in (TMP / "out4").glob("*.skill") for n in zipfile.ZipFile(p).namelist()]
+    names = [n for p in (TMP / "out4").glob("*.zip") for n in zipfile.ZipFile(p).namelist()]
     ok("a README.md and a LICENSE in the tree stay out of the package",
        rc == 0 and len(names) == 5 and not [n for n in names if n.endswith(("README.md", "LICENSE"))], said)
     write_manifests(L)
@@ -208,9 +219,16 @@ try:
     rc, again = call(pb.main, "--root", S, "--variant", "uk", "--clone", C)
     ok("a second run shows the same and refuses nothing", rc == 0 and "scripts/run.py" in again, again)
 
-    def stops(label, word, *args, **asking):
+    git(C, "reset", "-q", "--hard")
+    put(C, {"README.md": b"his new words\n"})
+    git(C, "commit", "-q", "-am", "the README he asked for")
+    rc, shown = call(pb.main, "--root", S, "--variant", "uk", "--clone", C)
+    ok("a README change committed in the clone by hand is in the difference he reads", rc == 0 and "README.md " in
+       shown.split("copied")[0], shown)
+
+    def stops(label, word, *args):
         head, srv = git(C, "rev-parse", "HEAD"), git(SERVER, "rev-parse", "main")
-        rc, said = call(pb.main, *args, **asking)
+        rc, said = call(pb.main, *args)
         ok(f"REFUSED, nothing committed or sent: {label}", rc == 1 and "REFUSED" in said and word in said
            and git(C, "rev-parse", "HEAD") == head and git(SERVER, "rev-parse", "main") == srv, said)
 
@@ -229,45 +247,39 @@ try:
 
     print("\nR - publish.py --push")
 
-    class Terminal:
-        def isatty(self):
-            return True
-
-    class Pipe:
-        def isatty(self):
-            return False
-
-    tree_id = json.loads((S / "uk" / bm.NAME).read_bytes())["tree_id"]
-    phrase = f"publish uk {tree_id[:8]}"
+    said_yes = f"{TMP.name}/server@v0.1-demo"
     ARGS = ("--root", S, "--variant", "uk", "--clone", C, "--push")
-    stops("no terminal, even with the right phrase on its way", "has none", *ARGS, stdin=Pipe(), read=lambda _: phrase)
-    r = subprocess.run([sys.executable, str(ROOT / "tools" / "publish.py"), *map(str, ARGS)], input=phrase + "\n",
-                       capture_output=True, text=True, encoding="utf-8", errors="replace")
-    ok("the same from a command line, the phrase piped in: refused, nothing sent",
-       r.returncode == 1 and "has none" in r.stdout and git(SERVER, "rev-parse", "main") == before, r.stdout + r.stderr)
-    stops("the wrong phrase", "not the one asked for", *ARGS, stdin=Terminal(), read=lambda _: "yes")
+    stops("another version than the tree's", "Ask Wouter", *ARGS, f"{TMP.name}/server@v0.2")
+    stops("another repository than the clone's", "Ask Wouter", *ARGS, "someone/else@v0.1-demo")
+    stops("a bare yes", "Ask Wouter", *ARGS, "yes")
+    r = subprocess.run([sys.executable, str(ROOT / "tools" / "publish.py"), *map(str, ARGS)], capture_output=True,
+                       text=True, encoding="utf-8", errors="replace")
+    ok("--push that names nothing is a mistyped command, and sends nothing",
+       r.returncode == 2 and "expected one argument" in r.stderr and git(SERVER, "rev-parse", "main") == before, r.stderr)
+    ok("the script and the skill page both state the rule: his explicit yes in chat, that day",
+       all("explicit yes in chat" in " ".join((ROOT / f).read_text(encoding="utf-8").split()).lower() for f in
+           ("tools/publish.py", ".claude/skills/publish-skill-archives/SKILL.md")))
     F = new_clone("clone4")
     stops("nothing copied and read yet", "read the difference", "--root", S, "--variant", "uk", "--clone", F, "--push",
-          stdin=Terminal(), read=lambda _: phrase)
+          said_yes)
     U = new_source("src3")
     G = new_clone("clone5")
     call(pb.main, "--root", U, "--variant", "uk", "--clone", G)
-    uid = json.loads((U / "uk" / bm.NAME).read_bytes())["tree_id"]
     stops("a tree still marked unreleased", "sets its version first", "--root", U, "--variant", "uk", "--clone", G,
-          "--push", stdin=Terminal(), read=lambda _: f"publish uk {uid[:8]}")
+          "--push", f"{TMP.name}/server@unreleased")
     git(S, "commit", "-q", "--allow-empty", "-m", "not merged")
-    stops("a source commit that is not on origin/main", "what is merged", *ARGS, stdin=Terminal(), read=lambda _: phrase)
+    stops("a source commit that is not on origin/main", "what is merged", *ARGS, said_yes)
     git(S, "update-ref", "refs/remotes/origin/main", "HEAD")
     was, bm.VERSION = bm.VERSION, "v0.1-demo"     # as on release day, when build_manifest carries the release's name
-    rc, said = call(pb.main, *ARGS, stdin=Terminal(), read=lambda _: phrase)
+    rc, said = call(pb.main, *ARGS, said_yes)
     bm.VERSION = was
     after = git(SERVER, "rev-parse", "main")
-    ok("everything in order: pushed, one commit on the last", rc == 0 and "PUBLISHED" in said
-       and git(SERVER, "rev-parse", "main~1") == before != after, said)
+    ok("everything in order: pushed, the README's commit and the release on the last", rc == 0 and "PUBLISHED" in said
+       and git(SERVER, "rev-parse", "main~2") == before != after, said)
     shown = {p: git(SERVER, "cat-file", "blob", f"main:{p}") for p in
              git(SERVER, "ls-tree", "-r", "--name-only", "main").decode().split("\n") if p}
     ok("the server holds the tree's exact bytes, the manifest, his README and the file of its own - nothing else",
-       shown == {**skill("uk"), bm.NAME: (S / "uk" / bm.NAME).read_bytes(), "README.md": b"his words\n",
+       shown == {**skill("uk"), bm.NAME: (S / "uk" / bm.NAME).read_bytes(), "README.md": b"his new words\n",
                  "NOTES.txt": b"kept\n"}, sorted(shown))
 
     print("\nS - this repository's own trees")
@@ -277,7 +289,7 @@ try:
     else:
         rc, said = call(pk.main, "--out", TMP / "real")
         ok("both trees package", rc == 0 and said.count("199 files") == 2, said)
-        for path in sorted((TMP / "real").glob("*.skill")):
+        for path in sorted((TMP / "real").glob("*.zip")):
             home = TMP / "inst"
             with zipfile.ZipFile(path) as z:
                 z.extractall(home)
