@@ -4227,3 +4227,10 @@ still says a pull request per sub-step and *covering suites*: not changed, Woute
    confidentiality controls on every changed file, `/code-review`, the reasoned override, never `--no-verify`.
 4. **`PLAN-4-publish.md` opens phase 4** beside phase 3's last repairs; its steps 1 and 2, the start check (register F59,
    which discharges Q30 of 2026-12-09) and the release tools, are merged with this entry.
+
+## 2026-12-16 (2), phase 3's step 3 closed
+
+**STEP 3 OF PHASE 3 IS CLOSED.** Its one full run, on `main` at #269: 188 groups, two red. `guide_escapes` compared the
+whole of skill Step 4's guide with its text of 2026-12-12 and had been red since sub-step 3.6 rewrote another part of it;
+it now judges the 13 worked examples, byte for byte, and lists the three lines sub-step 3.26 added. The house library's
+own test was lost to the load and passed alone.

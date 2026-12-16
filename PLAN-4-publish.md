@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS since 2026-12-15** — started beside phase 3's last repairs on Wouter's word of that day |
+| **status** | **IN PROGRESS since 2026-12-15** — started beside phase 3's last repairs on Wouter's word of that day; steps 1 and 2 done; **next: his additions to both, the two packages, then step 3, the confidentiality gate** |
 | **purpose** | so that the skill people install is the one this project repaired, in both variants, checked once more for anything confidential, and refusing to start where it cannot work |
 | **serves** | section 3 of `CLAUDE.md`, phase 4 — **quality first** *(its section 2.2)*: what was built and proved here reaches the people who use it, whole and safe to publish |
 | **produces** | the start check in both trees; `tools/package.py` and `tools/publish.py`; two checked `.skill` archives; on Wouter's explicit OK, the two install repositories updated |
