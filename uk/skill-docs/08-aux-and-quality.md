@@ -33,6 +33,17 @@ files.
 > text between `<w:t>` / `<w:delText>` tags. See the pitfall "Auxiliary XML
 > corrupted by ElementTree" below for the explanation.
 
+**Only when the target declared at Step 1c is not English**, every part below is translated into the target language by
+Step 3's method, and the lines that tell you to copy English as it stands do not apply: English is what you translate. In
+each sub-step:
+
+- **8a:** the built-in maps write English, so none is used. Always pass `--custom`, with every format string that holds a
+  word, `Article %1` included: `{"Article %1": "Artikel %1"}`. Use the word your cross-references use.
+- **8b:** use `--extract` and `--apply`, never the dictionary mode.
+- **8c:** list with `--list --notes <workdir>/paragraphs.json`, so that the reminder names the target language.
+- **8d and 8e:** as written, with the target language where the text says English.
+- 8b and 8c name what was LEFT AS THE ENGLISH SOURCE: a name may stand, anything else is still to be translated.
+
 #### Step 8a: Translate numbering format strings — MANDATORY (if numbering.xml exists)
 
 ```bash
@@ -408,6 +419,11 @@ The report never changes the verdict.
 default. Only pass `--variant us` if Step 6 was run with `--variant us`, which itself
 requires that the user's original prompt explicitly requested US English. Mismatched
 variants between Step 6 and Step 9 produce false-positive "spelling violations".
+
+**Only when the target declared at Step 1c is not English**, the rows that read English say NOT SUPPORTED: that is right,
+and no issue. The remnant rows now look for English. The numeric report lists figures that still have a point before the
+decimals: write a quantity as the target language does, never change an identifier (Chinese and Japanese write figures as
+English does, so nothing is listed). Words said twice are named, not counted: read each.
 
 Review the output. Key checks:
 - `<source_language>_remnants` — source-language text in `document.xml`?

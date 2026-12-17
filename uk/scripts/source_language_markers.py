@@ -861,7 +861,7 @@ def _declare(argv):
         fh.write(json.dumps(record) + '\n')
     if earlier and earlier != language:
         print(f"Replaced the earlier declaration ({earlier}) with {language}.")
-    if earlier_target != target:
+    if earlier and earlier_target != target:
         print(f"Replaced the language translated into ({earlier_target}) with {target}.")
     _lang, state, why = read_declared_language(workdir)
     if target != TARGET_LANGUAGE:

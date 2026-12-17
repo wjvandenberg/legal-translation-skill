@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS since 2026-12-17**, approved by Wouter and begun the same day; step 1 done; **next: step 2, the instructions** |
+| **status** | **IN PROGRESS since 2026-12-17**, approved by Wouter and begun the same day; steps 1 and 2 done; **next: step 3, his two runs and D08** |
 | **purpose** | so that the same skill also turns a contract written in English into Dutch, Italian or one of the other nine languages, with the Word file as whole as in the first direction |
 | **serves** | section 3 of `CLAUDE.md`, phase 5 *(Wouter, 2026-12-15 and 2026-12-17)* — **quality first** *(its section 2.2)* |
 | **produces** | one skill that works both ways, UK and US; for internal use first, published later together with phase 4's step 4 *(Wouter, 2026-12-17: "publish it maybe in January with the two-way translation function")* |
@@ -12,6 +12,8 @@
 | **size** | M (120) — four steps |
 
 **SESSION PURPOSE 2026-12-17, step 1, branch `phase5-step1-target`** — WHAT: the switch at skill Step 1c and every script that writes or judges English. HOW: red first on invented texts, both trees, then one pull request. PURPOSE: that no script damages or misjudges a text that is not English, and nothing into English changes.
+
+**SESSION PURPOSE 2026-12-17, step 2, branch `phase5-step2-instructions`** — WHAT: the instructions out of English, one invented contract into eleven languages, the kit for three runs. HOW: blocks of their own, added lines only, then one pull request. PURPOSE: the operator translates well from English too, and not one instruction for translating into English changes.
 
 ## 1 — What was measured before planning
 
@@ -33,8 +35,8 @@ Also to look at: the token check cuts words at accented letters ("miesi" of "mie
 | # | step | purpose | deliverable | done when | status |
 | --- | --- | --- | --- | --- | --- |
 | 1 | **The switch, and the scripts** | so that no script damages or misjudges a text that is not English | skill Step 1c also records the language translated INTO, English unless said; the passes and checks written for English run only then; the leftover check finds English; the file gets the right language setting; headers, numbering and comments follow the target; the token check reads accented letters | red first on invented texts in Dutch, French, German, Italian, Spanish, Polish; with English as the target every output byte for byte as before; both trees | DONE 2026-12-17 — all six parts; `tests/test_into_target.py`, a text made up for it, with a header, a comment and a numbered heading, into all eleven; section 4 |
-| 2 | **The instructions** | so that the operator translates well in this direction | `SKILL.md` and the step documents: when it starts ("translate this" on an English document with no language named: ask), how the lists are read from English (several words on the other side: choose by the domain and the note, then keep to it), each language's own form for dates, amounts, quotation marks, clause words and defined terms; the note stays in the user's language | a needle per instruction; no file grows past a reviewed ceiling; 199 files | NOT STARTED |
-| 3 | **The tests** | so that it is proved before anyone relies on it | invented documents into all eleven languages, checked mechanically; then Wouter's two real English contracts in Cowork, one into Dutch, one into Italian, which he reads; Chinese and Japanese marked as not yet judged by a reader | nothing lost in the structure check; his view given on both | NOT STARTED |
+| 2 | **The instructions** | so that the operator translates well in this direction | `SKILL.md` and the step documents: when it starts ("translate this" on an English document with no language named: ask), how the lists are read from English (several words on the other side: choose by the domain and the note, then keep to it), each language's own form for dates, amounts, quotation marks, clause words and defined terms; the note stays in the user's language | a needle per instruction; no file grows past a reviewed ceiling; 199 files | DONE 2026-12-17 — added lines only in both trees, no existing line changed; `tests/test_into_contract.py`, one invented contract of two pages into all eleven; a dry run by the instructions; section 5 |
+| 3 | **The tests** | so that it is proved before anyone relies on it | invented documents into all eleven languages, checked mechanically; then Wouter's two real English contracts in Cowork, one into Dutch, one into Italian, which he reads; Chinese and Japanese marked as not yet judged by a reader | nothing lost in the structure check; his view given on both | IN PROGRESS — the mechanical half done with step 2, in all eleven; left: run 20 (Dutch), run 21 (Italian), and run 22, D08 into UK English beside run 19 |
 | 4 | **Repairs, the full run, version 2.1 for internal use** | so that colleagues get one sound version | each fault repaired red first; one full run; two zips | the full run green; the zips equal to the commit | NOT STARTED |
 
 **Later, before publishing (January):** a way to grade this direction, and phase 4's step 4 with Wouter's yes on the day.
@@ -69,3 +71,18 @@ takes `--notes <paragraphs.json>` so that its reminder names the language; (3) e
 detector of the section reads the English text alone; (4) Step 7 sorts by the language's own alphabet, and leaves Chinese and Japanese in
 the source's order; (5) Step 8a always needs `--custom`, "Article %1" included; (6) the wording is judged by no script, so a second
 reading by the operator takes the place of the scans that do not run; (7) the ZWSP seam of a tracked change stays, in every language.
+
+## 5 — What step 2 built, and what it found
+
+The method and the table of eleven languages stand in skill Step 3's document; `SKILL.md` says when each direction applies; every
+other step document carries only what would otherwise be wrong. The invented contract and the dry run found, and this step repaired:
+
+| found | where | repaired |
+| --- | --- | --- |
+| definitions between „ ”, ” ” or 「 」 were not recognised, so German, Polish, Hungarian and Finnish were not sorted, and Japanese stopped | `reorder_definitions.py` | the other languages' opening marks, read out of English only |
+| a Chinese or Japanese footer with a word after the last page number was refused | `translate_headers_footers.py` | that word gets a run of its own, out of English only |
+| a file whose link ids are words did not open *(register A34)* | `repack_docx.py` | both directions: Wouter's one exception, *"yes"* |
+| the first declaration said it had replaced English | `source_language_markers.py` | it says so only where there was one |
+
+**Known, and left:** an English sentence without a marker word passes skill Step 10; skill Step 4b names it, and the instructions say
+to act on that. No reader has judged the Chinese and the Japanese.

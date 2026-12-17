@@ -5995,7 +5995,7 @@ is a class that has already cost real content, not a hypothesis. And a delivered
 integrity test prints a warning and exits successfully, leaving a possibly-unopenable document at the
 delivery path.
 
-### 5.2 Things that make the document look wrong on the page — 40 findings
+### 5.2 Things that make the document look wrong on the page — 41 findings
 
 **Emphasis reaches a word three different ways and the pipeline understands one of them.** A word can be
 bold because its own run says so, because a *character style* says so, or because a *paragraph style* says
@@ -7403,7 +7403,7 @@ rewriting stage at all. By construction that addresses options 1, 2, 3 and 6.
 furniture and dictionary work (content, not architecture), nothing for the instruction substrate (the
 instructions still have to be written, and they are 50 findings), nothing for the two-tree problem, nothing
 for truncation, and nothing for the false claims. **On the measured numbers a rebuild addresses at most 111 of
-the 233 findings and leaves 122 exactly where they are** *(Z1 Z2 Z3, filed 2026-12-09 by sub-step 22.1, are in
+the 234 findings and leaves 123 exactly where they are** *(Z1 Z2 Z3, filed 2026-12-09 by sub-step 22.1, are in
 no option, so a rebuild leaves them, and so are C31 D7 E17 E18 F49 F50 G15 G16 and A26 A27 A28 B11 C32 C33 F51 F52 F53 F54 F55 G17 F56 F57 J3 G18 Y5 F58, filed 2026-12-14 from phase 3's first twelve runs, and A29 A30 A31 C34 E19, filed 2026-12-15 from its last three and a reverse-direction run, and E20, filed the same day from run 5's grade, and F59, filed the same day as phase 4 opened, and A32 A33 G19, filed 2026-12-16 from run 19; re-derived 2026-09-30 from the option map in
 `tools/stepb_verify.py`, which is what generates §9's appendix: the union of what options 1, 2, 3 and 6
 close is **109** — A23, A24, A25 and F47, filed 2026-09-28, are in option 2, and B10, filed 2026-09-24, is in options 2 and 6; W5, filed 2026-09-28 (4), is in option 8, which a rebuild does not touch; C30, filed 2026-09-29 (3), is in option 2; J2, filed 2026-09-30, is in option 9 alone, so the union holds at 109 and what it leaves moves to 80; E15 and E16, filed 2026-10-09, are in options 8 and 4, which a rebuild does not touch, so the union holds again and what it leaves moves to 82; F48, filed 2026-10-12, is in option 2, so the union moves to 110 and what it leaves holds at 82; R2, filed 2026-10-20, is in option 5 alone, so the union holds at 110 and what it leaves moves to 83; G14, filed 2026-10-30, is in option 2, so the union moves to 111 and what it leaves holds at 83. **It read 98 of 177, and 177 minus 98 is 79, not the 77 beside it**: the union had reached
@@ -7552,12 +7552,12 @@ plain English above becoming hand-waving.**
 | # | consequence group | findings | severity mix |
 |---|---|---|---|
 | 1 | loses content | A1 A2 A3 A6 A8 A9 A15 A16 A19 A24 A25 A27 A29 B3 B8 B10 B11 C2 C12 C13 C14 C16 C17 C19 C23 C28 E4 F16 F27 F48 J1 M1 N1 S3 | CRITICAL:7 HIGH:18 MED:8 LOW:1 |
-| 2 | looks wrong on the page | A4 A5 A7 A10 A11 A12 A13 A14 A17 A18 A20 A21 A22 A23 A26 A28 A30 A31 A32 A33 B1 B7 C20 D1 D2 D3 D4 D5 D6 D7 E9 E12 F7 F13 F19 F22 J3 O1 R1 R2 | HIGH:19 MED:17 LOW:4 |
+| 2 | looks wrong on the page | A4 A5 A7 A10 A11 A12 A13 A14 A17 A18 A20 A21 A22 A23 A26 A28 A30 A31 A32 A33 A34 B1 B7 C20 D1 D2 D3 D4 D5 D6 D7 E9 E12 F7 F13 F19 F22 J3 O1 R1 R2 | HIGH:20 MED:17 LOW:4 |
 | 3 | says it worked when it did not | C1 C3 C4 C5 C6 C7 C8 C9 C10 C11 C15 C18 C21 C22 C24 C25 C26 C27 C30 C31 C32 C33 C34 G1 G2 G3 G4 G5 G6 G7 G8 G9 G10 G11 G12 G13 G14 G15 G16 G17 G18 G19 H1 H2 H4 L1 L4 L6 S1 S2 W3 W4 W5 X1 X2 X4 X6 | CRITICAL:4 HIGH:24 MED:21 LOW:7 —:1 |
 | 4 | hard to keep correct | E1 E2 E3 E5 E6 E10 E11 E13 E14 E15 F21 F23 F32 F36 F37 F38 L2 L3 Q1 T1 T2 T3 T4 T5 T6 U1 V1 V2 W1 W2 Y1 Y5 Z1 Z2 Z3 | CRITICAL:1 HIGH:8 MED:20 LOW:4 POS:2 |
 | 5 | the manual is wrong | B2 B4 B5 B6 B9 C29 E7 E8 E16 E17 E18 E19 E20 F1 F2 F3 F4 F5 F6 F8 F9 F10 F11 F12 F14 F15 F17 F18 F20 F28 F29 F30 F31 F33 F34 F35 F39 F40 F41 F42 F43 F44 F45 F46 F47 F49 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 H3 J2 K1 K2 K3 L5 X3 X5 Y2 Y3 Y4 | HIGH:19 MED:31 LOW:17 |
 
-**34 + 40 + 57 + 35 + 67 = 233 ✓**
+**34 + 41 + 57 + 35 + 67 = 234 ✓**
 
 > **THIS LINE WAS STALE BY TWO, AND IT HAD BEEN FOR SOME TIME.** *(Corrected 2026-08-21 on
 > branch 14.)* It read **27 + 27 + 41 + 30 + 43 = 168** while the table directly above it
