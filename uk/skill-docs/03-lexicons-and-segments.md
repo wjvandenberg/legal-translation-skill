@@ -146,6 +146,53 @@ content is handled as a deliberate skill update by the user, not as a side effec
 translation run. This rule applies even if the "Create mode" or "Write" tools are available
 to you.
 
+#### Only when the target declared at Step 1c is not English: how to translate out of English
+
+**1. Read the word lists from the English side.** Read `<target>-general-legal.md` and the domain files of the TARGET
+language in full, and the English references too, for what a term MEANS; the read receipt names
+`references/general-legal.md` and `<target>-general-legal.md`. In each table you look up the right-hand column and write
+the left-hand one. Search for a term by its English: `grep -i "<English term>" "<skill-path>/sub-lexicons/<target>-"*.md`.
+
+- **One English term often stands beside several words.** Choose by the document's domain, the note in the row and the
+  legal system the document lives under: into Dutch, "assignment" is *cessie* for a claim and *contractsoverneming* for a
+  whole contract. Defined terms first; then keep the choice through the whole document, headers and notes included.
+- **A term in no list:** the term a lawyer in the target country uses for it, never a word-for-word copy of the English.
+- The Avoid columns and the rules about "Clause", spelling and furniture are about English, and do not bind here.
+
+**2. Write the target language's own form.** The rows give the usual form of the Netherlands, Finland, France, Germany,
+Hungary, Italy, Japan, mainland China, Poland, Portugal and Spain. Where a country differs (Belgium, Austria,
+Switzerland, Brazil, Latin America), what the user says or the document shows decides.
+
+| into | date | amount | quotation marks | clause, paragraph, point | parties · recitals · the agreement line | also |
+|---|---|---|---|---|---|---|
+| Chinese | `2031年3月1日` | `12,500.50欧元` | “ ”; 《 》 around a law or a document | `第5条`, `第2款`, `第（1）项` | 甲方, 乙方 · 鉴于 · 双方达成协议如下 | simplified characters, full-width `，。；：（）`, no spaces between words |
+| Dutch | `1 maart 2031` | `12.500,50` after `EUR` | “ ” | `artikel 5`, `lid 2`, `sub a` (art.) | PARTIJEN · OVERWEGINGEN, "overwegende dat" · "komen het volgende overeen" | months and days in small letters |
+| Finnish | `1.3.2031` | `12 500,50 euroa` | ” ” on both sides | `kohta 5`, `alakohta a`; a statute: `5 §`, `2 momentti` | OSAPUOLET · TAUSTA · "Osapuolet sopivat seuraavaa" | a defined term keeps its capital in every case form |
+| French | `1er mars 2031`, then `2 mars` | `12 500,50 euros` | « », a space inside each | `article 5`, `paragraphe 2`, `point a)` (art.) | ENTRE LES SOUSSIGNÉS · PRÉAMBULE · "Il a été convenu ce qui suit" | a non-breaking space before `: ; ! ?`; accents on capitals too |
+| German | `1. März 2031` | `12.500,50 EUR` | „ “ | `Ziffer 5`, `Absatz 2`, `Buchstabe a` (Ziff., Abs.) or `§ 5`: one of the two throughout | "zwischen … und …" · PRÄAMBEL · "Die Parteien vereinbaren Folgendes" | every noun has a capital, so only the same word each time shows a defined term |
+| Hungarian | `2031. március 1.` | `12 500,50 euró` | „ ” | `5. pont`, `(2) bekezdés`, `a) pont`: the number first | "egyrészről …, másrészről …" · ELŐZMÉNYEK · "a Felek az alábbiakban állapodnak meg" | an ending joins a figure with a hyphen: `1-jén` |
+| Italian | `1° marzo 2031`, then `2 marzo` | `12.500,50` after `EUR` | “ ” or « », one of them throughout | `articolo 5`, `comma 2`, `lettera a)` (art., lett.) | TRA … E … · PREMESSO CHE · "si conviene e si stipula quanto segue" | both words of a defined term: `Giorno Lavorativo` |
+| Japanese | `2031年3月1日` | `12,500.50ユーロ` | 「 」, inside them 『 』 | `第5条`, `第2項`, `第1号` | 甲, 乙 · 前文 · "以下のとおり合意する" | the である form, never です or ます; `、。`; no spaces between words |
+| Polish | `1 marca 2031 r.` | `12 500,50 EUR` | „ ” | `§ 5`, `ust. 2`, `pkt 1`, `lit. a` | "pomiędzy … a …" · PREAMBUŁA, "zważywszy, że" · "Strony postanawiają, co następuje" | a defined term keeps its capital in every case form |
+| Portuguese | `1 de março de 2031` | `12.500,50` after `EUR` | “ ” or « », one of them throughout | `cláusula 5.ª`, `n.º 2`, `alínea a)` | ENTRE · CONSIDERANDOS, "considerando que" · "é celebrado o presente contrato" | European spelling unless the user asks for Brazil's |
+| Spanish | `1 de marzo de 2031` | `12.500,50 euros` | « » or “ ”, one of them throughout | `cláusula 5`, `apartado 2`, `letra a)` | REUNIDOS · EXPONEN · ACUERDAN | `¿` and `¡` open the sentence |
+
+- **Defined terms** take a capital as contracts in that language write them (German gives every noun one; Chinese and
+  Japanese have none). Headings take the target's habit, not the English capital on every word.
+- **A date in figures is read as the document writes dates:** `03/04/2031` is 3 April in a UK text and 4 March in a US
+  one. Where the document does not show which, keep the figures and tell the user.
+- **Never change** an identifier, a registration or account number, a postcode, a name, or who owes what to whom.
+
+**3. An English legal idea with no counterpart** — trust, consideration, deed, equity, best efforts, a warranty as against
+a representation: say what it DOES in the target language. Where the term is the concept itself, add the English word in
+brackets, once, at its first mention. Never invent an institution, and never swap it for a local one with other effects.
+The governing law stays as the document has it, and an English statute or court keeps its own name, explained in
+brackets where a reader needs it.
+
+**4. Definitions.** Mark every paragraph of the section `"role": "definition"` at Step 4: the scripts that find the
+section by itself read English. They are sorted at Step 7 by the target language's alphabet; Chinese and Japanese keep
+the source's order.
+
 ### Step 3b: Scaffold en_segments for character-fragmented tracked-change clusters — MANDATORY if source has TCs
 
 Source-language concept drafts occasionally contain tracked-change edits authored
@@ -247,6 +294,8 @@ Before moving to the next step, confirm:
 - [ ] You read all relevant English reference lexicons in full **in this document's session** (do not rely on lexicon reads from a previous document)
 - [ ] You read every applicable per-language sub-lexicon in full **in this document's session** (sub-lexicon renderings that fit Document N-1 may not fit Document N — re-Read or you will drift)
 - [ ] In the variant-conversion mode (Step 1c) none applies: you read no sub-lexicon, and every English reference above in full
+- [ ] Only out of English: you read the TARGET language's lists from the English side, chose one word for each defined
+      term, and know its row of the table above
 - [ ] You filed the read receipt (rule 7) after the read, each named line copied from its file
 - [ ] You searched all of the language's sub-lexicons for the title's terms and the body's most repeated terms
 - [ ] For TC documents, you scaffolded `en_segments` (Step 3b) before translating

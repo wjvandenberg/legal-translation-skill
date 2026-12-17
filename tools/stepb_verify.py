@@ -229,7 +229,7 @@ GROUPS = {
  "2 looks wrong on the page": """
    A4 A5 A7 A10 A11 A12 A13 A14 A17 A18 A20 A21 A22 O1 D1 D2 D3 D4 D5 D6 B1 B7 F7 F13 F19
    F22 C20 E9 E12 R1 A23 R2
-   D7 A26 A28 J3 A30 A31 A32 A33
+   D7 A26 A28 J3 A30 A31 A32 A33 A34
    """,
  # G10 added 2026-08-12 (branch 5). THIS LIST IS THE SOURCE and §9.1's table is generated
  # from it — a hand-edit to the document alone leaves the two disagreeing, which is exactly
@@ -435,7 +435,8 @@ PHASE_3_ONLY = ("C31 D7 E17 E18 F49 F50 G15 G16 "
                 "A29 A30 A31 C34 E19 E20").split()
 # Filed in PHASE 4 (PLAN-4-publish.md), which is no option either: F59, its step 1, the start check; A32 A33 G19,
 # 2026-12-16, from run 19 - the first two repaired the same day, G19 for the first update.
-PHASE_4_ONLY = "F59 A32 A33 G19".split()
+# and A34, 2026-12-17, from phase 5 (PLAN-5-two-way.md), repaired there.
+PHASE_4_ONLY = "F59 A32 A33 G19 A34".split()
 
 def parse(m):
     out = {}

@@ -4337,3 +4337,21 @@ and so does the rule that it runs only after his explicit yes in chat that same 
    definitions are sorted by the alphabet of the language translated into, and stay in the source's order in Chinese and
    Japanese, which have none a script can sort by; (c) the file's country is the one each word list is written for:
    Portugal, mainland China, Spain, Germany, France.
+
+## 2026-12-17 (2), phase 5 step 2: the instructions out of English, and how into English stays untouched
+
+1. **WOUTER ASKED HOW INTO ENGLISH STAYS UNTOUCHED** *(about 13:25)*, and was told this, which binds steps 2 to 4 of phase 5:
+   (a) step 1's byte comparison against version 2.0 is repeated at step 4 on the final scripts; (b) what is for the other
+   direction stands in blocks of its own, headed as such, and the sentences for into English stay word for word — the diff
+   proves it, and every exception is listed and shown to him; (c) one into-English run of his on the new version, D08 in UK
+   English, graded with v3 beside run 19; (d) version 2.0's two packages are kept as the way back.
+2. **DONE IN STEP 2:** the Markdown of both trees has added lines only, not one existing line changed or removed. Every block
+   stands under the words *"Only when the target declared at Step 1c is not English"*.
+3. **CHOSEN BY THE BUILDING SESSION:** (a) an English document with no language named: the skill asks, once; a pair without
+   English is refused in one plain sentence; (b) no script judges the wording out of English, so a second reading of every
+   paragraph is mandatory at skill Step 4d; (c) a term with no counterpart is rendered by its function, the English word in
+   brackets once; (d) the marker list that finds English left behind was not widened: the wider list found not one more of
+   592 recorded English paragraphs.
+4. **AN OLD FAULT FOUND, AND REPAIRED IN BOTH DIRECTIONS** (register A34): repack renamed some relationship ids without their
+   references, so a link or a header pointed nowhere and the file could fail to open. Asked whether to repair it into English
+   too, Wouter answered *"yes"* (about 17:00). It is the ONE exception to (1): only a file with such ids comes out different.

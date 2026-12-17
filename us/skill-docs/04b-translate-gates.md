@@ -137,6 +137,21 @@ false positive, the remedy is to fix the check, not to use 5b.
 Warnings are printed but do not block — review them for context-dependent
 false positives (e.g. an intentional reference to a statute using "Article N").
 
+**Only when the target declared at Step 1c is not English: the scan has no rule to apply, so you read a second time.** Run
+it all the same: it says NOT SUPPORTED and exits 0. No script judges wording in the target language, so this reading is
+MANDATORY and takes the place of every check that did not run. After the last batch and before Step 5, read each
+paragraph beside its English, at most 35 at a time, for:
+
+1. anything left out, added or turned round: a party, a "not", a figure, a date, a condition;
+2. one English term in two renderings, a defined term first of all, or two terms in one;
+3. a phrase that only copies the English, which a lawyer in the target country would not write;
+4. agreement: gender, case, number, verb;
+5. the forms of Step 3's table: dates, amounts, quotation marks, clause words, capitals;
+6. English left standing that is not a name.
+
+Correct `paragraphs.json`, and run `validate_translations.py` again over what you changed. Translate every paragraph it
+names as LEFT AS THE ENGLISH SOURCE, unless that is a name: Step 10 refuses most English sentences left behind, not all.
+
 ### State file (`.validate-state.json`) note
 `validate_translations.py` writes a state file in the workdir to enforce
 the per-batch cap and to audit batch coverage. Two operational notes:
@@ -159,6 +174,7 @@ Before moving to the next step, confirm:
 - [ ] You ran `validate_translations.py` after each batch, the last one included (mandatory; Step 5 refuses otherwise)
 - [ ] You resolved any cross-references flagged by Step 4c
 - [ ] You ran the lexicon-compliance scan (Step 4d) and acted on any hits
+- [ ] Only out of English: you did the second reading of Step 4d over every paragraph, and corrected what it found
 - [ ] You did NOT skip a gate by passing override flags
 
 If any check is uncertain, STOP. Re-read this file. Do not proceed.

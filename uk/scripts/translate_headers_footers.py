@@ -67,6 +67,7 @@ Example:
 import sys
 import os
 import re
+import copy
 import json
 import zipfile
 import argparse
@@ -619,7 +620,21 @@ def _place(columns, marks, part):
     return out
 
 
-def _apply_paragraph(p_elem, en_text, has_fields, flat=False):
+def _beside_field(cached, before):
+    """(run, its parent, the index) where a text stands just before or just after the field whose cached result is the
+    w:t `cached`, or None where the field has no such edge of its own."""
+    run = cached.getparent()
+    rows = list(run.getparent())
+    edge, step = ('begin', -1) if before else ('end', 1)
+    i = rows.index(run)
+    while 0 <= i < len(rows):
+        if any(f.get(f'{{{W}}}fldCharType') == edge for f in rows[i].findall(f'{{{W}}}fldChar')):
+            return run, run.getparent(), i if before else i + 1
+        i += step
+    return None
+
+
+def _apply_paragraph(p_elem, en_text, has_fields, flat=False, grow=False):
     """Write `en_text` into the paragraph, column by column. Returns '' when it was
     written, 'empty' when the paragraph holds no w:t, or the reason it was refused -
     and then nothing in it has changed.
@@ -634,7 +649,11 @@ def _apply_paragraph(p_elem, en_text, has_fields, flat=False):
     `flat`: the scaffold was written before the text carried separators, so its English
     cannot say where a column ends; what cannot be placed goes into the first w:t of
     its stretch, as --apply did then.
+
+    `grow` (phase 5, out of English only): a text beside a field where the source has none - the last character of a
+    Chinese or Japanese page footer, after the number of pages - gets a run of its own there, in the field's look.
     """
+    cached, grown = [t for role, t, _x in _pieces(p_elem, has_fields) if role == 'field'], []
     stretches = [([[]], [])]
     for role, t, text in _pieces(p_elem, has_fields):
         columns, marks = stretches[-1]
@@ -652,7 +671,12 @@ def _apply_paragraph(p_elem, en_text, has_fields, flat=False):
     parts = parts[:n - 1] + [''.join(parts[n - 1:])]
     parts += [''] * (n - len(parts))
     plan = []
-    for (columns, marks), part in zip(stretches, parts):
+    for i, ((columns, marks), part) in enumerate(zip(stretches, parts)):
+        if grow and columns == [[]] and part.strip() and not _SEP_RE.search(part):
+            at = _beside_field(cached[max(i - 1, 0)], before=i == 0) if cached else None
+            if at:
+                grown.append((at, part))
+                continue
         texts = _place(columns, marks, part)
         if texts is None and flat and any(columns):
             first = next(i for i, c in enumerate(columns) if c)
@@ -668,6 +692,13 @@ def _apply_paragraph(p_elem, en_text, has_fields, flat=False):
             t.text = text if k == 0 else ''
             if k == 0 or has_fields:
                 t.set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
+    for (run, parent, index), text in reversed(grown):      # the last first, so that no index moves
+        new = ET.Element(f'{{{W}}}r')
+        if run.find(f'{{{W}}}rPr') is not None:
+            new.append(copy.deepcopy(run.find(f'{{{W}}}rPr')))
+        ET.SubElement(new, f'{{{W}}}t').text = text
+        new[-1].set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
+        parent.insert(index, new)
     return ''
 
 
@@ -992,7 +1023,7 @@ def apply_from_scaffold(docx_path, scaffold_json, output_dir):
                     # A scaffold written before the text carried tabs (register A31).
                     flat = (not _SEP_RE.search(src_text)
                             and any(role == 'sep' for role, _t, _x in _pieces(p, has_fields)))
-                    why = _apply_paragraph(p, en_text, has_fields, flat)
+                    why = _apply_paragraph(p, en_text, has_fields, flat, grow=target != 'english')
                     if not why:
                         changes += 1
                         flat_count += flat

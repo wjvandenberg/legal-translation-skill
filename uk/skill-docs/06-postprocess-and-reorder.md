@@ -16,6 +16,11 @@ request. Only use `us` if the prompt contained something unambiguous like "US En
 `--variant uk`. (~98% of translations use UK English — UK is the real default, not a
 polite suggestion.)
 
+**Only when the target declared at Step 1c is not English**, run the same command, with the flag as it stands. The passes
+that read English — terminology, spelling, Annex, Article to Clause, quotes, italics — change nothing and say NOT
+SUPPORTED; spacing and the rest still run. A `duplicates` line may be right in the target language ("die die",
+"nous nous"): read each.
+
 This applies automated quality fixes:
 - Missing spaces between elements
 - Definition boundary spacing ("Xmeans" → "X means")
@@ -200,6 +205,10 @@ python <skill-path>/scripts/reorder_definitions.py \
 `--notes` sorts every section you marked `"role": "definition"` at skill Step 4, in place
 of the detector's guess; `--styles` lets the script see a term that is bold only by its
 paragraph or character style.
+
+**Only when the target declared at Step 1c is not English**, always pass `--notes`: it finds the section by the role you
+marked and sorts by the target language's alphabet. Into Chinese or Japanese it says NOT SUPPORTED and keeps the
+source's order, which is right.
 
 `<N>` is the number of defined terms you actually count in the source document. Pass it
 on every run — if the script extracts more or fewer than `<N>`, it aborts loudly rather

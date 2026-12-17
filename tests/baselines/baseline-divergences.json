@@ -7,20 +7,20 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase5-step1-target",
-   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
-   "sha256_now": "aedcd6f8d55062095e74c31961e5b7d78a9ce1c3add243374191fb3a3c81c579"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "cd6ac9a6790efa521694cc0b80187457dfcc9ae87293fbf4f968966653316db9"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase5-step1-target",
-   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
-   "sha256_now": "e87ed36d96c4fde22fa3d8ea6a1701c8cd2fe7826808e902974df9f75617f0cd"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "d38930afa5b78306ed13b419e0d36ec0780a7383320925c71368384845c7dbf3"
   },
   "uk/SKILL.md": {
-   "changed_by": "phase4-note-and-deletion",
-   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
-   "sha256_now": "c5d379b7c88cf53ec328d5bcdb9d73b65a802cbf0dd0ab30edb6f6ce4a2a3c07"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "d1cba635e08fe2c1345e52bcd3c9e6147a5d71596afc045df4c060d7d9380053"
   },
   "uk/scripts/apply_translations_textmatch.py": {
    "changed_by": "phase5-step1-target",
@@ -48,14 +48,14 @@
    "sha256_now": "a56bf499e0b55d5a278fe53f7e6d45ada4ef11838e6f6f47fbddd9d3168cb3ca"
   },
   "uk/scripts/repack_docx.py": {
-   "changed_by": "phase5-step1-target",
-   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
-   "sha256_now": "ea160347502aeb072bcddcfc12c8bfc3c75b38664919b112c7fe0d46be4563c1"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "595f7ab818d301f2849e4f168f92a607886d74cad273e7bbe77a387f8ebf5745"
   },
   "uk/scripts/source_language_markers.py": {
-   "changed_by": "phase5-step1-target",
-   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
-   "sha256_now": "0a72e2eec84fd8f5c0685e88f7a2da9b51e9539a659f85b86af92b137a5c19a1"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "3c0afe85de5959874759902a98f9d16d5fa3d04e4965d32273316001bf029d2f"
   },
   "uk/scripts/strip_noop_tracked_changes.py": {
    "changed_by": "phase3-3.10-spaces",
@@ -63,9 +63,9 @@
    "sha256_now": "e14e4d2077f760c79d9e5fe7c8a57d78ccf0f449d9cc7ec1867c770f9046f3c9"
   },
   "uk/scripts/translate_headers_footers.py": {
-   "changed_by": "phase5-step1-target",
-   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
-   "sha256_now": "168005ee266d6213adfbe49da4654baf2828983b10c5d58b1ce44eee5e2665e9"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "7055a5f3d5a2b2bd3aab2f9a5762e752f1c5e820fb98e1784960ea7dbb83d474"
   },
   "uk/scripts/translate_numbering.py": {
    "changed_by": "phase5-step1-target",
@@ -88,14 +88,14 @@
    "sha256_now": "2c475efd086d2b06c7437ec49cf59cba6a7b2b657448acedb87ef3ac147506b5"
   },
   "uk/skill-docs/01-setup-and-extract.md": {
-   "changed_by": "phase4-additions",
-   "commit_subject": "Phase 4, Wouter's additions - one line at the start, the zips' names, the release step after his yes",
-   "sha256_now": "0502cd27946c1350b9a20ce96a4584dc8d45ee90e3d1da8fc496197ba5045781"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "6e63c7d65beccde6d3c0afbdc048e62e7043317cbd2dab16a18275a6d75ef045"
   },
   "uk/skill-docs/04b-translate-gates.md": {
-   "changed_by": "phase4-notes-merge",
-   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
-   "sha256_now": "229bcefee769fe45238932d2705d7453cbb61b02457b4449e078c53788cbbb5c"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "1309361ac64b2956c259e23d89b894802b1d90e5d32e0ca867beb58c6677bfe2"
   },
   "uk/skill-docs/05-apply.md": {
    "changed_by": "phase3-combined-2",
@@ -103,24 +103,24 @@
    "sha256_now": "b24756ccfbff0b1fee769892fe6272766a1c7b759f467ae119e32b0fc19ef54c"
   },
   "uk/skill-docs/06-postprocess-and-reorder.md": {
-   "changed_by": "phase4-note-and-deletion",
-   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
-   "sha256_now": "2cfd9a5f475434c492ebc1ae1c17e2e5c4ec57603b0f18b72cfe76564931e067"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "a2cec4838edf6b3a5697338f3aafbf99242d01acfd46a8648c594806f30b5fcd"
   },
   "uk/skill-docs/08-aux-and-quality.md": {
-   "changed_by": "phase4-notes-merge",
-   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
-   "sha256_now": "ff026f5c5cc40dd5e6574ef2e8f8361d15b13f327e89c7d7b61999105cf7dfa7"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "f76e9342e4fe59f76796576dee0693f699ba1d807aac3ac89282e6e773b95a1e"
   },
   "uk/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "phase4-note-and-deletion",
-   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
-   "sha256_now": "53d6fb872b99d6136a8ca4fe0f178246753e9ad6c023c5c4dadf6c151f1bd75e"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "2de85ae85b07732221613626748c084c499b130ae096bce8791fe62a099445f2"
   },
   "us/SKILL.md": {
-   "changed_by": "phase4-note-and-deletion",
-   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
-   "sha256_now": "ca28cd61a9a223b4eaafa60ccfaa5903d7bf4ecd269f0381dc30e31fb66f0eb2"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "56862e650d99cea875f54e617801091f3261f9d9389dbbc196d384984ea9303b"
   },
   "us/scripts/apply_translations_textmatch.py": {
    "changed_by": "phase5-step1-target",
@@ -148,14 +148,14 @@
    "sha256_now": "770ecc27f5bb3db6aab560ca7166a7699d268dc98b43d88aa0d66ad9f0343eb7"
   },
   "us/scripts/repack_docx.py": {
-   "changed_by": "phase5-step1-target",
-   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
-   "sha256_now": "3ce6efcdb2b0b2a578af4222ca4421672329491a2752cd34eb59199223a23505"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "7530694cbfd6a25e0c30d386ffc1cec9bc6aaa2543f0526f97b3c5d7f82725fe"
   },
   "us/scripts/source_language_markers.py": {
-   "changed_by": "phase5-step1-target",
-   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
-   "sha256_now": "7ae3904678e592fc139f7bb55372e2d65a4c9db72a71cbcea143be812c36c3f2"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "800406f9e7bf7300c2b1827d2099ad56aeb3c7d1148ba566482d0b162812efdd"
   },
   "us/scripts/strip_noop_tracked_changes.py": {
    "changed_by": "phase3-3.10-spaces",
@@ -163,9 +163,9 @@
    "sha256_now": "a1196c8cc0e2b7400dc3facd1a0daf0fef8f792b983b3c42d72e042689aa264a"
   },
   "us/scripts/translate_headers_footers.py": {
-   "changed_by": "phase5-step1-target",
-   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
-   "sha256_now": "39775f8eff12ad2184ce366ed906e1ace21a5770e9231fa8c437d33821cf5abf"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "f85cf2de3f3b3adcd8c7f6548fc48eee960ce36e037686bc728f37b8e9ae42fa"
   },
   "us/scripts/translate_numbering.py": {
    "changed_by": "phase5-step1-target",
@@ -188,14 +188,14 @@
    "sha256_now": "5c3aff4c1d10d96d80ad8ada939a29d1a1f29f8b53b49431ced26cb87b232950"
   },
   "us/skill-docs/01-setup-and-extract.md": {
-   "changed_by": "phase4-additions",
-   "commit_subject": "Phase 4, Wouter's additions - one line at the start, the zips' names, the release step after his yes",
-   "sha256_now": "0502cd27946c1350b9a20ce96a4584dc8d45ee90e3d1da8fc496197ba5045781"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "6e63c7d65beccde6d3c0afbdc048e62e7043317cbd2dab16a18275a6d75ef045"
   },
   "us/skill-docs/04b-translate-gates.md": {
-   "changed_by": "phase4-notes-merge",
-   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
-   "sha256_now": "a66d4c8170969d3097319db629e52ad4db28316e8924413e120fcff02c2c7ef7"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "58636e2b30d7db12cd9b62752e5aa7c153523a7468bd2eb640b8e03129c80604"
   },
   "us/skill-docs/05-apply.md": {
    "changed_by": "phase3-combined-2",
@@ -203,19 +203,19 @@
    "sha256_now": "b24756ccfbff0b1fee769892fe6272766a1c7b759f467ae119e32b0fc19ef54c"
   },
   "us/skill-docs/06-postprocess-and-reorder.md": {
-   "changed_by": "phase4-note-and-deletion",
-   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
-   "sha256_now": "c748495a7283c1ba87881a0e0bbcd3f189b41ef1098c897350c87ce92e6e50df"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "8fa946974208daf433d5c8b56dce4b38fbfb36885bb7d2e2312f9686dc08adf6"
   },
   "us/skill-docs/08-aux-and-quality.md": {
-   "changed_by": "phase4-notes-merge",
-   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
-   "sha256_now": "96e20f8f5488cdb892371254b7e0afb251fbef82ab3cc24e39b0b99f6903c27a"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "30f972eec2dd2be37dff8739221c8340cf8fda50db6146c210ffbe27ebf966e6"
   },
   "us/skill-docs/10-repack-and-validate.md": {
-   "changed_by": "phase4-note-and-deletion",
-   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
-   "sha256_now": "8faac4dc62344be0aecd3c0e9b2e0c832cc8d9321adca3d9d17d5ecc6d0e78a4"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "86e3e50620b902937a7456593d69ec05009e7a3dcaaa7719fa11ecaef3469007"
   },
   "uk/scripts/validate_en_runs.py": {
    "changed_by": "phase5-step1-target",
@@ -238,14 +238,14 @@
    "sha256_now": "8c3323c90d58bf884ec82bf50951297e48bd855686c55b6df09ea28549d342bc"
   },
   "uk/skill-docs/03-lexicons-and-segments.md": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "25df8f19623699daedbccb52c496c027d2c6912048b1e528674383cad98af504"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "0e5b26ac2c40ac12c3b277cd4bc6a74278b19bea541eec27755d7498f8aea52a"
   },
   "uk/skill-docs/04-translate.md": {
-   "changed_by": "phase4-notes-merge",
-   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
-   "sha256_now": "f441c6c18a704f5a0481e576348d036054fa10b51feccdf444b7111546c248bb"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "903ca11c09241cb6903efb42fa887488b98c9a4236c91dd89d33db3e48578e4f"
   },
   "us/scripts/coalesce_fragmented_tcs.py": {
    "changed_by": "build/20-4-scripts-one-text",
@@ -258,14 +258,14 @@
    "sha256_now": "8c3323c90d58bf884ec82bf50951297e48bd855686c55b6df09ea28549d342bc"
   },
   "us/skill-docs/03-lexicons-and-segments.md": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "aa4b8fcf20380e8fb0ac983b165338eb6911c8ef026df723679bc2642d02cefb"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "363c3dd516000011c4e057f2386676be759f21820f48d7ce5469cdcb1c009694"
   },
   "us/skill-docs/04-translate.md": {
-   "changed_by": "phase4-notes-merge",
-   "commit_subject": "The note to the user - short, plain and in the chat; version 2.0 set in both manifests",
-   "sha256_now": "cde6f6b9263b0ad19de6b044035cff82bb0f5ea035c6bea69f25bd8c5d5254cd"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "e0b307839b1e86021935667211c16b3009492518290c5245461ffa4f9e797751"
   },
   "uk/scripts/translate_comments.py": {
    "changed_by": "phase5-step1-target",
@@ -318,14 +318,14 @@
    "sha256_now": "9edbc64401b342bad6111a29ed8119a0757218990e5df8e6fd62809ba45cef87"
   },
   "uk/scripts/reorder_definitions.py": {
-   "changed_by": "phase5-step1-target",
-   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
-   "sha256_now": "41adfaef7fe1d88d61e41f119d7eff2f8c1d7e77318fa1273f9c6f46d06a41ca"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "f90c92d15bb03c406900ce41d304c552f97c1ea1c5c7df49020dc12c7a44afdd"
   },
   "us/scripts/reorder_definitions.py": {
-   "changed_by": "phase5-step1-target",
-   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
-   "sha256_now": "ab9c2c0925cba874d66beb3c97905397a994af20fb94845f7386aa6e5823cc8e"
+   "changed_by": "phase5-step2-instructions",
+   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
+   "sha256_now": "d3d41f20b576492640fad12cafe519b955c9369fe83807a032717f384d87e64c"
   },
   "uk/references/general-legal.md": {
    "changed_by": "phase4-note-and-deletion",

@@ -179,7 +179,7 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 | **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **DONE, 2026-12-12 — STEPS 3–22 CLOSED:** 13 but for the runtime problem; 20's graded run compared 12-15 — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | — |
 | **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **IN PROGRESS since 2026-12-14** — `PLAN-3-cowork-test.md`, steps 1 to 3 closed, the last full run passed; left: INPUT POINT 2's close | — |
 | **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **IN PROGRESS since 2026-12-15** — `PLAN-4-publish.md`, steps 1 to 3 done; 4 waits | phase 5, and Wouter's word that day |
-| **5** | **The reverse direction, English into any language** — no new script, step or lexicon *(Wouter, 2026-12-15)* | **IN PROGRESS since 2026-12-17** — `PLAN-5-two-way.md`, step 1 done | — |
+| **5** | **The reverse direction, English into any language** — no new script, step or lexicon *(Wouter, 2026-12-15)* | **IN PROGRESS since 2026-12-17** — `PLAN-5-two-way.md`, steps 1 and 2 done | — |
 | **6** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
 
 **Re-read this table's status at a session's open, not only §7's** — a row here once stood stale for seven days
@@ -582,19 +582,18 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-17, PHASE 5, STEP 1: OUT OF ENGLISH, THE SWITCH AND THE SCRIPTS
+### HANDOFF — 2026-12-17, PHASE 5, STEP 2: OUT OF ENGLISH, THE INSTRUCTIONS
 
-**PURPOSE: MET, ON INVENTED TEXTS** — no script damages or misjudges a text that is not English, and everything INTO
-English is byte for byte what version 2.0 gave: the recorded runs of phase 3 and every fixture, replayed.
-**NEXT ACTION:** phase 5's step 2, the instructions (`PLAN-5-two-way.md`; its section 4 lists what each must now say).
-Until then no operator knows of `--into`. Phase 4's step 4, publication, waits for phase 5 and Wouter's yes that day.
+**PURPOSE: MET, ON INVENTED TEXTS** — a method for translating from English, and not one instruction for translating
+INTO English changed. One invented contract comes out in all eleven languages with nothing lost.
+**NEXT ACTION:** phase 5's step 3 (`PLAN-5-two-way.md`): Wouter's runs 20 (Dutch), 21 (Italian) and 22 (D08 into UK
+English, beside run 19), by his page `temp/s1218-runs.md`. Publication waits for phase 5 and his yes that day.
 
-**LEARNED:** the direction is one fact, read in one place; every rule that names a word says in whose language. A check
-that does not run says NOT SUPPORTED: nothing judges the wording of the translation there, so a person must read it.
+**LEARNED:** a test that opens no delivered file can miss that it does not open (register A34).
 
-**WHAT A NEW SESSION WOULD GET WRONG:** publishing 2.0, postponed by Wouter 12-17; adding a file to a tree — 199 is the
-most that installs; loosening the English marker list to catch a short heading: it has no false stop, keep it so;
-calling the Chinese and Japanese good: no reader has seen any; writing "Q6" in the register.
+**WHAT A NEW SESSION WOULD GET WRONG:** changing anything else into English: A34 is Wouter's one exception; publishing
+2.0, postponed by him; adding a file to a tree, 199 being the most that installs; widening the English marker list,
+measured to find nothing more; calling the Chinese and Japanese good: no reader has seen any; writing "Q6" in the register.
 
 **Open, none blocking:** phase 3's formal close (INPUT POINT 2: `PLAN-3-cowork-test.md` step 4); the first update's list
 (`PLAN-4-publish.md` section 3); Q1-Q3 of `temp/s1215-questions.md`; Q16-Q26 of 12-11; #243's three nits; three stale

@@ -131,6 +131,10 @@ python <skill-path>/scripts/repack_docx.py \
   --glossary <workdir>/final/word/glossary-document.xml
 ```
 
+**Only when the target declared at Step 1c is not English**, the command is the same. Repack marks the file as being in the
+target language and refuses a sentence left in English; at Step 11b, read "English" as the target language, the order of
+the definitions included.
+
 `--paragraphs` is **REQUIRED**: it enables the auto-run pre-bundle
 `validate_apply.py --strict` check that catches token drift introduced by
 post_process / strip_noop / reorder_definitions between Step 5 and the pre-bundle gate inside Step 10.

@@ -1233,8 +1233,13 @@ def repack(orig_docx, translated_doc_xml, output_docx,
                         if num_r > max_rid:
                             max_rid = num_r
                     all_ids = re.findall(r'Id="([^"]+)"', new_content)
+                    # AN ID THE PART ITSELF USES KEEPS ITS NAME (register A34): renamed here alone, the part still
+                    # names the old one, the link or header points nowhere, and the file may not open.
+                    owner = item.filename.replace('_rels/', '', 1)[:-len('.rels')]
+                    uses = zin.read(owner).decode('utf-8', 'replace') if owner in zin.namelist() else ''
                     for old_id in all_ids:
-                        if not re.match(r'^rId\d+$', old_id):
+                        if not re.match(r'^rId\d+$', old_id) and not re.search(
+                                rf'''=["']{re.escape(old_id)}["']''', uses):
                             max_rid += 1
                             new_id = f'rId{max_rid}'
                             new_content = new_content.replace(

@@ -15,6 +15,7 @@ description: >
   document already in English in UK or US English ("give me the US version of this English
   contract"): it declares a variant-conversion mode and converts instead of translating, every
   gate still run.
+  Also translates from English into Dutch, French, German, Italian and seven others.
 ---
 
 # Legal Document Translation Skill
@@ -58,6 +59,29 @@ The following are **non-negotiable defaults**. Do NOT pause to ask the user abou
 9. **No session relaxes the discipline.** Wherever the skill runs, with a task list or without one, the same 11 steps, the same `paragraphs.json` checkpoint, the same per-batch validator, and the same mandatory reading order all apply identically (see "The same discipline in every session" in Anti-drift safeguards). Do not ask whether shortcuts are acceptable in this session — they are not.
 
 If the user explicitly overrides any of these, follow the user — but never invent a clarifying question.
+
+## Only when an English document goes into another language
+
+**Into English, pass this section by: nothing in it changes that work.** The skill also translates OUT of English, into the
+eleven languages it has word lists for: Chinese, Dutch, Finnish, French, German, Hungarian, Italian, Japanese, Polish,
+Portuguese and Spanish. Which way a run goes:
+
+- **The document is not in English:** into English. Nobody is asked.
+- **It is in English and the user names one of the eleven:** into that language.
+- **It is in English and no language is named:** ask which one, once, in one plain sentence, before Step 1c. This is the
+  one question the list above does not forbid. A request for UK or US English is the variant conversion, as always.
+- **Any other pair,** such as Dutch into Italian or English into Norwegian: say in one plain sentence that it is not
+  supported yet, and stop.
+
+Declare it at Step 1c with `--into`. From there on, wherever this skill says "the English" for what you write, read the
+target language; the source language is English; `en`, `en_runs`, `en_segments` and `en_deleted` keep their names and hold
+the target language. **What the skill says about English WORDING does not bind** — UK or US, "Clause", the Avoid columns,
+the English furniture. **Every rule about the WORK does:** the Hard Rules, the 35-paragraph cap, the gates, rules 5a and
+5b, the completion invariant. The method is in `skill-docs/03-lexicons-and-segments.md`; where another step differs, its
+file says so under the words "Only when the target declared at Step 1c is not English".
+
+**The note to the user** stays in the language the user writes in. Its first line names the target language ("the whole
+document in Dutch"), and the English original remains the valid version.
 
 ## Multi-document workflow
 

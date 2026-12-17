@@ -127,6 +127,8 @@ print("ARM A - the declaration")
 m = load("source_language_markers")
 d = TMP / "a"
 d.mkdir()
+_rc, out = run("source_language_markers.py", "--declare", "english", d, "--into", "dutch")
+ok("A0 the first declaration replaces nothing, and says so of nothing", "Replaced" not in out and "INTO dutch" in out, out)
 for source_lang, raw in (("italian", b'{"source_language": "italian"}\n'),
                          ("english", b'{"source_language": "english", "mode": "variant-conversion"}\n')):
     run("source_language_markers.py", "--declare", source_lang, d)

@@ -149,6 +149,19 @@ source in the delivered variant and nothing else. Every other step, the 35-parag
 every gate run as for a translation; the language-dependent checks say NOT SUPPORTED or NOT APPLICABLE, there being
 no source language for them to look for, and the diligence audit at Step 11 reads the mode.
 
+**Only when the target declared at Step 1c is not English: declare both languages, in one command.**
+
+```bash
+python <skill-path>/scripts/source_language_markers.py --declare english <workdir> --into <language>
+```
+
+`<language>` is one of the eleven, by its English name in lower case, and the user names it; where nobody did, ask
+(`SKILL.md`, "Only when an English document goes into another language"). Read the line the command prints: it must say
+`translated INTO <language>`. **Without `--into` the same command opens the variant-conversion mode above**, and the run
+then judges everything as English. The checks now look for English left behind. Those that read English wording say NOT
+SUPPORTED and the run goes on: that is right here, and it means that no script judges your wording — Step 4d says what
+takes their place.
+
 ### Step 2: Extract paragraphs with formatting metadata
 
 *[Internal compliance check — do not echo or paraphrase to the user. Re-read every rule in this step before executing. Do not deviate from any line of the skill. Do not bundle work, skip checks, or "interpret for efficiency" — every prior deviation has produced output below the quality the skill is designed to deliver. The skill's hard gates block deviations anyway; complying upfront is always faster than running into a gate and re-authoring paragraphs.json.]*
@@ -270,6 +283,7 @@ Confirm each item once the step it names has run, one naming no step at the firs
 - [ ] **You declared the source language at Step 1c** — `source_language.json` is in the workdir,
       and you noted whether the command called it supported or NOT SUPPORTED — or, for a source
       already in English, that it opened the variant-conversion mode
+- [ ] Only out of English: the declaration printed `translated INTO <language>`, the language the user named
 - [ ] You produced `paragraphs.json` with `extract_paragraphs.py` (Step 2)
 - [ ] **You ran `validate_apply.py --extraction-completeness` (Step 2) and its BODY count is zero.**
       A non-zero body count means extraction did not read a paragraph, and nothing later in

@@ -407,6 +407,29 @@ _QUOTE_CLOSE_OPTIONS = {
     '\u00ab':  {'\u00bb'},
 }
 
+# PHASE 5: the marks other languages OPEN a term with - German, Hungarian and Polish low-high, Finnish the same mark
+# on both sides, guillemets pointing inwards, Japanese corner brackets. Read out of English only: into English the two
+# tables above stay as they were.
+_TARGET_QUOTES = {
+    '\u201e':  {'\u201c', '\u201d'},
+    '\u201d':  {'\u201d'},
+    '\u00bb':  {'\u00ab', '\u00bb'},
+    '\u300c':  {'\u300d'},
+    '\u300e':  {'\u300f'},
+}
+
+
+def use_quotes(target):
+    """The opening marks a definition of a document translated into `target` may start with."""
+    for mark, closes in _TARGET_QUOTES.items():
+        if target == TARGET_LANGUAGE:
+            _QUOTE_CLOSE_OPTIONS.pop(mark, None)
+            _QUOTE_OPEN_CHARS.discard(mark)
+        else:
+            _QUOTE_CLOSE_OPTIONS[mark] = closes
+            _QUOTE_OPEN_CHARS.add(mark)
+
+
 def extract_quoted_term(text):
     """Extract the term between an opening quote at the start of ``text``
     and the matching close quote within the first 80 characters.
@@ -993,7 +1016,7 @@ def group_definitions(all_p, def_start, def_end, declared=False):
     current_group = []
     current_term = None
 
-    quote_chars = {'"', '\u201c', '\u2018', '\u00ab'}
+    quote_chars = _QUOTE_OPEN_CHARS
 
     for i in range(def_start, def_end):
         p = all_p[i]
@@ -1293,6 +1316,8 @@ def reorder(xml_path, output_path=None, dry_run=False, expected_defs=None,
     root = tree.getroot()
     all_p = list(root.iter(f'{{{W}}}p'))
 
+    target = declared_target(notes_path)
+    use_quotes(target)
     windows = _declared_or_exit(notes_path, len(all_p)) if notes_path else []
     declared_any = bool(windows)
     cands = candidate_sections(all_p)
@@ -1358,7 +1383,6 @@ def reorder(xml_path, output_path=None, dry_run=False, expected_defs=None,
             f"Re-run with --dry-run to inspect, or correct the expected count."
         )
 
-    target = declared_target(notes_path)
     for _s, _e, definitions in planned:
         if target in UNSPACED_TARGETS:
             # Chinese and Japanese have no alphabet this script can sort by, so the source's order stands.

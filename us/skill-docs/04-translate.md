@@ -13,6 +13,21 @@ that needs no change is written exactly as its source. Everything else in this s
 every paragraph, at most 35 per batch, `en_runs` where they are mandatory, and Step 4b after each
 batch.
 
+**Only when the target declared at Step 1c is not English**, you write the target language, by the method of skill Step 3
+("how to translate out of English"). The rules below hold, with these differences:
+
+- **Rules 6, 7 and 8 and the furniture checklist state English habits.** Put the target language's own in their place,
+  from Step 3's table. Rule 14 holds too, as the target writes it: `1er`, `1°` and `1ste` are solid, and Chinese and
+  Japanese put no space between a figure and a word.
+- **Spans and roles are yours alone.** The detectors behind rule 3 read English (`"X" means …`), so give every bold term
+  its span, and mark every paragraph of the definitions section `"role": "definition"`.
+- **Tracked changes, in every language:** a word that agrees with a changed noun — its article, its adjective, an ending —
+  goes INSIDE the change with it, so that both readings are right (`de huur` against `het bedrag`). Never divide a
+  compound word or an inflected word over a change: the whole old word in the `del`, the whole new one in the `ins`.
+  Where an insertion touches a deletion, each keeps its zero-width space on the facing edge. **Into Chinese or Japanese
+  that is the only device:** no visible space at any seam, so Rule 1's space in the appendix below does not apply.
+- **An edit that only corrects the English** (`organisation` to `organization`) gives both sides the same text.
+
 Translate **every non-empty paragraph** by filling in the `"en"` field in the JSON.
 
 ```json
@@ -845,6 +860,7 @@ Before moving to the next step, confirm:
 - [ ] You translated every paragraph of the source (no skipping, no summarization)
 - [ ] You stayed within the ≤35 paragraphs per batch cap
 - [ ] In the variant-conversion mode (Step 1c): each `en` is its source in the delivered variant and nothing else
+- [ ] Only out of English: you wrote the target language by Step 3's method, and no sentence stands in English
 - [ ] You ran `validate_translations.py` after each batch (Step 4b)
 - [ ] You populated `en_runs` for every definitions-section paragraph
 - [ ] You applied the furniture checklist to every furniture element the batch holds
