@@ -4309,3 +4309,31 @@ and so does the rule that it runs only after his explicit yes in chat that same 
    lists, had 9. Asked (question tool, about 18:45): *"Accept, improve later"*. The missing terms go to the first update.
 4. **THE CONFIDENTIALITY GATE, phase 4's step 3**, was run by the conductor on `e5d11fd` and found nothing that has to come out;
    what this entry's merge changes was read again by the three controls. **None of this is the OK to publish.**
+
+## 2026-12-16 (7), one known fault waits; the full run passed; usage this week
+
+**Wouter's answers in the conductor's chat, relayed.**
+
+1. **F1, words inserted by one author and deleted by another** — a false alarm that can stop a run, which the operator can
+   narrow under rule 5a: *"First update"* (question tool, about 19:30). It joins the list in `PLAN-4-publish.md` section 3.
+2. **THE ONE FULL RUN ON THE FINAL CONTENT PASSED**, 21:20: 190 of 190 groups on `ffe5da3`, version 2.0.
+3. **USAGE:** asked whether a little above 90% of the week is allowed on 12-17 if publishing needs it: *"Yes, if needed"*, and
+   right after: *"You can go up to 100%."* For this week alone (it ends Friday 12-18, 06:00). **Neither is the OK to publish.**
+
+## 2026-12-17, publication postponed; phase 5, out of English, begun
+
+**Wouter's answers in the conductor's chat, relayed; item 1 in his own words.**
+
+1. **PUBLICATION POSTPONED** (question tool, 11:40): *"I only want to share it internally first, then publish it maybe in January
+   with the two-way translation function. In any case I want to try to start building the two-way function today and in any
+   case tomorrow"*. So `PLAN-4-publish.md`'s step 4 waits, phase 5 starts before publication, and nothing goes to the two
+   install pages. It is asked again on the day itself, both pages named. It replaces the order of 2026-12-15, phase 5 last.
+2. **THE PHONE TEST PASSED**: the Claude app on his phone, no computer folder, version 2.0, an invented Dutch page. What a
+   cloud session can do without a folder is so shown (`PLAN-4-publish.md` section 4).
+3. **PHASE 5's THREE CHOICES** (question tool): all eleven languages the skill has word lists for are switched on, Dutch and
+   Italian tested by him; judged by his own reading and by mechanical checks, with no grade yet; version 2.0 is shared
+   internally, not published. The plan is `PLAN-5-two-way.md`, approved by him with its start the same day.
+4. **CHOSEN BY THE BUILDING SESSION, step 1:** (a) another pair than in or out of English is refused at skill Step 1c; (b) the
+   definitions are sorted by the alphabet of the language translated into, and stay in the source's order in Chinese and
+   Japanese, which have none a script can sort by; (c) the file's country is the one each word list is written for:
+   Portugal, mainland China, Spain, Germany, France.

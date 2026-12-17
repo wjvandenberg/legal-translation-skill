@@ -32,7 +32,7 @@ from a summary of the evidence and reached a wrong conclusion.
 | **`evidence/REGISTER-findings.md`** | the evidence base — every finding with its proof, **the fastest way to understand what the project has learned** | for the proof behind any claim | every finding, clustered by root cause |
 | **`evidence/EVIDENCE-a3-structure.md`** | the structural analysis | a structural judgement, **or any run compared against baseline** | context, runtime, redundancy, divergence; **the A2 grade baselines**, section 11 |
 | **`PLAN-3-cowork-test.md`** | **phase 3's plan file** *(Opus 5's: `archive/`)* | every phase-3 session | its steps |
-| **`PLAN-4-publish.md`** | **phase 4's plan file** | every phase-4 session | the calendar, the four steps |
+| **`PLAN-4-publish.md`** · **`PLAN-5-two-way.md`** | phases 4's and 5's plan files | their sessions | their steps |
 | **`DECISIONS-LOG.md`** | the dated reasons for what was decided; beside it `evidence/EVIDENCE-phase2-history.md`, moved word for word out of §3.1 | before re-opening anything settled | closed questions · phase 2's history |
 | **`evidence/EVIDENCE-confidentiality.md`** | the dated evidence behind §5.6 — **no rule**: each stayed in the charter, route 1 | **before touching a confidentiality control** | measurements, incidents, the controls' history, the census |
 | **`evidence/EVIDENCE-measurement.md`** | the twelve-row test-corpus listing *(from §5.5)* and the cost stories *(from §5.1, §5.3 and §5.5)* | corpus facts, defect costs | the corpus, grader gaps, every cost story, the gate's measures |
@@ -88,8 +88,8 @@ list *(also in both `SKILL.md` files)*; **`README.md` is Wouter's, never the bui
 - **Two published claims have measured evidence, six do not:** *"others translate very well too"* rests on
   D03 alone *(§5.5)*, *"minutes, not seconds"* on `EVIDENCE-a3-structure.md` section 11. **No claim is build work.**
 - **This is a PUBLIC skill** (GitHub, lawve.ai) — strangers read every file *(§5.6, a hard constraint)*.
-- **The reverse direction (English → each language) is phase 5, after publication** *(Wouter, 2026-12-15)* — no new
-  script, step or lexicon; until then out of scope, and never at quality's cost.
+- **The reverse direction (English → each language) is phase 5, begun before publication** *(Wouter, 2026-12-17)* — no
+  new script, step or lexicon, and never at quality's cost.
 
 ### 2.2 What this project is — the four goals
 
@@ -177,15 +177,15 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
 | **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **DONE, 2026-12-12 — STEPS 3–22 CLOSED:** 13 but for the runtime problem; 20's graded run compared 12-15 — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | — |
-| **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **IN PROGRESS since 2026-12-14** — `PLAN-3-cowork-test.md`, its steps 1 to 3 closed, the full run green; left: step 4, the last full run and INPUT POINT 2 | — |
-| **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **IN PROGRESS since 2026-12-15** — `PLAN-4-publish.md`, steps 1 to 3 done | phase 3, to publish |
-| **5** | **The reverse direction, English into any language** — no new script, step or lexicon *(Wouter, 2026-12-15)* | **NOT STARTED** — may start once into-English is near-final | — |
+| **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **IN PROGRESS since 2026-12-14** — `PLAN-3-cowork-test.md`, steps 1 to 3 closed, the last full run passed; left: INPUT POINT 2's close | — |
+| **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **IN PROGRESS since 2026-12-15** — `PLAN-4-publish.md`, steps 1 to 3 done; 4 waits | phase 5, and Wouter's word that day |
+| **5** | **The reverse direction, English into any language** — no new script, step or lexicon *(Wouter, 2026-12-15)* | **IN PROGRESS since 2026-12-17** — `PLAN-5-two-way.md`, step 1 done | — |
 | **6** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
 
 **Re-read this table's status at a session's open, not only §7's** — a row here once stood stale for seven days
 *(2026-09-09)*. Phases 1 and 2 share the build plan's step numbering, phase 1 being steps 0–2.
 
-### 3.2 The phases in detail — phases 3 and 4 are live
+### 3.2 The phases in detail — phases 3, 4 and 5 are live
 
 **`PLAN-2-step-b.md` is the leading document for phase 2** — its section 2 the order, section 3 the brief per
 option, section 4 the test method. This section does not restate any of it and must never start to. Every
@@ -200,11 +200,11 @@ work's second sub-step cannot begin before that check exists, and carries the of
 **Opus 5 is DROPPED** *(Wouter, 2026-10-13; `DECISIONS-LOG.md` owns it; its plan:
 `archive/PLAN-3-opus5-migration.md`)*, **and the short-document gear** *(2026-12-15)*.
 `PLAN-3-cowork-test.md` owns the rest: every document has run through Cowork, the Chat-Cowork route too, and been graded;
-the repairs are in and the full run is green; what is left is the last full run and INPUT POINT 2.
+the repairs are in and the last full run passed; what is left is INPUT POINT 2's close.
 
 #### Phase 4 — Polish, then publish
-The skill's steps renumbered, as §6.3 allows, and smaller repairs; step 21 and the publish step are the build
-plan's. **Never make a repo public or publish without Wouter's explicit OK** — the only irreversible act here.
+It goes out together with phase 5, perhaps in January; 2.0 is shared internally *(Wouter, 2026-12-17)*.
+**Never make a repo public or publish without Wouter's explicit OK** — the only irreversible act here.
 
 #### Phase 6 — the private run-logging tier, and the monthly analysis
 `DECISIONS-LOG.md`, 2026-08-20 owns it. **Its verbose logs contain client text**, so the sibling-folder rule and
@@ -582,21 +582,21 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-16, STEP 4: THE LAST REPAIRS BEFORE VERSION 2.0 ARE IN
+### HANDOFF — 2026-12-17, PHASE 5, STEP 1: OUT OF ENGLISH, THE SWITCH AND THE SCRIPTS
 
-**PURPOSE: MET IN THE TREES, THE NOTE NOT YET SHOWN LIVE** — the note to the user is short and for anyone, and a wholly
-deleted paragraph gets its English (registers A32, A33). Run 19 (D08) is viewed by Wouter and graded 9.2, its fault of
-run 17 gone; the confidentiality gate is done.
-**NEXT ACTION:** the one full run, on this content; then INPUT POINT 2 closed, and publication on Wouter's yes that day,
-both install pages named. Version 2.0 is set, which publishes nothing.
+**PURPOSE: MET, ON INVENTED TEXTS** — no script damages or misjudges a text that is not English, and everything INTO
+English is byte for byte what version 2.0 gave: the recorded runs of phase 3 and every fixture, replayed.
+**NEXT ACTION:** phase 5's step 2, the instructions (`PLAN-5-two-way.md`; its section 4 lists what each must now say).
+Until then no operator knows of `--into`. Phase 4's step 4, publication, waits for phase 5 and Wouter's yes that day.
 
-**LEARNED:** a paragraph with no visible text is not an empty one: a check that skips "empty" must ask what was deleted.
-What the user reads is for anyone; the first version was still written for a lawyer.
+**LEARNED:** the direction is one fact, read in one place; every rule that names a word says in whose language. A check
+that does not run says NOT SUPPORTED: nothing judges the wording of the translation there, so a person must read it.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** publishing on a yes of another day, or one passed on by another session; adding
-a file to a tree — 199 is the most that installs; writing "Q6" in the register; packaging from a commit before this
-merge; starting phase 5 before into-English is out.
+**WHAT A NEW SESSION WOULD GET WRONG:** publishing 2.0, postponed by Wouter 12-17; adding a file to a tree — 199 is the
+most that installs; loosening the English marker list to catch a short heading: it has no false stop, keep it so;
+calling the Chinese and Japanese good: no reader has seen any; writing "Q6" in the register.
 
-**Open, none blocking:** F1, inserted-then-deleted words stopping a run; Q1-Q3 of `temp/s1215-questions.md`; Q16-Q26 of
-12-11; #243's three nits; three stale house copies; 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the
-render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; L2.
+**Open, none blocking:** phase 3's formal close (INPUT POINT 2: `PLAN-3-cowork-test.md` step 4); the first update's list
+(`PLAN-4-publish.md` section 3); Q1-Q3 of `temp/s1215-questions.md`; Q16-Q26 of 12-11; #243's three nits; three stale
+house copies; 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of
+11-23; Q1-Q11 of 11-24; L2.

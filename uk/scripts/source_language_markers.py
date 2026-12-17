@@ -41,7 +41,11 @@ This module defines:
   follows (an explicit language, else the declaration, else a guess that may
   never say CLEAN), and `not_supported()`, the line a check prints when it
   cannot rule. Run as a script, `--declare <language> <workdir>` writes the
-  declaration.
+  declaration; `--into <target>` beside it names the language an English
+  document is translated INTO (phase 5), read back by `declared_target()`.
+
+* `ENGLISH_MARKERS` — the same scan turned round: English left in a document
+  translated out of English. Read only where that direction was declared.
 
 ============================================================================
 DESIGN PRINCIPLES FOR MARKERS
@@ -341,6 +345,57 @@ AUTO_DETECT_MARKERS = {
     'japanese': ['の', 'は', 'に', 'を', '本', '契約'],
 }
 
+# ──────────────────────────────────────────────────────────────────────
+# ENGLISH_MARKERS — phase 5: English LEFT in a document translated OUT of
+# English. Read only where Step 1c declared that direction (declared_target);
+# into English it is never asked, English being the text itself there.
+#
+# NO SINGLE COMMON WORD THAT A NAME OR A LOAN CARRIES. "of", "and", "with" and
+# a capitalised "the X" stand inside kept names and loans in all eleven
+# languages (a bank's name, "notice-and-action"), so only function words that
+# make a SENTENCE English are here. Measured 2026-12-17: over the 31,229 source
+# cells of the eleven languages' sub-lexicons one hit, and that cell's own
+# English gloss; over the source text of ten recorded documents in eight
+# languages, none; and it finds more than 9 in 10 English paragraphs of twelve
+# words or more, and one in three of five to eleven. Read headings and short lines.
+# ──────────────────────────────────────────────────────────────────────
+ENGLISH_MARKERS = [
+    r'\b(?-i:[Tt]he\s+[a-z])', r'\b(?:of|to|by|for|from|with|in|on|at|under|within)\s+(?:this|any|such|each)\b',
+    r'\b(?:by|from|with|under|within|between)\s+the\b', r'\b(?:by|from|with)\s+an?\s+(?-i:[a-z])', r'\bits\s+(?-i:[a-z])',
+    r'\bshall\b', r'\b(?:will|may|must)\s+(?:be|not|have)\b',
+    r'\bhere(?:by|of|in|to|under|after|inafter|with)\b', r'\bthere(?:of|in|to|under|by|after|from)\b',
+    r'\bwhere(?:as|by|in|of)\b', r'\bnotwithstanding\b', r'\bpursuant\s+to\b', r'\bprovided\s+that\b',
+    r'\bin\s+accordance\s+with\b', r'\bwhich\b', r'\bwhether\b', r'\bwithout\b', r'\bthis\b', r'\bthose\b',
+    r'\btheir\b', r'\bthey\b', r'\bwould\b', r'\bshould\b', r'\bha(?:s|ve)\s+been\b', r'\bmeans\b',
+    r'\b(?:is|are)\s+(?:not|to|the)\b', r'\bto\s+be\b',
+]
+# English month names none of the nine lists above shares, so one in the output is English.
+_ENGLISH_MONTH = (r'\b(?:' + '|'.join(sorted(_ENGLISH_MONTHS - {
+    w for words in _MONTH_WORDS.values() for w in words.split()})) + r')\b')
+ENGLISH_MARKERS.append(_ENGLISH_MONTH)
+_MONTH_PATTERNS = _MONTH_PATTERNS | {_ENGLISH_MONTH}
+# Loans the other languages write as they stand, each holding a marker.
+_ENGLISH_LOAN_RE = re.compile(
+    r'\bstate[- ]of[- ]the[- ]art\b|\b(?:over|behind|off|on|in|out[- ]of)[- ]the[- ](?:counter|meter|shelf|job|money)\b',
+    re.IGNORECASE)
+
+
+def _markers(language):
+    """The marker list for `language`, or None. English has one for phase 5's direction alone, and every caller
+    asks is_supported_language(language, target) before it scans."""
+    language = language.lower()
+    return ENGLISH_MARKERS if language == TARGET_LANGUAGE else LANGUAGE_MARKERS.get(language)
+
+
+def _suppressed(text, start, end, language):
+    """True where a hit stands in a context that is right as it is."""
+    context = text[max(0, start - 30): end + 30]
+    if any(ok in context for ok in WHITESPACE_OK_CONTEXTS):
+        return True
+    return language.lower() == TARGET_LANGUAGE and any(
+        m.start() < end and start < m.end() for m in _ENGLISH_LOAN_RE.finditer(text, max(0, start - 30), end + 30))
+
+
 def detect_language(source_text, default=None):
     """Guess the source language from a sample of source-language text.
 
@@ -377,7 +432,7 @@ def scan_remnants(text, source_language, bare_months=True):
     """
     if not source_language:
         return []
-    patterns = LANGUAGE_MARKERS.get(source_language.lower())
+    patterns = _markers(source_language)
     if not patterns:
         return []
     hits = []
@@ -394,7 +449,7 @@ def scan_remnants(text, source_language, bare_months=True):
             for m in re.finditer(pat, text, flags=re.IGNORECASE):
                 start, end = m.span()
                 context = text[max(0, start - 30): end + 30]
-                if any(ok in context for ok in WHITESPACE_OK_CONTEXTS):
+                if _suppressed(text, start, end, source_language):
                     continue
                 if (not bare_months and pat in _MONTH_PATTERNS
                         and not month_is_dated(text, start, end)):
@@ -406,7 +461,8 @@ def scan_remnants(text, source_language, bare_months=True):
 def bare_month_hits(text, source_language):
     """(marker_pattern, match_snippet) for every month name in `text` with no
     number beside it — the hits scan_remnants(bare_months=False) leaves out."""
-    pat = MONTH_MARKERS.get((source_language or '').lower())
+    language = (source_language or '').lower()
+    pat = _ENGLISH_MONTH if language == TARGET_LANGUAGE else MONTH_MARKERS.get(language)
     if not pat:
         return []
     hits = []
@@ -523,7 +579,7 @@ def _verdict_in_order(text, source_language):
     `bare` where scan_remnants(bare_months=False) leaves the hit out."""
     if not source_language:
         return []
-    patterns = LANGUAGE_MARKERS.get(source_language.lower())
+    patterns = _markers(source_language)
     if not patterns:
         return []
     kept = [(m.span(), n) for n, rx in _KEPT_NAME_RES for m in rx.finditer(text)]
@@ -535,7 +591,7 @@ def _verdict_in_order(text, source_language):
         for m in found:
             start, end = m.span()
             context = text[max(0, start - 30): end + 30]
-            if any(ok in context for ok in WHITESPACE_OK_CONTEXTS):
+            if _suppressed(text, start, end, source_language):
                 continue
             bare = (not cjk and pat in _MONTH_PATTERNS
                     and not month_is_dated(text, start, end))
@@ -553,8 +609,10 @@ def _verdict_in_order(text, source_language):
 
 SUPPORTED_LANGUAGES = sorted(LANGUAGE_MARKERS.keys())
 
-def is_supported_language(language):
+def is_supported_language(language, target='english'):
     """Return True if ``language`` has a curated marker word-list.
+    English has one only where ``target``, the language Step 1c declared the
+    document is translated INTO, is another language (phase 5).
     callers should use this to detect "source language is not
     in the curated 11 supported list" so they can warn loudly rather
     than silently skip the remnant scan. The skill works on documents
@@ -562,6 +620,8 @@ def is_supported_language(language):
     untranslated-remnant detection."""
     if not language:
         return False
+    if language.lower() == TARGET_LANGUAGE:
+        return target != TARGET_LANGUAGE
     return language.lower() in LANGUAGE_MARKERS
 
 # ──────────────────────────────────────────────────────────────────────
@@ -583,6 +643,13 @@ TARGET_LANGUAGE = 'english'
 MODE_KEY = 'mode'
 VARIANT_CONVERSION = 'variant-conversion'
 _LANGUAGE_NAME_RE = re.compile(r'^[a-z]+$')
+# PHASE 5 (Wouter, 2026-12-15 and 2026-12-17): the language translated INTO, recorded beside the source where it is
+# not English. ENGLISH IS NEVER WRITTEN DOWN, so a declaration into English keeps the bytes it always had and one
+# written before phase 5 reads as English. Only out of English: another pair is refused at Step 1c, and nothing
+# below this block reads the source language to decide what the target is, so a pair added later changes one test.
+TARGET_KEY = 'target_language'
+# Written without spaces between words: a space a script would add between two pieces is an error there.
+UNSPACED_TARGETS = frozenset({'chinese', 'japanese'})
 
 
 def _undeclared_why():
@@ -613,6 +680,44 @@ def _declaration_path(notes):
     folder = (os.path.dirname(os.path.abspath(notes))
               if notes.lower().endswith('.json') and not os.path.isdir(notes) else notes)
     return os.path.join(folder, DECLARATION_FILE)
+
+
+def _target_in(data):
+    """The target a declaration names: English where it names none, '?' where the name cannot be read."""
+    if not isinstance(data, dict) or data.get(TARGET_KEY) is None:
+        return TARGET_LANGUAGE
+    name = data[TARGET_KEY]
+    name = name.strip().lower() if isinstance(name, str) else ''
+    return name if _LANGUAGE_NAME_RE.match(name) else '?'
+
+
+def declared_target(notes):
+    """THE ONE READER of the language the document is translated INTO, by its English name: English unless Step 1c
+    recorded another. `notes` as in read_declared_language, which calls a declaration naming a target the skill has no
+    words for unreadable; such a target is returned here as it stands, so that nothing written for English runs on it."""
+    path = _declaration_path(notes)
+    if path is None or not os.path.isfile(path):
+        return TARGET_LANGUAGE
+    try:
+        with open(path, 'r', encoding='utf-8-sig') as fh:
+            return _target_in(json.load(fh))
+    except (OSError, ValueError):
+        return TARGET_LANGUAGE
+
+
+def unspaced(text):
+    """True where `text` holds a letter of a script written without spaces: han, hiragana or katakana."""
+    return bool(_UNSPACED_RE.search(text))
+
+
+_UNSPACED_RE = re.compile('[\u3005-\u3007\u3040-\u30ff\u31f0-\u31ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f]')
+
+
+def english_only(check, target):
+    """The line a pass or check written for English output prints when the document is translated into another
+    language: it did not run, so it says neither CLEAN nor PASSED."""
+    return not_supported(check, f"written for English, and this document is translated into {target}; nothing was "
+                                "changed or judged by it")
 
 
 def read_declared_language(notes):
@@ -647,6 +752,14 @@ def read_declared_language(notes):
             f"{DECLARATION_FILE} beside paragraphs.json names no language "
             '(it must read {"source_language": "<name>"}, letters only): '
             "declare the language again at Step 1c")
+    target = _target_in(data)
+    if target != TARGET_LANGUAGE:
+        if target not in LANGUAGE_MARKERS:
+            return None, 'unreadable', (
+                f"{DECLARATION_FILE} beside paragraphs.json names a language to translate into that this skill "
+                "has no words for: declare again at Step 1c")
+        if language == TARGET_LANGUAGE:
+            return language, 'supported', f"declared ({language}, into {target})"
     state, why = language_state(language)
     return language, state, why
 
@@ -657,7 +770,7 @@ def declared_mode(notes):
     and carries the key: a declaration written by hand or before sub-step 13.4, or one naming any
     other language, opens no mode - the operator declares again. Never inferred from the text."""
     language, _state, _why = read_declared_language(notes)
-    if language != TARGET_LANGUAGE:
+    if language != TARGET_LANGUAGE or declared_target(notes) != TARGET_LANGUAGE:
         return None
     try:
         with open(_declaration_path(notes), 'r', encoding='utf-8-sig') as fh:
@@ -696,6 +809,8 @@ def resolve_source_language(notes, explicit=None, guess=None):
     if explicit:
         named = explicit.strip().lower()
         estate, ewhy = language_state(named, origin='--language')
+        if named == TARGET_LANGUAGE and is_supported_language(named, declared_target(notes)):
+            estate = 'supported'
         warning = (f"--language {named} overrides the source language declared at "
                    f"Step 1c, {declared}" if settled and declared != named else None)
         return Resolved(named, None if estate == 'supported' else ewhy, warning)
@@ -708,9 +823,12 @@ def resolve_source_language(notes, explicit=None, guess=None):
 
 
 def _declare(argv):
-    """Step 1c: python source_language_markers.py --declare <language> <workdir>"""
+    """Step 1c: python source_language_markers.py --declare <language> <workdir> [--into <language>]"""
+    target = TARGET_LANGUAGE
+    if len(argv) == 5 and argv[3] == '--into':
+        target, argv = argv[4].strip().lower(), argv[:3]
     if len(argv) != 3 or argv[0] != '--declare':
-        print("usage: python source_language_markers.py --declare <language> <workdir>",
+        print("usage: python source_language_markers.py --declare <language> <workdir> [--into <language>]",
               file=sys.stderr)
         return 2
     language, workdir = argv[1].strip().lower(), argv[2]
@@ -719,21 +837,39 @@ def _declare(argv):
               "English, letters only — for example: dutch. Nothing was written.",
               file=sys.stderr)
         return 2
+    if target != TARGET_LANGUAGE and target not in LANGUAGE_MARKERS:
+        print(f"REFUSED: this skill translates out of English into {', '.join(SUPPORTED_LANGUAGES)} - not into "
+              f"{target!r}. Nothing was written.", file=sys.stderr)
+        return 2
+    if target != TARGET_LANGUAGE and language != TARGET_LANGUAGE:
+        print(f"REFUSED: this skill translates into English, or out of English. It does not translate from {language} "
+              f"into {target}. Nothing was written.", file=sys.stderr)
+        return 2
     if not os.path.isdir(workdir):
         print(f"REFUSED: the workdir {workdir} does not exist. Create it at Step 1b, then "
               "declare the language. Nothing was written.", file=sys.stderr)
         return 2
     earlier, _state, _why = read_declared_language(workdir)
+    earlier_target = declared_target(workdir)
     with open(os.path.join(workdir, DECLARATION_FILE), 'w', encoding='utf-8',
               newline='') as fh:
         record = {'source_language': language}
-        if language == TARGET_LANGUAGE:
+        if target != TARGET_LANGUAGE:
+            record[TARGET_KEY] = target
+        elif language == TARGET_LANGUAGE:
             record[MODE_KEY] = VARIANT_CONVERSION
         fh.write(json.dumps(record) + '\n')
     if earlier and earlier != language:
         print(f"Replaced the earlier declaration ({earlier}) with {language}.")
+    if earlier_target != target:
+        print(f"Replaced the language translated into ({earlier_target}) with {target}.")
     _lang, state, why = read_declared_language(workdir)
-    if declared_mode(workdir) == VARIANT_CONVERSION:
+    if target != TARGET_LANGUAGE:
+        print(f"Declared the source language: {language}, translated INTO {target} — one of the "
+              f"{len(SUPPORTED_LANGUAGES)} this skill translates into. Every check reads it: the checks for text left "
+              "untranslated look for English, the file's language is set to it, and every pass written for English "
+              "says NOT SUPPORTED and changes nothing.")
+    elif declared_mode(workdir) == VARIANT_CONVERSION:
         print(f"Declared the source language: {language} — the VARIANT-CONVERSION MODE is open. "
               "The document is already in English, so it is converted to the delivered variant, not "
               "translated: Step 3 reads no language sub-lexicon, Step 4 writes each paragraph's English "

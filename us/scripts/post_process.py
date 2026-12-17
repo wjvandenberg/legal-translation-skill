@@ -663,6 +663,50 @@ def _check_self_integrity():
 
 _check_self_integrity()
 
+# THE LANGUAGE TRANSLATED INTO (phase 5) is read through the one shared reader beside this script.
+# NO .pyc INSIDE A SHIPPED TREE: the guard must precede the sibling import (register I-18's family).
+sys.dont_write_bytecode = True
+_SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
+
+def _sibling_integrity_exit(name, exc):
+    """A sibling module this script imports is missing or cut short: a broken install, which SKILL.md rule 6
+    answers by re-installing. So the banner and the exit 3 this script prints for its OWN truncation - never a
+    raw traceback and exit 1, and never a gate's costume. Only ImportError (deleted, or cut before the names it
+    is asked for) and SyntaxError (cut mid-statement) arrive here: a broader class would dress a real defect as
+    a broken install - and an ImportError about some OTHER module, raised inside the sibling, is that sibling's
+    defect, so it is raised as it is."""
+    if isinstance(exc, ImportError) and exc.name not in (None, os.path.splitext(name)[0]):
+        raise exc
+    bar = "=" * 60
+    for line in ("", bar, "[skill] FILE INTEGRITY CHECK FAILED — script truncated.",
+                 f"  File: {os.path.join(os.path.dirname(os.path.abspath(__file__)), name)}",
+                 f"  Needed by: {os.path.basename(__file__)} ({type(exc).__name__}: {exc})",
+                 "  Re-install the skill from the .skill / .zip archive.", bar, ""):
+        print(line, file=sys.stderr)
+    sys.exit(3)
+
+
+try:
+    from source_language_markers import (  # noqa: E402
+        TARGET_LANGUAGE,
+        UNSPACED_TARGETS,
+        declared_target,
+        english_only,
+        unspaced,
+    )
+except (ImportError, SyntaxError) as _exc:  # deleted, or cut short: a broken install, SKILL.md rule 6
+    _sibling_integrity_exit('source_language_markers.py', _exc)
+
+# PHASE 5: THE PASSES WRITTEN FOR ENGLISH. Each reads English words - a spelling, a definition verb, "Article",
+# "Schedule", a Latin term in English prose - so where Step 1c declared another language to translate into, none
+# of them runs: it changes nothing, finds nothing, and the run says so in one NOT SUPPORTED line. What is left runs
+# in every language: the space between two pieces, the doubled mark, the doubled word (reported there, never
+# deleted: Dutch "die die" and French "nous nous" are right), the no-op strip and the drift gate.
+ENGLISH_PASSES = ('definition_boundaries', 'terminology', 'uk_spelling', 'us_spelling', 'annex_to_schedule',
+                  'article_to_clause', 'quotes', 'definition_line_breaks', 'spurious_italic', 'schedule_page_breaks')
 
 
 W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
@@ -1216,7 +1260,7 @@ def _is_rendered_separator(el):
     return True
 
 
-def fix_spacing(root):
+def fix_spacing(root, target=TARGET_LANGUAGE):
     """Insert a missing space between adjacent text elements within a paragraph
     — but ONLY where nothing between them already supplies the separation.
 
@@ -1254,6 +1298,9 @@ def fix_spacing(root):
     The condition is now read from the document: a seam bridged by a RENDERED
     separator is skipped. Nothing else changes, and a seam with no element
     between it behaves exactly as before.
+
+    Into Chinese or Japanese (`target`, phase 5) a seam touching a letter of that
+    script needs no space, since words stand without any.
     """
     fixes = 0
     text_tag = f'{{{W}}}t'
@@ -1267,7 +1314,8 @@ def fix_spacing(root):
         for e in p.iter():
             if (e.tag == text_tag or e.tag == deltext_tag) and e.text:
                 if prev_elem is not None and not bridged:
-                    if will_fix_spacing_fire(prev_elem.text, e.text):
+                    if will_fix_spacing_fire(prev_elem.text, e.text) and not (
+                            target in UNSPACED_TARGETS and unspaced(prev_elem.text[-1] + e.text[0])):
                         e.text = ' ' + e.text
                         e.set('{http://www.w3.org/XML/1998/namespace}space',
                               'preserve')
@@ -1886,19 +1934,26 @@ def repeats_across(root):
                 prev = el
 
 
-def fix_duplicates(root, source_words=frozenset()):
+def fix_duplicates(root, source_words=frozenset(), target=TARGET_LANGUAGE):
     """Remove a word said twice, within one text element or across two.
+
+    Into another language than English (`target`, phase 5) nothing is removed: which words may
+    stand twice there this script does not know, so every one is kept and reported.
 
     B11: two equal fill-in blanks are not a repeated word, and neither is a repetition the
     source makes; what may be right is kept and reported in DUPLICATES_KEPT.
     """
     fixes, kept = 0, []
+
+    def allowed(word):
+        return (repeat_allowed(word, source_words) if target == TARGET_LANGUAGE
+                else f'a word said twice may be right in {target}')
     for t in root.iter(f'{{{W}}}t'):
         if not t.text:
             continue
 
         def one(m, t=t):
-            why = repeat_allowed(m.group(1), source_words)
+            why = allowed(m.group(1))
             if why:
                 kept.append((t, why))
             return m.group(0) if why else m.group(1)
@@ -1907,7 +1962,7 @@ def fix_duplicates(root, source_words=frozenset()):
             t.text = new
             fixes += 1
     for el, first, word in repeats_across(root):
-        why = repeat_allowed(word, source_words)
+        why = allowed(word)
         if why:
             kept.append((el, why))
             continue
@@ -2697,6 +2752,9 @@ def post_process(xml_path, fix=True, variant='uk', paragraphs_json=None):
     # would be invisible, both halves reporting normally against different files.
     declared_json = paragraphs_json or _autodetect_paragraphs_json(xml_path)
     declared_notes = load_declared_notes(declared_json)
+    # PHASE 5: the language translated INTO, declared at Step 1c beside the notes; English where none was.
+    target = declared_target(declared_json)
+    not_run = []
 
     def _journalled(name, fn, **kwargs):
         """Run one pass between two snapshots. THE PASS ITSELF IS NOT TOUCHED — no
@@ -2707,6 +2765,9 @@ def post_process(xml_path, fix=True, variant='uk', paragraphs_json=None):
         same way — one of them passes `variant=` to the Article-to-Clause detector — and a
         wrapper that flattened that difference would silently change behaviour in one tree
         while every test in the other went on passing."""
+        if target != TARGET_LANGUAGE and name in ENGLISH_PASSES:
+            not_run.append(name)
+            return 0
         before_flat = journal_flat_texts(root)
         before_paras = journal_paragraph_texts(root)
         before_n = journal_element_count(root)
@@ -2721,7 +2782,10 @@ def post_process(xml_path, fix=True, variant='uk', paragraphs_json=None):
                             before_pfmt, journal_paragraph_formats(root))
         return count
 
-    results['spacing'] = _journalled('spacing', fix_spacing)
+    if target != TARGET_LANGUAGE:
+        for found in (LEXICON_CHOICE_KEPT, ARTICLE_UNDECIDED, DECLARED_ITALIC_UNDECIDED, SCHEDULE_HEADINGS_FOUND):
+            del found[:]
+    results['spacing'] = _journalled('spacing', fix_spacing, target=target)
     results['definition_boundaries'] = _journalled(
         'definition_boundaries', fix_definition_boundaries)
     results['double_punctuation'] = _journalled(
@@ -2737,7 +2801,7 @@ def post_process(xml_path, fix=True, variant='uk', paragraphs_json=None):
     results['article_to_clause'] = _journalled(
         'article_to_clause', fix_article_to_clause, variant=variant)
     results['duplicates'] = _journalled(
-        'duplicates', fix_duplicates, source_words=source_repeats(declared_json or ''))
+        'duplicates', fix_duplicates, source_words=source_repeats(declared_json or ''), target=target)
     results['quotes'] = _journalled('quotes', fix_quotes)
     results['definition_line_breaks'] = _journalled(
         'definition_line_breaks', fix_definition_line_breaks)
@@ -2756,6 +2820,8 @@ def post_process(xml_path, fix=True, variant='uk', paragraphs_json=None):
         if count:
             print(f"  {name}: {count} fixes")
     print(f"  TOTAL: {total} fixes")
+    if not_run:
+        print("  " + english_only(f"{len(not_run)} passes ({', '.join(not_run)})", target))
 
     # THE DETECTOR REPORTS — decision 2c's other limb, and they are printed
     # SEPARATELY FROM THE FIX COUNTS ON PURPOSE. A detection is not a fix, and
@@ -2776,7 +2842,12 @@ def post_process(xml_path, fix=True, variant='uk', paragraphs_json=None):
               f"'Article' — B2: the sentence after the number carries no "
               f"decisive token, and guessing 'internal' once rewrote a "
               f"statutory citation into a clause that does not exist.")
-    if DUPLICATES_KEPT:
+    if DUPLICATES_KEPT and target != TARGET_LANGUAGE:
+        at = ', '.join(str(d['para']) for d in DUPLICATES_KEPT[:20]) + (' ...' if len(DUPLICATES_KEPT) > 20 else '')
+        print(f"  [detector] duplicates left {len(DUPLICATES_KEPT)} repeated word(s) AS WRITTEN, in paragraph(s) {at} "
+              f"counted from 0 — a word said twice may be right in {target}: read each, and correct an error in "
+              f"paragraphs.json.")
+    elif DUPLICATES_KEPT:
         print(f"  [detector] duplicates left {len(DUPLICATES_KEPT)} repeated word(s) AS WRITTEN — "
               f"B11: the source repeats the word itself, or English may ('that that').")
     if DECLARED_ITALIC_UNDECIDED:

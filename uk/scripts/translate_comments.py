@@ -128,6 +128,36 @@ def _check_self_integrity():
 
 _check_self_integrity()
 
+# THE LANGUAGE TRANSLATED INTO (phase 5) is read through the one shared reader beside this script. NO .pyc INSIDE A
+# SHIPPED TREE: the guard must precede the sibling import (register I-18's family).
+sys.dont_write_bytecode = True
+_SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
+
+def _sibling_integrity_exit(name, exc):
+    """A sibling module this script imports is missing or cut short: a broken install, which SKILL.md rule 6
+    answers by re-installing. So the banner and the exit 3 this script prints for its OWN truncation - never a
+    raw traceback and exit 1, and never a gate's costume. Only ImportError (deleted, or cut before the names it
+    is asked for) and SyntaxError (cut mid-statement) arrive here: a broader class would dress a real defect as
+    a broken install - and an ImportError about some OTHER module, raised inside the sibling, is that sibling's
+    defect, so it is raised as it is."""
+    if isinstance(exc, ImportError) and exc.name not in (None, os.path.splitext(name)[0]):
+        raise exc
+    bar = "=" * 60
+    for line in ("", bar, "[skill] FILE INTEGRITY CHECK FAILED — script truncated.",
+                 f"  File: {os.path.join(os.path.dirname(os.path.abspath(__file__)), name)}",
+                 f"  Needed by: {os.path.basename(__file__)} ({type(exc).__name__}: {exc})",
+                 "  Re-install the skill from the .skill / .zip archive.", bar, ""):
+        print(line, file=sys.stderr)
+    sys.exit(3)
+
+
+try:
+    from source_language_markers import TARGET_LANGUAGE, declared_target  # noqa: E402
+except (ImportError, SyntaxError) as _exc:  # deleted, or cut short: a broken install, SKILL.md rule 6
+    _sibling_integrity_exit('source_language_markers.py', _exc)
 
 
 # Match <w:t ...>TEXT</w:t>.  Captures: opening tag, text, closing tag.
@@ -300,6 +330,11 @@ def main():
         action='store_true',
         help='List source comments and exit (to help draft the translations JSON)',
     )
+    p.add_argument(
+        '--notes',
+        help='With --list: paragraphs.json, beside which Step 1c declared the language to translate into. '
+             'Needed only when that is not English.',
+    )
     args = p.parse_args()
 
     with zipfile.ZipFile(args.original, 'r') as zf:
@@ -308,7 +343,10 @@ def main():
             return 0
         xml_text = zf.read('word/comments.xml').decode('utf-8')
 
-    if args.list:
+    if args.list and declared_target(args.notes) != TARGET_LANGUAGE:
+        into = declared_target(args.notes)
+        print(f'REMINDER: translate every comment into {into}. One already written in {into} is copied as it stands.\n')
+    elif args.list:
         # Surface the same English-passthrough rule the body translator
         # already follows, at the moment the operator is about to decide
         # what to write into the translations JSON. No detection, no
@@ -319,6 +357,7 @@ def main():
             "into 'en' verbatim. Do not rewrite or polish — the parties wrote those\n"
             'words and will read them back.\n'
         )
+    if args.list:
         print(
             'Each comment is listed with its count of text paragraphs, then each on its own line,'
             ' as Word shows it. Declare a comment of several paragraphs with one line break between'
@@ -379,6 +418,13 @@ def main():
         print(
             '           Add entries for these IDs to the translations JSON and re-run.'
         )
+    target = declared_target(os.path.dirname(os.path.abspath(args.output_dir)))
+    as_source = [cid for cid, whole in parse_source_comments(xml_text) if target != TARGET_LANGUAGE
+                 and re.search(r'[^\W\d_]{2,}', whole)
+                 and ''.join(translations.get(cid, '').split()) == ''.join(whole.split())]
+    if as_source:
+        print(f'  LEFT AS THE ENGLISH SOURCE, in a translation into {target}: comment(s) {as_source[:20]}. '
+              'A name may stand; anything else still has to be translated.')
 
     # Quick self-check: make sure no unbound prefixes ended up in the output.
     # Find the root element (first `<w:comments ...>` or similar) and inspect

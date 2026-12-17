@@ -56,7 +56,9 @@ try:
     from source_language_markers import (  # noqa: E402
         remnant_hits,
         detect_language,
-        SUPPORTED_LANGUAGES,
+        UNSPACED_TARGETS,
+        declared_target,
+        is_supported_language,
         not_supported,
         resolve_source_language,
     )
@@ -1117,7 +1119,7 @@ def apply_trackchanges_inplace(orig_p, en_text, it_text,
                                original_runs=None,
                                cascade=None,
                                en_raw=None,
-                               idx=None):
+                               idx=None, restore_edges=True):
     """Apply English translation to a tracked-change paragraph in place.
     Segment-aware (en_segments) or legacy proportional fallback. Returns
     True on success, False if the paragraph has no text content.
@@ -1365,7 +1367,8 @@ def apply_trackchanges_inplace(orig_p, en_text, it_text,
                         prev_boundary_has_ws=_boundary_ws(seg_i, True),
                         next_boundary_has_ws=(_boundary_ws(seg_i, False)
                                               or closing_mark_follows(effective, en_types, seg_i)),
-                        looks=_piece_looks(xml_seg['elements'], parent_map))
+                        looks=_piece_looks(xml_seg['elements'], parent_map),
+                        preserve_source_boundary_whitespace=restore_edges)
                     # Inject ZWSP at wrapper boundaries inside cluster-
                     # merged xml_segs to defeat fix_spacing's alpha+alpha
                     # rule. Skip if edges already have non-alpha chars.
@@ -1423,9 +1426,11 @@ def apply_trackchanges_inplace(orig_p, en_text, it_text,
             return False
 
         if active_ts and en_text:
-            distribute_text_across_elements(active_ts, en_text, looks=_piece_looks(active_ts, parent_map))
+            distribute_text_across_elements(active_ts, en_text, looks=_piece_looks(active_ts, parent_map),
+                                            preserve_source_boundary_whitespace=restore_edges)
         if deleted_dts and en_deleted:
-            distribute_text_across_elements(deleted_dts, en_deleted, looks=_piece_looks(deleted_dts, parent_map))
+            distribute_text_across_elements(deleted_dts, en_deleted, looks=_piece_looks(deleted_dts, parent_map),
+                                            preserve_source_boundary_whitespace=restore_edges)
         elif deleted_dts and not en_deleted:
             del_src = ''.join(dt.text or '' for dt in deleted_dts)
             if del_src.strip():
@@ -2848,6 +2853,9 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
     # prefixes like ns3:/ns4: at serialization time for namespaces it doesn't
     # know, and those end up undeclared once we restore the original header.
     register_document_namespaces(orig_bytes)
+    # PHASE 5: the source's space at the edge of a tracked change is put back onto a translation that dropped it - but
+    # Chinese and Japanese write none between words, so into those the text stands as it was authored.
+    restore_edges = declared_target(paragraphs_json_path) not in UNSPACED_TARGETS
 
     orig_header = extract_header(orig_bytes.decode('utf-8'))
     orig_root = ET.fromstring(orig_bytes)
@@ -3051,7 +3059,7 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
                                           original_runs=original_runs,
                                           cascade=cascade,
                                           en_raw=entry.get('en') or '',
-                                          idx=entry.get('idx')):
+                                          idx=entry.get('idx'), restore_edges=restore_edges):
                 changes += 1
             continue
 
@@ -3586,7 +3594,8 @@ def textmatch_apply(orig_docx_path, paragraphs_json_path, output_xml_path,
     if _resolved.warning:
         print(f"  WARNING — {_resolved.warning}")
     cannot_rule = _resolved.cannot_rule
-    source_lang = _resolved.language if _resolved.language in SUPPORTED_LANGUAGES else None
+    source_lang = (_resolved.language if is_supported_language(_resolved.language, declared_target(paragraphs_json_path))
+                   else None)
 
     # Scan both the accept-all view (<w:t>) and the reject-all / markup view
     # (<w:delText>). A nested <w:ins><w:del>SOURCE</w:del></w:ins> phantom

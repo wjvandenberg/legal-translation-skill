@@ -47,6 +47,8 @@
       {"name": "graphic_metadata", "command": "uv run --with lxml python tests/test_graphic_metadata.py", "count": "CHECKED:? +([0-9]+)"},
       {"name": "graphic_metadata [us]", "command": "uv run --with lxml python tests/test_graphic_metadata.py --variant us", "count": "CHECKED:? +([0-9]+)"},
       {"name": "instruction_rules", "command": "uv run --with lxml python tests/test_instruction_rules.py", "count": "RESULT: [0-9]+ of ([0-9]+)"},
+      {"name": "into_target", "command": "uv run --with lxml python tests/test_into_target.py", "count": "INTO TARGET \\[[a-z]+\\]: ([0-9]+) check\\(s\\)"},
+      {"name": "into_target [us]", "command": "uv run --with lxml python tests/test_into_target.py --variant us", "count": "INTO TARGET \\[[a-z]+\\]: ([0-9]+) check\\(s\\)"},
       {"name": "keep_declarations", "command": "uv run --with lxml python tests/test_keep_declarations.py", "count": "(?:PASS\\W+|of )([0-9]+) checks"},
       {"name": "keep_declarations [us]", "command": "uv run --with lxml python tests/test_keep_declarations.py --variant us", "count": "(?:PASS\\W+|of )([0-9]+) checks"},
       {"name": "language_module_integrity", "command": "uv run --with lxml python tests/test_language_module_integrity.py", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},

@@ -110,6 +110,7 @@ SWEPT = {
     ],
     "PLAN-3-cowork-test.md": [],
     "PLAN-4-publish.md": [],
+    "PLAN-5-two-way.md": [],
     "archive/PLAN-3-opus5-migration.md": [
         ("range", ("# PLAN-3-opus5-migration.md ", None), "SUPERSEDED 2026-10-13 by its own header: a record whole"),
     ],

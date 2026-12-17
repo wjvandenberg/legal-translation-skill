@@ -128,6 +128,11 @@ try:
     )
 except (ImportError, SyntaxError) as _exc:  # deleted, or cut short: a broken install, SKILL.md rule 6
     _sibling_integrity_exit('apply_translations_textmatch.py', _exc)
+try:
+    from source_language_markers import (  # noqa: E402
+        TARGET_LANGUAGE, UNSPACED_TARGETS, declared_target, english_only, unspaced)
+except (ImportError, SyntaxError) as _exc:  # deleted, or cut short: a broken install, SKILL.md rule 6
+    _sibling_integrity_exit('source_language_markers.py', _exc)
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -552,6 +557,31 @@ def _rule_internal_digit_then_lower_run(seg):
         'abbreviations (5km, 10kg, 500ml) are not flagged.',
     )
 
+# PHASE 5, INTO ANOTHER LANGUAGE. The article rules read English words ("a" is an article in Italian too, and a
+# preposition in none of the rest as English has it), so none of them runs. Two rules about words run together are
+# narrowed to what is wrong in every language: a lower-case run and a capital word ("Mietvertrag" beside "GmbH"
+# stays quiet), and a figure before a word that is no ordinal or legislative suffix of these languages.
+_ENGLISH_RULES = ('article_collision', 'tc_is_bare_article', 'internal_double_article')
+_RE_WORDS_JOINED = re.compile(r'[^\W\d_A-Z]{3,}[A-Z][^\W\d_A-Z]')
+_RE_FIGURE_SUFFIX = re.compile(r'\d(?:ste|bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|fach|mal)\b')
+
+
+def _stands_into(target, hit, *texts):
+    """True where a rule's finding holds in `target`, the language translated into."""
+    name = hit[0]
+    if target == TARGET_LANGUAGE:
+        return True
+    if name in _ENGLISH_RULES:
+        return False
+    if name == 'camel_case_collision':
+        return bool(_RE_WORDS_JOINED.search(texts[0]))
+    if name == 'digit_then_lowercase_run':
+        return bool(_RE_DIGIT_THEN_LOWER_RUN.search(_RE_FIGURE_SUFFIX.sub('', texts[0])))
+    if name in ('alpha_collision_at_boundary', 'digit_at_tc_boundary') and target in UNSPACED_TARGETS:
+        return not unspaced(texts[0][-1:] + texts[1][:1])
+    return True
+
+
 def _scan_pair(left, right, restored=False):
     """The pair rules over two segments adjacent in the list. Only the alpha-collision rule is told
     whether apply restores a space between them (register G9, first half)."""
@@ -579,7 +609,7 @@ def _view_indices(segs, kept):
     """Indices of the segments a view renders, in order — non-empty text only."""
     return [i for i, s in enumerate(segs) if _seg_type(s) in kept and _seg_text(s)]
 
-def _scan_rendered_junctions(segs, edges=None):
+def _scan_rendered_junctions(segs, edges=None, target=TARGET_LANGUAGE):
     """The alpha-collision rule over the joins only a rendered view creates.
 
     Register F10's other half. The pair scan reads LIST neighbours, but a
@@ -605,7 +635,7 @@ def _scan_rendered_junctions(segs, edges=None):
                 continue
             left, right = segs[a], segs[b]
             r = _rule_alpha_collision_no_space(left, right, _restored_between(edges, a, b))
-            if r:
+            if r and _stands_into(target, r, _seg_text(left), _seg_text(right)):
                 hits.append((f'{_seg_type(left)}→{_seg_type(right)} '
                              f'across a tracked change ({view})', r))
     return hits
@@ -630,6 +660,7 @@ def validate(paragraphs_json_path):
 
     total_with_tc = 0
     total_scanned = 0
+    target = declared_target(paragraphs_json_path)
     hits_by_para = []
 
     for entry in entries:
@@ -651,14 +682,18 @@ def validate(paragraphs_json_path):
         # Scan per-segment rules.
         for seg in segs:
             for h in _scan_segment(seg):
+                if not _stands_into(target, h, _seg_text(seg)):
+                    continue
                 para_hits.append(('segment', _seg_type(seg), h))
         # Scan pair-wise rules.
         for i in range(len(segs) - 1):
             left, right = segs[i], segs[i + 1]
             for h in _scan_pair(left, right, _restored_between(edges, i, i + 1)):
+                if not _stands_into(target, h, _seg_text(left), _seg_text(right)):
+                    continue
                 para_hits.append(('pair', f'{_seg_type(left)}→{_seg_type(right)}', h))
         # Scan the joins only a rendered view creates (register F10).
-        for where, h in _scan_rendered_junctions(segs, edges):
+        for where, h in _scan_rendered_junctions(segs, edges, target):
             para_hits.append(('pair', where, h))
 
         if para_hits:
@@ -711,6 +746,9 @@ def main():
     print('=' * 60)
     print(f'  Paragraphs with tracked changes scanned: {total}')
     print(f'  Paragraphs with shape hits:              {len(hits)}\n')
+    target = declared_target(args.paragraphs_json)
+    if target != TARGET_LANGUAGE:
+        print('  ' + english_only('the article rules', target) + '\n')
 
     if hits:
         # print each rule's FIX explanation once per run. Operator

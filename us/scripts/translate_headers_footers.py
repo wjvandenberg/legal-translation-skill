@@ -722,6 +722,19 @@ def _para_runs(p_elem):
 # MODE 1 — Extract to JSON scaffold.
 # ──────────────────────────────────────────────────────────────────────
 
+def _target_in(*folders):
+    """The language translated INTO (phase 5), read from the Step 1c declaration in the first of `folders` that holds
+    one; English where none does. Imported here: --extract and --apply go on without the module in a partial install."""
+    try:
+        from source_language_markers import TARGET_LANGUAGE, declared_target
+    except (ImportError, SyntaxError) as exc:
+        if _sibling_cut_short('source_language_markers.py', exc):  # cut short: a broken install, SKILL.md rule 6
+            _sibling_integrity_exit('source_language_markers.py', exc)
+        return 'english'
+    found = (declared_target(os.path.abspath(f)) for f in folders)
+    return next((t for t in found if t != TARGET_LANGUAGE), TARGET_LANGUAGE)
+
+
 def extract_to_scaffold(docx_path, out_json):
     """Read all header/footer XMLs and write a scaffold JSON for operator translation.
 
@@ -907,6 +920,8 @@ def apply_from_scaffold(docx_path, scaffold_json, output_dir):
     for e in entries:
         by_source.setdefault(e['source'], []).append(e)
 
+    target = _target_in(os.path.dirname(os.path.abspath(scaffold_json)), os.path.dirname(os.path.abspath(output_dir)))
+    as_source = []
     written = []
     outputs, refused, flat_count = [], [], 0
     changed_counts = {}
@@ -933,6 +948,10 @@ def apply_from_scaffold(docx_path, scaffold_json, output_dir):
             graphic_map = {}
             for e in file_entries:
                 en = e.get('en')
+                if (target != 'english' and str(en or e.get('text')).strip() in ('', str(e.get('text')).strip())
+                        and _HAS_WORD.search(_PLACEHOLDER_RE.sub('', str(e.get('text'))))):
+                    as_source.append(f"{source}, {e.get('surface') or 'paragraph ' + str(e.get('p_idx'))}: "
+                                     f"{' '.join(str(e.get('text')).split())[:80]}")
                 if en is None:
                     unfilled_counts[source] = unfilled_counts.get(source, 0) + 1
                     continue
@@ -1049,6 +1068,11 @@ def apply_from_scaffold(docx_path, scaffold_json, output_dir):
             f'  {total_unfilled} entry/entries were NOT filled in (en == null or "") '
             'and were left\n  exactly as they were. Check whether that was intended.'
         )
+    if as_source:
+        print(f'  LEFT AS THE ENGLISH SOURCE, in a translation into {target}: {len(as_source)} entry/entries. A name may '
+              'stand; anything else still has to be translated:')
+        for line in as_source:
+            print(f'    {line}')
     # REFUSE ONLY WHEN NOTHING WAS DEALT WITH AT ALL. An entry preserved verbatim was
     # dealt with; an entry with en == null or "" was not. The old condition summed the
     # two and so reported a correctly-completed step as an unfilled scaffold.
@@ -1178,6 +1202,12 @@ def translate_headers_footers_legacy(orig_docx, output_dir, language=None, varia
             print('No header/footer XML files found in this .docx.')
             return False
         file_contents = {name: zf.read(name) for name in hf_files}
+    target = _target_in(os.path.dirname(os.path.abspath(output_dir)), output_dir)
+    if target != 'english':
+        print(not_supported("the legacy dictionary mode",
+                            f"its dictionaries are into English, and this document is translated into {target}: use "
+                            "--extract and --apply"))
+        return False
     if not language:
         print(not_supported("the legacy dictionary mode",
                             "no --language was given, and this mode guesses none: name the source "
@@ -1275,6 +1305,11 @@ if __name__ == '__main__':
     if sum(modes) > 1:
         parser.error('--extract, --apply, and --language are mutually exclusive.')
 
+    target = _target_in(os.path.dirname(os.path.abspath(args.extract))) if args.extract else 'english'
+    if target != 'english':
+        print(f'REMINDER: translate every entry into {target}. One already written in {target} is copied into\n'
+              "'en' as it stands; a name, a number or a reference code too.\n")
+        sys.exit(0 if extract_to_scaffold(args.original, args.extract) else 1)
     if args.extract:
         # Surface the same English-passthrough rule the body translator
         # already follows, at the moment the operator is about to decide

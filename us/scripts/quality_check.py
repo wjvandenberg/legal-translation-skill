@@ -73,6 +73,12 @@ try:
         remnant_hits,
         bare_month_hits,
         detect_language,
+        TARGET_LANGUAGE,
+        UNSPACED_TARGETS,
+        declared_target,
+        english_only,
+        is_supported_language,
+        unspaced,
         SUPPORTED_LANGUAGES,
         not_supported,
         resolve_source_language,
@@ -323,8 +329,9 @@ SIG_TAIL_RE = re.compile(r'\b(?:of|by|for)\s*$', re.IGNORECASE)
 BREAK_TAGS = frozenset((f'{{{W}}}tab', f'{{{W}}}br', f'{{{W}}}cr'))
 
 
-def check_spacing(root, verbose):
-    """Check 1: Missing spaces between adjacent w:t elements.
+def check_spacing(root, verbose, target=TARGET_LANGUAGE):
+    """Check 1: Missing spaces between adjacent w:t elements. Into Chinese or Japanese (`target`,
+    phase 5) a seam touching a letter of that script is none: words stand without spaces there.
 
     WALKS THE PARAGRAPH IN DOCUMENT ORDER, NOT JUST ITS w:t ELEMENTS. Register G10.
     Collecting only the w:t elements makes what sits BETWEEN two runs invisible, so
@@ -373,6 +380,8 @@ def check_spacing(root, verbose):
                 if not re.search(r'\b[A-Z]\.$', prev) and not any(
                     prev.endswith(s) for s in ['No.', 'no.', 'etc.', 'S.p.A.', 'S.r.l.', '..', 'seq.']):
                     bad = True
+            if bad and target in UNSPACED_TARGETS and unspaced(pc + cc):
+                bad = False
             if bad:
                 issues.append(f"'{prev[-20:]}|{curr[:20]}'")
     return issues
@@ -518,7 +527,7 @@ def _remnant_hits(text, lang):
     return remnant_hits(text, lang, bare_months=False)[0]
 
 
-def check_source_remnants(root, verbose, source_language=None, bare_months=None):
+def check_source_remnants(root, verbose, source_language=None, bare_months=None, target=TARGET_LANGUAGE):
     """Check 8: untranslated source-language words and paragraphs.
 
     Uses the shared `source_language_markers` module so the scanner is specific
@@ -540,7 +549,7 @@ def check_source_remnants(root, verbose, source_language=None, bare_months=None)
     if not source_language:
         return issues
     lang = source_language.lower()
-    if lang not in SUPPORTED_LANGUAGES:
+    if not is_supported_language(lang, target):
         # Languages outside SUPPORTED_LANGUAGES skip remnant detection;
         # translator fidelity is the primary safeguard.
         return issues
@@ -794,7 +803,7 @@ def _pair_entries_to_paragraphs(root, source_data):
     return paired
 
 
-def check_truncation(root, verbose, source_data=None):
+def check_truncation(root, verbose, source_data=None, target=TARGET_LANGUAGE):
     """Check 14: Truncated translations (sentences cut off mid-thought).
 
     Two methods:
@@ -805,7 +814,9 @@ def check_truncation(root, verbose, source_data=None):
        unique pairing exists, so every eligible entry is judged.
     B) Dangling endings (sentences ending with articles/prepositions), EXCEPT where
        the source paragraph also lacks terminal punctuation, or where the paragraph
-       is an execution-block lead-in.
+       is an execution-block lead-in. The endings are English words, so into another
+       language (`target`, phase 5) only method A runs - and into Chinese or Japanese,
+       whose text is a third as long as the English, at a quarter of its limit.
     """
     issues = []
     paired = {}
@@ -848,8 +859,11 @@ def check_truncation(root, verbose, source_data=None):
 
             # Length ratio check (English is typically 0.8-1.2x source length for legal text)
             ratio = len(en_text) / len(src_text) if len(src_text) > 0 else 1
-            if ratio < 0.4 and len(src_text) > 50:
+            if ratio < (0.1 if target in UNSPACED_TARGETS else 0.4) and len(src_text) > 50:
                 issues.append(f"TRUNCATED? ratio={ratio:.2f} (idx={idx}): EN='{en_text[:50]}' SRC='{src_text[:50]}'")
+
+    if target != TARGET_LANGUAGE:
+        return issues
 
     # The source text for each paragraph, keyed by the paragraph text, so method B
     # can ask whether the SOURCE dangled too. Built from the same pairing, so the
@@ -1234,7 +1248,7 @@ def check_definition_order(root, verbose):
 # ======================================================================
 # AUXILIARY-FILE SCANS # ======================================================================
 
-def _scan_aux_xml_for_remnants(xml_path, source_language, label, bare_months=None):
+def _scan_aux_xml_for_remnants(xml_path, source_language, label, bare_months=None, target=TARGET_LANGUAGE):
     """Parse an auxiliary OOXML file and run the source-language-remnant
     scan against every `<w:t>` element it contains. Returns a list of
     issue strings, prefixed with ``label`` (e.g. 'numbering.xml',
@@ -1251,7 +1265,7 @@ def _scan_aux_xml_for_remnants(xml_path, source_language, label, bare_months=Non
     if not source_language:
         return issues
     lang = source_language.lower()
-    if lang not in SUPPORTED_LANGUAGES:
+    if not is_supported_language(lang, target):
         return issues
     root = tree.getroot()
     # numbering.xml uses <w:lvlText w:val="..."/> for level format strings.
@@ -1281,7 +1295,7 @@ def _scan_aux_xml_for_remnants(xml_path, source_language, label, bare_months=Non
             )
     return issues
 
-def check_aux_files(aux_dir, source_language, verbose=False, bare_months=None):
+def check_aux_files(aux_dir, source_language, verbose=False, bare_months=None, target=TARGET_LANGUAGE):
     """Scan every auxiliary XML part under ``aux_dir`` (typically the
     workdir's ``final/`` directory containing ``word/``) for source-
     language remnants. Returns a dict mapping aux-file basename to the
@@ -1320,14 +1334,14 @@ def check_aux_files(aux_dir, source_language, verbose=False, bare_months=None):
     for label, rel in candidates:
         path = os.path.join(word_dir, os.path.basename(rel))
         if os.path.exists(path):
-            issues = _scan_aux_xml_for_remnants(path, source_language, label, bare_months)
+            issues = _scan_aux_xml_for_remnants(path, source_language, label, bare_months, target)
             results[label] = issues
     # Headers and footers: pick up any headerN.xml / footerN.xml
     for fname in sorted(os.listdir(word_dir)):
         if (fname.startswith('header') or fname.startswith('footer')) \
                 and fname.endswith('.xml'):
             path = os.path.join(word_dir, fname)
-            issues = _scan_aux_xml_for_remnants(path, source_language, fname, bare_months)
+            issues = _scan_aux_xml_for_remnants(path, source_language, fname, bare_months, target)
             results[fname] = issues
     return results
 
@@ -1387,27 +1401,40 @@ def _own_paragraph_texts(root):
 def _shape_count(name, rx, text):
     if name != 'point decimal':
         return len(rx.findall(text))
-    n = 0
+    return len(_point_decimals(rx, text))
+
+
+def _point_decimals(rx, text):
+    """The point-decimal matches that are no clause number."""
+    out = []
     for m in rx.finditer(text):
         before = text[:m.start()]
         if ',' not in m.group(0) and (not before.strip(' \t\u00a0([') or _CLAUSE_BEFORE.search(before)):
             continue
-        n += 1
-    return n
+        out.append(m)
+    return out
 
 
-def numeric_report(root, source_data):
-    """(counts by shape, source against output; every output token still in a comma-decimal shape)."""
+def numeric_report(root, source_data, target=TARGET_LANGUAGE):
+    """(counts by shape, source against output; every output token still in a comma-decimal shape). Out of English
+    (`target`, phase 5) the shape left behind is the other one, the point decimal - but for Chinese and Japanese,
+    which write figures as English does, so nothing is listed there."""
     src = [(e.get('text') or '') for e in source_data if isinstance(e, dict)]
     out = _own_paragraph_texts(root)
     counts = [(name, sum(_shape_count(name, rx, t) for t in src), sum(_shape_count(name, rx, t) for t in out))
               for name, rx in _NUM_SHAPES]
     left = []
-    for t in out:
-        for m in _NUM_SHAPES[0][1].finditer(t):
+    for t in out if target not in UNSPACED_TARGETS else ():
+        for m in (_NUM_SHAPES[0][1].finditer(t) if target == TARGET_LANGUAGE else _point_decimals(_NUM_SHAPES[1][1], t)):
             a, b = max(0, m.start() - 30), min(len(t), m.end() + 30)
             left.append(f"{m.group(0)!r} in ...{t[a:b]}...")
     return counts, left
+
+
+# PHASE 5: the checks that read English words - see the note in check().
+ENGLISH_CHECKS = frozenset((
+    'definition_boundaries', 'terminology', 'standalone_financing', 'missing_quotes', 'titles_headers', 'word_order',
+    'internal_article_refs', 'that_precedes_follows', 'formatting', 'definition_order', 'us_spelling', 'uk_spelling'))
 
 
 def _original_body(path):
@@ -1461,18 +1488,20 @@ def check(xml_path, verbose=False, source_json=None, variant='uk',
     if _resolved.warning:
         print(f"  WARNING — {_resolved.warning}")
     source_language, cannot_rule = _resolved.language, _resolved.cannot_rule
+    # PHASE 5: the language translated INTO, declared at Step 1c beside --with-source; English where none was.
+    target = declared_target(source_json)
 
     source_lang_label = (source_language or 'source').lower() + '_remnants'
 
     checks = [
-        ('spacing', check_spacing),
+        ('spacing', lambda r, v: check_spacing(r, v, target)),
         ('definition_boundaries', check_definition_boundaries),
         ('double_punctuation', lambda r, v: check_double_punctuation(r, v, source_root, source_data)),
         ('terminology', check_terminology),
         ('standalone_financing', check_standalone_financing),
         ('duplicates', lambda r, v: check_duplicates(r, v, source_data)),
         ('missing_quotes', check_quotes),
-        (source_lang_label, lambda r, v: check_source_remnants(r, v, source_language, bare_months)),
+        (source_lang_label, lambda r, v: check_source_remnants(r, v, source_language, bare_months, target)),
         ('titles_headers', check_titles),
         ('word_order', check_word_order),
         ('internal_article_refs', check_article_refs),
@@ -1491,13 +1520,21 @@ def check(xml_path, verbose=False, source_json=None, variant='uk',
 
     results = {}
     total = 0
+    # INTO ANOTHER LANGUAGE (phase 5) a check that reads English words does not run, and its row says NOT SUPPORTED; a
+    # word said twice is printed below and not counted, since it may be right there ("die die", "nous nous").
+    doubled = []
     for name, fn in checks:
+        if target != TARGET_LANGUAGE and name in ENGLISH_CHECKS:
+            results[name] = []
+            continue
         issues = fn(root, verbose)
+        if target != TARGET_LANGUAGE and name == 'duplicates':
+            doubled, issues = issues, []
         results[name] = issues
         total += len(issues)
 
     # Truncation check (needs different signature)
-    trunc_issues = check_truncation(root, verbose, source_data)
+    trunc_issues = check_truncation(root, verbose, source_data, target)
     results['truncation'] = trunc_issues
     total += len(trunc_issues)
 
@@ -1509,7 +1546,7 @@ def check(xml_path, verbose=False, source_json=None, variant='uk',
     aux_results = {}
     language_rows = {source_lang_label}
     if aux_dir:
-        aux_results = check_aux_files(aux_dir, source_language, verbose, bare_months)
+        aux_results = check_aux_files(aux_dir, source_language, verbose, bare_months, target)
         for aux_label, aux_issues in aux_results.items():
             key = f'aux_{aux_label}'
             results[key] = aux_issues
@@ -1522,6 +1559,8 @@ def check(xml_path, verbose=False, source_json=None, variant='uk',
     for name, issues in results.items():
         status = 'CLEAN' if not issues else f'{len(issues)} issues'
         if not issues and cannot_rule and name in language_rows:
+            status = 'NOT SUPPORTED'
+        if target != TARGET_LANGUAGE and name in ENGLISH_CHECKS:
             status = 'NOT SUPPORTED'
         print(f"  {name:30s} {status}")
         if verbose and issues:
@@ -1554,16 +1593,28 @@ def check(xml_path, verbose=False, source_json=None, variant='uk',
         if len(bare_months) > 10:
             print(f"    ... and {len(bare_months) - 10} more")
 
+    if doubled:
+        print(f"\n  WARNING (not counted) — {len(doubled)} word(s) said twice. That may be right in {target}: read "
+              "each, and correct an error in paragraphs.json.")
+        for line in doubled[:10]:
+            print(f"    -> {line}")
+        if len(doubled) > 10:
+            print(f"    ... and {len(doubled) - 10} more")
+
     if source_data is not None:
-        num_counts, num_left = numeric_report(root, source_data)
+        num_counts, num_left = numeric_report(root, source_data, target)
         print("\n  NUMERIC TOKENS (report, not counted) - source against output, by locale shape:")
         if not source_data:
             print("    the source file holds no entries, so every source count is 0")
         for name, n_src, n_out in num_counts:
             print(f"    {name:16s} source {n_src:4d}   output {n_out:4d}")
-        if num_left:
+        if num_left and target != TARGET_LANGUAGE:
+            print(f"  {len(num_left)} output figure(s) still in the English shape, a point before the decimals. Read "
+                  f"each; write a quantity as {target} does, never change an identifier:")
+        elif num_left:
             print(f"  {len(num_left)} output figure(s) still in a comma-decimal shape. Read each; convert a "
                   "quantity by hand (references/general-legal.md, Numeric locale), never an identifier:")
+        if num_left:
             for line in num_left[:10]:
                 print(f"    -> {line}")
             if len(num_left) > 10:
@@ -1573,10 +1624,15 @@ def check(xml_path, verbose=False, source_json=None, variant='uk',
 
     if cannot_rule:
         print("\n  " + not_supported("the source-language remnant check", cannot_rule))
+    if target != TARGET_LANGUAGE:
+        print("\n  " + english_only(f"{sum(n in ENGLISH_CHECKS for n in results)} checks, marked above,", target))
     if total == 0 and cannot_rule:
         print("\n  *** NO ISSUES FOUND — but the source-language remnant check is NOT SUPPORTED "
               "here: no script looked for source-language text left in this document. Read it "
               "yourself before delivery. ***")
+    elif total == 0 and target != TARGET_LANGUAGE:
+        print("\n  *** NO ISSUES FOUND by the checks that ran. The wording itself was judged by no script: read the "
+              "document before delivery. ***")
     elif total == 0:
         print("\n  *** PASSED: Document is ready for delivery ***")
     else:

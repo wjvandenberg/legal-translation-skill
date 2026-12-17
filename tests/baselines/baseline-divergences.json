@@ -7,15 +7,15 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase4-note-and-deletion",
-   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
-   "sha256_now": "4f407b4959a5983c5ebfe92cd0c754e33dcdf96a42ffbc04aa17ba9b7865798b"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "aedcd6f8d55062095e74c31961e5b7d78a9ce1c3add243374191fb3a3c81c579"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase4-note-and-deletion",
-   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
-   "sha256_now": "9bdee5210902afe287ffa631adb73616d3db226614c4e6424af943df4c3e721c"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "e87ed36d96c4fde22fa3d8ea6a1701c8cd2fe7826808e902974df9f75617f0cd"
   },
   "uk/SKILL.md": {
    "changed_by": "phase4-note-and-deletion",
@@ -23,9 +23,9 @@
    "sha256_now": "c5d379b7c88cf53ec328d5bcdb9d73b65a802cbf0dd0ab30edb6f6ce4a2a3c07"
   },
   "uk/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase4-note-and-deletion",
-   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
-   "sha256_now": "8b26dc5877b8c8058ea98cd5f1b73425694b0deb7a50a132f6068cf7f6f3a9fe"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "03bac55fc931bae69af1af1e246116bf8f6dfc4853cfdb0a2517570d6622f1cf"
   },
   "uk/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -38,24 +38,24 @@
    "sha256_now": "682a19e6ff8beb91bf464a49298948a4d98dd574b2b02044ff781e79a5cc2077"
   },
   "uk/scripts/post_process.py": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "edcfb7b2cddfabbd9b201ec28ebd8b02ef72fede9c4af30d4d7226cfcc52327e"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "010f67908228cb3df8267c6563edca7c32084f821efd5cf2127db4cc5def2e3e"
   },
   "uk/scripts/quality_check.py": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "b2a4a6b3daa246fc1dbd7bf17e8555d372bcfb20ae50e99c29c5a3fbb27c146f"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "a56bf499e0b55d5a278fe53f7e6d45ada4ef11838e6f6f47fbddd9d3168cb3ca"
   },
   "uk/scripts/repack_docx.py": {
-   "changed_by": "phase4-note-and-deletion",
-   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
-   "sha256_now": "0ad34dc544916e29b9e1e8d7a789e2307dd4a0b655421d3582a7692e1e79bb1e"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "ea160347502aeb072bcddcfc12c8bfc3c75b38664919b112c7fe0d46be4563c1"
   },
   "uk/scripts/source_language_markers.py": {
-   "changed_by": "feature/step14-9-7-language-widenings",
-   "commit_subject": "Step 14.9.7 - the language widenings: Finnish quotes, the comma-set marker, a Japanese and Chinese word count, the words sourced from published law, and one kept-name helper (G7)",
-   "sha256_now": "bed3e150701aac72df0523dea8c3f09169e9c1c845b5464d33d2c834abf48a61"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "0a72e2eec84fd8f5c0685e88f7a2da9b51e9539a659f85b86af92b137a5c19a1"
   },
   "uk/scripts/strip_noop_tracked_changes.py": {
    "changed_by": "phase3-3.10-spaces",
@@ -63,29 +63,29 @@
    "sha256_now": "e14e4d2077f760c79d9e5fe7c8a57d78ccf0f449d9cc7ec1867c770f9046f3c9"
   },
   "uk/scripts/translate_headers_footers.py": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "36c4a7e684fa5485f6c2aade60571fd12433e24eca3cf941f75e82f105d2df80"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "168005ee266d6213adfbe49da4654baf2828983b10c5d58b1ce44eee5e2665e9"
   },
   "uk/scripts/translate_numbering.py": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "b195da71815acc353dee655208840f83344339afd477d95832e1a9c617eaf07b"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "9b7bea9346ee285b975413f2ffa7ca1b258d64ecbed7171d79f41ee67eb9adff"
   },
   "uk/scripts/validate_apply.py": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "e2dfb0ee2166bd41af2e6ad585068acd74f65c889f990887121135df8f39a8dc"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "4db5efd658e6d320b6ff070cce1a04200f9f404ec5606949c5a0289f4a42599c"
   },
   "uk/scripts/validate_segment_shapes.py": {
-   "changed_by": "feature/step15-formatting-part-1",
-   "commit_subject": "Step 15.3 - G9's first half: the segment check asks apply's own boundary-whitespace restoration through tc_segments; step 15 closed",
-   "sha256_now": "24c72b2eff248fe9cc197a72bb6b2bfe51b4bfb4891e797600e387d852d387a2"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "be55b4c1245138a7f2a40a6010c54b34dce11ba0b8ea97c74ce5c85f4435c035"
   },
   "uk/scripts/verify_diligence.py": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "b86de67700f0a4468d3f0b1f219b3c5c1a81203dc894008d3698d6a24b508e9a"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "2c475efd086d2b06c7437ec49cf59cba6a7b2b657448acedb87ef3ac147506b5"
   },
   "uk/skill-docs/01-setup-and-extract.md": {
    "changed_by": "phase4-additions",
@@ -123,9 +123,9 @@
    "sha256_now": "ca28cd61a9a223b4eaafa60ccfaa5903d7bf4ecd269f0381dc30e31fb66f0eb2"
   },
   "us/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase4-note-and-deletion",
-   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
-   "sha256_now": "5c3f2052148953717f31c3a12d0b1d72cb93cc61796e631d3acd5611bab0ef19"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "6296022d9d5665e27a210554470818d21c1e8ba6a252ae098798a8cc23b15033"
   },
   "us/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -138,24 +138,24 @@
    "sha256_now": "05827e31039d0c4266bf0a5fb0f05f1304c3c1d5955fd584fb9689f5d045c460"
   },
   "us/scripts/post_process.py": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "224279d0f5db768f8c4b2bf80506b5c8416906bd1a19de79426efb089418000c"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "dce230e78a3079a315a361d5d3284a615f1efcad5b2af0d14b53de200762faec"
   },
   "us/scripts/quality_check.py": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "ce0dd03652e58506ee61ffbcb879df252682c03bacfe8c4c87567ce3d6fe4a46"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "770ecc27f5bb3db6aab560ca7166a7699d268dc98b43d88aa0d66ad9f0343eb7"
   },
   "us/scripts/repack_docx.py": {
-   "changed_by": "phase4-note-and-deletion",
-   "commit_subject": "The note for anyone, and a wholly deleted paragraph gets its English (registers A32, A33)",
-   "sha256_now": "c97ffc02f085f221adf60ef96e8e37ad6b3f124ff2c45648415ac0a90970b04a"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "3ce6efcdb2b0b2a578af4222ca4421672329491a2752cd34eb59199223a23505"
   },
   "us/scripts/source_language_markers.py": {
-   "changed_by": "feature/step14-9-7-language-widenings",
-   "commit_subject": "Step 14.9.7 - the language widenings: Finnish quotes, the comma-set marker, a Japanese and Chinese word count, the words sourced from published law, and one kept-name helper (G7)",
-   "sha256_now": "99154aea094ab8e6219107726761dba81aea692d19213d4648298c69edc098b1"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "7ae3904678e592fc139f7bb55372e2d65a4c9db72a71cbcea143be812c36c3f2"
   },
   "us/scripts/strip_noop_tracked_changes.py": {
    "changed_by": "phase3-3.10-spaces",
@@ -163,29 +163,29 @@
    "sha256_now": "a1196c8cc0e2b7400dc3facd1a0daf0fef8f792b983b3c42d72e042689aa264a"
   },
   "us/scripts/translate_headers_footers.py": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "608d29e1085104d79414a195d730dc59fccdfb89de435299d2bb8ba434f587dc"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "39775f8eff12ad2184ce366ed906e1ace21a5770e9231fa8c437d33821cf5abf"
   },
   "us/scripts/translate_numbering.py": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "b195da71815acc353dee655208840f83344339afd477d95832e1a9c617eaf07b"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "9b7bea9346ee285b975413f2ffa7ca1b258d64ecbed7171d79f41ee67eb9adff"
   },
   "us/scripts/validate_apply.py": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "c4f2ffde02cd8c65d101bf30ba7312c22414db92a359c6a39225d73e62acf6e1"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "845a1157fff1480b32e096b35032d6d02e156428e60ab1cdcc1a3f0f93b7a986"
   },
   "us/scripts/validate_segment_shapes.py": {
-   "changed_by": "feature/step15-formatting-part-1",
-   "commit_subject": "Step 15.3 - G9's first half: the segment check asks apply's own boundary-whitespace restoration through tc_segments; step 15 closed",
-   "sha256_now": "9667c1d2b66079e759aea620e274690e2426e82f89d401212cbd4ce6ce761a5d"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "3486e16ba8b22a56da48bfece40bcff9f68f803a112240741f7b7fe50ad1a3a6"
   },
   "us/scripts/verify_diligence.py": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "b44cd2d8322927315ce76bd1f53c2aa047e7294256f60ffe4993890c46579907"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "5c3aff4c1d10d96d80ad8ada939a29d1a1f29f8b53b49431ced26cb87b232950"
   },
   "us/skill-docs/01-setup-and-extract.md": {
    "changed_by": "phase4-additions",
@@ -218,14 +218,14 @@
    "sha256_now": "8faac4dc62344be0aecd3c0e9b2e0c832cc8d9321adca3d9d17d5ecc6d0e78a4"
   },
   "uk/scripts/validate_en_runs.py": {
-   "changed_by": "feature/step17-formatting-part3",
-   "commit_subject": "Step 17.4 - a source run the operator names on an en_runs span, its properties carried onto that span (16.5's (a))",
-   "sha256_now": "3b7e063afd347f89d9f50c808b5054832caaf2875b6f69f7ae0f0348bcc4b4dc"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "954dbe24a83335e5131fc3738bc07a3090176332fd107861ef9defa7d842548f"
   },
   "us/scripts/validate_en_runs.py": {
-   "changed_by": "feature/step17-formatting-part3",
-   "commit_subject": "Step 17.4 - a source run the operator names on an en_runs span, its properties carried onto that span (16.5's (a))",
-   "sha256_now": "3b7e063afd347f89d9f50c808b5054832caaf2875b6f69f7ae0f0348bcc4b4dc"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "954dbe24a83335e5131fc3738bc07a3090176332fd107861ef9defa7d842548f"
   },
   "uk/scripts/coalesce_fragmented_tcs.py": {
    "changed_by": "build/20-4-scripts-one-text",
@@ -233,9 +233,9 @@
    "sha256_now": "2ef246c1ffea2d2f30d6ca80d1764d1ca4e7d0adab46e8439c5a986d6296feb2"
   },
   "uk/scripts/validate_translations.py": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "e0e5ba01b957d1200a5f7572bfe119603a0513f69027cc339b60fe362657d2fe"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "8c3323c90d58bf884ec82bf50951297e48bd855686c55b6df09ea28549d342bc"
   },
   "uk/skill-docs/03-lexicons-and-segments.md": {
    "changed_by": "phase3-combined-2",
@@ -253,9 +253,9 @@
    "sha256_now": "6b7e988f0c2c2f63922b1a966e6e862539ef695d5fefdf54115bec47fb9fbf87"
   },
   "us/scripts/validate_translations.py": {
-   "changed_by": "phase3-combined-2",
-   "commit_subject": "Phase 3 and 4, the second combined merge - 3.20, 3.24, 3.29, the start check and the release tools",
-   "sha256_now": "e0e5ba01b957d1200a5f7572bfe119603a0513f69027cc339b60fe362657d2fe"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "8c3323c90d58bf884ec82bf50951297e48bd855686c55b6df09ea28549d342bc"
   },
   "us/skill-docs/03-lexicons-and-segments.md": {
    "changed_by": "phase3-combined-2",
@@ -268,14 +268,14 @@
    "sha256_now": "cde6f6b9263b0ad19de6b044035cff82bb0f5ea035c6bea69f25bd8c5d5254cd"
   },
   "uk/scripts/translate_comments.py": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "8c25a0bfb652e491a9940abf7b7acbe72cd7e3cc4eda33384a57f7ee64f4bb4d"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "3eed5f8cae68b6fef3833cf88468f09ed7f5f8544cfd0b5a60087693f83ad253"
   },
   "us/scripts/translate_comments.py": {
-   "changed_by": "phase3-3.25-instructions",
-   "commit_subject": "Sub-step 3.25 - the operator instructions corrected",
-   "sha256_now": "973dbc66cae07d512e40f310103e028b9c06db6f33eda88b207004e16679eb5e"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "6145b20f4b0a84021312504838dfe8b6d65a6555773442dd34e33ff142695f9f"
   },
   "uk/sub-lexicons/italian-finance-banking.md": {
    "changed_by": "build/20-7-sub-lexicons",
@@ -298,34 +298,34 @@
    "sha256_now": "e8dd91e2d4b4dd8dfd64efd26ae4b9aaebe365d191c92ac6dff7bf0eb525f344"
   },
   "uk/scripts/lexicon_compliance.py": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "a7592ee1467d55e3f764c01ce9ca39f6de0f28077d4ebc69a4b533d5b9cd5ef4"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "aef705b243deca6dd68a4e5a450868a2370176f8e59ac76dd186537be39fa06b"
   },
   "us/scripts/lexicon_compliance.py": {
-   "changed_by": "phase3-combined-1",
-   "commit_subject": "Phase 3, the first combined merge - 3.12 to 3.16, 3.18, 3.21, 3.23, 3.30",
-   "sha256_now": "701044d6f571ac66566cdcecd3c651dfd74046af25b0acdaf0b29cc0b7371371"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "57a97a71d659058eb1ca0d1049410ed4fab7d4a5f0c5d2a2628c24d8d55b4e95"
   },
   "uk/scripts/validate_reject_all.py": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "6a28a65d653096df8d311cc42dcd0c9214868bee0fc2f3d3633dc1fa35b46c0f"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "0503a171a3f791a9b35ec7f359ba511f6a9abd71becfc1f6dcdb734d8f42aed7"
   },
   "us/scripts/validate_reject_all.py": {
-   "changed_by": "phase3-3.27-noise-and-data",
-   "commit_subject": "Sub-step 3.27 - report lines, the preposition rule at seams, the battery rows",
-   "sha256_now": "b8ae9c073cab512015370e24082c49607adf49aafbf5993c384f5c8d552245fd"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "9edbc64401b342bad6111a29ed8119a0757218990e5df8e6fd62809ba45cef87"
   },
   "uk/scripts/reorder_definitions.py": {
-   "changed_by": "feature/step17-formatting-part3",
-   "commit_subject": "Step 17.2 - the two bold readers reach a styles part: --styles on quality_check and reorder_definitions, and check 15 reads w:val",
-   "sha256_now": "e29262ef5ac7be88b1013345cfef3772a407cb107ce18f0ef2bb1f0ac9c88932"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "41adfaef7fe1d88d61e41f119d7eff2f8c1d7e77318fa1273f9c6f46d06a41ca"
   },
   "us/scripts/reorder_definitions.py": {
-   "changed_by": "feature/step17-formatting-part3",
-   "commit_subject": "Step 17.2 - the two bold readers reach a styles part: --styles on quality_check and reorder_definitions, and check 15 reads w:val",
-   "sha256_now": "69767c727c806f8dfae1df97be796f7d3d9248cca13a4db0e8583343633caa8e"
+   "changed_by": "phase5-step1-target",
+   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
+   "sha256_now": "ab9c2c0925cba874d66beb3c97905397a994af20fb94845f7386aa6e5823cc8e"
   },
   "uk/references/general-legal.md": {
    "changed_by": "phase4-note-and-deletion",

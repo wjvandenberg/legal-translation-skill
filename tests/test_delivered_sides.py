@@ -538,6 +538,8 @@ print("\n19  a partial install — the header/footer script's reader absent")
 partial = TMP / "partial"
 partial.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(SCRIPT, partial / "validate_apply.py")
+# the language module is no optional sibling (phase 5): every script that reads the direction needs it
+shutil.copyfile(SCRIPT.parent / "source_language_markers.py", partial / "source_language_markers.py")
 r, rep = case("partial", script=partial / "validate_apply.py", strict=True)
 ok("the missing reader is a NAMED finding, and the run exits 1 under --strict",
    sf(rep) == [("side-reader", "unavailable", None, "headers/footers")] and rc_of(r) == 1,

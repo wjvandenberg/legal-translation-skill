@@ -126,7 +126,7 @@ def _sibling_integrity_exit(name, exc):
 
 
 try:
-    from source_language_markers import (read_declared_language, declared_mode,  # noqa: E402
+    from source_language_markers import (read_declared_language, declared_mode, declared_target,  # noqa: E402
                                          TARGET_LANGUAGE, VARIANT_CONVERSION)
 except (ImportError, SyntaxError) as _exc:  # deleted, or cut short: a broken install, SKILL.md rule 6
     _sibling_integrity_exit('source_language_markers.py', _exc)
@@ -220,7 +220,9 @@ def check_step_1c(report, workdir):
     ran every one of them on a guess -- and nothing at the end of the pipeline said so."""
     label = 'Step 1c: source language declared'
     language, state, why = read_declared_language(workdir)
-    if state == 'supported':
+    if state == 'supported' and declared_target(workdir) != TARGET_LANGUAGE:
+        report.add(label, PASS, f'declared: {language}, translated into {declared_target(workdir)}')
+    elif state == 'supported':
         report.add(label, PASS, f'declared: {language}')
     elif declared_mode(workdir) == VARIANT_CONVERSION:
         # SUB-STEP 13.4 (H1, H3): English opens a mode of its own, and the WARN below asks for a reading the
