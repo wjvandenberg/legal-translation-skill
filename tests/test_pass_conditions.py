@@ -169,7 +169,7 @@ ok("PASS_STATUSES is identical in uk and us",
 # =========================================================================================
 print("\nARM 4 — POSITIVE CONTROLS: arm 1's comparison can go red, both ways")
 # =========================================================================================
-ANCHOR = "    results['spacing'] = _journalled('spacing', fix_spacing)\n"
+ANCHOR = "    results['spacing'] = _journalled('spacing', fix_spacing, target=target)\n"
 if src.count(ANCHOR) != 1:
     void("planted extra pass", "the anchor line for the plant is not in post_process() once")
 else:

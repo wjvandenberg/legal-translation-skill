@@ -92,7 +92,8 @@ def _sibling_integrity_exit(name, exc):
 
 
 try:
-    from source_language_markers import not_supported, resolve_source_language  # noqa: E402
+    from source_language_markers import (  # noqa: E402
+        TARGET_LANGUAGE, declared_target, english_only, not_supported, resolve_source_language)
 except (ImportError, SyntaxError) as _exc:  # deleted, or cut short: a broken install, SKILL.md rule 6
     _sibling_integrity_exit('source_language_markers.py', _exc)
 
@@ -413,12 +414,14 @@ _NUM_ID = re.compile(r'<w:numId\s[^>]*?w:val="(\d+)"')
 _LVLTEXT = re.compile(r'(<w:lvlText\s+w:val=")([^"]*?)(")')
 
 
-def _carries_word(val):
+def _carries_word(val, target=TARGET_LANGUAGE):
     """Two or more letters once the %N placeholders are gone, and a word that is not English
-    numbering vocabulary."""
+    numbering vocabulary - which, out of English (phase 5), is what is left to translate."""
     words = _WORD.findall(re.sub(r'%\d', '', val))
     if len(''.join(words)) < 2:
         return False
+    if target != TARGET_LANGUAGE:
+        return True
     return not all(w.lower() in _EN_NUMBERING_WORDS for w in words)
 
 
@@ -515,6 +518,11 @@ def translate_numbering(orig_docx, output_xml, language=None, custom_map=None,
 
     # Build translation map
     tmap = full_map(language)
+    target = declared_target(paragraphs_json or _layout_workdir(output_xml))
+    if target != TARGET_LANGUAGE:
+        # PHASE 5: every built-in map renders INTO English, so none is applied; the operator's --custom is.
+        print(english_only("the built-in numbering maps", target) + " Give each format string its text with --custom.")
+        tmap = {}
     # The attachment label follows the operator (see the block above) -- BEFORE the custom
     # map, so an explicit --custom entry for the same pattern still wins.
     if any(v.startswith('Schedule') for v in tmap.values()):
@@ -540,7 +548,7 @@ def translate_numbering(orig_docx, output_xml, language=None, custom_map=None,
         suffix = match.group(3)   # closing quote + rest
 
         translated, matched = _translate_value(val, tmap, custom_map)
-        if not matched and _carries_word(val):
+        if not matched and _carries_word(val, target):
             left.append(val)
 
         if translated != val:

@@ -86,6 +86,42 @@ def _check_self_integrity():
 
 _check_self_integrity()
 
+# THE LANGUAGE TRANSLATED INTO (phase 5) is read through the one shared reader beside this script. NO .pyc INSIDE A
+# SHIPPED TREE: the guard must precede the sibling import (register I-18's family).
+sys.dont_write_bytecode = True
+_SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
+
+def _sibling_integrity_exit(name, exc):
+    """A sibling module this script imports is missing or cut short: a broken install, which SKILL.md rule 6
+    answers by re-installing. So the banner and the exit 3 this script prints for its OWN truncation - never a
+    raw traceback and exit 1, and never a gate's costume. Only ImportError (deleted, or cut before the names it
+    is asked for) and SyntaxError (cut mid-statement) arrive here: a broader class would dress a real defect as
+    a broken install - and an ImportError about some OTHER module, raised inside the sibling, is that sibling's
+    defect, so it is raised as it is."""
+    if isinstance(exc, ImportError) and exc.name not in (None, os.path.splitext(name)[0]):
+        raise exc
+    bar = "=" * 60
+    for line in ("", bar, "[skill] FILE INTEGRITY CHECK FAILED — script truncated.",
+                 f"  File: {os.path.join(os.path.dirname(os.path.abspath(__file__)), name)}",
+                 f"  Needed by: {os.path.basename(__file__)} ({type(exc).__name__}: {exc})",
+                 "  Re-install the skill from the .skill / .zip archive.", bar, ""):
+        print(line, file=sys.stderr)
+    sys.exit(3)
+
+
+try:
+    from source_language_markers import (  # noqa: E402
+        TARGET_LANGUAGE, declared_target, english_only)
+except (ImportError, SyntaxError) as _exc:  # deleted, or cut short: a broken install, SKILL.md rule 6
+    _sibling_integrity_exit('source_language_markers.py', _exc)
+
+# PHASE 5: the rules that read English words, and a word said twice, which may be right in another language
+# ("die die", "nous nous"). Into another language none of them is asked.
+ENGLISH_RULES = ('double_article', 'stranded_preposition', 'repeated_word')
+_ANY_LANGUAGE_COLLOCATIONS = ('. .', ',,')
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -221,11 +257,13 @@ def _view(en_segments, mode):
 # seam can the noun have gone with the change (register G17). Every other rule reads the whole view.
 _SEAM_ONLY = ('stranded_preposition',)
 
-def _scan_view(text, extra_collocations, seams=None):
+def _scan_view(text, extra_collocations, seams=None, target=TARGET_LANGUAGE):
     """Return a list of (rule_name, snippet) hits. `seams` None (a caller with no segments) reads every rule
     over the whole text, as before."""
     hits = []
     for name, pattern, _desc in _RULES:
+        if target != TARGET_LANGUAGE and name in ENGLISH_RULES:
+            continue
         for m in pattern.finditer(text):
             start, end = m.span()
             if name in _SEAM_ONLY and seams is not None and not any(start <= s <= end for s in seams):
@@ -234,6 +272,8 @@ def _scan_view(text, extra_collocations, seams=None):
             hits.append((name, snippet.strip()))
     lower = text.lower()
     for col in _DEFAULT_FORBIDDEN_COLLOCATIONS + list(extra_collocations):
+        if target != TARGET_LANGUAGE and col not in _ANY_LANGUAGE_COLLOCATIONS and col not in extra_collocations:
+            continue
         idx = 0
         needle = col.lower()
         while True:
@@ -258,6 +298,7 @@ def validate(paragraphs_json_path, extra_collocations):
 
     hits_by_para = []
     total_checked = 0
+    target = declared_target(paragraphs_json_path)
 
     for entry in entries:
         segs = entry.get('en_segments')
@@ -277,8 +318,8 @@ def validate(paragraphs_json_path, extra_collocations):
         accept, accept_seams = _view(segs, 'accept')
         reject, reject_seams = _view(segs, 'reject')
 
-        accept_hits = _scan_view(accept, extra_collocations, accept_seams)
-        reject_hits = _scan_view(reject, extra_collocations, reject_seams)
+        accept_hits = _scan_view(accept, extra_collocations, accept_seams, target)
+        reject_hits = _scan_view(reject, extra_collocations, reject_seams, target)
 
         if accept_hits or reject_hits:
             hits_by_para.append({
@@ -321,6 +362,9 @@ def main():
     print('=' * 60)
     print(f'  Paragraphs with tracked changes checked: {total}')
     print(f'  Paragraphs with readability hits:        {len(hits)}\n')
+    target = declared_target(args.paragraphs_json)
+    if target != TARGET_LANGUAGE:
+        print('  ' + english_only('the article, preposition and repeated-word rules', target) + '\n')
 
     if hits:
         # Track which rule names have already been explained in this run

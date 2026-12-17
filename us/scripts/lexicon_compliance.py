@@ -113,6 +113,9 @@ def _sibling_integrity_exit(name, exc):
 try:
     from source_language_markers import (  # noqa: E402
         LANGUAGE_MARKERS,
+        TARGET_LANGUAGE,
+        declared_target,
+        english_only,
         not_supported,
         read_declared_language,
         resolve_source_language,
@@ -591,8 +594,11 @@ def _same(quote: str, line: str) -> bool:
 
 def _required(notes: str) -> List[str]:
     """What every receipt covers: the general reference and, for a declared language the skill
-    supports, that language's general sub-lexicon - the two skill Step 3 makes mandatory."""
+    supports, that language's general sub-lexicon - the two skill Step 3 makes mandatory. Out of
+    English (phase 5) the language is the one translated INTO: the same list, read from its other side."""
     language, state, _why = read_declared_language(notes)
+    if state == 'supported' and declared_target(notes) != TARGET_LANGUAGE:
+        language = declared_target(notes)
     return [_GENERAL] + ([f'sub-lexicons/{language}-general-legal.md'] if state == 'supported' else [])
 
 
@@ -771,6 +777,15 @@ def main(argv: Optional[List[str]] = None) -> int:
     except Exception as e:
         print(f"lexicon_compliance: failed to read {path}: {e}", file=sys.stderr)
         return 2
+
+    # EVERY RULE IN THIS FILE IS ABOUT ENGLISH WORDING (phase 5), so into another language none is asked.
+    target = declared_target(args.notes or (path if path.lower().endswith(".json") else None))
+    if target != TARGET_LANGUAGE:
+        print(f"Lexicon compliance scan — stage={args.stage}, into {target}, input={path}")
+        print(f"  entries read: {len(entries)}")
+        print("  " + english_only("this lexicon scan", target)
+              + f" Read the choice of each term against the {target} lexicons yourself. The run goes on.")
+        return 0
 
     language, cannot_rule, warning = _resolve_language(args, path)
 

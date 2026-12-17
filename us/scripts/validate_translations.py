@@ -100,7 +100,7 @@ def _sibling_integrity_exit(name, exc):
 # Python gives every script - its own folder first on sys.path - so the guard precedes the import here too.
 sys.dont_write_bytecode = True
 try:
-    from source_language_markers import TARGET_LANGUAGE, read_declared_language  # noqa: E402
+    from source_language_markers import TARGET_LANGUAGE, declared_target, read_declared_language  # noqa: E402
 except (ImportError, SyntaxError) as _exc:  # deleted, or cut short: a broken install, SKILL.md rule 6
     _sibling_integrity_exit('source_language_markers.py', _exc)
 
@@ -120,6 +120,10 @@ MIN_IT_LENGTH = 20
 # paragraph had to lose 80% of its English to warn. Chinese is written the same
 # way. Any language not listed is 1.0.
 EXPECTED_RATIO = {'japanese': 2.0, 'chinese': 2.0}
+# PHASE 5, the other way round: the length a language USUALLY has per character of English. The alphabetic ones are
+# 0.75-1.06 by the measurement above, so unscaled; Japanese is 0.31-0.38 by the same one, and Chinese, absent from the
+# recorded runs, is taken a little shorter.
+EXPECTED_RATIO_INTO = {'japanese': 0.35, 'chinese': 0.3}
 BATCH_CAP = 35         # Hard cap on newly-translated paragraphs per call
 PLACEHOLDER = "<<TRANSLATE:"   # Step 3b's scaffold marker; never allowed to reach apply
 
@@ -405,7 +409,7 @@ def _translated_by_design(text, m, language=None):
                 or _TITLE_AFTER.match(text, m.end()))
 
 
-def _check_quoted_phrase_retention(p, language=None):
+def _check_quoted_phrase_retention(p, language=None, target=TARGET_LANGUAGE):
     """Return list of (style, phrase) for source-quoted phrases that do
     NOT appear in the English translation.
 
@@ -441,6 +445,9 @@ def _check_quoted_phrase_retention(p, language=None):
     verbatim in English — it is translated or romanised by design — so, like a
     marker, it is checked by the quote count alone, against the source's spans
     that reach their threshold: a CJK name dropped together with its quotes warns.
+
+    Phase 5: the translation's own spans are counted with the marks of `target`,
+    the language translated into, so Finnish ones are read there too.
     """
     text = (p.get('text') or '').strip()
     en = (p.get('en') or '').strip()
@@ -498,7 +505,7 @@ def _check_quoted_phrase_retention(p, language=None):
                 cjk = _cjk_letters(phrase_stripped)
                 if cjk or _translated_by_design(text, m, language):
                     if keeps_quotes is None:
-                        en_spans = _quoted_span_count(en)
+                        en_spans = _quoted_span_count(en, target)
                         keeps_quotes = en_spans >= _quoted_span_count(text, language)
                         keeps_long = en_spans >= _long_span_count(text, language)
                     if keeps_long if cjk else keeps_quotes:
@@ -749,8 +756,13 @@ def validate(json_path, accept_large_batch=False, final_pass=False):
     # placeholder refusal and the quoted-phrase check above still run.
     language, lang_state, lang_why = read_declared_language(json_path)
     declared = lang_state in ('supported', 'unsupported')
-    ratio_applies = not (declared and language == TARGET_LANGUAGE)
+    # PHASE 5: out of English the ratio rules again, by the language translated into.
+    target = declared_target(json_path)
+    ratio_applies = not (declared and language == target)
     scale = EXPECTED_RATIO.get(language, 1.0) if declared else 1.0
+    if target != TARGET_LANGUAGE:
+        scale = EXPECTED_RATIO_INTO.get(target, 1.0)
+    kept_english = []
     warn_at, block_at = WARN_RATIO * scale, BLOCK_RATIO * scale
 
     warnings = []
@@ -802,6 +814,8 @@ def validate(json_path, accept_large_batch=False, final_pass=False):
         translated += 1
 
         if it_text == en_text:
+            if target != TARGET_LANGUAGE and len(re.findall(r'\b[a-z]{2,}\b', en_text)) >= 2:
+                kept_english.append(p.get('idx', '?'))
             continue
 
         # SUB-STEP 18.5 (a), WIDENED AT 18.7: the source separates pieces of text with tabs (extraction's
@@ -821,7 +835,7 @@ def validate(json_path, accept_large_batch=False, final_pass=False):
         # names, statute names) silently fail to appear in the English.
         # See `_check_quoted_phrase_retention` docstring for thresholds
         # and definition-paragraph skipping.
-        qp_missing = _check_quoted_phrase_retention(p, language if declared else None)
+        qp_missing = _check_quoted_phrase_retention(p, language if declared else None, target)
         if qp_missing:
             quoted_phrase_warnings.append({
                 'idx': p.get('idx', '?'),
@@ -895,6 +909,12 @@ def validate(json_path, accept_large_batch=False, final_pass=False):
             print(f"      source: {w['it_preview']}...")
             print(f"      EN: {w['en_preview']}...")
             print()
+
+    if kept_english:
+        print(f"\n  WARN — LEFT AS THE ENGLISH SOURCE: {len(kept_english)} paragraph(s) whose `en` is the source word "
+              f"for word, in a translation into {target}: idx {', '.join(map(str, kept_english[:20]))}"
+              + (f" (+{len(kept_english) - 20} more)" if len(kept_english) > 20 else ''))
+        print("  A name or an address may stand as it is; anything else still has to be translated.")
 
     if unauthored_tabs:
         print(f"\n  WARN — a tab in the source that `en` does not author (sub-steps 18.5 and 18.7):")
@@ -978,6 +998,9 @@ def validate(json_path, accept_large_batch=False, final_pass=False):
         return 1
     elif missing:
         print(f"  ** WARN: {len(missing)} paragraphs without translations. **")
+        return 1
+    elif kept_english:
+        print(f"  ** WARN: {len(kept_english)} paragraph(s) left as the English source. Review before applying. **")
         return 1
     elif not ratio_applies:
         print(f"  NOT APPLICABLE: the character-ratio check could not rule on {translated} "

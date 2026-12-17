@@ -40,7 +40,8 @@ def minimum_set(notes, tree):
     files = ["references/general-legal.md"]
     try:
         decl = json.loads((Path(notes).parent / "source_language.json").read_bytes().decode("utf-8-sig"))
-        lang = str(decl.get("source_language", "")).strip().lower()
+        # Out of English (phase 5) the mandatory list is that of the language translated INTO.
+        lang = str(decl.get("target_language") or decl.get("source_language", "")).strip().lower()
     except (OSError, ValueError, AttributeError):
         lang = ""
     sub = f"sub-lexicons/{lang}-general-legal.md"

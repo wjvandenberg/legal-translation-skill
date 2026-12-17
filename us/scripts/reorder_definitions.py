@@ -31,6 +31,7 @@ extracted count or any extracted term looks suspicious, the script
 aborts loudly rather than silently producing a corrupted document.
 """
 import sys
+import unicodedata
 import re
 import json
 import argparse
@@ -109,6 +110,10 @@ except (ImportError, SyntaxError) as _exc:
     if not (isinstance(_exc, ModuleNotFoundError) and _exc.name == 'extract_paragraphs'):
         raise
     read_style_cascade = styles_give = None
+try:
+    from source_language_markers import TARGET_LANGUAGE, UNSPACED_TARGETS, declared_target, not_supported  # noqa: E402
+except (ImportError, SyntaxError) as _exc:  # deleted, or cut short: a broken install, SKILL.md rule 6
+    _sibling_integrity_exit('source_language_markers.py', _exc)
 
 
 W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
@@ -1239,6 +1244,28 @@ def _move_window(root, definitions, def_start, def_end):
     return True
 
 
+# PHASE 5: THE ALPHABET OF THE LANGUAGE TRANSLATED INTO, read from the declaration beside --notes. English sorts as it
+# always did. Elsewhere an accented letter sorts with its plain one - "Échéance" under E, not after Z - except where
+# the alphabet gives it a place of its own: '~' stands after every letter, so 'l~' is the place after all of L.
+_OWN_LETTERS = {
+    'polish': dict(zip('ąćęłńóśźż', ('a~', 'c~', 'e~', 'l~', 'n~', 'o~', 's~', 'z}', 'z~'))),
+    'hungarian': dict(zip('öőüű', ('o~', 'o~', 'u~', 'u~'))),
+    'finnish': dict(zip('åäö', ('z}', 'z~', 'z~~'))),
+    'spanish': {'ñ': 'n~'},
+}
+
+
+def _sort_key(term, target=TARGET_LANGUAGE):
+    low = term.lower()
+    if target == TARGET_LANGUAGE:
+        return low
+    own = {'œ': 'oe', 'æ': 'ae', 'ß': 'ss', **_OWN_LETTERS.get(target, {})}
+    plain = ''.join(own[c] if c in own else ''.join(
+        d for d in unicodedata.normalize('NFD', c) if not unicodedata.combining(d))
+        for c in unicodedata.normalize('NFC', low))
+    return plain, low
+
+
 def reorder(xml_path, output_path=None, dry_run=False, expected_defs=None,
             notes_path=None):
     """Main entry point: reorder definitions in the document XML.
@@ -1331,9 +1358,15 @@ def reorder(xml_path, output_path=None, dry_run=False, expected_defs=None,
             f"Re-run with --dry-run to inspect, or correct the expected count."
         )
 
+    target = declared_target(notes_path)
     for _s, _e, definitions in planned:
+        if target in UNSPACED_TARGETS:
+            # Chinese and Japanese have no alphabet this script can sort by, so the source's order stands.
+            print("\n" + not_supported("the sort", f"{target} has no alphabetical order this script knows, so the "
+                                                   "definitions keep the order of the source"))
+            continue
         # Sort alphabetically (case-insensitive)
-        definitions.sort(key=lambda x: x[0].lower())
+        definitions.sort(key=lambda x: _sort_key(x[0], target))
 
         print(f"\nSorted order:")
         for term, _ in definitions:

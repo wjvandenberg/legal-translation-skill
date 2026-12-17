@@ -150,6 +150,8 @@ try:
     from source_language_markers import not_supported as _not_supported
     from source_language_markers import resolve_source_language as _resolve
     from source_language_markers import is_supported_language as _is_supported
+    from source_language_markers import TARGET_LANGUAGE
+    from source_language_markers import declared_target as _declared_target
 except (ImportError, SyntaxError) as _exc:  # deleted, or cut short: a broken install, SKILL.md rule 6
     _sibling_integrity_exit('source_language_markers.py', _exc)
 try:
@@ -255,6 +257,11 @@ def _scrub_zwsp(data):
 # apply's, stripped upstream; w:author and people.xml are people's names, not a
 # language; and the edit rewrites one attribute's bytes, never re-serialises a part.
 VARIANT_LANGUAGE = {'uk': 'en-GB', 'us': 'en-US'}
+# PHASE 5: out of English the language is the one translated INTO, whatever the variant - the country each lexicon is
+# written for, so Portuguese is Portugal's and Chinese is the simplified one of mainland China.
+TARGET_TAG = {'chinese': 'zh-CN', 'dutch': 'nl-NL', 'finnish': 'fi-FI', 'french': 'fr-FR', 'german': 'de-DE',
+              'hungarian': 'hu-HU', 'italian': 'it-IT', 'japanese': 'ja-JP', 'polish': 'pl-PL', 'portuguese': 'pt-PT',
+              'spanish': 'es-ES'}
 _LANG_TAG = rb'<w:lang(?=[\s/>])[^>]*>'
 _THEME_LANG_TAG = rb'<w:themeFontLang(?=[\s/>])[^>]*>'
 # Each language part by its class: the element whose w:val names the language, and
@@ -278,6 +285,13 @@ _LANGUAGE_PART_RE = re.compile(
     r'^word/(?:glossary/)?(?:(header|footer)\d*|(styles|settings|stylesWithEffects|'
     r'numbering|footnotes|endnotes|comments))\.xml$')
 _LANGUAGE_VAL_RE = re.compile(rb'(\sw:val=)(["\'])[^"\']*\2')
+_EAST_ASIA_RE = re.compile(rb'\sw:eastAsia=(["\'])[^"\']*\1')
+
+
+def _east_asian(m, value):
+    """Into Chinese or Japanese the East Asian language is the text's own, and picks its font: set beside w:val."""
+    tag = _EAST_ASIA_RE.sub(b'', m)
+    return re.sub(rb'(\s*/?>)$', b' w:eastAsia="' + value + rb'"\1', tag)
 
 
 def _language_part(part):
@@ -310,6 +324,8 @@ def _set_document_language(part, data, tag):
             return m.group(0)
         found += 1
         new = _LANGUAGE_VAL_RE.sub(lambda a: a.group(1) + a.group(2) + value + a.group(2), m.group(0), count=1)
+        if tag in (TARGET_TAG['chinese'], TARGET_TAG['japanese']):
+            new = _east_asian(new, value)
         changed += new != m.group(0)
         return new
     return re.sub(pattern, one, data), found, changed
@@ -324,7 +340,7 @@ def _guess_from_original(orig_docx):
         return None
 
 
-def _remnant_gate(orig_docx, archive, resolved):
+def _remnant_gate(orig_docx, archive, resolved, target=TARGET_LANGUAGE):
     """THE REMNANT BLOCK — register C22: the one check that reads the finished
     archive with the original in hand was advisory by design. Every prose part
     of the archive ABOUT TO BE DELIVERED -- `archive`, held in memory -- is
@@ -343,7 +359,7 @@ def _remnant_gate(orig_docx, archive, resolved):
     if not src_lang:
         print("  Remnant block skipped — " + _not_supported("the remnant block", guessed))
         return
-    if not _is_supported(src_lang):
+    if not _is_supported(src_lang, target):
         print("  Remnant block: " + _not_supported("the remnant block", guessed))
         return
     origin = 'declared at Step 1c' if guessed is None else 'detected from the original, a guess'
@@ -873,7 +889,10 @@ def repack(orig_docx, translated_doc_xml, output_docx,
     # one program (tools/parity_check.py compares them as parsed programs).
     if variant not in VARIANT_LANGUAGE:
         raise ValueError(f"variant must be one of {sorted(VARIANT_LANGUAGE)}, not {variant!r}")
-    language_tag = VARIANT_LANGUAGE[variant]
+    target = _declared_target(paragraphs_json)
+    language_tag = TARGET_TAG[target] if target in TARGET_TAG else VARIANT_LANGUAGE[variant]
+    if target in TARGET_TAG:
+        print(f"  [repack] translated INTO {target}, declared at Step 1c: the file's language is {language_tag}")
 
     # --- PRE-REPACK MANDATORY GATES ------------------------------------
     # Run before any byte is written to output_docx so failures abort
@@ -1369,7 +1388,7 @@ def repack(orig_docx, translated_doc_xml, output_docx,
 
     # --- THE REMNANT BLOCK (C22), on the archive BEFORE it is written ---
     _remnant_gate(orig_docx, archive,
-                  _resolve(paragraphs_json, guess=lambda: _guess_from_original(orig_docx)))
+                  _resolve(paragraphs_json, guess=lambda: _guess_from_original(orig_docx)), target)
 
     # --- THE DELIVERED-DOCUMENT CHECK (branch 11), on a CHECK COPY, BEFORE the write ---
     look_at = _delivered_gate(orig_docx, archive, paragraphs_json, scripts_dir)

@@ -2,7 +2,7 @@
  "skill": "legal-translation",
  "variant": "us",
  "version": "2.0",
- "tree_id": "7268be70977e36f3832c50b30213dd7b",
+ "tree_id": "7ce8ad6c7c81efb7df189f07a3258ce2",
  "files": 198,
  "how": "each file's length and the first 32 hex digits of the SHA-256 of its content, trailing NUL bytes dropped, SKILL.md from the line after its front matter; checked at skill Step 1 by scripts/extract_paragraphs.py",
  "entries": {
@@ -71,8 +71,8 @@
    "sha256_32": "314622742d95714a8ddac7d568100913"
   },
   "scripts/apply_translations_textmatch.py": {
-   "bytes": 196099,
-   "sha256_32": "5c3f2052148953717f31c3a12d0b1d72"
+   "bytes": 196830,
+   "sha256_32": "6296022d9d5665e27a210554470818d2"
   },
   "scripts/clean_conversion_artifacts.py": {
    "bytes": 7781,
@@ -87,68 +87,68 @@
    "sha256_32": "05827e31039d0c4266bf0a5fb0f05f13"
   },
   "scripts/lexicon_compliance.py": {
-   "bytes": 50591,
-   "sha256_32": "701044d6f571ac66566cdcecd3c651df"
+   "bytes": 51457,
+   "sha256_32": "57a97a71d659058eb1ca0d1049410ed4"
   },
   "scripts/post_process.py": {
-   "bytes": 144421,
-   "sha256_32": "224279d0f5db768f8c4b2bf80506b5c8"
+   "bytes": 148740,
+   "sha256_32": "dce230e78a3079a315a361d5d3284a61"
   },
   "scripts/quality_check.py": {
-   "bytes": 84296,
-   "sha256_32": "ce0dd03652e58506ee61ffbcb879df25"
+   "bytes": 87758,
+   "sha256_32": "770ecc27f5bb3db6aab560ca7166a769"
   },
   "scripts/reorder_definitions.py": {
-   "bytes": 63722,
-   "sha256_32": "69767c727c806f8dfae1df97be796f7d"
+   "bytes": 65503,
+   "sha256_32": "ab9c2c0925cba874d66beb3c97905397"
   },
   "scripts/repack_docx.py": {
-   "bytes": 77838,
-   "sha256_32": "c97ffc02f085f221adf60ef96e8e37ad"
+   "bytes": 79151,
+   "sha256_32": "3ce6efcdb2b0b2a578af4222ca442167"
   },
   "scripts/source_language_markers.py": {
-   "bytes": 39915,
-   "sha256_32": "99154aea094ab8e6219107726761dba8"
+   "bytes": 48260,
+   "sha256_32": "7ae3904678e592fc139f7bb55372e2d6"
   },
   "scripts/strip_noop_tracked_changes.py": {
    "bytes": 21749,
    "sha256_32": "a1196c8cc0e2b7400dc3facd1a0daf0f"
   },
   "scripts/translate_comments.py": {
-   "bytes": 17716,
-   "sha256_32": "973dbc66cae07d512e40f310103e028b"
+   "bytes": 20505,
+   "sha256_32": "6145b20f4b0a84021312504838dfe8b6"
   },
   "scripts/translate_headers_footers.py": {
-   "bytes": 60293,
-   "sha256_32": "608d29e1085104d79414a195d730dc59"
+   "bytes": 62618,
+   "sha256_32": "39775f8eff12ad2184ce366ed906e1ac"
   },
   "scripts/translate_numbering.py": {
-   "bytes": 30214,
-   "sha256_32": "b195da71815acc353dee655208840f83"
+   "bytes": 30780,
+   "sha256_32": "9b7bea9346ee285b975413f2ffa7ca1b"
   },
   "scripts/validate_apply.py": {
-   "bytes": 178066,
-   "sha256_32": "c4f2ffde02cd8c65d101bf30ba7312c2"
+   "bytes": 179774,
+   "sha256_32": "845a1157fff1480b32e096b35032d6d0"
   },
   "scripts/validate_en_runs.py": {
-   "bytes": 16320,
-   "sha256_32": "3b7e063afd347f89d9f50c808b505483"
+   "bytes": 17072,
+   "sha256_32": "954dbe24a83335e5131fc3738bc07a30"
   },
   "scripts/validate_reject_all.py": {
-   "bytes": 15855,
-   "sha256_32": "b8ae9c073cab512015370e24082c4960"
+   "bytes": 18478,
+   "sha256_32": "9edbc64401b342bad6111a29ed8119a0"
   },
   "scripts/validate_segment_shapes.py": {
-   "bytes": 33761,
-   "sha256_32": "9667c1d2b66079e759aea620e274690e"
+   "bytes": 35952,
+   "sha256_32": "3486e16ba8b22a56da48bfece40bcff9"
   },
   "scripts/validate_translations.py": {
-   "bytes": 52806,
-   "sha256_32": "e0e5ba01b957d1200a5f7572bfe11960"
+   "bytes": 54323,
+   "sha256_32": "8c3323c90d58bf884ec82bf50951297e"
   },
   "scripts/verify_diligence.py": {
-   "bytes": 31109,
-   "sha256_32": "b44cd2d8322927315ce76bd1f53c2aa0"
+   "bytes": 31306,
+   "sha256_32": "5c3aff4c1d10d96d80ad8ada939a29d1"
   },
   "skill-docs/01-setup-and-extract.md": {
    "bytes": 20160,

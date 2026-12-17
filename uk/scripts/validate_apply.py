@@ -158,6 +158,11 @@ except (ImportError, SyntaxError) as _exc:
             return True
         return False
 
+try:
+    from source_language_markers import TARGET_LANGUAGE, declared_target, unspaced  # noqa: E402
+except (ImportError, SyntaxError) as _exc:  # deleted, or cut short: a broken install, SKILL.md rule 6
+    _sibling_integrity_exit('source_language_markers.py', _exc)
+
 def _emit_error(message):
     """Rev27: error helper at top of file (byte position shifted from
     where install pipeline was observed truncating)."""
@@ -243,9 +248,32 @@ _STRUCTURAL_WORDS = frozenset({
     'sub-paragraph', 'subparagraph', 'sub-paragraphs', 'subparagraphs',
 })
 
-def _extract_tokens(text):
+# PHASE 5: THE SAME CHECK WITH EVERY ALPHABET'S LETTERS. The pattern above knows A to Z, so into Polish it cut
+# "miesięcznie" at the accent and asked for "miesi" alone; into another language than English a token is a run of any
+# letters and figures. A word of Chinese or Japanese has no space round it, so there each character counts by itself - a
+# phrase taken whole would be missed the moment a tracked change or a zero-width space parts it. No word is left out
+# as structural: only English has the pass that rewrites one ("Article", "Clause").
+_TOKEN_ANY_RE = re.compile(r'[^\W_](?:[\w.\-]*[^\W_])?')
+_GLUE_ANY_RE = re.compile(r'(?<=[^\W\d_A-Z]{2})\.(?=[^\W\d_A-Z])')
+
+
+def _extract_tokens_any(text):
+    text = _GLUE_ANY_RE.sub('. ', text.replace('\t', '').replace('\n', '').replace('\r', ''))
+    tokens = set()
+    for m in _TOKEN_ANY_RE.finditer(text):
+        tok = m.group(0)
+        if unspaced(tok):
+            tokens.update(c for c in tok if unspaced(c))
+            tok = ''.join(' ' if unspaced(c) else c for c in tok)
+        tokens.update(t.lower() for t in (x.strip('.,;:!?()[]{}\'"-') for x in tok.split()) if len(t) >= _MIN_TOKEN_LEN)
+    return tokens
+
+
+def _extract_tokens(text, target=TARGET_LANGUAGE):
     if not text:
         return set()
+    if target != TARGET_LANGUAGE:
+        return _extract_tokens_any(text)
     # A TAB OR NEWLINE CONTRIBUTES NO CHARACTER ON EITHER SIDE, and this is the declared
     # half of that rule — `_paragraph_applied_text` is the applied half, and its docstring
     # carries the reasoning for both. Dropped rather than turned into a space, because a
@@ -430,7 +458,7 @@ def load_spacing_record(paragraphs_json_path):
 
 
 def _collect_required_tokens_with_options(paragraph_entry, post_spacing_fix,
-                                          spacing_record=None):
+                                          spacing_record=None, target=TARGET_LANGUAGE):
     """Underlying token collector with the rev42 fix_spacing flag.
 
     When `post_spacing_fix=False` (the default, used by the apply-time gate where
@@ -475,12 +503,12 @@ def _collect_required_tokens_with_options(paragraph_entry, post_spacing_fix,
                     pieces.append(' ')
             pieces.append(en)
             prev_text = en
-        required |= _extract_tokens(''.join(pieces))
+        required |= _extract_tokens(''.join(pieces), target)
     else:
         for field in ('en', 'en_deleted'):
             val = paragraph_entry.get(field)
             if val:
-                required |= _extract_tokens(val)
+                required |= _extract_tokens(val, target)
     return required
 
 def _paragraph_applied_text(p_element):
@@ -566,12 +594,13 @@ def validate(paragraphs_json_path, document_xml_path, post_spacing_fix=False):
     tree = etree.parse(document_xml_path)
     root = tree.getroot()
 
+    target = declared_target(paragraphs_json_path)      # phase 5: the language translated into
     # Collect applied paragraphs from document.xml.
     applied_paragraphs = []  # list of (paragraph_idx, applied_text, applied_tokens)
     for ai, p in enumerate(root.iter(f'{{{W}}}p')):
         atext = _paragraph_applied_text(p)
         if atext.strip():
-            applied_paragraphs.append((ai, atext, _extract_tokens(atext)))
+            applied_paragraphs.append((ai, atext, _extract_tokens(atext, target)))
 
     # Index json entries with non-empty required tokens.
     # rev42: when called with `post_spacing_fix=True` (from the post-strip
@@ -598,7 +627,7 @@ def validate(paragraphs_json_path, document_xml_path, post_spacing_fix=False):
     for ji, entry in enumerate(entries):
         req = _collect_required_tokens_with_options(
             entry, post_spacing_fix=post_spacing_fix,
-            spacing_record=spacing_record)
+            spacing_record=spacing_record, target=target)
         if req:
             indexed_entries.append((ji, entry, req))
 

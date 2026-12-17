@@ -1,0 +1,71 @@
+# PLAN — Phase 5: the other direction, from English
+
+| | |
+| --- | --- |
+| **status** | **IN PROGRESS since 2026-12-17**, approved by Wouter and begun the same day; step 1 done; **next: step 2, the instructions** |
+| **purpose** | so that the same skill also turns a contract written in English into Dutch, Italian or one of the other nine languages, with the Word file as whole as in the first direction |
+| **serves** | section 3 of `CLAUDE.md`, phase 5 *(Wouter, 2026-12-15 and 2026-12-17)* — **quality first** *(its section 2.2)* |
+| **produces** | one skill that works both ways, UK and US; for internal use first, published later together with phase 4's step 4 *(Wouter, 2026-12-17: "publish it maybe in January with the two-way translation function")* |
+| **done when** | a contract written in English comes out in each of the eleven languages on invented documents with nothing lost; Wouter has read one real contract in Dutch and one in Italian and finds them good; everything INTO English is byte for byte what version 2.0 gives; the full run is green |
+| **must NOT** | add a script, a skill step, a lexicon or a sub-lexicon — each tree holds 199 files, the most an install takes; change any result of the first direction; soften a gate, the batch cap or a safeguard; touch the grader; publish anything |
+| **depends on** | version 2.0 as merged (`ffe5da3`), full run 190 of 190 |
+| **size** | M (120) — four steps |
+
+**SESSION PURPOSE 2026-12-17, step 1, branch `phase5-step1-target`** — WHAT: the switch at skill Step 1c and every script that writes or judges English. HOW: red first on invented texts, both trees, then one pull request. PURPOSE: that no script damages or misjudges a text that is not English, and nothing into English changes.
+
+## 1 — What was measured before planning
+
+**2026-12-17, on `ffe5da3`, the uk tree, nothing patched** (`temp/s1217_rev_probe.py`: eight paragraphs of a contract made up in English
+— definitions, a tracked change, an article reference, an amount, a date — through skill Steps 1c to 10 into six languages): **6 of 6
+delivered; Italian, German, Spanish and Polish came out untouched.** Four gaps:
+
+1. **The tidy-up deletes a needed word:** Dutch "die die", French "nous nous" (`post_process.py`'s duplicate-word pass). The US spelling and
+   the terminology passes also edit correct target text (measured 2026-12-15: French "organisation"; Italian, four places, 12-14).
+2. **A sentence left in English is not noticed:** there is no list of English marker words, so every leftover check says NOT SUPPORTED.
+3. **The delivered file says it is in English** (`repack_docx.py` knows en-GB and en-US only).
+4. **Every instruction says "into English"**, the header, numbering and comment scripts write English, and the word lists are only read
+   from the other language to English.
+
+Also to look at: the token check cuts words at accented letters ("miesi" of "miesięcznie"), so it checks less in these languages.
+
+## 2 — The steps
+
+| # | step | purpose | deliverable | done when | status |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **The switch, and the scripts** | so that no script damages or misjudges a text that is not English | skill Step 1c also records the language translated INTO, English unless said; the passes and checks written for English run only then; the leftover check finds English; the file gets the right language setting; headers, numbering and comments follow the target; the token check reads accented letters | red first on invented texts in Dutch, French, German, Italian, Spanish, Polish; with English as the target every output byte for byte as before; both trees | DONE 2026-12-17 — all six parts; `tests/test_into_target.py`, a text made up for it, with a header, a comment and a numbered heading, into all eleven; section 4 |
+| 2 | **The instructions** | so that the operator translates well in this direction | `SKILL.md` and the step documents: when it starts ("translate this" on an English document with no language named: ask), how the lists are read from English (several words on the other side: choose by the domain and the note, then keep to it), each language's own form for dates, amounts, quotation marks, clause words and defined terms; the note stays in the user's language | a needle per instruction; no file grows past a reviewed ceiling; 199 files | NOT STARTED |
+| 3 | **The tests** | so that it is proved before anyone relies on it | invented documents into all eleven languages, checked mechanically; then Wouter's two real English contracts in Cowork, one into Dutch, one into Italian, which he reads; Chinese and Japanese marked as not yet judged by a reader | nothing lost in the structure check; his view given on both | NOT STARTED |
+| 4 | **Repairs, the full run, version 2.1 for internal use** | so that colleagues get one sound version | each fault repaired red first; one full run; two zips | the full run green; the zips equal to the commit | NOT STARTED |
+
+**Later, before publishing (January):** a way to grade this direction, and phase 4's step 4 with Wouter's yes on the day.
+
+## 3 — Decided by Wouter
+
+- 2026-12-15: no new file; one skill; an English document with no target named: the skill asks. A document that is not English stays into
+  English unless he says otherwise. Other pairs (Dutch into Italian): out of scope, not ruled out by the design.
+- 2026-12-17 (question tool): all eleven languages switched on, Dutch and Italian tested by him; judged by his reading and mechanical
+  checks, no grade yet; version 2.0 shared internally, not published.
+
+## 4 — What step 1 built, and what step 2 must now say
+
+**The rule behind every ruling:** a pass or check that reads an English word runs only into English and otherwise says NOT SUPPORTED,
+never PASSED; one that reads marks, figures, counts, tracked changes or the notes runs into every language.
+
+| script | into every language | into English only |
+| --- | --- | --- |
+| `post_process.py` | spacing *(no space put between Chinese or Japanese words)*; doubled marks; a doubled word, reported and never deleted; the no-op strip; the drift gate | definition verbs, terminology, UK and US spelling, Annex, Article to Clause, quotes, line breaks in definitions, italics, Schedule page starts |
+| `quality_check.py` | spacing, doubled marks, text left in the source language, numbering, length; a doubled word and figures as reports | definition verbs, terminology, Financing, quotes, titles, word order, internal Articles, "that precedes", bold and italic, definition order, spelling, cut-off endings |
+| validators | batch cap, placeholders, length *(Chinese and Japanese at a third)*, quoted phrases, tabs, `en_runs`, joined words, double spaces, every token; new: a paragraph left word for word as the English | article and preposition rules; the repeated word |
+| `lexicon_compliance.py` | the read receipt, with the list of the language translated INTO | every rule: each is about English wording |
+| `repack_docx.py`, apply, the audit | every check, the remnant block with the English marker list | nothing |
+| headers, comments, numbering | the operator's text; what is left as the English is named, and numbering in use stops the run | every built-in phrase map |
+
+**The English marker list, measured:** one hit over 31,229 source cells of the word lists, a cell with an English gloss; none over 865
+paragraphs of ten recorded documents in eight languages. It finds 94 in 100 English paragraphs of twelve words or more, one in three
+of five to eleven: a short line left in English is found only where it stands exactly as the source, at skill Step 4b.
+
+**For step 2, the instructions:** (1) Step 1c: `--into <language>`, and to ASK when none is named; (2) `translate_comments.py --list`
+takes `--notes <paragraphs.json>` so that its reminder names the language; (3) every definition marked `"role": "definition"`, since the
+detector of the section reads the English text alone; (4) Step 7 sorts by the language's own alphabet, and leaves Chinese and Japanese in
+the source's order; (5) Step 8a always needs `--custom`, "Article %1" included; (6) the wording is judged by no script, so a second
+reading by the operator takes the place of the scans that do not run; (7) the ZWSP seam of a tracked change stays, in every language.

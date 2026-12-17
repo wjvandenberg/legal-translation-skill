@@ -157,6 +157,17 @@ def _sibling_integrity_exit(name, exc):
     sys.exit(3)
 
 
+# NO .pyc INSIDE A SHIPPED TREE (register I-18's family): the guard precedes the sibling import.
+sys.dont_write_bytecode = True
+_SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+try:
+    from source_language_markers import TARGET_LANGUAGE, declared_target  # noqa: E402
+except (ImportError, SyntaxError) as _exc:  # deleted, or cut short: a broken install, SKILL.md rule 6
+    _sibling_integrity_exit('source_language_markers.py', _exc)
+
+
 def main():
     parser = argparse.ArgumentParser(
         description='Pre-apply gate: BLOCK if a detected definitions section '
@@ -242,6 +253,9 @@ def main():
         en = (p.get('en') or '').strip()
         src = (p.get('text') or '').strip()
         texts.append(en if en else src)
+    # PHASE 5: the detector reads English ("Definitions", "means"), and out of English that is the SOURCE.
+    if declared_target(args.paragraphs_json) != TARGET_LANGUAGE:
+        texts = [(p.get('text') or '').strip() for p in paras]
 
     # SUB-STEP 16.6: a section the operator DECLARED ("role": "definition", read by
     # reorder_definitions.declared_sections, the one reader) is checked in place of the
