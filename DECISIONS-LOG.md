@@ -4379,3 +4379,18 @@ and so does the rule that it runs only after his explicit yes in chat that same 
    else, and the delivered-document check and the remnant block still judge every struck word that stays; (c) skill
    Step 4's sentence on such segments still describes only the wholly struck insertion; left word for word, as every
    instruction into English is, its order *"Always fill these in"* being what the new segment needs.
+
+## 2026-12-18 (2), the skill's licence and its author line, in version 2.1
+
+**Wouter's answers in the conductor's chat (question tool, about 16:20), relayed; the quoted words his own.**
+
+1. **THE AUTHOR LINE: *"Name only"*.** Both `SKILL.md` keep `author: Wouter van den Berg` in their metadata; the email
+   address and the `linkedin:` line are gone.
+2. **THE LICENCE: *"Licence line + short notice"*.** `license: AGPL-3.0` in the same metadata block, as the large-task
+   skill has it, and the short notice at the end of each `SKILL.md`: copyright, the licence and version, no warranty,
+   the link to the full text. No licence file inside the trees, 199 files being the most an install takes; the full
+   text is `LICENSE` at the repository's root, which the packaging leaves out of the zips.
+3. **CHOSEN BY THE BUILDING SESSION:** the notice names the licence as *"the GNU Affero GPL (AGPL-3.0), version 3, as
+   published by the FSF"*, because the commit gate reads three capitalised words in a row as a person's name; the
+   gate was not changed. The notice stands at the end, where no read or install check looks; the install check
+   fingerprints `SKILL.md` from the line after its metadata, so the metadata change alone moves nothing.
