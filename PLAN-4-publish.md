@@ -63,6 +63,11 @@ ON it. So its list is: G19; a deleted paragraph with no English should stop the 
 Finnish road-law and index terms of run 19's source; the double space next to a tracked deletion, counted and not blocked;
 a highlight wider by a few words, the day and month together. **Phase 5 is built first.**
 
+Wouter, 2026-12-18, about 16:50: *"put the three on the first update's list"* — run 23's three MEDIUM points (an English
+contract into Dutch, the 2.1 trial): bold and highlight lost on deleted fragments in a few schedule lines, seen only with
+every change rejected; in one comment, numbered lines lost the tab after their number; out of English, two defined terms
+kept close to the English wording, and one term's singular in a different word from its defined plural.
+
 ## 4 — What step 1 can and cannot prove here
 
 **Proved on this host:** the three tests of Step 1a, run as the step writes them; that they tell a session that keeps
