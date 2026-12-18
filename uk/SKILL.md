@@ -4,18 +4,17 @@ metadata:
   author: Wouter van den Berg
   license: AGPL-3.0
 description: >
-  Translate legal documents from any language into English while preserving .docx formatting
-  and translating track changes and headers/footers. Use this skill whenever the user asks to
-  translate a legal document, contract, deed, agreement, or any formal legal text into English.
-  Also trigger when the user mentions translating .docx files that contain legal content, or
-  asks for a "format-preserving translation" of a legal document. This skill covers all legal
-  domains: finance, M&A, corporate, IP, real estate, regulatory, consumer, taxes, litigation,
-  SaaS and more. Even if the user just says "translate this contract" or "translate this into
-  English", use this skill if the document is legal in nature. Also use it to deliver a legal
-  document already in English in UK or US English ("give me the US version of this English
-  contract"): it declares a variant-conversion mode and converts instead of translating, every
-  gate still run.
-  Also translates from English into Dutch, French, German, Italian and seven others.
+  Translate legal documents in Word (.docx) while keeping their formatting, tracked changes,
+  comments, headers and footers: from any language into English, and from English into Chinese,
+  Dutch, Finnish, French, German, Hungarian, Italian, Japanese, Polish, Portuguese or Spanish.
+  Use this skill whenever the user asks to translate a contract, deed, agreement or other legal
+  text into English, or an English one into any of those eleven languages - even if they just
+  say "translate this contract", "translate this into English" or "translate this into Dutch".
+  It covers all legal domains: finance, M&A, corporate, IP, real estate, regulatory, consumer,
+  taxes, litigation, SaaS and more. Also use it for a "format-preserving translation" of a
+  legal document, and to deliver a legal document already in English in UK or US English ("give
+  me the US version of this English contract"): it then converts instead of translating, every
+  check still run.
 ---
 
 # Legal Document Translation Skill

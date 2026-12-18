@@ -4394,3 +4394,7 @@ and so does the rule that it runs only after his explicit yes in chat that same 
    published by the FSF"*, because the commit gate reads three capitalised words in a row as a person's name; the
    gate was not changed. The notice stands at the end, where no read or install check looks; the install check
    fingerprints `SKILL.md` from the line after its metadata, so the metadata change alone moves nothing.
+
+## 2026-12-18 (3), the skill's description names both directions
+
+1. **WOUTER** (chat, about 18:30, then the question tool: *"Yes, use this draft"*): *"I don't like the first part of the skill so much, it is not clear enough about the translation the other way around. It should also use the skill if the user asks to translate [a document] from English into any of the 11 covered languages."* Both `SKILL.md` carry the new description, 942 characters, word for word; nothing else in them changed.
