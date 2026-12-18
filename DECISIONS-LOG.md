@@ -4402,3 +4402,24 @@ and so does the rule that it runs only after his explicit yes in chat that same 
 ## 2026-12-18 (4), the README tells of both directions
 
 1. **WOUTER** (about 19:05): *"Yes, put it in the README"*. `README.md` changes only where his approved list says, word for word: the opening, a paragraph out of English, the definitions and spell-checking items, the eleven languages, the two variants and the licence.
+
+## 2026-12-18 (5), the day's close: phases 3 and 5 done, version 2.1 internal
+
+**Wouter's answers in the conductor's chat, relayed; the quoted words his own.**
+
+1. **RUN 22 ACCEPTED** (question tool, about 09:45): *"Yes, accepted"* — D08 into UK English on the new version, 9.5,
+   as good as 2.0; that closes into English for phase 5.
+2. **THE BLIND RULE OFF FOR THE DAY** (about 10:30): *"You can say everything about the grade tests, I don't care -
+   this rule is not followed today."* For 2026-12-18 only.
+3. **NO DUTCH STYLE GUIDANCE** (about 12:00): *"But why would we add Dutch style guidance, and not for the other
+   languages? This is an extra we cannot really afford today."* Run 20's style points wait for the grading of this
+   direction, for all languages alike.
+4. **HIS VIEWS**: run 21 into Italian, *"it looks really good"*; run 23, the same contract as run 20 on 2.1 into Dutch,
+   *"My comments are: looks good!"*. They are phase 5's one real contract in Italian and one in Dutch.
+5. **NO CODE REVIEW ON #278** (question tool, about 15:25): *"Enough"* — the session's own reading of the diff stands,
+   its brief having ruled out sub-agents.
+6. **INPUT POINT 2 CLOSED** (about 19:12): *"Input point 2 is done, dusted, addressed."* Phase 3 is done.
+7. **SHARED INTERNALLY**: the UK 2.1 zip and the README, renamed, copied to his own Skills folder for colleagues; nothing
+   published.
+8. **THE SAFETY CHECK REFUSED THE BUILDING SESSION'S MERGES** of #279 and #280 (a licence, the description), and #281
+   (the README) was not to be merged by it; the conductor merged all three, each on Wouter's own yes for that PR.
