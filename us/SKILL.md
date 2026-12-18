@@ -1,8 +1,8 @@
 ---
 name: legal-translation-US
 metadata:
-  author: Wouter van den Berg <wouter@monteclima.com>
-  linkedin: https://www.linkedin.com/in/wjvandenberg/
+  author: Wouter van den Berg
+  license: AGPL-3.0
 description: >
   Translate legal documents from any language into English while preserving .docx formatting
   and translating track changes and headers/footers. Use this skill whenever the user asks to
@@ -767,3 +767,13 @@ Future revs need to keep the discipline coverage at least as strong as today's. 
 ## Begin the workflow
 
 Once you have read SKILL.md in full, proceed to `skill-docs/01-setup-and-extract.md` to begin Step 1.
+
+## Licence
+
+Copyright (C) 2026 Wouter van den Berg.
+
+This skill is free software: you can redistribute it and/or modify it under the terms of the GNU Affero GPL
+(AGPL-3.0), version 3, as published by the FSF.
+
+It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. The full licence text: https://www.gnu.org/licenses/agpl-3.0.html

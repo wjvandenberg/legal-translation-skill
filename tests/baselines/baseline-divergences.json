@@ -7,20 +7,20 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase5-step4-f1",
-   "commit_subject": "Phase 5, step 4 - F1: words inserted by one author and struck by another are translated, both ways",
-   "sha256_now": "0ca8a1a38108092c1c6cf6e67c7d68a884376f795a03feafcdfae373e422b238"
+   "changed_by": "phase5-step4-licence",
+   "commit_subject": "Phase 5, step 4 - the licence: AGPL-3.0 in both SKILL.md and at the root; the author line, name only",
+   "sha256_now": "4af21c8fda2d2e09d071fcd69cf1c7df7c66f83d3d0a46821e69ed257dcd3cd7"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase5-step4-f1",
-   "commit_subject": "Phase 5, step 4 - F1: words inserted by one author and struck by another are translated, both ways",
-   "sha256_now": "e56639b77b54be41ecc3c2ce380c9367915b0765e54d1e2d4ff0c74384103843"
+   "changed_by": "phase5-step4-licence",
+   "commit_subject": "Phase 5, step 4 - the licence: AGPL-3.0 in both SKILL.md and at the root; the author line, name only",
+   "sha256_now": "a900ad53ef0fa7cce8d4b55dcadff248a1059eabace2d7f69b3a9e767f992a4e"
   },
   "uk/SKILL.md": {
-   "changed_by": "phase5-step2-instructions",
-   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
-   "sha256_now": "d1cba635e08fe2c1345e52bcd3c9e6147a5d71596afc045df4c060d7d9380053"
+   "changed_by": "phase5-step4-licence",
+   "commit_subject": "Phase 5, step 4 - the licence: AGPL-3.0 in both SKILL.md and at the root; the author line, name only",
+   "sha256_now": "1c12db2616ceada776592debfc6b376104f35ba4f40395933620c5dc548dc0d8"
   },
   "uk/scripts/apply_translations_textmatch.py": {
    "changed_by": "phase5-step4-f1",
@@ -118,9 +118,9 @@
    "sha256_now": "2de85ae85b07732221613626748c084c499b130ae096bce8791fe62a099445f2"
   },
   "us/SKILL.md": {
-   "changed_by": "phase5-step2-instructions",
-   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
-   "sha256_now": "56862e650d99cea875f54e617801091f3261f9d9389dbbc196d384984ea9303b"
+   "changed_by": "phase5-step4-licence",
+   "commit_subject": "Phase 5, step 4 - the licence: AGPL-3.0 in both SKILL.md and at the root; the author line, name only",
+   "sha256_now": "5ed1d5fa3425a69f7d42e2c98c3dd57186e8b01e64576994ec6b83065bc733c0"
   },
   "us/scripts/apply_translations_textmatch.py": {
    "changed_by": "phase5-step4-f1",
