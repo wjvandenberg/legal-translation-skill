@@ -76,7 +76,7 @@ PINNED = {
     "2.4": "What the evidence says — the seven things a new session must know",
     "2.5": "Decisions that still bind",
     "3.1": "The six phases",
-    "3.2": "The phases in detail — phases 3 and 4 are live",
+    "3.2": "The phases in detail — phases 3, 4 and 5 are live",   # re-pinned 2026-12-18: its 5 pointers re-read, all still right
     "5.1": "The cycle — Explore → Plan → Code → Verify → Test → Commit",
     "5.2": "Branches, pull requests, and what \"done\" means",
     "5.3": "VERIFY — proving this change did what it claimed",

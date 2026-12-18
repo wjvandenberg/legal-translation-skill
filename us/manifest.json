@@ -1,7 +1,7 @@
 {
  "skill": "legal-translation",
  "variant": "us",
- "version": "2.0",
+ "version": "2.1",
  "tree_id": "db6884010b9bbc9d194b427b453bb9ef",
  "files": 198,
  "how": "each file's length and the first 32 hex digits of the SHA-256 of its content, trailing NUL bytes dropped, SKILL.md from the line after its front matter; checked at skill Step 1 by scripts/extract_paragraphs.py",

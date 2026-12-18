@@ -9,13 +9,13 @@
    "added": true,
    "changed_by": "phase5-step4-f1",
    "commit_subject": "Phase 5, step 4 - F1: words inserted by one author and struck by another are translated, both ways",
-   "sha256_now": "1c07f3e9697ffa48f792b8a5ed21a724d5af1a0ac3f7773520d9c217fdcdbe5d"
+   "sha256_now": "0ca8a1a38108092c1c6cf6e67c7d68a884376f795a03feafcdfae373e422b238"
   },
   "us/manifest.json": {
    "added": true,
    "changed_by": "phase5-step4-f1",
    "commit_subject": "Phase 5, step 4 - F1: words inserted by one author and struck by another are translated, both ways",
-   "sha256_now": "1d65496e1042396c1dd04311f265c31334eaf2874be054783250bca00587eb5b"
+   "sha256_now": "e56639b77b54be41ecc3c2ce380c9367915b0765e54d1e2d4ff0c74384103843"
   },
   "uk/SKILL.md": {
    "changed_by": "phase5-step2-instructions",

@@ -43,7 +43,7 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
 TREES = ("uk", "us")
 NAME = "manifest.json"
-VERSION = "2.0"
+VERSION = "2.1"
 END = "MANIFEST COMPLETE"
 FRONT = re.compile(rb"\A---\r?\n.*?\r?\n---\r?\n", re.S)
 

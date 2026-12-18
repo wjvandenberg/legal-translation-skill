@@ -4355,3 +4355,27 @@ and so does the rule that it runs only after his explicit yes in chat that same 
 4. **AN OLD FAULT FOUND, AND REPAIRED IN BOTH DIRECTIONS** (register A34): repack renamed some relationship ids without their
    references, so a link or a header pointed nowhere and the file could fail to open. Asked whether to repair it into English
    too, Wouter answered *"yes"* (about 17:00). It is the ONE exception to (1): only a file with such ids comes out different.
+
+## 2026-12-18, phase 5 step 4: F1 translated both ways, and Wouter's rulings on runs 20 to 22
+
+**Wouter's answers in the conductor's chat, relayed; the quoted words his own.**
+
+1. **F1, TRANSLATE IT BOTH WAYS** (question tool, about 11:25): *"Translate it, both ways"*. Words one author inserted
+   and another struck are translated in both directions, so no text in the source language is left even with all
+   markup shown. It is the SECOND allowed exception to *into English stays byte for byte* (2026-12-17 (2), item 1),
+   like register A34: only a document of that shape may come out different, and the comparison must show it. F1
+   comes off the first update's list (`PLAN-4-publish.md` section 3). It replaces his 2026-12-16 ruling, F1 to the
+   first update. The cause was run 20, an English contract into Dutch, refused at repack on that shape.
+2. **THE NOTES FILE STAYS AS IT IS**: *"Keep it as it is if this works well without connecting a folder, also
+   remotely"*. The phone test of 2026-12-17 shows it does: no folder, the Word file handed over, nothing about the run.
+3. **RUN 21's NOTE**: *"Yes, short and plain"*. So the technical notes in run 22's chat came from the test kit it ran
+   under, not from the skill; closed.
+4. **RUN 20 IS RUN AGAIN IN COWORK AFTER THIS STEP**, a folder connected at the start.
+5. **TO THE FIRST UPDATE'S LIST** (his word, 2026-12-18): the double space next to a tracked deletion, counted and not
+   blocked (run 22), and a highlight wider by a few words, the day and month together (run 22's grade).
+6. **CHOSEN BY THE BUILDING SESSION:** (a) the struck words get the segment type the skill already has and already
+   tells the operator to fill, `ins_then_del`, so no instruction changes and no new key enters the notes; (b) the
+   check after apply leaves those words out on both its sides, since the tidy-up removes an insertion holding nothing
+   else, and the delivered-document check and the remnant block still judge every struck word that stays; (c) skill
+   Step 4's sentence on such segments still describes only the wholly struck insertion; left word for word, as every
+   instruction into English is, its order *"Always fill these in"* being what the new segment needs.
