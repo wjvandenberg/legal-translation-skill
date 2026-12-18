@@ -88,7 +88,7 @@ list *(also in both `SKILL.md` files)*; **`README.md` is Wouter's, never the bui
 - **Two published claims have measured evidence, six do not:** *"others translate very well too"* rests on
   D03 alone *(§5.5)*, *"minutes, not seconds"* on `EVIDENCE-a3-structure.md` section 11. **No claim is build work.**
 - **This is a PUBLIC skill** (GitHub, lawve.ai) — strangers read every file *(§5.6, a hard constraint)*.
-- **The reverse direction (English → each language) is phase 5, begun before publication** *(Wouter, 2026-12-17)* — no
+- **The reverse direction (English → each language) is phase 5, done before publication** *(Wouter, 2026-12-17)* — no
   new script, step or lexicon, and never at quality's cost.
 
 ### 2.2 What this project is — the four goals
@@ -177,15 +177,15 @@ holds each with its measurement, two further classes being workstreams in `PLAN-
 |---|---|---|---|
 | **1** | **Foundation: the repository** | **DONE, 2026-08-07** — PUBLIC, branch protection live, `enforce_admins` | — |
 | **2** | **Building** (goals ii and iv) — steps 3 to 22 of `PLAN-2-step-b.md`, whose section 2 owns the order | **DONE, 2026-12-12 — STEPS 3–22 CLOSED:** 13 but for the runtime problem; 20's graded run compared 12-15 — each step's sub-steps and PRs: `evidence/EVIDENCE-phase2-history.md` | — |
-| **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **IN PROGRESS since 2026-12-14** — `PLAN-3-cowork-test.md`, steps 1 to 3 closed, the last full run passed; left: INPUT POINT 2's close | — |
-| **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **IN PROGRESS since 2026-12-15** — `PLAN-4-publish.md`, steps 1 to 3 done; 4 waits | phase 5, and Wouter's word that day |
-| **5** | **The reverse direction, English into any language** — no new script, step or lexicon *(Wouter, 2026-12-15)* | **IN PROGRESS since 2026-12-17** — `PLAN-5-two-way.md`, steps 1 and 2 done; 3's runs graded but run 20's re-run; 4, F1 both ways and version 2.1, built: its full run waits for Wouter's permission | — |
+| **3** | **The full Cowork test, and its repairs** — every test document through Cowork, all recorded, each failure repaired here, register C5, F12 too *(Wouter, 2026-12-07)* | **DONE, 2026-12-18** — `PLAN-3-cowork-test.md`, steps 1 to 4; INPUT POINT 2 closed by Wouter | — |
+| **4** | **Polish, then publish** — the skill's steps renumbered, smaller repairs, **Step D**, *then* repackaging and publication | **IN PROGRESS since 2026-12-15** — `PLAN-4-publish.md`, steps 1 to 3 done; 4, publication, waits for January | a way to grade the out-of-English direction, a reader for Chinese and Japanese, and Wouter's yes that day |
+| **5** | **The reverse direction, English into any language** — no new script, step or lexicon *(Wouter, 2026-12-15)* | **DONE, 2026-12-18** — `PLAN-5-two-way.md`, all four steps, its runs and grades there; version 2.1 for internal use (#278 to #281) | — |
 | **6** | **The private run-logging tier and its monthly analysis** — **a config overlay, never a third variant, never published** | **NOT STARTED**; its log FORMAT designed at step 21 | phase 4 — **built only after both skills publish** |
 
 **Re-read this table's status at a session's open, not only §7's** — a row here once stood stale for seven days
 *(2026-09-09)*. Phases 1 and 2 share the build plan's step numbering, phase 1 being steps 0–2.
 
-### 3.2 The phases in detail — phases 3, 4 and 5 are live
+### 3.2 The phases in detail — phase 4 is live
 
 **`PLAN-2-step-b.md` is the leading document for phase 2** — its section 2 the order, section 3 the brief per
 option, section 4 the test method. This section does not restate any of it and must never start to. Every
@@ -197,13 +197,12 @@ delivered-document check cannot be built before the tidy-up script journals its 
 work's second sub-step cannot begin before that check exists, and carries the off-flag removal in the same step.
 
 #### Phase 3 — the full Cowork test, and its repairs
-**Opus 5 is DROPPED** *(Wouter, 2026-10-13; `DECISIONS-LOG.md` owns it; its plan:
-`archive/PLAN-3-opus5-migration.md`)*, **and the short-document gear** *(2026-12-15)*.
-`PLAN-3-cowork-test.md` owns the rest: every document has run through Cowork, the Chat-Cowork route too, and been graded;
-the repairs are in and the last full run passed; what is left is INPUT POINT 2's close.
+**DONE 2026-12-18.** **Opus 5 is DROPPED** *(Wouter, 2026-10-13; `DECISIONS-LOG.md` owns it; its plan:
+`archive/PLAN-3-opus5-migration.md`)*, **and the short-document gear** *(2026-12-15)*. `PLAN-3-cowork-test.md` holds
+the record; INPUT POINT 2 is closed.
 
 #### Phase 4 — Polish, then publish
-It goes out together with phase 5, perhaps in January; 2.0 is shared internally *(Wouter, 2026-12-17)*.
+Out in January at the earliest, after a grading method out of English and a Chinese and Japanese reader; 2.1 internal.
 **Never make a repo public or publish without Wouter's explicit OK** — the only irreversible act here.
 
 #### Phase 6 — the private run-logging tier, and the monthly analysis
@@ -582,20 +581,22 @@ Wouter's explicit OK.)*
 > **The handoff and nothing else** — done is §2.3, left is §3, method is §5. **REPLACED every session,
 > never appended to; fold anything durable into §1–§6 first** *(§5.8; the cap is in `verify.config.json`)*.
 
-### HANDOFF — 2026-12-18, PHASE 5, STEP 4: F1 BOTH WAYS, VERSION 2.1
+### HANDOFF — 2026-12-18, THE DAY'S CLOSE: PHASES 3 AND 5 DONE, VERSION 2.1 INTERNAL
 
-**PURPOSE: MET ON INVENTED TEXTS, NOT YET ON RUN 20** — struck words inside an insertion are translated both ways
-(register F1); into English everything else is byte for byte 2.0 (`PLAN-5-two-way.md` section 6).
-**NEXT ACTION:** the full run on Wouter's permission (2.5 hours, the screen on), squash-merge on green, the 2.1 zips
-(`tools/package.py`); then run 20 again in Cowork, a folder connected at the start.
+**PRODUCED:** version 2.1 for internal use only — F1 both ways, the licence, the new description, the README (#278 to
+#281); its two zips outside the repository (`temp/s1218-2.1/`, UK sha256 cf685487). Nothing published.
+**PURPOSE: MET** — phase 5's four steps done and INPUT POINT 2 closed; run 23 proved F1's repair on a real contract.
+**NEXT ACTION:** move `PLAN-3-cowork-test.md` and `PLAN-5-two-way.md` to `archive/`, with their §1.3 rows and links;
+then plan January's release with Wouter: a grading method for this direction, a Chinese and Japanese reader, a
+colleague-facing README if he wants one, and phase 4's step 4.
 
-**LEARNED:** F1's other half, the check demanding words the tidy-up removes, was fixed 2026-08-19 and never shipped.
+**LEARNED:** (a) a session's own orphan `python -` reading stdin held the LibreOffice gate at 135 s; (b) the safety
+check refuses a session's merge of a licence, description or README change: the conductor merges on Wouter's yes.
 
-**WHAT A NEW SESSION WOULD GET WRONG:** reading `ins_then_del` as an insertion holding nothing else (skill Step 4 still
-says so, kept word for word); changing anything else into English: A34 and F1 are Wouter's two exceptions; publishing
-2.1, internal only; adding a 200th file to a tree; calling the Chinese and Japanese good: no reader has seen any.
+**WHAT A NEW SESSION WOULD GET WRONG:** publishing 2.1: internal only, January at the earliest with his yes; the
+README is his; reading `ins_then_del` as an insertion holding nothing else; changing anything else into English: A34
+and F1 are his exceptions; a 200th file in a tree; calling the Chinese and Japanese good: no reader has seen any.
 
-**Open, none blocking:** phase 3's formal close (INPUT POINT 2: `PLAN-3-cowork-test.md` step 4); the first update's list
-(`PLAN-4-publish.md` section 3); Q1-Q3 of `temp/s1215-questions.md`; Q16-Q26 of 12-11; #243's three nits; three stale
-house copies; 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02; 11b, decision 4, the render arm (Q43 of 11-20); Q1-Q5 of
-11-23; Q1-Q11 of 11-24; L2.
+**Open, none blocking:** the first update's list (`PLAN-4-publish.md` section 3); Q1-Q3 of `temp/s1215-questions.md`;
+Q16-Q26 of 12-11; #243's three nits; three stale house copies; 14 Avoid phrases a tree (Q5); Q6, Q8 of 12-02; 11b,
+decision 4, the render arm (Q43 of 11-20); Q1-Q5 of 11-23; Q1-Q11 of 11-24; L2.
