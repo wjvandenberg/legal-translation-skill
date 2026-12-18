@@ -4398,3 +4398,7 @@ and so does the rule that it runs only after his explicit yes in chat that same 
 ## 2026-12-18 (3), the skill's description names both directions
 
 1. **WOUTER** (chat, about 18:30, then the question tool: *"Yes, use this draft"*): *"I don't like the first part of the skill so much, it is not clear enough about the translation the other way around. It should also use the skill if the user asks to translate [a document] from English into any of the 11 covered languages."* Both `SKILL.md` carry the new description, 942 characters, word for word; nothing else in them changed.
+
+## 2026-12-18 (4), the README tells of both directions
+
+1. **WOUTER** (about 19:05): *"Yes, put it in the README"*. `README.md` changes only where his approved list says, word for word: the opening, a paragraph out of English, the definitions and spell-checking items, the eleven languages, the two variants and the licence.

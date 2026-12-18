@@ -1,12 +1,18 @@
 # legal-translation-skill
 
-**The source repository for a Claude skill that translates legal documents into English
-without breaking the Word file.**
+**The source repository for a Claude skill that translates legal documents into and out of
+English without breaking the Word file.**
 
 Hand it a `.docx` in almost any language; get back an English `.docx` you could read, mark up,
 negotiate and in principle sign — with the numbering, styles, tables, headers, footers,
 footnotes, comments and tracked changes still intact, and the definitions re-sorted into
 English alphabetical order.
+
+Hand it an English `.docx` and name one of eleven languages — Chinese, Dutch, Finnish, French,
+German, Hungarian, Italian, Japanese, Polish, Portuguese or Spanish — and you get the same
+document in that language, with the same structure, tracked changes and comments kept. Name no
+language and it asks which one. The Chinese and Japanese output has not yet been reviewed by a
+native-speaking lawyer.
 
 Hand it a legal document already in English and it delivers the same document in UK or US
 English — *give me the US version of this English contract* — converting instead of translating,
@@ -17,7 +23,8 @@ anything else away before it starts, saying what to do: a PDF (convert it to `.d
 it is a scan), a password-protected or macro-enabled file (save it as a plain `.docx`), or a
 longer document (split it).
 
-Two variants are published: **UK English** (the default) and **US English**.
+Two variants are published: **UK English** (the default) and **US English**. The variant
+decides the English the skill writes; out of English, both work the same way.
 
 ---
 
@@ -68,12 +75,15 @@ between 18 and 50 across the runs measured, scaling with paragraph count.
 
 - Built-in **English legal reference dictionaries** across 15 domains, plus **per-language
   sub-dictionaries** covering M&A, IP, IT/SaaS, finance, tax, litigation, employment and more.
-  Full sub-dictionary coverage for **11 languages**; other languages translate very well too.
+  Full sub-dictionary coverage for **11 languages**; into English, other languages translate
+  very well too. Out of English, those same eleven are supported, and any other pair — Dutch
+  into Italian, English into Norwegian — is declined with a plain message.
 - **Tracked changes read correctly both when accepted and when rejected.**
-- **Definitions reordered alphabetically** in English.
+- **Definitions reordered alphabetically** in the language of the translation — English, or the
+  target language's own alphabet. Chinese and Japanese keep the source's order.
 - **Headers, footers, footnotes and comments translated.**
-- **UK English by default, US English on request** — and the delivered file is marked as that
-  English, so Word spell-checks it as English rather than as the source language.
+- **UK English by default, US English on request** — and the delivered file is marked as the
+  language it is now in, so Word spell-checks it in that language rather than in the source's.
 - Quality gates at every stage.
 
 ---
@@ -125,4 +135,7 @@ claimed to be non-behavioural has to prove it by byte comparison rather than by 
 
 ## Licence
 
-See `LICENSE` in each variant tree.
+Copyright (C) 2026 Wouter van den Berg. Licensed under the GNU Affero General Public License,
+version 3 (AGPL-3.0): see `LICENSE` at the top of this repository. Each variant's `SKILL.md`
+carries the licence line and the short notice. The packaged skill holds no separate licence
+file, because an install takes fewer than 200 files.
