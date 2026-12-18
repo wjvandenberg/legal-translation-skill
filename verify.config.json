@@ -90,6 +90,8 @@
       {"name": "piece_boundaries [us]", "command": "uv run --with lxml python tests/test_piece_boundaries.py --variant us", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
       {"name": "deleted_paragraph", "command": "uv run --with lxml python tests/test_deleted_paragraph.py", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
       {"name": "deleted_paragraph [us]", "command": "uv run --with lxml python tests/test_deleted_paragraph.py --variant us", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
+      {"name": "nested_deletion", "command": "uv run --with lxml python tests/test_nested_deletion.py", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
+      {"name": "nested_deletion [us]", "command": "uv run --with lxml python tests/test_nested_deletion.py --variant us", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
       {"name": "space_fidelity", "command": "uv run --with lxml python tests/test_space_fidelity.py", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
       {"name": "space_fidelity [us]", "command": "uv run --with lxml python tests/test_space_fidelity.py --variant us", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},
       {"name": "report_first", "command": "uv run python tests/test_report_first.py", "count": "([0-9]+) check\\(s\\), [0-9]+ failure"},

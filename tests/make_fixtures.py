@@ -1826,6 +1826,96 @@ def _tracked(path):
     docx(path, body)
 
 
+# REGISTER F1, phase 5 step 4: words one author INSERTED and another struck in part. The shape is ONE <w:ins> holding
+# kept runs AND a nested <w:del> by someone else - Word's own way of writing a partial deletion inside an insertion.
+# Each paragraph is a list of pieces: ("r", key) plain text, ("ins", key) / ("del", key, author) a top-level change,
+# ("nest", [...]) one insertion by A holding ("k", key) kept words and ("d", key, author) struck ones. The same shape
+# is written twice, in Dutch (translated INTO English) and in English (translated INTO Dutch), so each text is the
+# other's translation. All of it invented. Paragraph 5 is a CONTROL: an insertion holding nothing but the deletion,
+# which the tidy-up removes whole as before; paragraph 6 a CONTROL with no nesting at all.
+NESTED_SHAPE = [
+    [("r", "p0")],
+    [("r", "p1a"), ("nest", [("k", "p1b"), ("d", "p1c", "B"), ("k", "p1d")]), ("r", "p1e")],
+    [("r", "p2a"), ("nest", [("k", "p2b"), ("d", "p2c", "B")]), ("r", "p2d")],
+    [("del", "p3a", "A"), ("ins", "p3b"), ("r", "p3c"), ("nest", [("d", "p3d", "C"), ("k", "p3e")])],
+    [("r", "p4a"), ("nest", [("k", "p4b"), ("d", "p4c", "B"), ("k", "p4d"), ("d", "p4e", "C")]), ("r", "p4f")],
+    [("r", "p5a"), ("nest", [("d", "p5b", "B")]), ("r", "p5c")],
+    [("r", "p6a"), ("del", "p6b", "A"), ("ins", "p6c"), ("r", "p6d")],
+    [("cell", [("r", "p7a"), ("nest", [("k", "p7b"), ("d", "p7c", "B")]), ("r", "p7d")])],
+]
+NESTED_NL = {
+    "p0": "Deze overeenkomst wordt gesloten tussen de verhuurder en de huurder.",
+    "p1a": "De verhuurder ", "p1b": "onderhoudt het dak ", "p1c": "en de goten van het gebouw ",
+    "p1d": "op eigen kosten", "p1e": " tot het einde van de huur.",
+    "p2a": "De huurder geeft de sleutels terug ", "p2b": "op de laatste dag", "p2c": " van de maand van opzegging",
+    "p2d": ".",
+    "p3a": "drie ", "p3b": "vier ", "p3c": "weken voor het einde geeft de huurder bericht ",
+    "p3d": "per aangetekende brief ", "p3e": "aan de verhuurder.",
+    "p4a": "Partijen ", "p4b": "overleggen elk jaar ", "p4c": "in de maand januari ", "p4d": "over de huurprijs",
+    "p4e": " en de servicekosten", "p4f": ".",
+    "p5a": "De huurder ", "p5b": "mag huisdieren houden en ", "p5c": "betaalt de energiekosten.",
+    "p6a": "De opzegtermijn bedraagt ", "p6b": "dertig ", "p6c": "zestig ", "p6d": "dagen.",
+    "p7a": "Getekend door ", "p7b": "de verhuurder", "p7c": " en zijn echtgenote", "p7d": ".",
+}
+NESTED_EN = {
+    "p0": "This agreement is made between the landlord and the tenant.",
+    "p1a": "The landlord ", "p1b": "maintains the roof ", "p1c": "and the gutters of the building ",
+    "p1d": "at its own cost", "p1e": " until the end of the lease.",
+    "p2a": "The tenant returns the keys ", "p2b": "on the last day", "p2c": " of the month of notice", "p2d": ".",
+    "p3a": "three ", "p3b": "four ", "p3c": "weeks before the end the tenant gives notice ",
+    "p3d": "by registered letter ", "p3e": "to the landlord.",
+    "p4a": "The parties ", "p4b": "consult each year ", "p4c": "in the month of January ", "p4d": "on the rent",
+    "p4e": " and the service charges", "p4f": ".",
+    "p5a": "The tenant ", "p5b": "may keep pets and ", "p5c": "pays the energy costs.",
+    "p6a": "The notice period is ", "p6b": "thirty ", "p6c": "sixty ", "p6d": "days.",
+    "p7a": "Signed by ", "p7b": "the landlord", "p7c": " and his spouse", "p7d": ".",
+}
+
+
+def nested_body(words):
+    """The document body of NESTED_SHAPE in one language; ids numbered in document order, so the bytes are fixed."""
+    n = [0]
+
+    def who(a):
+        n[0] += 1
+        return f'w:id="{n[0]}" w:author="{a}" w:date="2020-01-0{"ABC".index(a) + 1}T00:00:00Z"'
+
+    def dele(key, a):
+        return f'<w:del {who(a)}><w:r><w:delText xml:space="preserve">{words[key]}</w:delText></w:r></w:del>'
+
+    def piece(x):
+        if x[0] == "r":
+            return r(words[x[1]])
+        if x[0] == "ins":
+            return f'<w:ins {who("A")}>{r(words[x[1]])}</w:ins>'
+        if x[0] == "del":
+            return dele(x[1], x[2])
+        inner = "".join(r(words[k[1]]) if k[0] == "k" else dele(k[1], k[2]) for k in x[1])
+        return f'<w:ins {who("A")}>{inner}</w:ins>'
+
+    out = []
+    for para in NESTED_SHAPE:
+        if para[0][0] == "cell":
+            out.append('<w:tbl><w:tblPr/><w:tblGrid><w:gridCol w:w="4000"/></w:tblGrid><w:tr><w:tc>'
+                       + p(*map(piece, para[0][1])) + "</w:tc></w:tr></w:tbl>")
+        else:
+            out.append(p(*map(piece, para)))
+    return "".join(out)
+
+
+@fixture("nested-deletion-nl.docx",
+         "register F1: Dutch words one author inserted and another struck in part - one insertion holding kept "
+         "runs and another author's deletion - translated INTO English; with two controls")
+def _nested_nl(path):
+    docx(path, nested_body(NESTED_NL))
+
+
+@fixture("nested-deletion-en.docx",
+         "register F1: the same shape in English, translated INTO Dutch - the struck words must not stay English")
+def _nested_en(path):
+    docx(path, nested_body(NESTED_EN))
+
+
 @fixture("table-nested.docx",
          "a signature block inside a table — paragraphs that extraction and apply must "
          "BOTH recurse into, or they ship untranslated")

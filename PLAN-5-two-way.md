@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **status** | **IN PROGRESS since 2026-12-17**, approved by Wouter and begun the same day; steps 1 and 2 done; **next: step 3, his two runs and D08** |
+| **status** | **IN PROGRESS since 2026-12-17**, approved by Wouter and begun the same day; steps 1 and 2 done; step 3's runs done but run 20, stopped on F1; step 4 built, **next: its one full run on Wouter's permission, the merge, the 2.1 zips, then run 20 again** |
 | **purpose** | so that the same skill also turns a contract written in English into Dutch, Italian or one of the other nine languages, with the Word file as whole as in the first direction |
 | **serves** | section 3 of `CLAUDE.md`, phase 5 *(Wouter, 2026-12-15 and 2026-12-17)* — **quality first** *(its section 2.2)* |
 | **produces** | one skill that works both ways, UK and US; for internal use first, published later together with phase 4's step 4 *(Wouter, 2026-12-17: "publish it maybe in January with the two-way translation function")* |
@@ -14,6 +14,10 @@
 **SESSION PURPOSE 2026-12-17, step 1, branch `phase5-step1-target`** — WHAT: the switch at skill Step 1c and every script that writes or judges English. HOW: red first on invented texts, both trees, then one pull request. PURPOSE: that no script damages or misjudges a text that is not English, and nothing into English changes.
 
 **SESSION PURPOSE 2026-12-17, step 2, branch `phase5-step2-instructions`** — WHAT: the instructions out of English, one invented contract into eleven languages, the kit for three runs. HOW: blocks of their own, added lines only, then one pull request. PURPOSE: the operator translates well from English too, and not one instruction for translating into English changes.
+
+**SESSION PURPOSE 2026-12-18, conductor, step 3** — WHAT: Wouter's three runs, 20 (Dutch), 21 (Italian), 22 (D08 into UK English). HOW: his view first, then the structure check on 20 and 21 and a fresh-session v3 grade of 22 beside run 19. PURPOSE: proof that the new direction reads well to him and that into English is still as good as 2.0.
+
+**SESSION PURPOSE 2026-12-18, step 4, branch `phase5-step4-f1`** — WHAT: register F1 in both directions, words one author inserted and another struck, then version 2.1. HOW: diagnosed and proved red first on invented texts, both trees, the comparison into English beside version 2.0, one pull request. PURPOSE: that run 20 (English into Dutch) can deliver, with everything else into English byte for byte as 2.0.
 
 ## 1 — What was measured before planning
 
@@ -36,8 +40,8 @@ Also to look at: the token check cuts words at accented letters ("miesi" of "mie
 | --- | --- | --- | --- | --- | --- |
 | 1 | **The switch, and the scripts** | so that no script damages or misjudges a text that is not English | skill Step 1c also records the language translated INTO, English unless said; the passes and checks written for English run only then; the leftover check finds English; the file gets the right language setting; headers, numbering and comments follow the target; the token check reads accented letters | red first on invented texts in Dutch, French, German, Italian, Spanish, Polish; with English as the target every output byte for byte as before; both trees | DONE 2026-12-17 — all six parts; `tests/test_into_target.py`, a text made up for it, with a header, a comment and a numbered heading, into all eleven; section 4 |
 | 2 | **The instructions** | so that the operator translates well in this direction | `SKILL.md` and the step documents: when it starts ("translate this" on an English document with no language named: ask), how the lists are read from English (several words on the other side: choose by the domain and the note, then keep to it), each language's own form for dates, amounts, quotation marks, clause words and defined terms; the note stays in the user's language | a needle per instruction; no file grows past a reviewed ceiling; 199 files | DONE 2026-12-17 — added lines only in both trees, no existing line changed; `tests/test_into_contract.py`, one invented contract of two pages into all eleven; a dry run by the instructions; section 5 |
-| 3 | **The tests** | so that it is proved before anyone relies on it | invented documents into all eleven languages, checked mechanically; then Wouter's two real English contracts in Cowork, one into Dutch, one into Italian, which he reads; Chinese and Japanese marked as not yet judged by a reader | nothing lost in the structure check; his view given on both | IN PROGRESS — the mechanical half done with step 2, in all eleven; left: run 20 (Dutch), run 21 (Italian), and run 22, D08 into UK English beside run 19 |
-| 4 | **Repairs, the full run, version 2.1 for internal use** | so that colleagues get one sound version | each fault repaired red first; one full run; two zips | the full run green; the zips equal to the commit | NOT STARTED |
+| 3 | **The tests** | so that it is proved before anyone relies on it | invented documents into all eleven languages, checked mechanically; then Wouter's two real English contracts in Cowork, one into Dutch, one into Italian, which he reads; Chinese and Japanese marked as not yet judged by a reader | nothing lost in the structure check; his view given on both | IN PROGRESS — the mechanical half done with step 2, in all eleven; run 21 (Italian) graded 9.47, run 22 (D08 into UK English) 9.5, as good as 2.0; run 20 (Dutch) stopped at repack on F1, run again after step 4 |
+| 4 | **Repairs, the full run, version 2.1 for internal use** | so that colleagues get one sound version | each fault repaired red first; one full run; two zips | the full run green; the zips equal to the commit | IN PROGRESS 2026-12-18 — F1 repaired both ways, section 6; version 2.1 set; left: the full run on Wouter's permission, the merge, the zips |
 
 **Later, before publishing (January):** a way to grade this direction, and phase 4's step 4 with Wouter's yes on the day.
 
@@ -86,3 +90,19 @@ other step document carries only what would otherwise be wrong. The invented con
 
 **Known, and left:** an English sentence without a marker word passes skill Step 10; skill Step 4b names it, and the instructions say
 to act on that. No reader has judged the Chinese and the Japanese.
+
+## 6 — What step 4 built
+
+**F1, both ways** *(Wouter, 2026-12-18: "Translate it, both ways"; register F1 owns the measurement)*. Run 20 stopped because
+Word writes a partial deletion inside an insertion as one insertion holding the kept words and the other author's deletion:
+the struck words had no segment, so apply never wrote them. Extraction and apply now give them an `ins_then_del` segment of
+their own, the check after the tidy-up no longer demands words the tidy-up removes, and the delivered check rejects them with
+their insertion. `tests/test_nested_deletion.py`, two invented fixtures, one each way: 26 of 54 red on main, 58 of 58 green.
+
+**Into English, byte for byte** (`temp/s1217_same.py`, against main `38d70be`): 151 jobs, 4,487 outputs; all 19 replayable
+recorded runs and all 31 older fixtures under four declarations unchanged. The only 8 jobs that differ are the two new
+fixtures, the shape Wouter allowed: the struck words get their segment and their translation, the check after the tidy-up
+asks 51 tokens where it asked 54, and the file is delivered where main refused it. **Version 2.1** in both manifests.
+
+**Not changed:** skill Step 4's sentence on `ins_then_del` still describes only an insertion holding nothing else; left word
+for word, its order to fill every such segment being what the new one needs.

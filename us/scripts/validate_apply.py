@@ -494,6 +494,12 @@ def _collect_required_tokens_with_options(paragraph_entry, post_spacing_fix,
                 continue
             if not en:
                 continue
+            # REGISTER F1, phase 5 step 4: words one author inserted and another struck are NOT required here, on
+            # either side (`_paragraph_applied_text` leaves them out too). The tidy-up removes such an insertion whole
+            # when it holds nothing else, so requiring them stopped a correct run; where they stay, the delivered-
+            # document check and the remnant block judge them.
+            if seg.get('type') == 'ins_then_del':
+                continue
             if post_spacing_fix and prev_text:
                 if spacing_record is not None:
                     inserted = en in spacing_record
@@ -510,6 +516,16 @@ def _collect_required_tokens_with_options(paragraph_entry, post_spacing_fix,
             if val:
                 required |= _extract_tokens(val, target)
     return required
+
+def _struck_inside_insertion(node, p_element):
+    """True when a w:delText sits inside a w:ins of this paragraph: words one author inserted and another struck."""
+    up = node.getparent()
+    while up is not None and up is not p_element:
+        if etree.QName(up).localname == 'ins':
+            return True
+        up = up.getparent()
+    return False
+
 
 def _paragraph_applied_text(p_element):
     """Concatenate all w:t and w:delText in document order (Accept+Reject union).
@@ -558,6 +574,8 @@ def _paragraph_applied_text(p_element):
     pieces = []
     for node in p_element.iter():
         tag = etree.QName(node).localname
+        if tag == 'delText' and _struck_inside_insertion(node, p_element):
+            continue                # register F1: struck inside an insertion, left out on the declared side too
         if tag in ('t', 'delText') and node.text:
             pieces.append(node.text)
         # A rendered tab and a line break contribute nothing; a tab STOP is not even a
@@ -1356,7 +1374,8 @@ def _deliv_readings(root):
         mixed.append(text)
         if el.tag == t_tag and not in_del:
             acc.append(text)
-        if (el.tag == t_tag and not in_ins) or (el.tag == dt_tag and in_del):
+        # register F1: words struck INSIDE an insertion go with the insertion when it is rejected
+        if (el.tag == t_tag and not in_ins) or (el.tag == dt_tag and in_del and not in_ins):
             rej.append(text)
     out = []
     for i, (m, a, r) in enumerate(parts):

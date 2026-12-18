@@ -57,9 +57,11 @@ trees' `spanish-general-legal.md`: REUNIDOS with "THE PARTIES" and INTERVIENEN w
 row for a bank account, in the US tree "bank account / checking account". And the terms of run 19's source that no list
 holds, rendered word for word there (its criterion 2, accepted by him the same day). And register G19: no warning for a double space at a paragraph's end that the source has too.
 
-Wouter, 2026-12-16, about 19:30, question tool: F1 to the **first update** too. So its list is: F1, words inserted by one author and
-deleted by another, a false alarm the operator can narrow under rule 5a; G19; a deleted paragraph with no English should
-stop the delivery; the Spanish rows above; the Finnish road-law and index terms of run 19's source. **Phase 5 is built first.**
+Wouter, 2026-12-16, about 19:30, question tool: F1 to the **first update** too. **2026-12-18, about 11:25: F1 OFF the list** —
+*"Translate it, both ways"*, repaired in phase 5's step 4 *(`DECISIONS-LOG.md`, 2026-12-18)*. The same day, two from run 22
+ON it. So its list is: G19; a deleted paragraph with no English should stop the delivery; the Spanish rows above; the
+Finnish road-law and index terms of run 19's source; the double space next to a tracked deletion, counted and not blocked;
+a highlight wider by a few words, the day and month together. **Phase 5 is built first.**
 
 ## 4 — What step 1 can and cannot prove here
 

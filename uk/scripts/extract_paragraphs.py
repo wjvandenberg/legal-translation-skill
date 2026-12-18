@@ -782,7 +782,22 @@ def extract_paragraphs(input_path, output_json):
                     nested_del_text = ''.join(
                         dt.text or '' for dt in child.iter(f'{{{W}}}delText')
                     )
-                    if has_top_t:
+                    if has_top_t and nested_del_text:
+                        # REGISTER F1, phase 5 step 4: one author inserted words and another struck PART of them -
+                        # kept runs and a nested <w:del> in one <w:ins>. The struck words had no segment of their own,
+                        # so apply never wrote them and they stayed in the source language. Each child in document
+                        # order: kept text an `ins` piece, a nested deletion an `ins_then_del` piece, as apply reads it.
+                        for part in child:
+                            if part.tag == f'{{{W}}}del':
+                                part_text = ''.join(dt.text or '' for dt in part.iter(f'{{{W}}}delText'))
+                                part_type = 'ins_then_del'
+                            else:
+                                part_text = ''.join(t.text or '' for t in part.iter(f'{{{W}}}t'))
+                                part_type = 'ins'
+                            if part_text:
+                                raw_segs.append({'type': part_type, 'text': part_text})
+                        current_tc_type = 'ins'
+                    elif has_top_t:
                         seg_text = ''.join(
                             t.text or '' for t in child.iter(f'{{{W}}}t')
                         )

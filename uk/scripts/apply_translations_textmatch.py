@@ -1219,7 +1219,18 @@ def apply_trackchanges_inplace(orig_p, en_text, it_text,
             elif ctag == 'ins':
                 ts = list(child.iter(f'{W}t'))
                 seg_text = ''.join(t.text or '' for t in ts)
-                if seg_text or ts:
+                nested_dts = list(child.iter(f'{W}delText'))
+                if seg_text and ''.join(dt.text or '' for dt in nested_dts):
+                    # REGISTER F1, phase 5 step 4: kept words and another author's nested deletion in one insertion,
+                    # read piece by piece exactly as extraction writes them, so the struck words get their own text.
+                    for part in child:
+                        if part.tag == f'{W}del':
+                            els, part_type = list(part.iter(f'{W}delText')), 'ins_then_del'
+                        else:
+                            els, part_type = list(part.iter(f'{W}t')), 'ins'
+                        if ''.join(e.text or '' for e in els):
+                            xml_segs.append({'type': part_type, 'elements': els})
+                elif seg_text or ts:
                     xml_segs.append({'type': 'ins', 'elements': ts})
                 else:
                     # No top-level <w:t> under this <w:ins>. Check for
