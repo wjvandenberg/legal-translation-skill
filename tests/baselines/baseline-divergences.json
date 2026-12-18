@@ -7,15 +7,15 @@
  "divergences": {
   "uk/manifest.json": {
    "added": true,
-   "changed_by": "phase5-step2-instructions",
-   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
-   "sha256_now": "cd6ac9a6790efa521694cc0b80187457dfcc9ae87293fbf4f968966653316db9"
+   "changed_by": "phase5-step4-f1",
+   "commit_subject": "Phase 5, step 4 - F1: words inserted by one author and struck by another are translated, both ways",
+   "sha256_now": "1c07f3e9697ffa48f792b8a5ed21a724d5af1a0ac3f7773520d9c217fdcdbe5d"
   },
   "us/manifest.json": {
    "added": true,
-   "changed_by": "phase5-step2-instructions",
-   "commit_subject": "Phase 5, step 2 - out of English: the instructions",
-   "sha256_now": "d38930afa5b78306ed13b419e0d36ec0780a7383320925c71368384845c7dbf3"
+   "changed_by": "phase5-step4-f1",
+   "commit_subject": "Phase 5, step 4 - F1: words inserted by one author and struck by another are translated, both ways",
+   "sha256_now": "1d65496e1042396c1dd04311f265c31334eaf2874be054783250bca00587eb5b"
   },
   "uk/SKILL.md": {
    "changed_by": "phase5-step2-instructions",
@@ -23,9 +23,9 @@
    "sha256_now": "d1cba635e08fe2c1345e52bcd3c9e6147a5d71596afc045df4c060d7d9380053"
   },
   "uk/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase5-step1-target",
-   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
-   "sha256_now": "03bac55fc931bae69af1af1e246116bf8f6dfc4853cfdb0a2517570d6622f1cf"
+   "changed_by": "phase5-step4-f1",
+   "commit_subject": "Phase 5, step 4 - F1: words inserted by one author and struck by another are translated, both ways",
+   "sha256_now": "da74c010c97f8dfaa2401a943c8f40a35e82ae2092cfbc3dfd005aaa006407b4"
   },
   "uk/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -33,9 +33,9 @@
    "sha256_now": "f2f5c5775be0a7f065484161d4752bd37a56b7ddaa507a88a699390fcca01b7b"
   },
   "uk/scripts/extract_paragraphs.py": {
-   "changed_by": "build/21-4-install-check",
-   "commit_subject": "Sub-step 21.4 - the install check: every file of the skill checked against its manifest at skill Step 1, a cut install STOPS",
-   "sha256_now": "682a19e6ff8beb91bf464a49298948a4d98dd574b2b02044ff781e79a5cc2077"
+   "changed_by": "phase5-step4-f1",
+   "commit_subject": "Phase 5, step 4 - F1: words inserted by one author and struck by another are translated, both ways",
+   "sha256_now": "9a2b3f5e8f9a751be2cb8290f892c6a1682c00b209ac8d5c86691a3c4965ce45"
   },
   "uk/scripts/post_process.py": {
    "changed_by": "phase5-step1-target",
@@ -73,9 +73,9 @@
    "sha256_now": "9b7bea9346ee285b975413f2ffa7ca1b258d64ecbed7171d79f41ee67eb9adff"
   },
   "uk/scripts/validate_apply.py": {
-   "changed_by": "phase5-step1-target",
-   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
-   "sha256_now": "4db5efd658e6d320b6ff070cce1a04200f9f404ec5606949c5a0289f4a42599c"
+   "changed_by": "phase5-step4-f1",
+   "commit_subject": "Phase 5, step 4 - F1: words inserted by one author and struck by another are translated, both ways",
+   "sha256_now": "10a5f29266d36c92d4bcaf067cabd1fb3be583852fc2e30ba2eff056613b6207"
   },
   "uk/scripts/validate_segment_shapes.py": {
    "changed_by": "phase5-step1-target",
@@ -123,9 +123,9 @@
    "sha256_now": "56862e650d99cea875f54e617801091f3261f9d9389dbbc196d384984ea9303b"
   },
   "us/scripts/apply_translations_textmatch.py": {
-   "changed_by": "phase5-step1-target",
-   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
-   "sha256_now": "6296022d9d5665e27a210554470818d21c1e8ba6a252ae098798a8cc23b15033"
+   "changed_by": "phase5-step4-f1",
+   "commit_subject": "Phase 5, step 4 - F1: words inserted by one author and struck by another are translated, both ways",
+   "sha256_now": "1c754df336f444c95ba1deea7ab50b0e71d847c26f11770a76f278f4f123fd05"
   },
   "us/scripts/clean_conversion_artifacts.py": {
    "changed_by": "phase3-3.7-report-first",
@@ -133,9 +133,9 @@
    "sha256_now": "f2f5c5775be0a7f065484161d4752bd37a56b7ddaa507a88a699390fcca01b7b"
   },
   "us/scripts/extract_paragraphs.py": {
-   "changed_by": "build/21-4-install-check",
-   "commit_subject": "Sub-step 21.4 - the install check: every file of the skill checked against its manifest at skill Step 1, a cut install STOPS",
-   "sha256_now": "05827e31039d0c4266bf0a5fb0f05f1304c3c1d5955fd584fb9689f5d045c460"
+   "changed_by": "phase5-step4-f1",
+   "commit_subject": "Phase 5, step 4 - F1: words inserted by one author and struck by another are translated, both ways",
+   "sha256_now": "e0a5cbc3f0cc00277d5a46ee518cb5982d1aded8a9e214d2dc305fd8684e89fc"
   },
   "us/scripts/post_process.py": {
    "changed_by": "phase5-step1-target",
@@ -173,9 +173,9 @@
    "sha256_now": "9b7bea9346ee285b975413f2ffa7ca1b258d64ecbed7171d79f41ee67eb9adff"
   },
   "us/scripts/validate_apply.py": {
-   "changed_by": "phase5-step1-target",
-   "commit_subject": "Phase 5, step 1 - out of English, the switch and the scripts",
-   "sha256_now": "845a1157fff1480b32e096b35032d6d02e156428e60ab1cdcc1a3f0f93b7a986"
+   "changed_by": "phase5-step4-f1",
+   "commit_subject": "Phase 5, step 4 - F1: words inserted by one author and struck by another are translated, both ways",
+   "sha256_now": "29e04b86780d40a81714debf31be27ecc9813d5b5983652e0a5d879e34e5c802"
   },
   "us/scripts/validate_segment_shapes.py": {
    "changed_by": "phase5-step1-target",

@@ -15,6 +15,10 @@
 
 **SESSION PURPOSE 2026-12-17, step 2, branch `phase5-step2-instructions`** — WHAT: the instructions out of English, one invented contract into eleven languages, the kit for three runs. HOW: blocks of their own, added lines only, then one pull request. PURPOSE: the operator translates well from English too, and not one instruction for translating into English changes.
 
+**SESSION PURPOSE 2026-12-18, conductor, step 3** — WHAT: Wouter's three runs, 20 (Dutch), 21 (Italian), 22 (D08 into UK English). HOW: his view first, then the structure check on 20 and 21 and a fresh-session v3 grade of 22 beside run 19. PURPOSE: proof that the new direction reads well to him and that into English is still as good as 2.0.
+
+**SESSION PURPOSE 2026-12-18, step 4, branch `phase5-step4-f1`** — WHAT: register F1 in both directions, words one author inserted and another struck, then version 2.1. HOW: diagnosed and proved red first on invented texts, both trees, the comparison into English beside version 2.0, one pull request. PURPOSE: that run 20 (English into Dutch) can deliver, with everything else into English byte for byte as 2.0.
+
 ## 1 — What was measured before planning
 
 **2026-12-17, on `ffe5da3`, the uk tree, nothing patched** (`temp/s1217_rev_probe.py`: eight paragraphs of a contract made up in English

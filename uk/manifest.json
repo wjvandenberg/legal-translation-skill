@@ -2,7 +2,7 @@
  "skill": "legal-translation",
  "variant": "uk",
  "version": "2.0",
- "tree_id": "dd85790a628f38c66c7c8910db8257bb",
+ "tree_id": "49f98a0adb11d03445c121206bd59869",
  "files": 198,
  "how": "each file's length and the first 32 hex digits of the SHA-256 of its content, trailing NUL bytes dropped, SKILL.md from the line after its front matter; checked at skill Step 1 by scripts/extract_paragraphs.py",
  "entries": {
@@ -71,8 +71,8 @@
    "sha256_32": "fe6b69de061a012c0f3b6c30a30ab485"
   },
   "scripts/apply_translations_textmatch.py": {
-   "bytes": 196834,
-   "sha256_32": "03bac55fc931bae69af1af1e246116bf"
+   "bytes": 197641,
+   "sha256_32": "da74c010c97f8dfaa2401a943c8f40a3"
   },
   "scripts/clean_conversion_artifacts.py": {
    "bytes": 7781,
@@ -83,8 +83,8 @@
    "sha256_32": "2ef246c1ffea2d2f30d6ca80d1764d1c"
   },
   "scripts/extract_paragraphs.py": {
-   "bytes": 70977,
-   "sha256_32": "682a19e6ff8beb91bf464a49298948a4"
+   "bytes": 72129,
+   "sha256_32": "9a2b3f5e8f9a751be2cb8290f892c6a1"
   },
   "scripts/lexicon_compliance.py": {
    "bytes": 51457,
@@ -127,8 +127,8 @@
    "sha256_32": "9b7bea9346ee285b975413f2ffa7ca1b"
   },
   "scripts/validate_apply.py": {
-   "bytes": 179777,
-   "sha256_32": "4db5efd658e6d320b6ff070cce1a0420"
+   "bytes": 180922,
+   "sha256_32": "10a5f29266d36c92d4bcaf067cabd1fb"
   },
   "scripts/validate_en_runs.py": {
    "bytes": 17072,
