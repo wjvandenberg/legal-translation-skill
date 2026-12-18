@@ -438,7 +438,8 @@ REQUIRED = [
     ("NOTE", "skill-docs/10-repack-and-validate.md", "- [ ] After Step 11b: `delivery_notes.md` is in the working folder and went to nobody;"),
     # ---- PHASE 5, STEP 2 (2026-12-17) - out of English. Every block stands under one heading an operator translating INTO
     # English passes by; the table in skill Step 3 has a row for each of the eleven languages.
-    ("OUT", "SKILL.md", 'Also translates from English into Dutch, French, German, Italian and seven others.'),
+    # 2026-12-18, Wouter: the description itself names both directions and all eleven ("Yes, use this draft").
+    ("OUT", "SKILL.md", 'Dutch, Finnish, French, German, Hungarian, Italian, Japanese, Polish, Portuguese or Spanish.'),
     ("OUT", "SKILL.md", '**Into English, pass this section by: nothing in it changes that work.**'),
     ("OUT", "SKILL.md", '**It is in English and no language is named:** ask which one, once, in one plain sentence, before Step 1c.'),
     ("OUT", "SKILL.md", 'A request for UK or US English is the variant conversion, as always.'),

@@ -18,9 +18,9 @@
    "sha256_now": "a900ad53ef0fa7cce8d4b55dcadff248a1059eabace2d7f69b3a9e767f992a4e"
   },
   "uk/SKILL.md": {
-   "changed_by": "phase5-step4-licence",
-   "commit_subject": "Phase 5, step 4 - the licence: AGPL-3.0 in both SKILL.md and at the root; the author line, name only",
-   "sha256_now": "1c12db2616ceada776592debfc6b376104f35ba4f40395933620c5dc548dc0d8"
+   "changed_by": "phase5-step4-description",
+   "commit_subject": "Phase 5, step 4 - the description names both directions and all eleven languages",
+   "sha256_now": "a40c5fc1f80d8b8a8c759d531e96327f725bc5a9262119a50fccd70e31a98439"
   },
   "uk/scripts/apply_translations_textmatch.py": {
    "changed_by": "phase5-step4-f1",
@@ -118,9 +118,9 @@
    "sha256_now": "2de85ae85b07732221613626748c084c499b130ae096bce8791fe62a099445f2"
   },
   "us/SKILL.md": {
-   "changed_by": "phase5-step4-licence",
-   "commit_subject": "Phase 5, step 4 - the licence: AGPL-3.0 in both SKILL.md and at the root; the author line, name only",
-   "sha256_now": "5ed1d5fa3425a69f7d42e2c98c3dd57186e8b01e64576994ec6b83065bc733c0"
+   "changed_by": "phase5-step4-description",
+   "commit_subject": "Phase 5, step 4 - the description names both directions and all eleven languages",
+   "sha256_now": "39699e3b846f854505caac0c77891502b777be99a41f3ae7cf85eaef6a2d118b"
   },
   "us/scripts/apply_translations_textmatch.py": {
    "changed_by": "phase5-step4-f1",
